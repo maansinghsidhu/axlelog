@@ -1,0 +1,7 @@
+AxleLog v1.0.0 — Initial Release:
+• Multi-vehicle ICE/Hybrid/EV/Motorcycle garage with full-to-full MPG, L/100km & kWh/100km tracking
+• Time + mileage service interval gauges, overdue countdowns & local reminders
+• Offline ISO-3779 VIN decoder, dashboard warning lights & OBD-II P-code guide
+• Fuelio, Car Report & LubeLogger CSV import/export + JSON backup
+• Pro Preview: on-device OCR, predictive alerts & PDF resale dossier
+• Glance widget, Quick Settings tile & app shortcuts

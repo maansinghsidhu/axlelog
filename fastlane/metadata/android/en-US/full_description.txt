@@ -1,0 +1,28 @@
+AxleLog is a precision car maintenance tracker offline and fuel mileage log no ads — built like an analog instrument cluster for drivers who own their data.
+Use it as your daily vehicle service interval tracker and odometer maintenance logbook with zero accounts, zero tracking, and instant cold start.
+Manage ICE, hybrid, EV, and motorcycle garages in one calm, tactile Android logbook.
+
+FREE GARAGE & TELEMETRY FEATURES
+• Multi-Vehicle Garage: Unlimited cars, trucks, hybrids, EVs, and motorcycles with custom fuel and energy units.
+• Fuel & Charge Economy Engine: Full-to-full MPG, L/100km, Wh/km, and kWh/100km calculations, cost-per-mile tracking, and interactive economy telemetry charts.
+• Service Interval Engine: Track oil changes, filters, tires, brakes, inspections, and batteries by mileage and time with RPM-style wear arcs, overdue countdowns, and local reminders.
+• Offline VIN Decoder: ISO-3779 17-character VIN decoder with WMI manufacturer lookup, model year, assembly plant, and check-digit validation — 100% offline.
+• Offline Warning Light & OBD-II Guide: Searchable dashboard indicator field guide and generic SAE OBD-II P-code reference ready in any dead-zone garage.
+• Open Backup & Migration: Import and export Fuelio, Car Report, and LubeLogger CSVs plus complete portable JSON backups.
+
+PRO FEATURES (TESTABLE VIA IN-APP LOCAL PRO PREVIEW)
+• On-Device Odometer & Pump OCR: Scan dashboard odometers or gas pump displays using on-device camera text recognition to pre-fill mileage, fuel volume, and total cost.
+• Predictive Service & Anomaly Alerts: Forecast upcoming service dates from rolling daily driving velocity and flag sudden fuel-economy drops automatically.
+• PDF Vehicle Resale Dossier: Export a clean, multi-page PDF history packet with verified odometer timeline and service records for private vehicle sales.
+
+NATIVE ANDROID SUPERPOWERS
+• Jetpack Glance Home Screen Widget: Live odometer readout, next due service countdown, and 1-tap +Fuel and +Service actions.
+• Quick Settings Tile: Tap "Log Fill-Up" straight from your notification shade at the pump.
+• Launcher App Shortcuts: Long-press the AxleLog icon for instant Log Fill-Up, Log Service, or Warning Light Lookup.
+• Tactile Material 3 Craft: Cockpit Carbon dark theme, Technical Service Manual light theme, tabular JetBrains Mono numerals, mechanical tick haptics, and opt-in Material You dynamic color.
+
+PRIVACY & OPEN SOURCE GUARANTEE
+• Zero ads, zero analytics SDKs, zero mandatory sign-up wall.
+• FOSS builds strip INTERNET and ACCESS_NETWORK_STATE permissions at the manifest level for guaranteed 100% offline operation.
+• Optional Google Play builds keep cloud sync strictly opt-in in Settings with tenant-isolated storage.
+• Open-source Kotlin & Jetpack Compose codebase licensed under Apache-2.0.

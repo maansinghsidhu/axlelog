@@ -1,0 +1,15 @@
+# Local secrets & signing materials (NEVER commit)
+**/google-services.json
+local.properties
+*.keystore
+*.jks
+keystore.properties
+
+# Gradle & IDE build artifacts
+.gradle/
+.idea/
+build/
+*/build/
+captures/
+.cxx/
+*.iml

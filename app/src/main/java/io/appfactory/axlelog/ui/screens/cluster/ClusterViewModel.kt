@@ -1,0 +1,366 @@
+package io.appfactory.axlelog.ui.screens.cluster
+
+import android.content.Context
+import android.graphics.Bitmap
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.appfactory.axlelog.data.preferences.UserPreferencesRepository
+import io.appfactory.axlelog.data.repository.AxleLogRepository
+import io.appfactory.axlelog.domain.engine.FuelEconomyEngine
+import io.appfactory.axlelog.domain.engine.PredictiveAnalyticsEngine
+import io.appfactory.axlelog.domain.engine.ServiceIntervalEngine
+import io.appfactory.axlelog.domain.model.FuelLog
+import io.appfactory.axlelog.domain.model.OcrParseResult
+import io.appfactory.axlelog.domain.model.ServiceIntervalRule
+import io.appfactory.axlelog.domain.model.ServiceLog
+import io.appfactory.axlelog.domain.model.Vehicle
+import io.appfactory.axlelog.domain.model.VehicleTelemetrySnapshot
+import io.appfactory.axlelog.platform.AppTier
+import io.appfactory.axlelog.platform.EntitlementRepository
+import io.appfactory.axlelog.platform.ResaleDossierPdfExporter
+import io.appfactory.axlelog.platform.ocr.OcrEngine
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+private data class LocalModalState(
+    val logbookTab: LogbookTab = LogbookTab.FUEL,
+    val sheet: ClusterSheetState = ClusterSheetState.None,
+    val ocrOpen: Boolean = false,
+    val ocrScanning: Boolean = false,
+    val lastOcr: OcrParseResult? = null,
+    val pendingOcrPrefill: OcrParseResult? = null,
+    val exportedPdf: java.io.File? = null,
+    val statusMsg: String? = null,
+)
+
+@Suppress("TooManyFunctions")
+class ClusterViewModel(
+    private val repository: AxleLogRepository,
+    private val prefsRepository: UserPreferencesRepository,
+    private val entitlementRepository: EntitlementRepository,
+    private val ocrEngine: OcrEngine,
+) : ViewModel() {
+    private val modalState = MutableStateFlow(LocalModalState())
+
+    private val dataBundleFlow =
+        combine(
+            repository.vehicles,
+            repository.fuelLogs,
+            repository.serviceLogs,
+            repository.intervalRules,
+            prefsRepository.preferences,
+        ) { vehicles, fuels, services, rules, prefs ->
+            DataBundle(vehicles, fuels, services, rules, prefs)
+        }
+
+    private val computedTelemetryFlow =
+        dataBundleFlow
+            .map { data -> computeTelemetryBundle(data) }
+            .flowOn(Dispatchers.Default)
+
+    val uiState: StateFlow<ClusterUiState> =
+        combine(
+            computedTelemetryFlow,
+            entitlementRepository.tier,
+            modalState,
+        ) { computed, tier, modal ->
+            ClusterUiState(
+                isLoading = false,
+                vehicles = computed.visibleVehicles,
+                activeVehicle = computed.activeVehicle,
+                telemetry = computed.telemetry,
+                activeFuelLogs = computed.activeFuelLogs,
+                activeServiceLogs = computed.activeServiceLogs,
+                activeIntervalRules = computed.activeIntervalRules,
+                currencyCode = computed.currencyCode,
+                tier = tier,
+                selectedLogbookTab = modal.logbookTab,
+                activeSheet = modal.sheet,
+                isOcrSheetOpen = modal.ocrOpen,
+                isOcrScanning = modal.ocrScanning,
+                lastOcrResult = modal.lastOcr,
+                pendingOcrPrefill = modal.pendingOcrPrefill,
+                exportedPdfFile = modal.exportedPdf,
+                statusMessage = modal.statusMsg,
+            )
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = ClusterUiState(),
+        )
+
+    private fun computeTelemetryBundle(data: DataBundle): ComputedTelemetryBundle {
+        val visibleVehicles = data.vehicles.filterNot { it.archived }
+        val active =
+            visibleVehicles.firstOrNull { it.id == data.prefs.activeVehicleId }
+                ?: visibleVehicles.firstOrNull()
+
+        val activeFuel =
+            if (active == null) emptyList() else data.fuels.filter { it.vehicleId == active.id }
+        val activeSvc =
+            if (active == null) emptyList() else data.services.filter { it.vehicleId == active.id }
+        val activeRules =
+            if (active == null) emptyList() else data.rules.filter { it.vehicleId == active.id }
+
+        val telemetry =
+            active?.let { v ->
+                val fuelSummary =
+                    FuelEconomyEngine.computeSummary(
+                        vehicle = v,
+                        logs = activeFuel,
+                        preferredDisplayUnit = data.prefs.preferredEconomyUnit,
+                    )
+                val dueSummaries = ServiceIntervalEngine.evaluateIntervals(v, activeRules, activeSvc)
+                val velocity = PredictiveAnalyticsEngine.estimateDrivingVelocity(v, activeFuel, activeSvc)
+                val forecasts = PredictiveAnalyticsEngine.forecastServiceDates(dueSummaries, velocity)
+                val anomalies = PredictiveAnalyticsEngine.detectEconomyAnomalies(fuelSummary)
+                val totalServiceCost = activeSvc.sumOf { (it.costCents ?: 0).toLong() }
+                VehicleTelemetrySnapshot(
+                    vehicle = v,
+                    fuelSummary = fuelSummary,
+                    dueSummaries = dueSummaries,
+                    velocityEstimate = velocity,
+                    predictiveForecasts = forecasts,
+                    anomalies = anomalies,
+                    totalServiceCostCents = totalServiceCost,
+                )
+            }
+        return ComputedTelemetryBundle(
+            visibleVehicles = visibleVehicles,
+            activeVehicle = active,
+            telemetry = telemetry,
+            activeFuelLogs = activeFuel,
+            activeServiceLogs = activeSvc,
+            activeIntervalRules = activeRules,
+            currencyCode = data.prefs.currencyCode,
+        )
+    }
+
+    fun selectVehicle(vehicleId: String) {
+        launchSafely("Could not switch vehicle") {
+            prefsRepository.setActiveVehicleId(vehicleId)
+        }
+    }
+
+    fun selectLogbookTab(tab: LogbookTab) {
+        modalState.value = modalState.value.copy(logbookTab = tab)
+    }
+
+    fun openSheet(sheet: ClusterSheetState) {
+        modalState.value = modalState.value.copy(sheet = sheet)
+    }
+
+    fun dismissSheet() {
+        modalState.value = modalState.value.copy(sheet = ClusterSheetState.None, pendingOcrPrefill = null)
+    }
+
+    fun openFuelShortcut() {
+        val state = uiState.value
+        if (state.activeVehicle != null) {
+            modalState.value = modalState.value.copy(sheet = ClusterSheetState.FuelEditor(null))
+        } else {
+            modalState.value = modalState.value.copy(sheet = ClusterSheetState.VehicleEditor(null))
+        }
+    }
+
+    fun openServiceShortcut() {
+        val state = uiState.value
+        if (state.activeVehicle != null) {
+            modalState.value = modalState.value.copy(sheet = ClusterSheetState.ServiceEditor(null))
+        } else {
+            modalState.value = modalState.value.copy(sheet = ClusterSheetState.VehicleEditor(null))
+        }
+    }
+
+    fun openOcrScanner() {
+        if (uiState.value.tier != AppTier.PRO) {
+            modalState.value =
+                modalState.value.copy(
+                    sheet = ClusterSheetState.ProUpgradePreview("On-Device Odometer & Pump OCR"),
+                )
+            return
+        }
+        modalState.value = modalState.value.copy(ocrOpen = true, lastOcr = null)
+    }
+
+    fun closeOcrScanner() {
+        modalState.value = modalState.value.copy(ocrOpen = false, ocrScanning = false)
+    }
+
+    fun analyzeOcrBitmap(bitmap: Bitmap) {
+        val currentOdo = uiState.value.activeVehicle?.currentOdometer
+        modalState.update { it.copy(ocrScanning = true) }
+        launchSafely(
+            errorPrefix = "OCR scan failed",
+            onFinally = { modalState.update { it.copy(ocrScanning = false) } },
+        ) {
+            val result = ocrEngine.recognizeOdometerAndPump(bitmap, currentOdo)
+            modalState.update { it.copy(lastOcr = result) }
+        }
+    }
+
+    fun applyOcrResult(result: OcrParseResult) {
+        modalState.update { current ->
+            val nextSheet =
+                if (current.sheet is ClusterSheetState.FuelEditor) {
+                    current.sheet
+                } else {
+                    ClusterSheetState.FuelEditor(null)
+                }
+            current.copy(
+                ocrOpen = false,
+                sheet = nextSheet,
+                pendingOcrPrefill = result,
+            )
+        }
+    }
+
+    fun saveVehicle(vehicle: Vehicle) {
+        launchSafely("Could not save vehicle") {
+            repository.saveVehicle(vehicle)
+            prefsRepository.setActiveVehicleId(vehicle.id)
+            modalState.update {
+                it.copy(
+                    sheet = ClusterSheetState.None,
+                    statusMsg = "Saved ${vehicle.name}",
+                )
+            }
+        }
+    }
+
+    fun saveFuelLog(log: FuelLog) {
+        launchSafely("Could not save fill-up") {
+            repository.saveFuelLog(log)
+            modalState.update {
+                it.copy(
+                    sheet = ClusterSheetState.None,
+                    pendingOcrPrefill = null,
+                    statusMsg = "Fill-up logged at ${log.odometer.toLong()}",
+                )
+            }
+        }
+    }
+
+    fun deleteFuelLog(id: String) {
+        launchSafely("Could not delete fill-up") {
+            repository.deleteFuelLog(id)
+            modalState.update { it.copy(statusMsg = "Fill-up removed") }
+        }
+    }
+
+    fun saveServiceLog(log: ServiceLog) {
+        launchSafely("Could not save service") {
+            repository.saveServiceLog(log)
+            modalState.update {
+                it.copy(
+                    sheet = ClusterSheetState.None,
+                    statusMsg = "Logged ${log.title}",
+                )
+            }
+        }
+    }
+
+    fun deleteServiceLog(id: String) {
+        launchSafely("Could not delete service") {
+            repository.deleteServiceLog(id)
+            modalState.update { it.copy(statusMsg = "Service record removed") }
+        }
+    }
+
+    fun saveIntervalRule(rule: ServiceIntervalRule) {
+        launchSafely("Could not save interval rule") {
+            repository.saveIntervalRule(rule)
+            modalState.update {
+                it.copy(
+                    sheet = ClusterSheetState.None,
+                    statusMsg = "Updated interval: ${rule.title}",
+                )
+            }
+        }
+    }
+
+    fun loadSampleGarage() {
+        launchSafely("Could not load sample garage") {
+            val first = repository.loadSampleGarage()
+            modalState.update { it.copy(statusMsg = "Loaded sample garage (${first.name})") }
+        }
+    }
+
+    fun exportResalePdf(context: Context) {
+        val state = uiState.value
+        if (state.tier != AppTier.PRO) {
+            modalState.update {
+                it.copy(
+                    sheet = ClusterSheetState.ProUpgradePreview("Branded PDF Vehicle Resale Dossier"),
+                )
+            }
+            return
+        }
+        val snapshot = state.telemetry ?: return
+        launchSafely("PDF export failed") {
+            val file =
+                ResaleDossierPdfExporter.exportResaleDossier(
+                    context = context,
+                    snapshot = snapshot,
+                    fuelLogs = state.activeFuelLogs,
+                    serviceLogs = state.activeServiceLogs,
+                )
+            modalState.update { it.copy(exportedPdf = file) }
+        }
+    }
+
+    fun consumeExportedPdf() {
+        modalState.update { it.copy(exportedPdf = null) }
+    }
+
+    fun enableProPreview() {
+        launchSafely("Could not enable Pro Preview") {
+            entitlementRepository.setPreviewTier(AppTier.PRO)
+            modalState.update { it.copy(statusMsg = "Pro Preview enabled") }
+        }
+    }
+
+    fun clearStatusMessage() {
+        modalState.update { it.copy(statusMsg = null) }
+    }
+
+    private fun launchSafely(errorPrefix: String, onFinally: (() -> Unit)? = null, block: suspend () -> Unit) {
+        viewModelScope.launch {
+            try {
+                runCatching { block() }.onFailure { err ->
+                    if (err is CancellationException) throw err
+                    modalState.update { it.copy(statusMsg = "$errorPrefix: ${err.message ?: "Unexpected error"}") }
+                }
+            } finally {
+                onFinally?.invoke()
+            }
+        }
+    }
+
+    private data class ComputedTelemetryBundle(
+        val visibleVehicles: List<Vehicle>,
+        val activeVehicle: Vehicle?,
+        val telemetry: VehicleTelemetrySnapshot?,
+        val activeFuelLogs: List<FuelLog>,
+        val activeServiceLogs: List<ServiceLog>,
+        val activeIntervalRules: List<ServiceIntervalRule>,
+        val currencyCode: String,
+    )
+
+    private data class DataBundle(
+        val vehicles: List<Vehicle>,
+        val fuels: List<FuelLog>,
+        val services: List<ServiceLog>,
+        val rules: List<ServiceIntervalRule>,
+        val prefs: io.appfactory.axlelog.data.preferences.UserPreferencesSnapshot,
+    )
+}

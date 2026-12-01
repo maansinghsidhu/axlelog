@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AxleLog</string>
+    <string name="widget_label">AxleLog Garage Cluster</string>
+    <string name="widget_description">Live vehicle odometer, next due service countdown, and 1-tap +Fuel / +Service shortcuts.</string>
+    <string name="tile_label">Log Fill-Up</string>
+    <string name="shortcut_fuel_short">Log Fill-Up</string>
+    <string name="shortcut_fuel_long">Log fuel fill-up or EV charge</string>
+    <string name="shortcut_service_short">Log Service</string>
+    <string name="shortcut_service_long">Log vehicle maintenance service</string>
+    <string name="shortcut_lights_short">Warning Lights</string>
+    <string name="shortcut_lights_long">Dashboard warning light field guide</string>
+</resources>
