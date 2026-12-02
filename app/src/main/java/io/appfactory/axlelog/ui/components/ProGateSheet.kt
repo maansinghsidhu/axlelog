@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ShowChart
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -25,6 +28,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,8 +37,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 
 /**
- * Honest Pro Preview unlock bottom sheet (zero paywall traps, zero network calls).
- * Switches EntitlementRepository to PRO_PREVIEW immediately for testing/evaluation.
+ * Pro Toolkit preview sheet offering instant local evaluation or full plan comparison.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,77 +45,96 @@ fun ProPreviewSheet(
     featureTitle: String,
     isProActive: Boolean,
     onEnableProPreview: () -> Unit,
+    onOpenPlans: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss, contentWindowInsets = { WindowInsets(0) }) {
-        Column(
-            modifier =
-            Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
-                .padding(horizontal = 20.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        contentWindowInsets = { WindowInsets(0) },
+    ) {
+        ProPreviewSheetContent(
+            featureTitle = featureTitle,
+            isProActive = isProActive,
+            onEnableProPreview = onEnableProPreview,
+            onOpenPlans = onOpenPlans,
+            onDismiss = onDismiss,
+        )
+    }
+}
+
+@Composable
+private fun ProPreviewSheetContent(
+    featureTitle: String,
+    isProActive: Boolean,
+    onEnableProPreview: () -> Unit,
+    onOpenPlans: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Column(
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.AutoAwesome,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                )
-                Text(
-                    text = "AxleLog Pro Toolkit",
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-            }
-            Text(
-                text =
-                "Triggered by: $featureTitle. Play Billing is disabled in this pre-console build, " +
-                    "so you can toggle Pro Preview anytime with zero charge.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            ProFeatureBullet(
-                icon = Icons.Outlined.CameraAlt,
-                title = "On-Device Odometer & Gas Pump OCR",
-                subtitle =
-                "Parse dash mileage, volume, and total cost offline via CameraX + local digit/ML recognition.",
-            )
-            ProFeatureBullet(
-                icon = Icons.AutoMirrored.Outlined.ShowChart,
-                title = "Predictive Service & MPG Anomaly Engine",
-                subtitle =
-                "Forecast calendar service due dates from driving velocity and catch >=15% economy drops.",
-            )
-            ProFeatureBullet(
-                icon = Icons.Outlined.PictureAsPdf,
-                title = "Branded Multi-Page PDF Resale Dossier",
-                subtitle =
-                "Export a verified odometer trail and complete maintenance ledger for private car buyers.",
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
-            Button(
-                onClick = {
-                    onEnableProPreview()
-                    onDismiss()
-                },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
-            ) {
-                Text(if (isProActive) "Pro Preview Active" else "Unlock Pro Preview (Local)")
-            }
-            OutlinedButton(
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text("Keep Using Free Tier")
-            }
-            Spacer(modifier = Modifier.height(10.dp))
+            Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(text = "AxleLog Pro Toolkit", style = MaterialTheme.typography.headlineSmall)
         }
+        Text(
+            text =
+            "$featureTitle is part of AxleLog Pro. Try every Pro capability free with an in-app preview " +
+                "or compare plans.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        ProFeatureBullet(
+            icon = Icons.Outlined.CameraAlt,
+            title = "On-Device Odometer & Gas Pump OCR",
+            subtitle = "Parse dash mileage, volume, and total cost offline via CameraX and local recognition.",
+        )
+        ProFeatureBullet(
+            icon = Icons.AutoMirrored.Outlined.ShowChart,
+            title = "Predictive Service & MPG Anomaly Engine",
+            subtitle = "Forecast calendar service due dates from driving velocity and catch >=15% economy drops.",
+        )
+        ProFeatureBullet(
+            icon = Icons.Outlined.PictureAsPdf,
+            title = "Branded Multi-Page PDF Resale Dossier",
+            subtitle = "Export a verified odometer trail and complete maintenance ledger for private car buyers.",
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Button(
+            onClick = {
+                onEnableProPreview()
+                onDismiss()
+            },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+        ) {
+            Text(if (isProActive) "Pro Preview Active" else "Try Pro Features Free")
+        }
+        OutlinedButton(
+            onClick = {
+                onDismiss()
+                onOpenPlans()
+            },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text("Compare Free vs Pro Plans")
+        }
+        TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text("Keep Using Free Core")
+        }
+        Spacer(modifier = Modifier.height(10.dp))
     }
 }
 

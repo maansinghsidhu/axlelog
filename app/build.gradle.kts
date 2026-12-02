@@ -47,17 +47,17 @@ android {
             buildConfigField(
                 "String",
                 "FIREBASE_AUTH_TENANT_ID",
-                "\"${project.findProperty("FIREBASE_AUTH_TENANT_ID") ?: ""}\"",
+                "\"${project.findProperty("FIREBASE_AUTH_TENANT_ID") ?: "axlelog-ywrox"}\"",
             )
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
-                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: ""}\"",
+                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: "axlelog-ywrox"}\"",
             )
             buildConfigField(
                 "String",
                 "FIRESTORE_DATABASE_ID",
-                "\"${project.findProperty("FIRESTORE_DATABASE_ID") ?: ""}\"",
+                "\"${project.findProperty("FIRESTORE_DATABASE_ID") ?: "axlelog"}\"",
             )
         }
     }
@@ -109,6 +109,11 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            all {
+                it.testLogging {
+                    exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+                }
+            }
         }
     }
 

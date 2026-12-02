@@ -3,44 +3,19 @@ package io.appfactory.axlelog.ui.screens.settings
 import android.Manifest
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CloudUpload
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.NotificationsActive
-import androidx.compose.material.icons.outlined.PictureAsPdf
-import androidx.compose.material.icons.outlined.UploadFile
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,27 +23,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.appfactory.axlelog.BuildConfig
 import io.appfactory.axlelog.domain.model.EconomyDisplayUnit
 import io.appfactory.axlelog.domain.model.ThemePreference
 import io.appfactory.axlelog.domain.model.Vehicle
-import io.appfactory.axlelog.platform.AccountState
 import io.appfactory.axlelog.platform.AppTier
-import io.appfactory.axlelog.platform.TenantConfig
-import io.appfactory.axlelog.ui.components.SectionHeaderTag
-import io.appfactory.axlelog.ui.components.SegmentedClusterSelector
-import io.appfactory.axlelog.ui.theme.TelemetrySmallStyle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
+import java.io.File
 
 private enum class PendingExportKind {
     FUEL_CSV,
@@ -78,39 +47,91 @@ private enum class PendingExportKind {
 
 private const val MAX_IMPORT_BYTES = 10 * 1024 * 1024
 
-@Suppress("LongParameterList")
+data class GarageSettingsActions(
+    val onEditVehicle: (Vehicle) -> Unit,
+    val onDeleteVehicle: (String) -> Unit,
+    val onAddVehicle: () -> Unit,
+    val onOpenAuthScreen: () -> Unit,
+    val onOpenSubscriptionScreen: () -> Unit,
+    val onSetPreviewTier: (AppTier) -> Unit,
+    val onSetTheme: (ThemePreference) -> Unit,
+    val onSetDynamicColor: (Boolean) -> Unit,
+    val onSetHapticsEnabled: (Boolean) -> Unit,
+    val onSetCurrency: (String) -> Unit,
+    val onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
+    val onToggleReminders: (Boolean) -> Unit,
+    val onCheckRemindersNow: () -> Unit,
+    val onBuildBackupJson: suspend () -> String,
+    val onRestoreBackupJson: (String) -> Unit,
+    val onBuildFuelCsv: suspend (Vehicle) -> String,
+    val onBuildServiceCsv: suspend (Vehicle) -> String,
+    val onImportCsv: (String, Vehicle) -> Unit,
+    val onExportResalePdf: () -> Unit,
+    val onSyncCloud: (String) -> Unit,
+    val onSignOut: () -> Unit,
+    val onBeginDeleteAccount: () -> Unit,
+    val onAdvanceDeleteStepTwo: () -> Unit,
+    val onConfirmDeleteAccount: () -> Unit,
+    val onReauthGoogle: (Activity?) -> Unit,
+    val onReauthPassword: (String) -> Unit,
+    val onDismissDeleteAccount: () -> Unit,
+    val onClearCache: () -> Unit,
+    val onOpenLegalSheet: (LegalSheetKind) -> Unit,
+    val onReportStatus: (String) -> Unit,
+)
+
 @Composable
 fun GarageSettingsScreen(
     uiState: GarageSettingsUiState,
     activeVehicle: Vehicle?,
-    onEditVehicle: (Vehicle) -> Unit,
-    onDeleteVehicle: (String) -> Unit,
-    onAddVehicle: () -> Unit,
-    onSetPreviewTier: (AppTier) -> Unit,
-    onSetTheme: (ThemePreference) -> Unit,
-    onSetDynamicColor: (Boolean) -> Unit,
-    onSetCurrency: (String) -> Unit,
-    onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
-    onToggleReminders: (Boolean) -> Unit,
-    onCheckRemindersNow: () -> Unit,
-    onBuildBackupJson: suspend () -> String,
-    onRestoreBackupJson: (String) -> Unit,
-    onBuildFuelCsv: suspend (Vehicle) -> String,
-    onBuildServiceCsv: suspend (Vehicle) -> String,
-    onImportCsv: (String, Vehicle) -> Unit,
-    onExportResalePdf: () -> Unit,
-    onSignIn: (Activity?) -> Unit,
-    onSignOut: () -> Unit,
-    onSyncCloud: (String) -> Unit,
-    onReportStatus: (String) -> Unit,
+    actions: GarageSettingsActions,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    var showLogoutConfirm by rememberSaveable { mutableStateOf(false) }
+    var pendingDeleteVehicleId by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingCacheClearSummary by rememberSaveable { mutableStateOf<String?>(null) }
+
+    GarageSettingsContentHost(
+        context = context,
+        uiState = uiState,
+        activeVehicle = activeVehicle,
+        actions = actions,
+        onRequestDeleteVehicle = { veh -> pendingDeleteVehicleId = veh.id },
+        onRequestLogout = { showLogoutConfirm = true },
+        onRequestClearCache = { pendingCacheClearSummary = computeCacheSummary(context) },
+        modifier = modifier,
+    )
+
+    GarageSettingsDialogs(
+        uiState = uiState,
+        actions = actions,
+        showLogoutConfirm = showLogoutConfirm,
+        pendingDeleteVehicleId = pendingDeleteVehicleId,
+        pendingCacheClearSummary = pendingCacheClearSummary,
+        onDismissLogout = { showLogoutConfirm = false },
+        onDismissDeleteVehicle = { pendingDeleteVehicleId = null },
+        onDismissClearCache = { pendingCacheClearSummary = null },
+    )
+}
+
+@Composable
+private fun GarageSettingsContentHost(
+    context: Context,
+    uiState: GarageSettingsUiState,
+    activeVehicle: Vehicle?,
+    actions: GarageSettingsActions,
+    onRequestDeleteVehicle: (Vehicle) -> Unit,
+    onRequestLogout: () -> Unit,
+    onRequestClearCache: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     var pendingExportKindName by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingExportVehicleId by rememberSaveable { mutableStateOf<String?>(null) }
+    var devPreviewExpanded by rememberSaveable { mutableStateOf(false) }
 
-    val launchExport =
-        rememberExportLauncher(
+    val launchers =
+        rememberSettingsLaunchers(
             context = context,
             vehicles = uiState.vehicles,
             activeVehicle = activeVehicle,
@@ -120,61 +141,294 @@ fun GarageSettingsScreen(
                 pendingExportKindName = null
                 pendingExportVehicleId = null
             },
-            onBuildFuelCsv = onBuildFuelCsv,
-            onBuildServiceCsv = onBuildServiceCsv,
-            onBuildBackupJson = onBuildBackupJson,
-            onReportStatus = onReportStatus,
+            actions = actions,
         )
-    val importJsonLauncher = rememberTextImportLauncher(context, onRestoreBackupJson, onReportStatus, "JSON")
-    val importCsvLauncher =
-        rememberCsvImportLauncher(
-            context = context,
-            targetVehicle = activeVehicle ?: uiState.vehicles.firstOrNull(),
-            onImportCsv = onImportCsv,
-            onReportStatus = onReportStatus,
-        )
-    val notifPermLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            onToggleReminders(granted)
-        }
 
     SettingsListBody(
+        context = context,
         uiState = uiState,
         activeVehicle = activeVehicle,
-        onEditVehicle = onEditVehicle,
-        onDeleteVehicle = onDeleteVehicle,
-        onAddVehicle = onAddVehicle,
-        onSetPreviewTier = onSetPreviewTier,
-        onSetTheme = onSetTheme,
-        onSetDynamicColor = onSetDynamicColor,
-        onSetCurrency = onSetCurrency,
-        onSetEconomyUnit = onSetEconomyUnit,
-        onToggleReminders = { enable ->
-            handleReminderToggle(context, enable, notifPermLauncher::launch, onToggleReminders)
+        actions = actions,
+        launchers = launchers,
+        devPreviewExpanded = devPreviewExpanded,
+        onToggleDevPreview = { devPreviewExpanded = !devPreviewExpanded },
+        onQueueExport = { kind, vehId, filename ->
+            pendingExportKindName = kind.name
+            pendingExportVehicleId = vehId
+            launchers.export(filename)
         },
-        onCheckRemindersNow = onCheckRemindersNow,
-        onImportCsv = { importCsvLauncher.launch("*/*") },
+        onRequestDeleteVehicle = onRequestDeleteVehicle,
+        onRequestLogout = onRequestLogout,
+        onRequestClearCache = onRequestClearCache,
+        modifier = modifier,
+    )
+}
+
+private class SettingsLaunchers(
+    val export: (String) -> Unit,
+    val importJson: ManagedActivityResultLauncher<Array<String>, Uri?>,
+    val importCsv: ManagedActivityResultLauncher<String, Uri?>,
+    private val notifPerm: ManagedActivityResultLauncher<String, Boolean>,
+) {
+    fun launchNotifPermission(permission: String) {
+        notifPerm.launch(permission)
+    }
+}
+
+@Composable
+private fun rememberSettingsLaunchers(
+    context: Context,
+    vehicles: List<Vehicle>,
+    activeVehicle: Vehicle?,
+    getPendingKind: () -> String?,
+    getPendingVehicleId: () -> String?,
+    clearPending: () -> Unit,
+    actions: GarageSettingsActions,
+): SettingsLaunchers {
+    val export =
+        rememberExportLauncher(
+            context = context,
+            vehicles = vehicles,
+            activeVehicle = activeVehicle,
+            getPendingKind = getPendingKind,
+            getPendingVehicleId = getPendingVehicleId,
+            clearPending = clearPending,
+            onBuildFuelCsv = actions.onBuildFuelCsv,
+            onBuildServiceCsv = actions.onBuildServiceCsv,
+            onBuildBackupJson = actions.onBuildBackupJson,
+            onReportStatus = actions.onReportStatus,
+        )
+    val importJson = rememberTextImportLauncher(
+        context = context,
+        onTextReady = actions.onRestoreBackupJson,
+        onReportStatus = actions.onReportStatus,
+        label = "JSON",
+    )
+    val importCsv =
+        rememberCsvImportLauncher(
+            context = context,
+            targetVehicle = activeVehicle ?: vehicles.firstOrNull(),
+            onImportCsv = actions.onImportCsv,
+            onReportStatus = actions.onReportStatus,
+        )
+    val notifPerm =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            actions.onToggleReminders(granted)
+        }
+    return SettingsLaunchers(export, importJson, importCsv, notifPerm)
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun GarageSettingsDialogs(
+    uiState: GarageSettingsUiState,
+    actions: GarageSettingsActions,
+    showLogoutConfirm: Boolean,
+    pendingDeleteVehicleId: String?,
+    pendingCacheClearSummary: String?,
+    onDismissLogout: () -> Unit,
+    onDismissDeleteVehicle: () -> Unit,
+    onDismissClearCache: () -> Unit,
+) {
+    if (showLogoutConfirm) {
+        LogoutConfirmDialog(
+            onConfirm = {
+                onDismissLogout()
+                actions.onSignOut()
+            },
+            onDismiss = onDismissLogout,
+        )
+    }
+
+    pendingDeleteVehicleId?.let { id ->
+        val vehicle = uiState.vehicles.firstOrNull { it.id == id }
+        if (vehicle != null) {
+            DeleteVehicleConfirmDialog(
+                vehicle = vehicle,
+                onConfirm = {
+                    onDismissDeleteVehicle()
+                    actions.onDeleteVehicle(vehicle.id)
+                },
+                onDismiss = onDismissDeleteVehicle,
+            )
+        } else {
+            onDismissDeleteVehicle()
+        }
+    }
+
+    pendingCacheClearSummary?.let { summary ->
+        ClearCacheConfirmDialog(
+            cacheSummary = summary,
+            onConfirm = {
+                onDismissClearCache()
+                actions.onClearCache()
+            },
+            onDismiss = onDismissClearCache,
+        )
+    }
+
+    DeleteAccountDialogs(
+        step = uiState.deleteAccountStep,
+        isBusy = uiState.isAuthBusy,
+        onAdvanceToStepTwo = actions.onAdvanceDeleteStepTwo,
+        onConfirmDelete = actions.onConfirmDeleteAccount,
+        onReauthGoogle = actions.onReauthGoogle,
+        onReauthPassword = actions.onReauthPassword,
+        onDismiss = actions.onDismissDeleteAccount,
+    )
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun SettingsListBody(
+    context: Context,
+    uiState: GarageSettingsUiState,
+    activeVehicle: Vehicle?,
+    actions: GarageSettingsActions,
+    launchers: SettingsLaunchers,
+    devPreviewExpanded: Boolean,
+    onToggleDevPreview: () -> Unit,
+    onQueueExport: (PendingExportKind, String?, String) -> Unit,
+    onRequestDeleteVehicle: (Vehicle) -> Unit,
+    onRequestLogout: () -> Unit,
+    onRequestClearCache: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        item { Text("Garage & Settings", style = MaterialTheme.typography.headlineSmall) }
+        item {
+            AccountAndSyncCard(
+                uiState = uiState,
+                onOpenAuthScreen = actions.onOpenAuthScreen,
+                onSyncCloud = { actions.onSyncCloud(BuildConfig.VERSION_NAME) },
+                onRequestLogout = onRequestLogout,
+                onRequestDeleteAccount = actions.onBeginDeleteAccount,
+                onQuickBackupJson = {
+                    onQueueExport(
+                        PendingExportKind.JSON_BACKUP,
+                        null,
+                        "axlelog-backup-${System.currentTimeMillis()}.json",
+                    )
+                },
+            )
+        }
+        item { PlanSummaryCard(tier = uiState.tier, onOpenSubscription = actions.onOpenSubscriptionScreen) }
+        item {
+            FleetManagementCard(
+                vehicles = uiState.vehicles,
+                onAddVehicle = actions.onAddVehicle,
+                onEditVehicle = actions.onEditVehicle,
+                onRequestDeleteVehicle = onRequestDeleteVehicle,
+            )
+        }
+        item {
+            UnitsAndAppearanceCard(
+                uiState = uiState,
+                onSetTheme = actions.onSetTheme,
+                onSetDynamicColor = actions.onSetDynamicColor,
+                onSetHapticsEnabled = actions.onSetHapticsEnabled,
+                onSetCurrency = actions.onSetCurrency,
+                onSetEconomyUnit = actions.onSetEconomyUnit,
+            )
+        }
+        item {
+            RemindersCard(
+                remindersEnabled = uiState.prefs.serviceRemindersEnabled,
+                onToggle = { enable ->
+                    handleReminderToggle(context, enable, launchers::launchNotifPermission, actions.onToggleReminders)
+                },
+                onCheckNow = actions.onCheckRemindersNow,
+            )
+        }
+        item {
+            DataAndPrivacyCardHost(
+                activeVehicle = activeVehicle ?: uiState.vehicles.firstOrNull(),
+                isPro = uiState.tier == AppTier.PRO,
+                actions = actions,
+                launchers = launchers,
+                onQueueExport = onQueueExport,
+                onRequestClearCache = onRequestClearCache,
+            )
+        }
+        settingsFooterItems(
+            context = context,
+            uiState = uiState,
+            actions = actions,
+            devPreviewExpanded = devPreviewExpanded,
+            onToggleDevPreview = onToggleDevPreview,
+        )
+    }
+}
+
+private fun LazyListScope.settingsFooterItems(
+    context: Context,
+    uiState: GarageSettingsUiState,
+    actions: GarageSettingsActions,
+    devPreviewExpanded: Boolean,
+    onToggleDevPreview: () -> Unit,
+) {
+    item {
+        AboutAndGrowthCard(
+            distributionChannel = uiState.distributionChannel,
+            onRateApp = { launchRateApp(context, uiState.isFossBuild, actions.onReportStatus) },
+            onShareApp = { launchShareApp(context, actions.onReportStatus) },
+            onSendFeedback = { launchFeedback(context, actions.onReportStatus) },
+            onOpenLicenses = { actions.onOpenLegalSheet(LegalSheetKind.LICENSES) },
+        )
+    }
+    item {
+        CollapsibleDeveloperPreviewCard(
+            expanded = devPreviewExpanded,
+            onToggleExpanded = onToggleDevPreview,
+            currentTier = uiState.tier,
+            onSetPreviewTier = actions.onSetPreviewTier,
+        )
+    }
+}
+
+@Composable
+private fun DataAndPrivacyCardHost(
+    activeVehicle: Vehicle?,
+    isPro: Boolean,
+    actions: GarageSettingsActions,
+    launchers: SettingsLaunchers,
+    onQueueExport: (PendingExportKind, String?, String) -> Unit,
+    onRequestClearCache: () -> Unit,
+) {
+    DataAndPrivacyCard(
+        activeVehicle = activeVehicle,
+        isPro = isPro,
+        onImportCsv = { launchers.importCsv.launch("*/*") },
         onExportFuelCsv = { veh ->
-            pendingExportKindName = PendingExportKind.FUEL_CSV.name
-            pendingExportVehicleId = veh.id
-            launchExport("axlelog-${veh.name.lowercase().replace(' ', '-')}-fuel.csv")
+            onQueueExport(
+                PendingExportKind.FUEL_CSV,
+                veh.id,
+                "axlelog-${veh.name.lowercase().replace(' ', '-')}-fuel.csv",
+            )
         },
         onExportServiceCsv = { veh ->
-            pendingExportKindName = PendingExportKind.SERVICE_CSV.name
-            pendingExportVehicleId = veh.id
-            launchExport("axlelog-${veh.name.lowercase().replace(' ', '-')}-service.csv")
+            onQueueExport(
+                PendingExportKind.SERVICE_CSV,
+                veh.id,
+                "axlelog-${veh.name.lowercase().replace(' ', '-')}-service.csv",
+            )
         },
         onBackupJson = {
-            pendingExportKindName = PendingExportKind.JSON_BACKUP.name
-            pendingExportVehicleId = null
-            launchExport("axlelog-backup-${System.currentTimeMillis()}.json")
+            onQueueExport(
+                PendingExportKind.JSON_BACKUP,
+                null,
+                "axlelog-backup-${System.currentTimeMillis()}.json",
+            )
         },
-        onRestoreJson = { importJsonLauncher.launch(arrayOf("application/json", "*/*")) },
-        onExportResalePdf = onExportResalePdf,
-        onSignIn = { onSignIn(context as? Activity) },
-        onSignOut = onSignOut,
-        onSyncCloud = { onSyncCloud(BuildConfig.VERSION_NAME) },
-        modifier = modifier,
+        onRestoreJson = { launchers.importJson.launch(arrayOf("application/json", "*/*")) },
+        onExportResalePdf = actions.onExportResalePdf,
+        onRequestClearCache = onRequestClearCache,
+        onOpenPrivacyPolicy = { actions.onOpenLegalSheet(LegalSheetKind.PRIVACY) },
+        onOpenTermsOfService = { actions.onOpenLegalSheet(LegalSheetKind.TERMS) },
     )
 }
 
@@ -196,368 +450,62 @@ private fun handleReminderToggle(
     }
 }
 
-@Suppress("LongParameterList")
-@Composable
-private fun SettingsListBody(
-    uiState: GarageSettingsUiState,
-    activeVehicle: Vehicle?,
-    onEditVehicle: (Vehicle) -> Unit,
-    onDeleteVehicle: (String) -> Unit,
-    onAddVehicle: () -> Unit,
-    onSetPreviewTier: (AppTier) -> Unit,
-    onSetTheme: (ThemePreference) -> Unit,
-    onSetDynamicColor: (Boolean) -> Unit,
-    onSetCurrency: (String) -> Unit,
-    onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
-    onToggleReminders: (Boolean) -> Unit,
-    onCheckRemindersNow: () -> Unit,
-    onImportCsv: () -> Unit,
-    onExportFuelCsv: (Vehicle) -> Unit,
-    onExportServiceCsv: (Vehicle) -> Unit,
-    onBackupJson: () -> Unit,
-    onRestoreJson: () -> Unit,
-    onExportResalePdf: () -> Unit,
-    onSignIn: () -> Unit,
-    onSignOut: () -> Unit,
-    onSyncCloud: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        item { Text("Garage & Preferences", style = MaterialTheme.typography.headlineSmall) }
-        item { TierSwitcherCard(uiState = uiState, onSetPreviewTier = onSetPreviewTier) }
-        item { FleetManagementCard(uiState.vehicles, onAddVehicle, onEditVehicle, onDeleteVehicle) }
-        item {
-            UnitsAndAppearanceCard(uiState, onSetTheme, onSetDynamicColor, onSetCurrency, onSetEconomyUnit)
-        }
-        item {
-            RemindersCard(uiState.prefs.serviceRemindersEnabled, onToggleReminders, onCheckRemindersNow)
-        }
-        item {
-            DataOwnershipCard(
-                activeVehicle = activeVehicle ?: uiState.vehicles.firstOrNull(),
-                isPro = uiState.tier == AppTier.PRO,
-                onImportCsv = onImportCsv,
-                onExportFuelCsv = onExportFuelCsv,
-                onExportServiceCsv = onExportServiceCsv,
-                onBackupJson = onBackupJson,
-                onRestoreJson = onRestoreJson,
-                onExportResalePdf = onExportResalePdf,
-            )
-        }
-        item { CloudAndPrivacyCard(uiState, onSignIn, onSignOut, onSyncCloud) }
+private fun computeCacheSummary(context: Context): String {
+    val bytes =
+        listOf("exports", "camera_captures")
+            .sumOf { dirName ->
+                File(context.cacheDir, dirName)
+                    .walkTopDown()
+                    .filter { it.isFile }
+                    .sumOf { it.length() }
+            }
+    return when {
+        bytes <= 0L -> "0 KB"
+        bytes < 1024L * 1024L -> "${(bytes / 1024L).coerceAtLeast(1L)} KB"
+        else -> String.format(java.util.Locale.US, "%.1f MB", bytes / (1024.0 * 1024.0))
     }
 }
 
-@Composable
-private fun TierSwitcherCard(uiState: GarageSettingsUiState, onSetPreviewTier: (AppTier) -> Unit) {
-    SettingsCard(title = "Plan & Feature Tier", badge = uiState.tier.name) {
-        Text(
-            text =
-            "Billing disabled (BILLING_ENABLED=${uiState.isBillingLive}). Switch between Free and Pro Preview " +
-                "anytime to test On-Device OCR, Predictive Anomalies, and PDF Resale Dossiers.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        SegmentedClusterSelector(
-            items = AppTier.entries,
-            selected = uiState.tier,
-            labelProvider = { if (it == AppTier.FREE) "Free Core" else "Pro Preview" },
-            onSelect = onSetPreviewTier,
-        )
-        Text(
-            text = "Entitlement source: ${uiState.entitlementSource.name}",
-            style = TelemetrySmallStyle,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
-private fun FleetManagementCard(
-    vehicles: List<Vehicle>,
-    onAddVehicle: () -> Unit,
-    onEditVehicle: (Vehicle) -> Unit,
-    onDeleteVehicle: (String) -> Unit,
-) {
-    SettingsCard(title = "Garage Fleet", badge = "${vehicles.size} VEHICLES") {
-        if (vehicles.isEmpty()) {
-            Text("No vehicles yet.", style = MaterialTheme.typography.bodySmall)
+private fun launchRateApp(context: Context, isFoss: Boolean, onReportStatus: (String) -> Unit) {
+    val url =
+        if (isFoss) {
+            "https://github.com/maansinghsidhu/axlelog"
         } else {
-            vehicles.forEach { v ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(v.name, style = MaterialTheme.typography.titleSmall)
-                        Text(
-                            "${v.currentOdometer.toLong()} ${v.odometerUnit.shortLabel} · ${v.fuelType.label}",
-                            style = TelemetrySmallStyle,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    IconButton(onClick = { onEditVehicle(v) }) {
-                        Icon(Icons.Outlined.Edit, contentDescription = "Edit ${v.name}")
-                    }
-                    IconButton(onClick = { onDeleteVehicle(v.id) }) {
-                        Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete ${v.name}")
-                    }
-                }
-            }
+            "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
         }
-        OutlinedButton(onClick = onAddVehicle, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("+ Add Vehicle")
-        }
+    runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    }.onFailure {
+        onReportStatus("Visit $url to rate or star AxleLog.")
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun UnitsAndAppearanceCard(
-    uiState: GarageSettingsUiState,
-    onSetTheme: (ThemePreference) -> Unit,
-    onSetDynamicColor: (Boolean) -> Unit,
-    onSetCurrency: (String) -> Unit,
-    onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
-) {
-    SettingsCard(title = "Units & Cluster Appearance") {
-        Text("Theme Mode", style = MaterialTheme.typography.labelLarge)
-        SegmentedClusterSelector(
-            items = ThemePreference.entries,
-            selected = uiState.prefs.themePreference,
-            labelProvider = { it.label },
-            onSelect = onSetTheme,
-        )
-
-        Row(
-            modifier =
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .toggleable(
-                    value = uiState.prefs.dynamicColor,
-                    role = Role.Switch,
-                    onValueChange = onSetDynamicColor,
-                )
-                .padding(vertical = 4.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text("Material You Dynamic Color", style = MaterialTheme.typography.titleSmall)
-                Text(
-                    "Default off to keep AxleLog Amber & Carbon Cluster palette",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+private fun launchShareApp(context: Context, onReportStatus: (String) -> Unit) {
+    runCatching {
+        val shareIntent =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(
+                    Intent.EXTRA_TEXT,
+                    "Track fuel mileage, service intervals, and OBD-II codes offline with AxleLog: " +
+                        "https://github.com/maansinghsidhu/axlelog",
                 )
             }
-            Switch(checked = uiState.prefs.dynamicColor, onCheckedChange = null)
-        }
-
-        Text("Currency", style = MaterialTheme.typography.labelLarge)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf("USD", "EUR", "GBP", "CAD", "AUD").forEach { code ->
-                FilterChip(
-                    selected = uiState.prefs.currencyCode == code,
-                    onClick = { onSetCurrency(code) },
-                    label = { Text(code) },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                )
-            }
-        }
-
-        Text("Efficiency Unit Override", style = MaterialTheme.typography.labelLarge)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilterChip(
-                selected = uiState.prefs.preferredEconomyUnit == null,
-                onClick = { onSetEconomyUnit(null) },
-                label = { Text("Auto") },
-                modifier = Modifier.heightIn(min = 48.dp),
-            )
-            EconomyDisplayUnit.entries.forEach { u ->
-                FilterChip(
-                    selected = uiState.prefs.preferredEconomyUnit == u,
-                    onClick = { onSetEconomyUnit(u) },
-                    label = { Text(u.label) },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                )
-            }
-        }
+        context.startActivity(Intent.createChooser(shareIntent, "Share AxleLog"))
+    }.onFailure {
+        onReportStatus("Share AxleLog: https://github.com/maansinghsidhu/axlelog")
     }
 }
 
-@Composable
-private fun RemindersCard(remindersEnabled: Boolean, onToggle: (Boolean) -> Unit, onCheckNow: () -> Unit) {
-    SettingsCard(title = "Service Interval Reminders") {
-        Row(
-            modifier =
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .toggleable(
-                    value = remindersEnabled,
-                    role = Role.Switch,
-                    onValueChange = onToggle,
-                )
-                .padding(vertical = 4.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text("Offline Maintenance Alerts", style = MaterialTheme.typography.titleSmall)
-                Text(
-                    "Daily local AlarmManager check for due or overdue intervals",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+private fun launchFeedback(context: Context, onReportStatus: (String) -> Unit) {
+    runCatching {
+        val mailIntent =
+            Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
+                putExtra(Intent.EXTRA_SUBJECT, "AxleLog v${BuildConfig.VERSION_NAME} Feedback")
             }
-            Switch(checked = remindersEnabled, onCheckedChange = null)
-        }
-        OutlinedButton(onClick = onCheckNow, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Icon(Icons.Outlined.NotificationsActive, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(modifier = Modifier.width(6.dp))
-            Text("Check Due Intervals Now")
-        }
-    }
-}
-
-@Composable
-private fun DataOwnershipCard(
-    activeVehicle: Vehicle?,
-    isPro: Boolean,
-    onImportCsv: () -> Unit,
-    onExportFuelCsv: (Vehicle) -> Unit,
-    onExportServiceCsv: (Vehicle) -> Unit,
-    onBackupJson: () -> Unit,
-    onRestoreJson: () -> Unit,
-    onExportResalePdf: () -> Unit,
-) {
-    SettingsCard(title = "Data Ownership (CSV / JSON / PDF)") {
-        OutlinedButton(
-            onClick = onImportCsv,
-            enabled = activeVehicle != null,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Icon(Icons.Outlined.UploadFile, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("Import Fuelio / Car Report / LubeLogger CSV")
-        }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(
-                onClick = { activeVehicle?.let(onExportFuelCsv) },
-                enabled = activeVehicle != null,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) { Text("Fuel CSV") }
-            OutlinedButton(
-                onClick = { activeVehicle?.let(onExportServiceCsv) },
-                enabled = activeVehicle != null,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) { Text("Service CSV") }
-        }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onBackupJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text("JSON Backup")
-            }
-            OutlinedButton(onClick = onRestoreJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Text("Restore JSON")
-            }
-        }
-        Button(
-            onClick = onExportResalePdf,
-            enabled = activeVehicle != null,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(if (isPro) "Export Vehicle Resale Dossier (PDF)" else "Resale Dossier PDF (Pro)")
-        }
-    }
-}
-
-@Composable
-private fun CloudAndPrivacyCard(
-    uiState: GarageSettingsUiState,
-    onSignIn: () -> Unit,
-    onSignOut: () -> Unit,
-    onSyncCloud: () -> Unit,
-) {
-    SettingsCard(title = "Privacy & Optional Tenant Sync", badge = uiState.distributionChannel) {
-        if (uiState.isFossBuild) {
-            Text(
-                text =
-                "100% Offline FOSS Build: Zero Google Play Services, zero Firebase, and zero INTERNET " +
-                    "permission in the manifest. All logs and VIN data remain exclusively on this device.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            return@SettingsCard
-        }
-
-        Text(
-            text =
-            "Optional tenant-isolated sync under /tenants/${TenantConfig.APP_TENANT_ID}/users/{uid}/... " +
-                "(VIN is strictly omitted from cloud sync).",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-        when (val acc = uiState.accountState) {
-            AccountState.SignedOut -> {
-                Button(onClick = onSignIn, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                    Text(if (uiState.isFirebaseConfigured) "Sign In with Google" else "Sign In (Local Preview)")
-                }
-            }
-            is AccountState.SignedIn -> {
-                Text(
-                    text = "Signed in: ${acc.displayName} (${acc.provider})",
-                    style = TelemetrySmallStyle,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(
-                        onClick = onSyncCloud,
-                        enabled = !uiState.isSyncing,
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    ) {
-                        Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (uiState.isSyncing) "Syncing…" else "Sync Garage")
-                    }
-                    OutlinedButton(onClick = onSignOut, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Sign Out")
-                    }
-                }
-            }
-        }
-        if (uiState.prefs.lastCloudSyncSummary.isNotBlank()) {
-            Text(
-                text = uiState.prefs.lastCloudSyncSummary,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
-private fun SettingsCard(title: String, badge: String? = null, content: @Composable () -> Unit) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SectionHeaderTag(title = title, badge = badge)
-            content()
-        }
+        context.startActivity(Intent.createChooser(mailIntent, "Send Feedback"))
+    }.onFailure {
+        onReportStatus("Report feedback at github.com/maansinghsidhu/axlelog/issues")
     }
 }
 

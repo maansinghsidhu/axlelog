@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -59,6 +60,7 @@ import io.appfactory.axlelog.domain.model.ServiceLog
 import io.appfactory.axlelog.domain.model.ServiceType
 import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.domain.model.VolumeUnit
+import io.appfactory.axlelog.ui.theme.LocalHapticsEnabled
 import java.util.Locale
 import java.util.UUID
 import kotlin.math.roundToInt
@@ -78,6 +80,7 @@ fun FuelEntrySheet(
     ocrPrefill: OcrParseResult?,
     isPro: Boolean,
     onOpenOcrScanner: () -> Unit,
+    onConsumeOcrPrefill: () -> Unit = {},
     onSave: (FuelLog) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -96,6 +99,7 @@ fun FuelEntrySheet(
             ocrPrefill = ocrPrefill,
             isPro = isPro,
             onOpenOcrScanner = onOpenOcrScanner,
+            onConsumeOcrPrefill = onConsumeOcrPrefill,
             onSave = onSave,
             onDismiss = onDismiss,
         )
@@ -112,16 +116,19 @@ private fun FuelEntryFormBody(
     ocrPrefill: OcrParseResult?,
     isPro: Boolean,
     onOpenOcrScanner: () -> Unit,
+    onConsumeOcrPrefill: () -> Unit,
     onSave: (FuelLog) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val state = rememberFuelFormState(vehicle, existingLog, lastOdometer, ocrPrefill)
+    val state = rememberFuelFormState(vehicle, existingLog, lastOdometer, ocrPrefill, onConsumeOcrPrefill)
     val haptics = LocalHapticFeedback.current
+    val hapticsEnabled = LocalHapticsEnabled.current
 
     Column(
         modifier =
         Modifier
             .fillMaxWidth()
+            .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
             .verticalScroll(rememberScrollState())
@@ -175,7 +182,7 @@ private fun FuelEntryFormBody(
             onClick = {
                 state.buildValidated(vehicle, existingLog, currencyCode).fold(
                     onSuccess = {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        if (hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         onSave(it)
                     },
                     onFailure = { state.errorMsg = it.message },
@@ -235,6 +242,7 @@ private fun rememberFuelFormState(
     existingLog: FuelLog?,
     lastOdometer: Double,
     ocrPrefill: OcrParseResult?,
+    onConsumeOcrPrefill: () -> Unit,
 ): FuelFormState {
     val state =
         rememberSaveable(existingLog?.id, vehicle.id, saver = FuelFormSaver) {
@@ -248,6 +256,7 @@ private fun rememberFuelFormState(
             }
             ocrPrefill.volumeUnit?.let { state.volumeUnit = it }
             ocrPrefill.totalCostCents?.let { state.totalCostText = String.format(Locale.US, "%.2f", it / 100.0) }
+            onConsumeOcrPrefill()
         }
     }
     return state
@@ -493,11 +502,13 @@ private fun ServiceEntryFormBody(
 ) {
     val state = rememberServiceFormState(vehicle, existingLog)
     val haptics = LocalHapticFeedback.current
+    val hapticsEnabled = LocalHapticsEnabled.current
 
     Column(
         modifier =
         Modifier
             .fillMaxWidth()
+            .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
             .verticalScroll(rememberScrollState())
@@ -550,7 +561,7 @@ private fun ServiceEntryFormBody(
             onClick = {
                 state.buildValidated(vehicle, existingLog, currencyCode, intervalRules).fold(
                     onSuccess = {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        if (hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         onSave(it)
                     },
                     onFailure = { state.errorMsg = it.message },
@@ -743,13 +754,16 @@ private object LogFormValidator {
         val odo = input.odometerText.toFiniteDoubleOrNull()
         val parsedCost = parseOptionalCostCents(input.costText)
         val parsedNextOdo = parseOptionalNonNegativeOdo(input.nextDueOdoText)
+        val rawNextOdo = parsedNextOdo.getOrNull()
         return when {
             cleanTitle.isEmpty() -> Result.failure(IllegalArgumentException("Enter a service title."))
             odo == null || odo < 0.0 -> Result.failure(IllegalArgumentException("Enter a valid odometer reading."))
             parsedCost.isFailure -> Result.failure(parsedCost.exceptionOrNull()!!)
             parsedNextOdo.isFailure -> Result.failure(parsedNextOdo.exceptionOrNull()!!)
+            rawNextOdo != null && rawNextOdo <= odo ->
+                Result.failure(IllegalArgumentException("Next-due odometer must be greater than current odometer."))
             else -> {
-                val nextOdo = parsedNextOdo.getOrNull()?.takeIf { it > odo }
+                val nextOdo = rawNextOdo
                 val matchingRule = input.intervalRules.firstOrNull { it.serviceType == input.serviceType }
                 val now = System.currentTimeMillis()
                 val nextDateYmd =

@@ -89,8 +89,7 @@ class AppRootUiTest {
             composeRule.onAllNodesWithText("2019 Outback 2.5i").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onAllNodesWithText("2019 Outback 2.5i").onFirst().assertIsDisplayed()
-        composeRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
-            .performScrollToNode(hasText("Service-Wear Gauges"))
+        scrollListToText("Service-Wear Gauges")
         composeRule.onNodeWithText("Service-Wear Gauges").assertIsDisplayed()
 
         // Navigate to Logbook
@@ -112,22 +111,51 @@ class AppRootUiTest {
         composeRule.onNodeWithText("P0420 · Emissions").assertIsDisplayed()
         composeRule.onNodeWithText("Catalyst Efficiency Below Threshold (B1)").assertIsDisplayed()
 
-        // Navigate to Garage -> verify Free Core <-> Pro Preview switch
+        // Navigate to Garage -> expand Developer & Tier Preview -> verify Free Core <-> Pro Preview switch
         composeRule.onNodeWithText("Garage").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Free Core").assertIsDisplayed()
-        composeRule.onNodeWithText("Pro Preview").performClick()
+        expandDeveloperPreviewAndSelect("Pro Preview")
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
             composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onAllNodesWithText("PRO").onFirst().assertIsDisplayed()
 
-        composeRule.onNodeWithText("Free Core").performClick()
+        composeRule.onNodeWithText("Free Core").performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
             composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isEmpty()
         }
+    }
+
+    @Test
+    fun appRoot_subscriptionScreenAndLegalDialogs_renderCleanly() {
+        composeRule.setContent {
+            AxleLogTheme {
+                AppRoot(container = container)
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Garage").performClick()
+        composeRule.waitForIdle()
+
+        scrollListToText("View Plans & Compare Free vs Pro")
+        composeRule.onNodeWithText("View Plans & Compare Free vs Pro").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("AxleLog Plans").assertIsDisplayed()
+        composeRule.onNodeWithText("Free Core vs AxleLog Pro").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Annual Garage").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithText("Privacy Policy").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Offline-First Storage").assertIsDisplayed()
+        composeRule.onNodeWithText("Close").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithContentDescription("Back to Settings").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Garage & Settings").assertIsDisplayed()
     }
 
     @Test
@@ -192,7 +220,7 @@ class AppRootUiTest {
 
         composeRule.onNodeWithText("Garage").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Pro Preview").performClick()
+        expandDeveloperPreviewAndSelect("Pro Preview")
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
             composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
@@ -223,5 +251,24 @@ class AppRootUiTest {
             composeRule.onAllNodesWithText("Log Fill-Up").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNode(hasSetTextAction() and hasText("66745")).assertIsDisplayed()
+    }
+
+    private fun scrollListToText(text: String) {
+        composeRule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+            .onFirst()
+            .performScrollToNode(hasText(text))
+    }
+
+    private fun expandDeveloperPreviewAndSelect(tierButtonText: String) {
+        scrollListToText("Developer & Tier Preview")
+        composeRule.onNodeWithText("Developer & Tier Preview").performClick()
+        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText(tierButtonText).fetchSemanticsNodes().isNotEmpty()
+        }
+        scrollListToText(tierButtonText)
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText(tierButtonText).performSemanticsAction(SemanticsActions.OnClick)
     }
 }

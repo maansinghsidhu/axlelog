@@ -11,9 +11,9 @@ No ads, no analytics trackers, and no mandatory sign-up wall — open straight t
 
 ---
 
-## Feature Breakdown (Free vs. Pro Preview)
+## Feature Breakdown (Free Core vs. Pro Toolkit)
 
-> Every build ships with a runtime **Free ↔ Pro Preview** toggle in Settings (`BuildConfig.BILLING_ENABLED = false`) so you can evaluate all Pro capabilities locally without billing setup.
+> Every build includes a discreet **Free ↔ Pro Preview** toggle in Settings so you can evaluate all Pro capabilities locally.
 
 | Capability | Free Tier | Pro Preview |
 | :--- | :---: | :---: |
@@ -46,7 +46,7 @@ No ads, no analytics trackers, and no mandatory sign-up wall — open straight t
 | Build Flavor | Network & Permissions | Cloud Sync & Telemetry |
 | :--- | :--- | :--- |
 | **`foss`** (F-Droid / IzzyOnDroid / GitHub Releases) | Explicitly strips `android.permission.INTERNET` and `android.permission.ACCESS_NETWORK_STATE` via [`app/src/foss/AndroidManifest.xml`](./app/src/foss/AndroidManifest.xml). Zero Play Services, zero Firebase. | **100% local on-device only.** |
-| **`play`** (Google Play) | Core app remains 100% offline-first with zero mandatory login wall. | Optional opt-in Google Sign-In & tenant-isolated Firestore backup scoped strictly to `tenants/axlelog/users/{uid}/...` ([`TenantConfig.kt`](./app/src/main/java/io/appfactory/axlelog/platform/TenantConfig.kt)), with automatic Local Preview fallback when unprovisioned. |
+| **`play`** (Google Play) | Core app remains 100% offline-first with zero mandatory login wall. | Optional opt-in Google Sign-In or Email/Password backup scoped strictly to Auth tenant `axlelog-ywrox` and named Firestore database `axlelog` under `tenants/axlelog/users/{uid}/...` ([`TenantConfig.kt`](./app/src/main/java/io/appfactory/axlelog/platform/TenantConfig.kt)), with two-step Delete Account support and automatic Local Preview fallback when unprovisioned. |
 
 ---
 

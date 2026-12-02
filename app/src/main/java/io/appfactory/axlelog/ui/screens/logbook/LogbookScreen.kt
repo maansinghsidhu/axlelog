@@ -19,7 +19,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.PictureAsPdf
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -27,7 +29,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -72,38 +79,20 @@ fun LogbookScreen(
 
     val segmentsByLogId =
         uiState.telemetry?.fuelSummary?.segments?.associateBy { it.closingLog.id }.orEmpty()
+    var pendingDeleteFuelId by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingDeleteServiceId by rememberSaveable { mutableStateOf<String?>(null) }
 
     Column(
         modifier = modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    vehicle.name,
-                    style = MaterialTheme.typography.titleLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    "${uiState.activeFuelLogs.size} fill-ups · ${uiState.activeServiceLogs.size} services",
-                    style = TelemetrySmallStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            OutlinedButton(
-                onClick = onExportResalePdf,
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(if (uiState.tier == AppTier.PRO) "Resale PDF" else "PDF (Pro)")
-            }
-        }
+        LogbookHeaderRow(
+            vehicleName = vehicle.name,
+            fuelCount = uiState.activeFuelLogs.size,
+            serviceCount = uiState.activeServiceLogs.size,
+            isPro = uiState.tier == AppTier.PRO,
+            onExportResalePdf = onExportResalePdf,
+        )
 
         SegmentedClusterSelector(
             items = LogbookTab.entries,
@@ -121,7 +110,7 @@ fun LogbookScreen(
                     segmentsByLogId = segmentsByLogId,
                     onAdd = onAddFuel,
                     onEdit = onEditFuel,
-                    onDelete = onDeleteFuel,
+                    onDelete = { pendingDeleteFuelId = it },
                 )
             LogbookTab.SERVICES ->
                 ServiceLogList(
@@ -130,7 +119,7 @@ fun LogbookScreen(
                     logs = uiState.activeServiceLogs,
                     onAdd = onAddService,
                     onEdit = onEditService,
-                    onDelete = onDeleteService,
+                    onDelete = { pendingDeleteServiceId = it },
                 )
             LogbookTab.INTERVALS ->
                 IntervalRuleList(
@@ -141,6 +130,114 @@ fun LogbookScreen(
                 )
         }
     }
+
+    LogbookDeleteDialogs(
+        pendingDeleteFuelId = pendingDeleteFuelId,
+        pendingDeleteServiceId = pendingDeleteServiceId,
+        onConfirmFuel = { id ->
+            onDeleteFuel(id)
+            pendingDeleteFuelId = null
+        },
+        onDismissFuel = { pendingDeleteFuelId = null },
+        onConfirmService = { id ->
+            onDeleteService(id)
+            pendingDeleteServiceId = null
+        },
+        onDismissService = { pendingDeleteServiceId = null },
+    )
+}
+
+@Composable
+private fun LogbookHeaderRow(
+    vehicleName: String,
+    fuelCount: Int,
+    serviceCount: Int,
+    isPro: Boolean,
+    onExportResalePdf: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                vehicleName,
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                "$fuelCount fill-ups · $serviceCount services",
+                style = TelemetrySmallStyle,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        OutlinedButton(onClick = onExportResalePdf, modifier = Modifier.heightIn(min = 48.dp)) {
+            Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = if (isPro) "Resale PDF" else "PDF (Pro)",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun LogbookDeleteDialogs(
+    pendingDeleteFuelId: String?,
+    pendingDeleteServiceId: String?,
+    onConfirmFuel: (String) -> Unit,
+    onDismissFuel: () -> Unit,
+    onConfirmService: (String) -> Unit,
+    onDismissService: () -> Unit,
+) {
+    pendingDeleteFuelId?.let { id ->
+        DeleteLogConfirmDialog(
+            title = "Delete Fill-Up Record?",
+            body = "This removes the fill-up entry and recalculates your vehicle odometer and fuel economy.",
+            onConfirm = { onConfirmFuel(id) },
+            onDismiss = onDismissFuel,
+        )
+    }
+
+    pendingDeleteServiceId?.let { id ->
+        DeleteLogConfirmDialog(
+            title = "Delete Service Record?",
+            body = "This removes the maintenance record and updates your remaining service interval countdowns.",
+            onConfirm = { onConfirmService(id) },
+            onDismiss = onDismissService,
+        )
+    }
+}
+
+@Composable
+private fun DeleteLogConfirmDialog(title: String, body: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = { Text(body, style = MaterialTheme.typography.bodyMedium) },
+        confirmButton = {
+            Button(
+                onClick = onConfirm,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+            ) {
+                Text("Delete")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        },
+    )
 }
 
 @Composable
@@ -402,12 +499,22 @@ private fun IntervalRuleList(
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(summary.rule.title, style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            text = summary.rule.title,
+                            style = MaterialTheme.typography.titleSmall,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = summary.formatCountdown(vehicle.odometerUnit),
                             style = TelemetrySmallStyle,
                             color = barColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     LinearProgressIndicator(

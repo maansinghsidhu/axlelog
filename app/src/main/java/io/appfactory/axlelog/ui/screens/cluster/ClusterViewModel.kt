@@ -2,6 +2,7 @@ package io.appfactory.axlelog.ui.screens.cluster
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.axlelog.data.preferences.UserPreferencesRepository
@@ -48,8 +49,18 @@ class ClusterViewModel(
     private val prefsRepository: UserPreferencesRepository,
     private val entitlementRepository: EntitlementRepository,
     private val ocrEngine: OcrEngine,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
-    private val modalState = MutableStateFlow(LocalModalState())
+    private val modalState =
+        MutableStateFlow(
+            LocalModalState(
+                logbookTab =
+                savedStateHandle.get<String>(KEY_LOGBOOK_TAB)?.let { raw ->
+                    runCatching { LogbookTab.valueOf(raw) }.getOrNull()
+                } ?: LogbookTab.FUEL,
+                ocrOpen = savedStateHandle.get<Boolean>(KEY_OCR_OPEN) ?: false,
+            ),
+        )
 
     private val dataBundleFlow =
         combine(
@@ -152,6 +163,7 @@ class ClusterViewModel(
     }
 
     fun selectLogbookTab(tab: LogbookTab) {
+        savedStateHandle[KEY_LOGBOOK_TAB] = tab.name
         modalState.value = modalState.value.copy(logbookTab = tab)
     }
 
@@ -189,10 +201,12 @@ class ClusterViewModel(
                 )
             return
         }
+        savedStateHandle[KEY_OCR_OPEN] = true
         modalState.value = modalState.value.copy(ocrOpen = true, lastOcr = null)
     }
 
     fun closeOcrScanner() {
+        savedStateHandle[KEY_OCR_OPEN] = false
         modalState.value = modalState.value.copy(ocrOpen = false, ocrScanning = false)
     }
 
@@ -208,6 +222,10 @@ class ClusterViewModel(
         }
     }
 
+    fun consumeOcrPrefill() {
+        modalState.update { it.copy(pendingOcrPrefill = null) }
+    }
+
     fun applyOcrResult(result: OcrParseResult) {
         modalState.update { current ->
             val nextSheet =
@@ -216,6 +234,7 @@ class ClusterViewModel(
                 } else {
                     ClusterSheetState.FuelEditor(null)
                 }
+            savedStateHandle[KEY_OCR_OPEN] = false
             current.copy(
                 ocrOpen = false,
                 sheet = nextSheet,
@@ -313,6 +332,7 @@ class ClusterViewModel(
                     snapshot = snapshot,
                     fuelLogs = state.activeFuelLogs,
                     serviceLogs = state.activeServiceLogs,
+                    currencyCode = state.currencyCode,
                 )
             modalState.update { it.copy(exportedPdf = file) }
         }
@@ -363,4 +383,9 @@ class ClusterViewModel(
         val rules: List<ServiceIntervalRule>,
         val prefs: io.appfactory.axlelog.data.preferences.UserPreferencesSnapshot,
     )
+
+    private companion object {
+        const val KEY_LOGBOOK_TAB = "cluster_logbook_tab"
+        const val KEY_OCR_OPEN = "cluster_ocr_open"
+    }
 }

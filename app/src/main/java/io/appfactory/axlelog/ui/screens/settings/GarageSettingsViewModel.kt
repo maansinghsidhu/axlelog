@@ -16,12 +16,15 @@ import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.platform.AccountAuthRepository
 import io.appfactory.axlelog.platform.AccountState
 import io.appfactory.axlelog.platform.AppTier
+import io.appfactory.axlelog.platform.AuthMethod
 import io.appfactory.axlelog.platform.CloudSyncRepository
 import io.appfactory.axlelog.platform.CloudSyncRequest
+import io.appfactory.axlelog.platform.DeleteAccountResult
 import io.appfactory.axlelog.platform.DistributionInfo
 import io.appfactory.axlelog.platform.EntitlementRepository
 import io.appfactory.axlelog.platform.EntitlementSource
 import io.appfactory.axlelog.platform.ServiceReminderScheduler
+import io.appfactory.axlelog.ui.screens.subscription.AxlePlanOption
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,8 +32,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 data class GarageSettingsUiState(
     val vehicles: List<Vehicle> = emptyList(),
@@ -43,9 +48,22 @@ data class GarageSettingsUiState(
     val accountState: AccountState = AccountState.SignedOut,
     val isCloudSyncSupported: Boolean = false,
     val isFirebaseConfigured: Boolean = false,
+    val isGoogleSignInSupported: Boolean = false,
+    val isEmailAuthSupported: Boolean = false,
     val distributionChannel: String = DistributionInfo.CHANNEL,
     val isFossBuild: Boolean = DistributionInfo.IS_FOSS,
     val isSyncing: Boolean = false,
+    val isAuthBusy: Boolean = false,
+    val authError: String? = null,
+    val deleteAccountStep: DeleteAccountStep = DeleteAccountStep.None,
+    val statusMessage: String? = null,
+)
+
+private data class LocalSettingsFlags(
+    val isSyncing: Boolean = false,
+    val isAuthBusy: Boolean = false,
+    val authError: String? = null,
+    val deleteAccountStep: DeleteAccountStep = DeleteAccountStep.None,
     val statusMessage: String? = null,
 )
 
@@ -57,7 +75,7 @@ class GarageSettingsViewModel(
     private val authRepository: AccountAuthRepository,
     private val cloudSyncRepository: CloudSyncRepository,
 ) : ViewModel() {
-    private val localStatus = MutableStateFlow<Pair<Boolean, String?>>(false to null)
+    private val localFlags = MutableStateFlow(LocalSettingsFlags())
 
     private val coreDataFlow =
         combine(
@@ -73,8 +91,8 @@ class GarageSettingsViewModel(
             entitlementRepository.tier,
             entitlementRepository.source,
             authRepository.accountState,
-            localStatus,
-        ) { core, tier, source, account, statusPair ->
+            localFlags,
+        ) { core, tier, source, account, flags ->
             GarageSettingsUiState(
                 vehicles = core.vehicles,
                 fuelLogs = core.fuelLogs,
@@ -86,8 +104,13 @@ class GarageSettingsViewModel(
                 accountState = account,
                 isCloudSyncSupported = cloudSyncRepository.isCloudSyncSupported,
                 isFirebaseConfigured = authRepository.isFirebaseConfigured,
-                isSyncing = statusPair.first,
-                statusMessage = statusPair.second,
+                isGoogleSignInSupported = authRepository.capabilities.isGoogleSignInSupported,
+                isEmailAuthSupported = authRepository.capabilities.isEmailAuthSupported,
+                isSyncing = flags.isSyncing,
+                isAuthBusy = flags.isAuthBusy,
+                authError = flags.authError,
+                deleteAccountStep = flags.deleteAccountStep,
+                statusMessage = flags.statusMessage,
             )
         }.stateIn(
             scope = viewModelScope,
@@ -98,7 +121,34 @@ class GarageSettingsViewModel(
     fun setPreviewTier(tier: AppTier) {
         launchSafe("Could not update tier") {
             entitlementRepository.setPreviewTier(tier)
-            postMessage("Switched runtime tier to ${tier.name} Preview")
+            postMessage(
+                if (tier == AppTier.PRO) {
+                    "Pro Preview activated"
+                } else {
+                    "Switched back to Free Core"
+                },
+            )
+        }
+    }
+
+    fun activatePlanPreview(plan: AxlePlanOption) {
+        launchSafe("Could not update plan") {
+            entitlementRepository.setPreviewTier(AppTier.PRO)
+            postMessage("Pro Preview enabled (${plan.title})")
+        }
+    }
+
+    fun restorePurchases() {
+        launchSafe("Restore failed") {
+            entitlementRepository.refreshEntitlements()
+            val tier = entitlementRepository.tier.value
+            val msg =
+                if (tier == AppTier.PRO) {
+                    "Pro entitlement active"
+                } else {
+                    "No active Play Store subscription found. Currently on Free Core."
+                }
+            postMessage(msg)
         }
     }
 
@@ -108,6 +158,10 @@ class GarageSettingsViewModel(
 
     fun setDynamicColor(enabled: Boolean) {
         launchSafe("Could not update dynamic color") { prefsRepository.setDynamicColor(enabled) }
+    }
+
+    fun setHapticsEnabled(enabled: Boolean) {
+        launchSafe("Could not update haptics") { prefsRepository.setHapticsEnabled(enabled) }
     }
 
     fun setCurrencyCode(code: String) {
@@ -142,6 +196,17 @@ class GarageSettingsViewModel(
         launchSafe("Could not delete vehicle") {
             repository.deleteVehicle(vehicleId)
             postMessage("Vehicle deleted")
+        }
+    }
+
+    fun clearAppCache(context: Context) {
+        launchSafe("Could not clear cache") {
+            withContext(Dispatchers.IO) {
+                listOf("exports", "camera_captures").forEach { folder ->
+                    File(context.cacheDir, folder).deleteRecursively()
+                }
+            }
+            postMessage("Temporary cache cleared")
         }
     }
 
@@ -187,23 +252,139 @@ class GarageSettingsViewModel(
     }
 
     fun signIn(activity: Activity?) {
-        launchSafe("Sign-in failed") {
-            authRepository.signIn(activity)
-                .onSuccess { signedIn -> postMessage("Signed in: ${signedIn.provider}") }
-                .onFailure { err -> postMessage("Sign-in failed: ${err.message ?: "Cancelled"}") }
+        signInWithGoogle(activity)
+    }
+
+    fun signInWithGoogle(activity: Activity?, onSuccess: () -> Unit = {}) {
+        runAuthAction(onSuccess) { authRepository.signInWithGoogle(activity) }
+    }
+
+    fun signInWithEmail(email: String, password: String, onSuccess: () -> Unit = {}) {
+        runAuthAction(onSuccess) { authRepository.signInWithEmail(email, password) }
+    }
+
+    fun createAccountWithEmail(email: String, password: String, displayName: String, onSuccess: () -> Unit = {}) {
+        runAuthAction(onSuccess) { authRepository.createAccountWithEmail(email, password, displayName) }
+    }
+
+    fun sendPasswordReset(email: String) {
+        viewModelScope.launch {
+            localFlags.update { it.copy(isAuthBusy = true, authError = null) }
+            runCatching { authRepository.sendPasswordReset(email) }
+                .onSuccess { res ->
+                    res.onSuccess {
+                        localFlags.update {
+                            it.copy(
+                                isAuthBusy = false,
+                                statusMessage = "Password reset email sent to $email",
+                            )
+                        }
+                    }.onFailure { err ->
+                        localFlags.update {
+                            it.copy(
+                                isAuthBusy = false,
+                                authError = err.message ?: "Could not send password reset.",
+                            )
+                        }
+                    }
+                }
+                .onFailure { err ->
+                    if (err is CancellationException) throw err
+                    localFlags.update {
+                        it.copy(isAuthBusy = false, authError = err.message ?: "Could not send reset link.")
+                    }
+                }
         }
+    }
+
+    fun clearAuthError() {
+        localFlags.update { it.copy(authError = null) }
     }
 
     fun signOut() {
         launchSafe("Sign-out failed") {
             authRepository.signOut()
-            postMessage("Signed out")
+            postMessage("Signed out. Local garage data remains on this device.")
+        }
+    }
+
+    fun beginDeleteAccount() {
+        localFlags.update { it.copy(deleteAccountStep = DeleteAccountStep.StepOneWarning) }
+    }
+
+    fun advanceDeleteAccountToStepTwo() {
+        localFlags.update { it.copy(deleteAccountStep = DeleteAccountStep.StepTwoFinalConfirm) }
+    }
+
+    fun dismissDeleteAccount() {
+        if (!localFlags.value.isAuthBusy) {
+            localFlags.update { it.copy(deleteAccountStep = DeleteAccountStep.None) }
+        }
+    }
+
+    fun confirmDeleteAccount() {
+        val currentAccount = uiState.value.accountState as? AccountState.SignedIn ?: return
+        viewModelScope.launch {
+            localFlags.update { it.copy(isAuthBusy = true) }
+            val result =
+                runCatching {
+                    authRepository.deleteAccount { uid ->
+                        cloudSyncRepository.deleteUserCloudData(uid)
+                    }
+                }.getOrElse { err ->
+                    if (err is CancellationException) throw err
+                    DeleteAccountResult.Failure(err.message ?: "Could not delete account.")
+                }
+
+            when (result) {
+                DeleteAccountResult.Success -> {
+                    localFlags.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            deleteAccountStep = DeleteAccountStep.None,
+                            statusMessage = "Your cloud account and synced backups were deleted.",
+                        )
+                    }
+                    prefsRepository.recordCloudSync(0L, "")
+                }
+                DeleteAccountResult.RequiresRecentLogin -> {
+                    localFlags.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            deleteAccountStep = DeleteAccountStep.ReauthRequired(
+                                authMethod = currentAccount.authMethod,
+                            ),
+                        )
+                    }
+                }
+                is DeleteAccountResult.Failure -> {
+                    localFlags.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            deleteAccountStep = DeleteAccountStep.None,
+                            statusMessage = result.message,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun reauthenticateWithGoogleAndDelete(activity: Activity?) {
+        runReauthAndDelete(AuthMethod.GOOGLE) {
+            authRepository.reauthenticateWithGoogle(activity)
+        }
+    }
+
+    fun reauthenticateWithPasswordAndDelete(password: String) {
+        runReauthAndDelete(AuthMethod.EMAIL_PASSWORD) {
+            authRepository.reauthenticateWithPassword(password)
         }
     }
 
     fun syncCloud(appVersion: String) {
         viewModelScope.launch {
-            localStatus.value = true to null
+            localFlags.update { it.copy(isSyncing = true, statusMessage = null) }
             runCatching {
                 val payload = repository.getGarageSnapshotForSync()
                 cloudSyncRepository.syncGarage(
@@ -219,13 +400,82 @@ class GarageSettingsViewModel(
             }.onSuccess { syncResult ->
                 syncResult.onSuccess { outcome ->
                     prefsRepository.recordCloudSync(outcome.syncedAtMs, outcome.summary)
-                    localStatus.value = false to outcome.summary
+                    localFlags.update { it.copy(isSyncing = false, statusMessage = outcome.summary) }
                 }.onFailure { err ->
-                    localStatus.value = false to "Sync error: ${err.message ?: "Unavailable"}"
+                    localFlags.update {
+                        it.copy(isSyncing = false, statusMessage = err.message ?: "Cloud sync unavailable.")
+                    }
                 }
             }.onFailure { err ->
                 if (err is CancellationException) throw err
-                localStatus.value = false to "Sync error: ${err.message ?: "Unavailable"}"
+                localFlags.update {
+                    it.copy(isSyncing = false, statusMessage = err.message ?: "Cloud sync unavailable.")
+                }
+            }
+        }
+    }
+
+    fun clearStatusMessage() {
+        localFlags.update { it.copy(statusMessage = null) }
+    }
+
+    private fun runAuthAction(onSuccess: () -> Unit, action: suspend () -> Result<AccountState.SignedIn>) {
+        viewModelScope.launch {
+            localFlags.update { it.copy(isAuthBusy = true, authError = null) }
+            runCatching { action() }
+                .onSuccess { result ->
+                    result.onSuccess { signedIn ->
+                        localFlags.update {
+                            it.copy(
+                                isAuthBusy = false,
+                                authError = null,
+                                statusMessage = "Signed in as ${signedIn.displayName}",
+                            )
+                        }
+                        onSuccess()
+                    }.onFailure { err ->
+                        localFlags.update {
+                            it.copy(
+                                isAuthBusy = false,
+                                authError = err.message ?: "Unable to sign in right now.",
+                            )
+                        }
+                    }
+                }
+                .onFailure { err ->
+                    if (err is CancellationException) throw err
+                    localFlags.update {
+                        it.copy(
+                            isAuthBusy = false,
+                            authError = err.message ?: "Unable to sign in right now.",
+                        )
+                    }
+                }
+        }
+    }
+
+    private fun runReauthAndDelete(authMethod: AuthMethod, reauthBlock: suspend () -> Result<Unit>) {
+        viewModelScope.launch {
+            localFlags.update { it.copy(isAuthBusy = true) }
+            val reauthResult =
+                runCatching { reauthBlock() }.getOrElse { err ->
+                    if (err is CancellationException) throw err
+                    Result.failure(err)
+                }
+            if (reauthResult.isSuccess) {
+                localFlags.update { it.copy(isAuthBusy = false) }
+                confirmDeleteAccount()
+            } else {
+                val msg = reauthResult.exceptionOrNull()?.message ?: "Verification failed. Please try again."
+                localFlags.update {
+                    it.copy(
+                        isAuthBusy = false,
+                        deleteAccountStep = DeleteAccountStep.ReauthRequired(
+                            authMethod = authMethod,
+                            errorMessage = msg,
+                        ),
+                    )
+                }
             }
         }
     }
@@ -239,12 +489,8 @@ class GarageSettingsViewModel(
         }
     }
 
-    fun clearStatusMessage() {
-        localStatus.value = localStatus.value.first to null
-    }
-
     private fun postMessage(msg: String) {
-        localStatus.value = localStatus.value.first to msg
+        localFlags.update { it.copy(statusMessage = msg) }
     }
 
     private data class QuadData(
