@@ -183,8 +183,8 @@ class AuthSyncAndSubscriptionTest {
     private class FakeAccountAuthRepository(
         private var requireReauthFirst: Boolean,
     ) : AccountAuthRepository {
-        private val _state = MutableStateFlow<AccountState>(AccountState.SignedOut)
-        override val accountState: StateFlow<AccountState> = _state.asStateFlow()
+        private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
+        override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
         override val isFirebaseConfigured: Boolean = true
         override val capabilities: AuthCapabilities = AuthCapabilities(
             isGoogleSignInSupported = true,
@@ -200,7 +200,7 @@ class AuthSyncAndSubscriptionTest {
                 provider = "Google Account",
                 authMethod = AuthMethod.GOOGLE,
             )
-            _state.value = signedIn
+            _accountState.value = signedIn
             return Result.success(signedIn)
         }
 
@@ -212,7 +212,7 @@ class AuthSyncAndSubscriptionTest {
                 provider = "Email Account",
                 authMethod = AuthMethod.EMAIL_PASSWORD,
             )
-            _state.value = signedIn
+            _accountState.value = signedIn
             return Result.success(signedIn)
         }
 
@@ -237,20 +237,20 @@ class AuthSyncAndSubscriptionTest {
         override suspend fun deleteAccount(
             deleteCloudData: suspend (uid: String) -> Result<Unit>,
         ): DeleteAccountResult {
-            val current = _state.value as? AccountState.SignedIn
+            val current = _accountState.value as? AccountState.SignedIn
             return when {
                 current == null -> DeleteAccountResult.Failure("Not signed in")
                 requireReauthFirst -> DeleteAccountResult.RequiresRecentLogin
                 else -> {
                     deleteCloudData(current.uid)
-                    _state.value = AccountState.SignedOut
+                    _accountState.value = AccountState.SignedOut
                     DeleteAccountResult.Success
                 }
             }
         }
 
         override suspend fun signOut() {
-            _state.value = AccountState.SignedOut
+            _accountState.value = AccountState.SignedOut
         }
     }
 }
