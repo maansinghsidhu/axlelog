@@ -46,49 +46,88 @@ private enum class PendingExportKind {
 
 private const val MAX_IMPORT_BYTES = 10 * 1024 * 1024
 
-@Suppress("LongParameterList")
+data class GarageSettingsActions(
+    val onEditVehicle: (Vehicle) -> Unit,
+    val onDeleteVehicle: (String) -> Unit,
+    val onAddVehicle: () -> Unit,
+    val onOpenAuthScreen: () -> Unit,
+    val onOpenSubscriptionScreen: () -> Unit,
+    val onSetPreviewTier: (AppTier) -> Unit,
+    val onSetTheme: (ThemePreference) -> Unit,
+    val onSetDynamicColor: (Boolean) -> Unit,
+    val onSetHapticsEnabled: (Boolean) -> Unit,
+    val onSetCurrency: (String) -> Unit,
+    val onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
+    val onToggleReminders: (Boolean) -> Unit,
+    val onCheckRemindersNow: () -> Unit,
+    val onBuildBackupJson: suspend () -> String,
+    val onRestoreBackupJson: (String) -> Unit,
+    val onBuildFuelCsv: suspend (Vehicle) -> String,
+    val onBuildServiceCsv: suspend (Vehicle) -> String,
+    val onImportCsv: (String, Vehicle) -> Unit,
+    val onExportResalePdf: () -> Unit,
+    val onSyncCloud: (String) -> Unit,
+    val onSignOut: () -> Unit,
+    val onBeginDeleteAccount: () -> Unit,
+    val onAdvanceDeleteStepTwo: () -> Unit,
+    val onConfirmDeleteAccount: () -> Unit,
+    val onReauthGoogle: (Activity?) -> Unit,
+    val onReauthPassword: (String) -> Unit,
+    val onDismissDeleteAccount: () -> Unit,
+    val onClearCache: () -> Unit,
+    val onOpenLegalSheet: (LegalSheetKind) -> Unit,
+    val onReportStatus: (String) -> Unit,
+)
+
 @Composable
 fun GarageSettingsScreen(
     uiState: GarageSettingsUiState,
     activeVehicle: Vehicle?,
-    onEditVehicle: (Vehicle) -> Unit,
-    onDeleteVehicle: (String) -> Unit,
-    onAddVehicle: () -> Unit,
-    onOpenAuthScreen: () -> Unit,
-    onOpenSubscriptionScreen: () -> Unit,
-    onSetPreviewTier: (AppTier) -> Unit,
-    onSetTheme: (ThemePreference) -> Unit,
-    onSetDynamicColor: (Boolean) -> Unit,
-    onSetHapticsEnabled: (Boolean) -> Unit,
-    onSetCurrency: (String) -> Unit,
-    onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
-    onToggleReminders: (Boolean) -> Unit,
-    onCheckRemindersNow: () -> Unit,
-    onBuildBackupJson: suspend () -> String,
-    onRestoreBackupJson: (String) -> Unit,
-    onBuildFuelCsv: suspend (Vehicle) -> String,
-    onBuildServiceCsv: suspend (Vehicle) -> String,
-    onImportCsv: (String, Vehicle) -> Unit,
-    onExportResalePdf: () -> Unit,
-    onSyncCloud: (String) -> Unit,
-    onSignOut: () -> Unit,
-    onBeginDeleteAccount: () -> Unit,
-    onAdvanceDeleteStepTwo: () -> Unit,
-    onConfirmDeleteAccount: () -> Unit,
-    onReauthGoogle: (Activity?) -> Unit,
-    onReauthPassword: (String) -> Unit,
-    onDismissDeleteAccount: () -> Unit,
-    onClearCache: () -> Unit,
-    onOpenLegalSheet: (LegalSheetKind) -> Unit,
-    onReportStatus: (String) -> Unit,
+    actions: GarageSettingsActions,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    var pendingExportKindName by rememberSaveable { mutableStateOf<String?>(null) }
-    var pendingExportVehicleId by rememberSaveable { mutableStateOf<String?>(null) }
     var showLogoutConfirm by rememberSaveable { mutableStateOf(false) }
     var pendingDeleteVehicleId by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingCacheClearSummary by rememberSaveable { mutableStateOf<String?>(null) }
+
+    GarageSettingsContentHost(
+        context = context,
+        uiState = uiState,
+        activeVehicle = activeVehicle,
+        actions = actions,
+        onRequestDeleteVehicle = { veh -> pendingDeleteVehicleId = veh.id },
+        onRequestLogout = { showLogoutConfirm = true },
+        onRequestClearCache = { pendingCacheClearSummary = computeCacheSummary(context) },
+        modifier = modifier,
+    )
+
+    GarageSettingsDialogs(
+        uiState = uiState,
+        actions = actions,
+        showLogoutConfirm = showLogoutConfirm,
+        pendingDeleteVehicleId = pendingDeleteVehicleId,
+        pendingCacheClearSummary = pendingCacheClearSummary,
+        onDismissLogout = { showLogoutConfirm = false },
+        onDismissDeleteVehicle = { pendingDeleteVehicleId = null },
+        onDismissClearCache = { pendingCacheClearSummary = null },
+    )
+}
+
+@Composable
+private fun GarageSettingsContentHost(
+    context: Context,
+    uiState: GarageSettingsUiState,
+    activeVehicle: Vehicle?,
+    actions: GarageSettingsActions,
+    onRequestDeleteVehicle: (Vehicle) -> Unit,
+    onRequestLogout: () -> Unit,
+    onRequestClearCache: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var pendingExportKindName by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingExportVehicleId by rememberSaveable { mutableStateOf<String?>(null) }
+    var devPreviewExpanded by rememberSaveable { mutableStateOf(false) }
 
     val launchers =
         rememberSettingsLaunchers(
@@ -101,127 +140,251 @@ fun GarageSettingsScreen(
                 pendingExportKindName = null
                 pendingExportVehicleId = null
             },
-            onBuildFuelCsv = onBuildFuelCsv,
-            onBuildServiceCsv = onBuildServiceCsv,
-            onBuildBackupJson = onBuildBackupJson,
-            onRestoreBackupJson = onRestoreBackupJson,
-            onImportCsv = onImportCsv,
-            onToggleReminders = onToggleReminders,
-            onReportStatus = onReportStatus,
+            actions = actions,
         )
 
-    GarageSettingsContentHost(
+    SettingsListBody(
         context = context,
         uiState = uiState,
         activeVehicle = activeVehicle,
+        actions = actions,
         launchers = launchers,
+        devPreviewExpanded = devPreviewExpanded,
+        onToggleDevPreview = { devPreviewExpanded = !devPreviewExpanded },
         onQueueExport = { kind, vehId, filename ->
             pendingExportKindName = kind.name
             pendingExportVehicleId = vehId
             launchers.export(filename)
         },
-        onEditVehicle = onEditVehicle,
-        onRequestDeleteVehicle = { veh -> pendingDeleteVehicleId = veh.id },
-        onAddVehicle = onAddVehicle,
-        onOpenAuthScreen = onOpenAuthScreen,
-        onOpenSubscriptionScreen = onOpenSubscriptionScreen,
-        onSetPreviewTier = onSetPreviewTier,
-        onSetTheme = onSetTheme,
-        onSetDynamicColor = onSetDynamicColor,
-        onSetHapticsEnabled = onSetHapticsEnabled,
-        onSetCurrency = onSetCurrency,
-        onSetEconomyUnit = onSetEconomyUnit,
-        onToggleReminders = onToggleReminders,
-        onCheckRemindersNow = onCheckRemindersNow,
-        onExportResalePdf = onExportResalePdf,
-        onSyncCloud = onSyncCloud,
-        onRequestLogout = { showLogoutConfirm = true },
-        onBeginDeleteAccount = onBeginDeleteAccount,
-        onRequestClearCache = { pendingCacheClearSummary = computeCacheSummary(context) },
-        onOpenLegalSheet = onOpenLegalSheet,
-        onReportStatus = onReportStatus,
+        onRequestDeleteVehicle = onRequestDeleteVehicle,
+        onRequestLogout = onRequestLogout,
+        onRequestClearCache = onRequestClearCache,
         modifier = modifier,
     )
+}
 
-    GarageSettingsDialogs(
-        uiState = uiState,
-        showLogoutConfirm = showLogoutConfirm,
-        pendingDeleteVehicleId = pendingDeleteVehicleId,
-        pendingCacheClearSummary = pendingCacheClearSummary,
-        onConfirmSignOut = {
-            showLogoutConfirm = false
-            onSignOut()
-        },
-        onDismissLogout = { showLogoutConfirm = false },
-        onConfirmDeleteVehicle = { vehicleId ->
-            pendingDeleteVehicleId = null
-            onDeleteVehicle(vehicleId)
-        },
-        onDismissDeleteVehicle = { pendingDeleteVehicleId = null },
-        onConfirmClearCache = {
-            pendingCacheClearSummary = null
-            onClearCache()
-        },
-        onDismissClearCache = { pendingCacheClearSummary = null },
-        onAdvanceDeleteStepTwo = onAdvanceDeleteStepTwo,
-        onConfirmDeleteAccount = onConfirmDeleteAccount,
-        onReauthGoogle = onReauthGoogle,
-        onReauthPassword = onReauthPassword,
-        onDismissDeleteAccount = onDismissDeleteAccount,
+private class SettingsLaunchers(
+    val export: (String) -> Unit,
+    val importJson: ManagedActivityResultLauncher<Array<String>, Uri?>,
+    val importCsv: ManagedActivityResultLauncher<String, Uri?>,
+    private val notifPerm: ManagedActivityResultLauncher<String, Boolean>,
+) {
+    fun launchNotifPermission(permission: String) {
+        notifPerm.launch(permission)
+    }
+}
+
+@Composable
+private fun rememberSettingsLaunchers(
+    context: Context,
+    vehicles: List<Vehicle>,
+    activeVehicle: Vehicle?,
+    getPendingKind: () -> String?,
+    getPendingVehicleId: () -> String?,
+    clearPending: () -> Unit,
+    actions: GarageSettingsActions,
+): SettingsLaunchers {
+    val export =
+        rememberExportLauncher(
+            context = context,
+            vehicles = vehicles,
+            activeVehicle = activeVehicle,
+            getPendingKind = getPendingKind,
+            getPendingVehicleId = getPendingVehicleId,
+            clearPending = clearPending,
+            onBuildFuelCsv = actions.onBuildFuelCsv,
+            onBuildServiceCsv = actions.onBuildServiceCsv,
+            onBuildBackupJson = actions.onBuildBackupJson,
+            onReportStatus = actions.onReportStatus,
+        )
+    val importJson = rememberTextImportLauncher(
+        context = context,
+        onTextReady = actions.onRestoreBackupJson,
+        onReportStatus = actions.onReportStatus,
+        label = "JSON",
+    )
+    val importCsv =
+        rememberCsvImportLauncher(
+            context = context,
+            targetVehicle = activeVehicle ?: vehicles.firstOrNull(),
+            onImportCsv = actions.onImportCsv,
+            onReportStatus = actions.onReportStatus,
+        )
+    val notifPerm =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            actions.onToggleReminders(granted)
+        }
+    return SettingsLaunchers(export, importJson, importCsv, notifPerm)
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun GarageSettingsDialogs(
+    uiState: GarageSettingsUiState,
+    actions: GarageSettingsActions,
+    showLogoutConfirm: Boolean,
+    pendingDeleteVehicleId: String?,
+    pendingCacheClearSummary: String?,
+    onDismissLogout: () -> Unit,
+    onDismissDeleteVehicle: () -> Unit,
+    onDismissClearCache: () -> Unit,
+) {
+    if (showLogoutConfirm) {
+        LogoutConfirmDialog(
+            onConfirm = {
+                onDismissLogout()
+                actions.onSignOut()
+            },
+            onDismiss = onDismissLogout,
+        )
+    }
+
+    pendingDeleteVehicleId?.let { id ->
+        val vehicle = uiState.vehicles.firstOrNull { it.id == id }
+        if (vehicle != null) {
+            DeleteVehicleConfirmDialog(
+                vehicle = vehicle,
+                onConfirm = {
+                    onDismissDeleteVehicle()
+                    actions.onDeleteVehicle(vehicle.id)
+                },
+                onDismiss = onDismissDeleteVehicle,
+            )
+        } else {
+            onDismissDeleteVehicle()
+        }
+    }
+
+    pendingCacheClearSummary?.let { summary ->
+        ClearCacheConfirmDialog(
+            cacheSummary = summary,
+            onConfirm = {
+                onDismissClearCache()
+                actions.onClearCache()
+            },
+            onDismiss = onDismissClearCache,
+        )
+    }
+
+    DeleteAccountDialogs(
+        step = uiState.deleteAccountStep,
+        isBusy = uiState.isAuthBusy,
+        onAdvanceToStepTwo = actions.onAdvanceDeleteStepTwo,
+        onConfirmDelete = actions.onConfirmDeleteAccount,
+        onReauthGoogle = actions.onReauthGoogle,
+        onReauthPassword = actions.onReauthPassword,
+        onDismiss = actions.onDismissDeleteAccount,
     )
 }
 
 @Suppress("LongParameterList")
 @Composable
-private fun GarageSettingsContentHost(
+private fun SettingsListBody(
     context: Context,
     uiState: GarageSettingsUiState,
     activeVehicle: Vehicle?,
+    actions: GarageSettingsActions,
     launchers: SettingsLaunchers,
+    devPreviewExpanded: Boolean,
+    onToggleDevPreview: () -> Unit,
     onQueueExport: (PendingExportKind, String?, String) -> Unit,
-    onEditVehicle: (Vehicle) -> Unit,
     onRequestDeleteVehicle: (Vehicle) -> Unit,
-    onAddVehicle: () -> Unit,
-    onOpenAuthScreen: () -> Unit,
-    onOpenSubscriptionScreen: () -> Unit,
-    onSetPreviewTier: (AppTier) -> Unit,
-    onSetTheme: (ThemePreference) -> Unit,
-    onSetDynamicColor: (Boolean) -> Unit,
-    onSetHapticsEnabled: (Boolean) -> Unit,
-    onSetCurrency: (String) -> Unit,
-    onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
-    onToggleReminders: (Boolean) -> Unit,
-    onCheckRemindersNow: () -> Unit,
-    onExportResalePdf: () -> Unit,
-    onSyncCloud: (String) -> Unit,
     onRequestLogout: () -> Unit,
-    onBeginDeleteAccount: () -> Unit,
     onRequestClearCache: () -> Unit,
-    onOpenLegalSheet: (LegalSheetKind) -> Unit,
-    onReportStatus: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var devPreviewExpanded by rememberSaveable { mutableStateOf(false) }
-    SettingsListBody(
-        uiState = uiState,
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        item { Text("Garage & Settings", style = MaterialTheme.typography.headlineSmall) }
+        item {
+            AccountAndSyncCard(
+                uiState = uiState,
+                onOpenAuthScreen = actions.onOpenAuthScreen,
+                onSyncCloud = { actions.onSyncCloud(BuildConfig.VERSION_NAME) },
+                onRequestLogout = onRequestLogout,
+                onRequestDeleteAccount = actions.onBeginDeleteAccount,
+                onQuickBackupJson = {
+                    onQueueExport(
+                        PendingExportKind.JSON_BACKUP,
+                        null,
+                        "axlelog-backup-${System.currentTimeMillis()}.json",
+                    )
+                },
+            )
+        }
+        item { PlanSummaryCard(tier = uiState.tier, onOpenSubscription = actions.onOpenSubscriptionScreen) }
+        item {
+            FleetManagementCard(
+                vehicles = uiState.vehicles,
+                onAddVehicle = actions.onAddVehicle,
+                onEditVehicle = actions.onEditVehicle,
+                onRequestDeleteVehicle = onRequestDeleteVehicle,
+            )
+        }
+        item {
+            UnitsAndAppearanceCard(
+                uiState = uiState,
+                onSetTheme = actions.onSetTheme,
+                onSetDynamicColor = actions.onSetDynamicColor,
+                onSetHapticsEnabled = actions.onSetHapticsEnabled,
+                onSetCurrency = actions.onSetCurrency,
+                onSetEconomyUnit = actions.onSetEconomyUnit,
+            )
+        }
+        item {
+            RemindersCard(
+                remindersEnabled = uiState.prefs.serviceRemindersEnabled,
+                onToggle = { enable ->
+                    handleReminderToggle(context, enable, launchers::launchNotifPermission, actions.onToggleReminders)
+                },
+                onCheckNow = actions.onCheckRemindersNow,
+            )
+        }
+        item {
+            DataAndPrivacyCardHost(
+                activeVehicle = activeVehicle ?: uiState.vehicles.firstOrNull(),
+                isPro = uiState.tier == AppTier.PRO,
+                actions = actions,
+                launchers = launchers,
+                onQueueExport = onQueueExport,
+                onRequestClearCache = onRequestClearCache,
+            )
+        }
+        item {
+            AboutAndGrowthCard(
+                distributionChannel = uiState.distributionChannel,
+                onRateApp = { launchRateApp(context, uiState.isFossBuild, actions.onReportStatus) },
+                onShareApp = { launchShareApp(context, actions.onReportStatus) },
+                onSendFeedback = { launchFeedback(context, actions.onReportStatus) },
+                onOpenLicenses = { actions.onOpenLegalSheet(LegalSheetKind.LICENSES) },
+            )
+        }
+        item {
+            CollapsibleDeveloperPreviewCard(
+                expanded = devPreviewExpanded,
+                onToggleExpanded = onToggleDevPreview,
+                currentTier = uiState.tier,
+                onSetPreviewTier = actions.onSetPreviewTier,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DataAndPrivacyCardHost(
+    activeVehicle: Vehicle?,
+    isPro: Boolean,
+    actions: GarageSettingsActions,
+    launchers: SettingsLaunchers,
+    onQueueExport: (PendingExportKind, String?, String) -> Unit,
+    onRequestClearCache: () -> Unit,
+) {
+    DataAndPrivacyCard(
         activeVehicle = activeVehicle,
-        devPreviewExpanded = devPreviewExpanded,
-        onToggleDevPreview = { devPreviewExpanded = !devPreviewExpanded },
-        onEditVehicle = onEditVehicle,
-        onRequestDeleteVehicle = onRequestDeleteVehicle,
-        onAddVehicle = onAddVehicle,
-        onOpenAuthScreen = onOpenAuthScreen,
-        onOpenSubscriptionScreen = onOpenSubscriptionScreen,
-        onSetPreviewTier = onSetPreviewTier,
-        onSetTheme = onSetTheme,
-        onSetDynamicColor = onSetDynamicColor,
-        onSetHapticsEnabled = onSetHapticsEnabled,
-        onSetCurrency = onSetCurrency,
-        onSetEconomyUnit = onSetEconomyUnit,
-        onToggleReminders = { enable ->
-            handleReminderToggle(context, enable, launchers::launchNotifPermission, onToggleReminders)
-        },
-        onCheckRemindersNow = onCheckRemindersNow,
+        isPro = isPro,
         onImportCsv = { launchers.importCsv.launch("*/*") },
         onExportFuelCsv = { veh ->
             onQueueExport(
@@ -245,237 +408,11 @@ private fun GarageSettingsContentHost(
             )
         },
         onRestoreJson = { launchers.importJson.launch(arrayOf("application/json", "*/*")) },
-        onExportResalePdf = onExportResalePdf,
-        onSyncCloud = { onSyncCloud(BuildConfig.VERSION_NAME) },
-        onRequestLogout = onRequestLogout,
-        onBeginDeleteAccount = onBeginDeleteAccount,
+        onExportResalePdf = actions.onExportResalePdf,
         onRequestClearCache = onRequestClearCache,
-        onOpenLegalSheet = onOpenLegalSheet,
-        onRateApp = { launchRateApp(context, uiState.isFossBuild, onReportStatus) },
-        onShareApp = { launchShareApp(context, onReportStatus) },
-        onSendFeedback = { launchFeedback(context, onReportStatus) },
-        modifier = modifier,
+        onOpenPrivacyPolicy = { actions.onOpenLegalSheet(LegalSheetKind.PRIVACY) },
+        onOpenTermsOfService = { actions.onOpenLegalSheet(LegalSheetKind.TERMS) },
     )
-}
-
-private class SettingsLaunchers(
-    val export: (String) -> Unit,
-    val importJson: ManagedActivityResultLauncher<Array<String>, Uri?>,
-    val importCsv: ManagedActivityResultLauncher<String, Uri?>,
-    private val notifPerm: ManagedActivityResultLauncher<String, Boolean>,
-) {
-    fun launchNotifPermission(permission: String) {
-        notifPerm.launch(permission)
-    }
-}
-
-@Suppress("LongParameterList")
-@Composable
-private fun rememberSettingsLaunchers(
-    context: Context,
-    vehicles: List<Vehicle>,
-    activeVehicle: Vehicle?,
-    getPendingKind: () -> String?,
-    getPendingVehicleId: () -> String?,
-    clearPending: () -> Unit,
-    onBuildFuelCsv: suspend (Vehicle) -> String,
-    onBuildServiceCsv: suspend (Vehicle) -> String,
-    onBuildBackupJson: suspend () -> String,
-    onRestoreBackupJson: (String) -> Unit,
-    onImportCsv: (String, Vehicle) -> Unit,
-    onToggleReminders: (Boolean) -> Unit,
-    onReportStatus: (String) -> Unit,
-): SettingsLaunchers {
-    val export =
-        rememberExportLauncher(
-            context = context,
-            vehicles = vehicles,
-            activeVehicle = activeVehicle,
-            getPendingKind = getPendingKind,
-            getPendingVehicleId = getPendingVehicleId,
-            clearPending = clearPending,
-            onBuildFuelCsv = onBuildFuelCsv,
-            onBuildServiceCsv = onBuildServiceCsv,
-            onBuildBackupJson = onBuildBackupJson,
-            onReportStatus = onReportStatus,
-        )
-    val importJson = rememberTextImportLauncher(context, onRestoreBackupJson, onReportStatus, "JSON")
-    val importCsv =
-        rememberCsvImportLauncher(
-            context = context,
-            targetVehicle = activeVehicle ?: vehicles.firstOrNull(),
-            onImportCsv = onImportCsv,
-            onReportStatus = onReportStatus,
-        )
-    val notifPerm =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            onToggleReminders(granted)
-        }
-    return SettingsLaunchers(export, importJson, importCsv, notifPerm)
-}
-
-@Suppress("LongParameterList")
-@Composable
-private fun GarageSettingsDialogs(
-    uiState: GarageSettingsUiState,
-    showLogoutConfirm: Boolean,
-    pendingDeleteVehicleId: String?,
-    pendingCacheClearSummary: String?,
-    onConfirmSignOut: () -> Unit,
-    onDismissLogout: () -> Unit,
-    onConfirmDeleteVehicle: (String) -> Unit,
-    onDismissDeleteVehicle: () -> Unit,
-    onConfirmClearCache: () -> Unit,
-    onDismissClearCache: () -> Unit,
-    onAdvanceDeleteStepTwo: () -> Unit,
-    onConfirmDeleteAccount: () -> Unit,
-    onReauthGoogle: (Activity?) -> Unit,
-    onReauthPassword: (String) -> Unit,
-    onDismissDeleteAccount: () -> Unit,
-) {
-    if (showLogoutConfirm) {
-        LogoutConfirmDialog(onConfirm = onConfirmSignOut, onDismiss = onDismissLogout)
-    }
-
-    pendingDeleteVehicleId?.let { id ->
-        val vehicle = uiState.vehicles.firstOrNull { it.id == id }
-        if (vehicle != null) {
-            DeleteVehicleConfirmDialog(
-                vehicle = vehicle,
-                onConfirm = { onConfirmDeleteVehicle(vehicle.id) },
-                onDismiss = onDismissDeleteVehicle,
-            )
-        } else {
-            onDismissDeleteVehicle()
-        }
-    }
-
-    pendingCacheClearSummary?.let { summary ->
-        ClearCacheConfirmDialog(
-            cacheSummary = summary,
-            onConfirm = onConfirmClearCache,
-            onDismiss = onDismissClearCache,
-        )
-    }
-
-    DeleteAccountDialogs(
-        step = uiState.deleteAccountStep,
-        isBusy = uiState.isAuthBusy,
-        onAdvanceToStepTwo = onAdvanceDeleteStepTwo,
-        onConfirmDelete = onConfirmDeleteAccount,
-        onReauthGoogle = onReauthGoogle,
-        onReauthPassword = onReauthPassword,
-        onDismiss = onDismissDeleteAccount,
-    )
-}
-
-@Suppress("LongParameterList")
-@Composable
-private fun SettingsListBody(
-    uiState: GarageSettingsUiState,
-    activeVehicle: Vehicle?,
-    devPreviewExpanded: Boolean,
-    onToggleDevPreview: () -> Unit,
-    onEditVehicle: (Vehicle) -> Unit,
-    onRequestDeleteVehicle: (Vehicle) -> Unit,
-    onAddVehicle: () -> Unit,
-    onOpenAuthScreen: () -> Unit,
-    onOpenSubscriptionScreen: () -> Unit,
-    onSetPreviewTier: (AppTier) -> Unit,
-    onSetTheme: (ThemePreference) -> Unit,
-    onSetDynamicColor: (Boolean) -> Unit,
-    onSetHapticsEnabled: (Boolean) -> Unit,
-    onSetCurrency: (String) -> Unit,
-    onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
-    onToggleReminders: (Boolean) -> Unit,
-    onCheckRemindersNow: () -> Unit,
-    onImportCsv: () -> Unit,
-    onExportFuelCsv: (Vehicle) -> Unit,
-    onExportServiceCsv: (Vehicle) -> Unit,
-    onBackupJson: () -> Unit,
-    onRestoreJson: () -> Unit,
-    onExportResalePdf: () -> Unit,
-    onSyncCloud: () -> Unit,
-    onRequestLogout: () -> Unit,
-    onBeginDeleteAccount: () -> Unit,
-    onRequestClearCache: () -> Unit,
-    onOpenLegalSheet: (LegalSheetKind) -> Unit,
-    onRateApp: () -> Unit,
-    onShareApp: () -> Unit,
-    onSendFeedback: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        item { Text("Garage & Settings", style = MaterialTheme.typography.headlineSmall) }
-        item {
-            AccountAndSyncCard(
-                uiState = uiState,
-                onOpenAuthScreen = onOpenAuthScreen,
-                onSyncCloud = onSyncCloud,
-                onRequestLogout = onRequestLogout,
-                onRequestDeleteAccount = onBeginDeleteAccount,
-                onQuickBackupJson = onBackupJson,
-            )
-        }
-        item { PlanSummaryCard(tier = uiState.tier, onOpenSubscription = onOpenSubscriptionScreen) }
-        item {
-            FleetManagementCard(
-                vehicles = uiState.vehicles,
-                onAddVehicle = onAddVehicle,
-                onEditVehicle = onEditVehicle,
-                onRequestDeleteVehicle = onRequestDeleteVehicle,
-            )
-        }
-        item {
-            UnitsAndAppearanceCard(
-                uiState = uiState,
-                onSetTheme = onSetTheme,
-                onSetDynamicColor = onSetDynamicColor,
-                onSetHapticsEnabled = onSetHapticsEnabled,
-                onSetCurrency = onSetCurrency,
-                onSetEconomyUnit = onSetEconomyUnit,
-            )
-        }
-        item {
-            RemindersCard(uiState.prefs.serviceRemindersEnabled, onToggleReminders, onCheckRemindersNow)
-        }
-        item {
-            DataAndPrivacyCard(
-                activeVehicle = activeVehicle ?: uiState.vehicles.firstOrNull(),
-                isPro = uiState.tier == AppTier.PRO,
-                onImportCsv = onImportCsv,
-                onExportFuelCsv = onExportFuelCsv,
-                onExportServiceCsv = onExportServiceCsv,
-                onBackupJson = onBackupJson,
-                onRestoreJson = onRestoreJson,
-                onExportResalePdf = onExportResalePdf,
-                onRequestClearCache = onRequestClearCache,
-                onOpenPrivacyPolicy = { onOpenLegalSheet(LegalSheetKind.PRIVACY) },
-                onOpenTermsOfService = { onOpenLegalSheet(LegalSheetKind.TERMS) },
-            )
-        }
-        item {
-            AboutAndGrowthCard(
-                distributionChannel = uiState.distributionChannel,
-                onRateApp = onRateApp,
-                onShareApp = onShareApp,
-                onSendFeedback = onSendFeedback,
-                onOpenLicenses = { onOpenLegalSheet(LegalSheetKind.LICENSES) },
-            )
-        }
-        item {
-            CollapsibleDeveloperPreviewCard(
-                expanded = devPreviewExpanded,
-                onToggleExpanded = onToggleDevPreview,
-                currentTier = uiState.tier,
-                onSetPreviewTier = onSetPreviewTier,
-            )
-        }
-    }
 }
 
 private fun handleReminderToggle(

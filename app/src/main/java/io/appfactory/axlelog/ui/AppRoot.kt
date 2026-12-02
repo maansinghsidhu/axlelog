@@ -67,6 +67,7 @@ import io.appfactory.axlelog.ui.screens.guide.FieldGuideTab
 import io.appfactory.axlelog.ui.screens.guide.FieldGuideUiState
 import io.appfactory.axlelog.ui.screens.guide.FieldGuideViewModel
 import io.appfactory.axlelog.ui.screens.logbook.LogbookScreen
+import io.appfactory.axlelog.ui.screens.settings.GarageSettingsActions
 import io.appfactory.axlelog.ui.screens.settings.GarageSettingsScreen
 import io.appfactory.axlelog.ui.screens.settings.GarageSettingsUiState
 import io.appfactory.axlelog.ui.screens.settings.GarageSettingsViewModel
@@ -513,39 +514,45 @@ private fun GarageSettingsDestination(
     onOpenLegalSheet: (LegalSheetKind) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val actions =
+        remember(context, clusterVm, settingsVm, onOpenAuthScreen, onOpenSubscriptionScreen, onOpenLegalSheet) {
+            GarageSettingsActions(
+                onEditVehicle = { v -> clusterVm.openSheet(ClusterSheetState.VehicleEditor(v)) },
+                onDeleteVehicle = settingsVm::deleteVehicle,
+                onAddVehicle = { clusterVm.openSheet(ClusterSheetState.VehicleEditor(null)) },
+                onOpenAuthScreen = onOpenAuthScreen,
+                onOpenSubscriptionScreen = onOpenSubscriptionScreen,
+                onSetPreviewTier = settingsVm::setPreviewTier,
+                onSetTheme = settingsVm::setThemePreference,
+                onSetDynamicColor = settingsVm::setDynamicColor,
+                onSetHapticsEnabled = settingsVm::setHapticsEnabled,
+                onSetCurrency = settingsVm::setCurrencyCode,
+                onSetEconomyUnit = settingsVm::setEconomyUnit,
+                onToggleReminders = { enable -> settingsVm.toggleServiceReminders(context, enable) },
+                onCheckRemindersNow = { settingsVm.checkRemindersNow(context) },
+                onBuildBackupJson = settingsVm::buildJsonBackup,
+                onRestoreBackupJson = settingsVm::restoreJsonBackup,
+                onBuildFuelCsv = settingsVm::buildFuelCsv,
+                onBuildServiceCsv = settingsVm::buildServiceCsv,
+                onImportCsv = settingsVm::importCsv,
+                onExportResalePdf = { clusterVm.exportResalePdf(context) },
+                onSyncCloud = settingsVm::syncCloud,
+                onSignOut = settingsVm::signOut,
+                onBeginDeleteAccount = settingsVm::beginDeleteAccount,
+                onAdvanceDeleteStepTwo = settingsVm::advanceDeleteAccountToStepTwo,
+                onConfirmDeleteAccount = settingsVm::confirmDeleteAccount,
+                onReauthGoogle = settingsVm::reauthenticateWithGoogleAndDelete,
+                onReauthPassword = settingsVm::reauthenticateWithPasswordAndDelete,
+                onDismissDeleteAccount = settingsVm::dismissDeleteAccount,
+                onClearCache = { settingsVm.clearAppCache(context) },
+                onOpenLegalSheet = onOpenLegalSheet,
+                onReportStatus = settingsVm::reportStatus,
+            )
+        }
     GarageSettingsScreen(
         uiState = settingsState,
         activeVehicle = activeVehicle,
-        onEditVehicle = { v -> clusterVm.openSheet(ClusterSheetState.VehicleEditor(v)) },
-        onDeleteVehicle = settingsVm::deleteVehicle,
-        onAddVehicle = { clusterVm.openSheet(ClusterSheetState.VehicleEditor(null)) },
-        onOpenAuthScreen = onOpenAuthScreen,
-        onOpenSubscriptionScreen = onOpenSubscriptionScreen,
-        onSetPreviewTier = settingsVm::setPreviewTier,
-        onSetTheme = settingsVm::setThemePreference,
-        onSetDynamicColor = settingsVm::setDynamicColor,
-        onSetHapticsEnabled = settingsVm::setHapticsEnabled,
-        onSetCurrency = settingsVm::setCurrencyCode,
-        onSetEconomyUnit = settingsVm::setEconomyUnit,
-        onToggleReminders = { enable -> settingsVm.toggleServiceReminders(context, enable) },
-        onCheckRemindersNow = { settingsVm.checkRemindersNow(context) },
-        onBuildBackupJson = settingsVm::buildJsonBackup,
-        onRestoreBackupJson = settingsVm::restoreJsonBackup,
-        onBuildFuelCsv = settingsVm::buildFuelCsv,
-        onBuildServiceCsv = settingsVm::buildServiceCsv,
-        onImportCsv = settingsVm::importCsv,
-        onExportResalePdf = { clusterVm.exportResalePdf(context) },
-        onSyncCloud = settingsVm::syncCloud,
-        onSignOut = settingsVm::signOut,
-        onBeginDeleteAccount = settingsVm::beginDeleteAccount,
-        onAdvanceDeleteStepTwo = settingsVm::advanceDeleteAccountToStepTwo,
-        onConfirmDeleteAccount = settingsVm::confirmDeleteAccount,
-        onReauthGoogle = settingsVm::reauthenticateWithGoogleAndDelete,
-        onReauthPassword = settingsVm::reauthenticateWithPasswordAndDelete,
-        onDismissDeleteAccount = settingsVm::dismissDeleteAccount,
-        onClearCache = { settingsVm.clearAppCache(context) },
-        onOpenLegalSheet = onOpenLegalSheet,
-        onReportStatus = settingsVm::reportStatus,
+        actions = actions,
         modifier = modifier,
     )
 }
