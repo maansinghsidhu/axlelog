@@ -32,11 +32,13 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -79,14 +81,14 @@ class AuthSyncAndSubscriptionTest {
     }
 
     @Test
-    fun settingsViewModel_logoutAndDeleteAccount_requiresReauthBeforeDeletingCloudData() = runTest {
+    fun settingsViewModel_logoutAndDeleteAccount_requiresReauthBeforeDeletingCloudData() = runBlocking {
         val fakeAuth = FakeAccountAuthRepository(requireReauthFirst = true)
         val fakeSync = FakeCloudSyncRepository()
         val vm = GarageSettingsViewModel(repo, prefs, entitlements, fakeAuth, fakeSync)
-        val collector = backgroundScope.launch { vm.uiState.collect {} }
+        val collector = launch { vm.uiState.collect {} }
 
         vm.signInWithEmail("driver@axlelog.io", "secret123")
-        assertTrue(vm.uiState.value.accountState is AccountState.SignedIn)
+        withTimeout(5_000L) { vm.uiState.first { it.accountState is AccountState.SignedIn } }
 
         // Two-step delete flow triggers RequiresRecentLogin BEFORE deleting cloud data
         vm.beginDeleteAccount()
@@ -95,33 +97,33 @@ class AuthSyncAndSubscriptionTest {
         assertEquals(DeleteAccountStep.StepTwoFinalConfirm, vm.uiState.value.deleteAccountStep)
         vm.confirmDeleteAccount()
 
+        withTimeout(5_000L) { vm.uiState.first { it.deleteAccountStep is DeleteAccountStep.ReauthRequired } }
         assertFalse(fakeSync.cloudDeleted)
-        assertTrue(vm.uiState.value.deleteAccountStep is DeleteAccountStep.ReauthRequired)
 
         // Re-authenticate with password -> completes deletion cleanly
         vm.reauthenticateWithPasswordAndDelete("secret123")
+        withTimeout(5_000L) { vm.uiState.first { it.accountState == AccountState.SignedOut } }
         assertTrue(fakeSync.cloudDeleted)
-        assertEquals(AccountState.SignedOut, vm.uiState.value.accountState)
         assertEquals(DeleteAccountStep.None, vm.uiState.value.deleteAccountStep)
         collector.cancel()
     }
 
     @Test
-    fun settingsViewModel_signOutAndPlanPreview_preserveStateCleanly() = runTest {
+    fun settingsViewModel_signOutAndPlanPreview_preserveStateCleanly() = runBlocking {
         val fakeAuth = FakeAccountAuthRepository(requireReauthFirst = false)
         val fakeSync = FakeCloudSyncRepository()
         val vm = GarageSettingsViewModel(repo, prefs, entitlements, fakeAuth, fakeSync)
-        val collector = backgroundScope.launch { vm.uiState.collect {} }
+        val collector = launch { vm.uiState.collect {} }
 
         vm.signInWithGoogle(null)
-        assertTrue(vm.uiState.value.accountState is AccountState.SignedIn)
+        withTimeout(5_000L) { vm.uiState.first { it.accountState is AccountState.SignedIn } }
         vm.signOut()
-        assertEquals(AccountState.SignedOut, vm.uiState.value.accountState)
+        withTimeout(5_000L) { vm.uiState.first { it.accountState == AccountState.SignedOut } }
 
         vm.activatePlanPreview(AxlePlanOption.YEARLY)
-        assertEquals(AppTier.PRO, vm.uiState.value.tier)
+        withTimeout(5_000L) { vm.uiState.first { it.tier == AppTier.PRO } }
         vm.setPreviewTier(AppTier.FREE)
-        assertEquals(AppTier.FREE, vm.uiState.value.tier)
+        withTimeout(5_000L) { vm.uiState.first { it.tier == AppTier.FREE } }
         collector.cancel()
     }
 

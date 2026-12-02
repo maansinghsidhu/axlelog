@@ -254,14 +254,18 @@ class AppRootUiTest {
     }
 
     private fun scrollListToText(text: String) {
-        composeRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+        composeRule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+            .onFirst()
             .performScrollToNode(hasText(text))
     }
 
     private fun expandDeveloperPreviewAndSelect(tierButtonText: String) {
         scrollListToText("Developer & Tier Preview")
         composeRule.onNodeWithText("Developer & Tier Preview").performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText(tierButtonText).fetchSemanticsNodes().isNotEmpty()
+        }
         scrollListToText(tierButtonText)
         composeRule.onNodeWithText(tierButtonText).performClick()
     }

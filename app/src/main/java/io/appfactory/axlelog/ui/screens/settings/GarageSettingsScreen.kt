@@ -11,10 +11,10 @@ import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -354,27 +354,24 @@ private fun SettingsListBody(
                 onRequestClearCache = onRequestClearCache,
             )
         }
-        item {
-            SettingsFooterSection(
-                context = context,
-                uiState = uiState,
-                actions = actions,
-                devPreviewExpanded = devPreviewExpanded,
-                onToggleDevPreview = onToggleDevPreview,
-            )
-        }
+        settingsFooterItems(
+            context = context,
+            uiState = uiState,
+            actions = actions,
+            devPreviewExpanded = devPreviewExpanded,
+            onToggleDevPreview = onToggleDevPreview,
+        )
     }
 }
 
-@Composable
-private fun SettingsFooterSection(
+private fun LazyListScope.settingsFooterItems(
     context: Context,
     uiState: GarageSettingsUiState,
     actions: GarageSettingsActions,
     devPreviewExpanded: Boolean,
     onToggleDevPreview: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    item {
         AboutAndGrowthCard(
             distributionChannel = uiState.distributionChannel,
             onRateApp = { launchRateApp(context, uiState.isFossBuild, actions.onReportStatus) },
@@ -382,6 +379,8 @@ private fun SettingsFooterSection(
             onSendFeedback = { launchFeedback(context, actions.onReportStatus) },
             onOpenLicenses = { actions.onOpenLegalSheet(LegalSheetKind.LICENSES) },
         )
+    }
+    item {
         CollapsibleDeveloperPreviewCard(
             expanded = devPreviewExpanded,
             onToggleExpanded = onToggleDevPreview,
