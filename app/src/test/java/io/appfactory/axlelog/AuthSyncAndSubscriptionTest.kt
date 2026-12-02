@@ -180,9 +180,7 @@ class AuthSyncAndSubscriptionTest {
         }
     }
 
-    private class FakeAccountAuthRepository(
-        private var requireReauthFirst: Boolean,
-    ) : AccountAuthRepository {
+    private class FakeAccountAuthRepository(private var requireReauthFirst: Boolean) : AccountAuthRepository {
         private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
         override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
         override val isFirebaseConfigured: Boolean = true

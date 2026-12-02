@@ -419,10 +419,7 @@ class GarageSettingsViewModel(
         localFlags.update { it.copy(statusMessage = null) }
     }
 
-    private fun runAuthAction(
-        onSuccess: () -> Unit,
-        action: suspend () -> Result<AccountState.SignedIn>,
-    ) {
+    private fun runAuthAction(onSuccess: () -> Unit, action: suspend () -> Result<AccountState.SignedIn>) {
         viewModelScope.launch {
             localFlags.update { it.copy(isAuthBusy = true, authError = null) }
             runCatching { action() }

@@ -115,8 +115,7 @@ class PlayFirebaseIsolationTest {
 
         override suspend fun signInWithGoogle(activity: Activity): PlayUserProfile = checkNotNull(profile)
 
-        override suspend fun signInWithEmail(email: String, password: String): PlayUserProfile =
-            checkNotNull(profile)
+        override suspend fun signInWithEmail(email: String, password: String): PlayUserProfile = checkNotNull(profile)
 
         override suspend fun createAccountWithEmail(
             email: String,

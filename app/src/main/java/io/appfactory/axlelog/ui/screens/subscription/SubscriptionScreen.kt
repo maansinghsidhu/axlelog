@@ -53,11 +53,7 @@ import io.appfactory.axlelog.ui.components.AxleLogBrandEmblem
 import io.appfactory.axlelog.ui.components.SectionHeaderTag
 import io.appfactory.axlelog.ui.theme.TelemetrySmallStyle
 
-private data class FeatureComparisonRow(
-    val feature: String,
-    val freeIncluded: Boolean,
-    val proIncluded: Boolean,
-)
+private data class FeatureComparisonRow(val feature: String, val freeIncluded: Boolean, val proIncluded: Boolean)
 
 private val COMPARISON_ROWS = listOf(
     FeatureComparisonRow("Unlimited Multi-Vehicle Garage", freeIncluded = true, proIncluded = true),
@@ -399,11 +395,7 @@ private fun PricingPreviewSection(
 }
 
 @Composable
-private fun PlanOptionCard(
-    option: AxlePlanOption,
-    selected: Boolean,
-    onSelect: () -> Unit,
-) {
+private fun PlanOptionCard(option: AxlePlanOption, selected: Boolean, onSelect: () -> Unit) {
     Surface(
         onClick = onSelect,
         modifier = Modifier.fillMaxWidth(),

@@ -218,12 +218,7 @@ private fun LogbookDeleteDialogs(
 }
 
 @Composable
-private fun DeleteLogConfirmDialog(
-    title: String,
-    body: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun DeleteLogConfirmDialog(title: String, body: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },

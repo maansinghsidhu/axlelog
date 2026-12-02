@@ -45,8 +45,7 @@ internal object PlayFirebaseEnv {
         .ifEmpty { BuildConfig.FIREBASE_AUTH_TENANT_ID.trim() }
         .ifEmpty { DEFAULT_TENANT_ID }
 
-    fun configuredDatabaseId(): String =
-        BuildConfig.FIRESTORE_DATABASE_ID.trim().ifEmpty { DEFAULT_DATABASE_ID }
+    fun configuredDatabaseId(): String = BuildConfig.FIRESTORE_DATABASE_ID.trim().ifEmpty { DEFAULT_DATABASE_ID }
 
     fun ensureFirebaseInitialized(context: Context): Boolean = when {
         isRobolectricHost() -> false

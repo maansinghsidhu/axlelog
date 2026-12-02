@@ -233,11 +233,7 @@ object ResaleDossierPdfExporter {
         meta.doc.finishPage(page)
     }
 
-    private fun drawOdometerTimelinePage(
-        meta: PdfPageMeta,
-        fuelLogs: List<FuelLog>,
-        isContinuation: Boolean,
-    ) {
+    private fun drawOdometerTimelinePage(meta: PdfPageMeta, fuelLogs: List<FuelLog>, isContinuation: Boolean) {
         val page = meta.doc.startPage(PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, meta.pageNum).create())
         val c = page.canvas
         val right = PAGE_WIDTH - MARGIN

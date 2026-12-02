@@ -54,10 +54,7 @@ sealed interface DeleteAccountStep {
 
     data object StepTwoFinalConfirm : DeleteAccountStep
 
-    data class ReauthRequired(
-        val authMethod: AuthMethod,
-        val errorMessage: String? = null,
-    ) : DeleteAccountStep
+    data class ReauthRequired(val authMethod: AuthMethod, val errorMessage: String? = null) : DeleteAccountStep
 }
 
 @Composable

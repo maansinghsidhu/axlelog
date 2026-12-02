@@ -479,11 +479,7 @@ private fun EmailPasswordFields(
 }
 
 @Composable
-private fun ForgotPasswordDialog(
-    initialEmail: String,
-    onSendReset: (String) -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun ForgotPasswordDialog(initialEmail: String, onSendReset: (String) -> Unit, onDismiss: () -> Unit) {
     var resetEmail by rememberSaveable { mutableStateOf(initialEmail) }
     var errorMsg by rememberSaveable { mutableStateOf<String?>(null) }
 

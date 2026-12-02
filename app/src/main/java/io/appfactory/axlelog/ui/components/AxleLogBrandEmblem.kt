@@ -23,11 +23,7 @@ import kotlin.math.sin
  * Analog Instrument Cluster visual identity.
  */
 @Composable
-fun AxleLogBrandEmblem(
-    modifier: Modifier = Modifier,
-    size: Dp = 76.dp,
-    needleFraction: Float = 0.72f,
-) {
+fun AxleLogBrandEmblem(modifier: Modifier = Modifier, size: Dp = 76.dp, needleFraction: Float = 0.72f) {
     val clusterColors = LocalClusterColors.current
     val surfaceBg = MaterialTheme.colorScheme.surfaceContainerLow
     val onSurface = MaterialTheme.colorScheme.onSurface

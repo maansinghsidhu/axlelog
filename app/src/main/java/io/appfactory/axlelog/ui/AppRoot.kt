@@ -558,11 +558,7 @@ private fun GarageSettingsDestination(
 }
 
 @Composable
-private fun AppRootModals(
-    clusterState: ClusterUiState,
-    clusterVm: ClusterViewModel,
-    onOpenPlans: () -> Unit,
-) {
+private fun AppRootModals(clusterState: ClusterUiState, clusterVm: ClusterViewModel, onOpenPlans: () -> Unit) {
     val activeVehicle = clusterState.activeVehicle
     when (val sheet = clusterState.activeSheet) {
         ClusterSheetState.None -> Unit

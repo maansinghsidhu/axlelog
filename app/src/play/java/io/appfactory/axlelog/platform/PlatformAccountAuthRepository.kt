@@ -19,10 +19,7 @@ class PlatformAccountAuthRepository internal constructor(
     private val gateway: PlayAuthGateway,
     private val nowMsProvider: () -> Long = { System.currentTimeMillis() },
 ) : AccountAuthRepository {
-    constructor(context: Context) : this(
-        context = context,
-        gateway = FirebasePlayAuthGateway(context),
-    )
+    constructor(context: Context) : this(context = context, gateway = FirebasePlayAuthGateway(context))
 
     private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
     override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
@@ -273,8 +270,7 @@ class PlatformAccountAuthRepository internal constructor(
         else -> null
     }
 
-    private fun isValidEmail(email: String): Boolean =
-        EMAIL_REGEX.matches(email)
+    private fun isValidEmail(email: String): Boolean = EMAIL_REGEX.matches(email)
 
     private fun isRecentLoginRequiredError(err: Throwable): Boolean =
         err is FirebaseAuthRecentLoginRequiredException ||
