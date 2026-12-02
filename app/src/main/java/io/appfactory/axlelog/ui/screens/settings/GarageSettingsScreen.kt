@@ -89,7 +89,6 @@ fun GarageSettingsScreen(
     var showLogoutConfirm by rememberSaveable { mutableStateOf(false) }
     var pendingDeleteVehicleId by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingCacheClearSummary by rememberSaveable { mutableStateOf<String?>(null) }
-    var devPreviewExpanded by rememberSaveable { mutableStateOf(false) }
 
     val launchers =
         rememberSettingsLaunchers(
@@ -111,11 +110,16 @@ fun GarageSettingsScreen(
             onReportStatus = onReportStatus,
         )
 
-    SettingsListBody(
+    GarageSettingsContentHost(
+        context = context,
         uiState = uiState,
         activeVehicle = activeVehicle,
-        devPreviewExpanded = devPreviewExpanded,
-        onToggleDevPreview = { devPreviewExpanded = !devPreviewExpanded },
+        launchers = launchers,
+        onQueueExport = { kind, vehId, filename ->
+            pendingExportKindName = kind.name
+            pendingExportVehicleId = vehId
+            launchers.export(filename)
+        },
         onEditVehicle = onEditVehicle,
         onRequestDeleteVehicle = { veh -> pendingDeleteVehicleId = veh.id },
         onAddVehicle = onAddVehicle,
@@ -127,36 +131,15 @@ fun GarageSettingsScreen(
         onSetHapticsEnabled = onSetHapticsEnabled,
         onSetCurrency = onSetCurrency,
         onSetEconomyUnit = onSetEconomyUnit,
-        onToggleReminders = { enable ->
-            handleReminderToggle(context, enable, launchers::launchNotifPermission, onToggleReminders)
-        },
+        onToggleReminders = onToggleReminders,
         onCheckRemindersNow = onCheckRemindersNow,
-        onImportCsv = { launchers.importCsv.launch("*/*") },
-        onExportFuelCsv = { veh ->
-            pendingExportKindName = PendingExportKind.FUEL_CSV.name
-            pendingExportVehicleId = veh.id
-            launchers.export("axlelog-${veh.name.lowercase().replace(' ', '-')}-fuel.csv")
-        },
-        onExportServiceCsv = { veh ->
-            pendingExportKindName = PendingExportKind.SERVICE_CSV.name
-            pendingExportVehicleId = veh.id
-            launchers.export("axlelog-${veh.name.lowercase().replace(' ', '-')}-service.csv")
-        },
-        onBackupJson = {
-            pendingExportKindName = PendingExportKind.JSON_BACKUP.name
-            pendingExportVehicleId = null
-            launchers.export("axlelog-backup-${System.currentTimeMillis()}.json")
-        },
-        onRestoreJson = { launchers.importJson.launch(arrayOf("application/json", "*/*")) },
         onExportResalePdf = onExportResalePdf,
-        onSyncCloud = { onSyncCloud(BuildConfig.VERSION_NAME) },
+        onSyncCloud = onSyncCloud,
         onRequestLogout = { showLogoutConfirm = true },
         onBeginDeleteAccount = onBeginDeleteAccount,
         onRequestClearCache = { pendingCacheClearSummary = computeCacheSummary(context) },
         onOpenLegalSheet = onOpenLegalSheet,
-        onRateApp = { launchRateApp(context, uiState.isFossBuild, onReportStatus) },
-        onShareApp = { launchShareApp(context, onReportStatus) },
-        onSendFeedback = { launchFeedback(context, onReportStatus) },
+        onReportStatus = onReportStatus,
         modifier = modifier,
     )
 
@@ -185,6 +168,93 @@ fun GarageSettingsScreen(
         onReauthGoogle = onReauthGoogle,
         onReauthPassword = onReauthPassword,
         onDismissDeleteAccount = onDismissDeleteAccount,
+    )
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun GarageSettingsContentHost(
+    context: Context,
+    uiState: GarageSettingsUiState,
+    activeVehicle: Vehicle?,
+    launchers: SettingsLaunchers,
+    onQueueExport: (PendingExportKind, String?, String) -> Unit,
+    onEditVehicle: (Vehicle) -> Unit,
+    onRequestDeleteVehicle: (Vehicle) -> Unit,
+    onAddVehicle: () -> Unit,
+    onOpenAuthScreen: () -> Unit,
+    onOpenSubscriptionScreen: () -> Unit,
+    onSetPreviewTier: (AppTier) -> Unit,
+    onSetTheme: (ThemePreference) -> Unit,
+    onSetDynamicColor: (Boolean) -> Unit,
+    onSetHapticsEnabled: (Boolean) -> Unit,
+    onSetCurrency: (String) -> Unit,
+    onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
+    onToggleReminders: (Boolean) -> Unit,
+    onCheckRemindersNow: () -> Unit,
+    onExportResalePdf: () -> Unit,
+    onSyncCloud: (String) -> Unit,
+    onRequestLogout: () -> Unit,
+    onBeginDeleteAccount: () -> Unit,
+    onRequestClearCache: () -> Unit,
+    onOpenLegalSheet: (LegalSheetKind) -> Unit,
+    onReportStatus: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var devPreviewExpanded by rememberSaveable { mutableStateOf(false) }
+    SettingsListBody(
+        uiState = uiState,
+        activeVehicle = activeVehicle,
+        devPreviewExpanded = devPreviewExpanded,
+        onToggleDevPreview = { devPreviewExpanded = !devPreviewExpanded },
+        onEditVehicle = onEditVehicle,
+        onRequestDeleteVehicle = onRequestDeleteVehicle,
+        onAddVehicle = onAddVehicle,
+        onOpenAuthScreen = onOpenAuthScreen,
+        onOpenSubscriptionScreen = onOpenSubscriptionScreen,
+        onSetPreviewTier = onSetPreviewTier,
+        onSetTheme = onSetTheme,
+        onSetDynamicColor = onSetDynamicColor,
+        onSetHapticsEnabled = onSetHapticsEnabled,
+        onSetCurrency = onSetCurrency,
+        onSetEconomyUnit = onSetEconomyUnit,
+        onToggleReminders = { enable ->
+            handleReminderToggle(context, enable, launchers::launchNotifPermission, onToggleReminders)
+        },
+        onCheckRemindersNow = onCheckRemindersNow,
+        onImportCsv = { launchers.importCsv.launch("*/*") },
+        onExportFuelCsv = { veh ->
+            onQueueExport(
+                PendingExportKind.FUEL_CSV,
+                veh.id,
+                "axlelog-${veh.name.lowercase().replace(' ', '-')}-fuel.csv",
+            )
+        },
+        onExportServiceCsv = { veh ->
+            onQueueExport(
+                PendingExportKind.SERVICE_CSV,
+                veh.id,
+                "axlelog-${veh.name.lowercase().replace(' ', '-')}-service.csv",
+            )
+        },
+        onBackupJson = {
+            onQueueExport(
+                PendingExportKind.JSON_BACKUP,
+                null,
+                "axlelog-backup-${System.currentTimeMillis()}.json",
+            )
+        },
+        onRestoreJson = { launchers.importJson.launch(arrayOf("application/json", "*/*")) },
+        onExportResalePdf = onExportResalePdf,
+        onSyncCloud = { onSyncCloud(BuildConfig.VERSION_NAME) },
+        onRequestLogout = onRequestLogout,
+        onBeginDeleteAccount = onBeginDeleteAccount,
+        onRequestClearCache = onRequestClearCache,
+        onOpenLegalSheet = onOpenLegalSheet,
+        onRateApp = { launchRateApp(context, uiState.isFossBuild, onReportStatus) },
+        onShareApp = { launchShareApp(context, onReportStatus) },
+        onSendFeedback = { launchFeedback(context, onReportStatus) },
+        modifier = modifier,
     )
 }
 
