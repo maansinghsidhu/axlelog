@@ -11,6 +11,7 @@ import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
@@ -354,22 +355,39 @@ private fun SettingsListBody(
             )
         }
         item {
-            AboutAndGrowthCard(
-                distributionChannel = uiState.distributionChannel,
-                onRateApp = { launchRateApp(context, uiState.isFossBuild, actions.onReportStatus) },
-                onShareApp = { launchShareApp(context, actions.onReportStatus) },
-                onSendFeedback = { launchFeedback(context, actions.onReportStatus) },
-                onOpenLicenses = { actions.onOpenLegalSheet(LegalSheetKind.LICENSES) },
+            SettingsFooterSection(
+                context = context,
+                uiState = uiState,
+                actions = actions,
+                devPreviewExpanded = devPreviewExpanded,
+                onToggleDevPreview = onToggleDevPreview,
             )
         }
-        item {
-            CollapsibleDeveloperPreviewCard(
-                expanded = devPreviewExpanded,
-                onToggleExpanded = onToggleDevPreview,
-                currentTier = uiState.tier,
-                onSetPreviewTier = actions.onSetPreviewTier,
-            )
-        }
+    }
+}
+
+@Composable
+private fun SettingsFooterSection(
+    context: Context,
+    uiState: GarageSettingsUiState,
+    actions: GarageSettingsActions,
+    devPreviewExpanded: Boolean,
+    onToggleDevPreview: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        AboutAndGrowthCard(
+            distributionChannel = uiState.distributionChannel,
+            onRateApp = { launchRateApp(context, uiState.isFossBuild, actions.onReportStatus) },
+            onShareApp = { launchShareApp(context, actions.onReportStatus) },
+            onSendFeedback = { launchFeedback(context, actions.onReportStatus) },
+            onOpenLicenses = { actions.onOpenLegalSheet(LegalSheetKind.LICENSES) },
+        )
+        CollapsibleDeveloperPreviewCard(
+            expanded = devPreviewExpanded,
+            onToggleExpanded = onToggleDevPreview,
+            currentTier = uiState.tier,
+            onSetPreviewTier = actions.onSetPreviewTier,
+        )
     }
 }
 
