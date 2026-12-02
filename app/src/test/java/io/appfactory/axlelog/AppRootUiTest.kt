@@ -121,7 +121,7 @@ class AppRootUiTest {
         }
         composeRule.onAllNodesWithText("PRO").onFirst().assertIsDisplayed()
 
-        composeRule.onNodeWithText("Free Core").performClick()
+        composeRule.onNodeWithText("Free Core").performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
             composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isEmpty()
@@ -262,11 +262,13 @@ class AppRootUiTest {
     private fun expandDeveloperPreviewAndSelect(tierButtonText: String) {
         scrollListToText("Developer & Tier Preview")
         composeRule.onNodeWithText("Developer & Tier Preview").performClick()
+        composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
             composeRule.onAllNodesWithText(tierButtonText).fetchSemanticsNodes().isNotEmpty()
         }
         scrollListToText(tierButtonText)
-        composeRule.onNodeWithText(tierButtonText).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText(tierButtonText).performSemanticsAction(SemanticsActions.OnClick)
     }
 }
