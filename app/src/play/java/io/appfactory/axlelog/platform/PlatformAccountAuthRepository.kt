@@ -2,125 +2,288 @@ package io.appfactory.axlelog.platform
 
 import android.app.Activity
 import android.content.Context
-import android.os.Build
-import androidx.credentials.CredentialManager
-import androidx.credentials.GetCredentialRequest
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-import com.google.firebase.FirebaseApp
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.GoogleAuthProvider
-import io.appfactory.axlelog.BuildConfig
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.tasks.await
 
 /**
- * Play-flavor Google OAuth (Credential Manager) + Firebase Auth repository.
- * Supports Identity Platform tenant isolation via [BuildConfig.FIREBASE_AUTH_TENANT_ID]
- * and falls back cleanly to Local Preview mode under Robolectric or unprovisioned builds.
+ * Play-flavor Google OAuth (Credential Manager) + Email/Password Firebase Auth repository.
+ * Enforces Identity Platform tenant isolation (`axlelog-ywrox`) and falls back cleanly
+ * to local preview mode under Robolectric or unprovisioned CI builds without `google-services.json`.
  */
-class PlatformAccountAuthRepository(private val context: Context) : AccountAuthRepository {
-    private val isRobolectric: Boolean =
-        Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
+@Suppress("TooManyFunctions")
+class PlatformAccountAuthRepository internal constructor(
+    private val context: Context,
+    private val gateway: PlayAuthGateway,
+    private val nowMsProvider: () -> Long = { System.currentTimeMillis() },
+) : AccountAuthRepository {
+    constructor(context: Context) : this(
+        context = context,
+        gateway = FirebasePlayAuthGateway(context),
+    )
 
     private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
     override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
 
-    private fun resolveWebClientId(): String {
-        if (BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotBlank()) return BuildConfig.GOOGLE_WEB_CLIENT_ID
-        val resId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
-        return if (resId != 0) context.getString(resId) else ""
-    }
-
     override val isFirebaseConfigured: Boolean
-        get() =
-            !isRobolectric &&
-                resolveWebClientId().isNotBlank() &&
-                runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
+        get() = gateway.isConfigured
 
-    private fun tenantAuth(): FirebaseAuth = FirebaseAuth.getInstance().apply {
-        val configuredTenantId =
-            BuildConfig.FIREBASE_AUTH_TENANT_ID
-                .trim()
-                .ifBlank { BuildConfig.FIREBASE_TENANT_ID.trim() }
-        if (configuredTenantId.isNotBlank() && tenantId != configuredTenantId) {
-            setTenantId(configuredTenantId)
-        }
-    }
+    override val capabilities: AuthCapabilities =
+        AuthCapabilities(
+            isGoogleSignInSupported = true,
+            isEmailAuthSupported = true,
+            isCloudSyncSupported = true,
+        )
+
+    private var previewLastSignInMs: Long? = null
 
     init {
-        if (!isRobolectric) {
-            runCatching {
-                if (FirebaseApp.getApps(context).isNotEmpty()) {
-                    tenantAuth().currentUser?.let { user ->
-                        _accountState.value =
-                            AccountState.SignedIn(
-                                uid = user.uid,
-                                displayName = user.displayName ?: "Google User",
-                                email = user.email ?: "",
-                                provider = "Google + Firebase (${TenantConfig.APP_TENANT_ID})",
-                                isPreviewSession = false,
-                            )
-                    }
-                }
-            }
+        gateway.currentUser()?.let { user ->
+            _accountState.value = user.toSignedIn()
         }
     }
 
-    override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> {
-        if (!isFirebaseConfigured || activity == null) {
+    override suspend fun signInWithGoogle(activity: Activity?): Result<AccountState.SignedIn> {
+        val resolvedActivity = activity ?: PlayFirebaseEnv.unwrapActivity(context)
+        if (!gateway.isGoogleSignInConfigured || resolvedActivity == null) {
             val preview =
                 AccountState.SignedIn(
-                    uid = "preview-${TenantConfig.APP_TENANT_ID}-user",
-                    displayName = "Google Preview User",
-                    email = "preview@appfactory.local",
-                    provider = "Google OAuth (Local Preview)",
+                    uid = "preview-${TenantConfig.APP_TENANT_ID}-google",
+                    displayName = "Alex Mercer",
+                    email = "alex.mercer@axlelog.local",
+                    provider = "Google Account",
                     isPreviewSession = true,
+                    authMethod = AuthMethod.GOOGLE,
                 )
+            previewLastSignInMs = nowMsProvider()
             _accountState.value = preview
             return Result.success(preview)
         }
 
-        return runCatching {
-            val googleIdOption =
-                GetGoogleIdOption
-                    .Builder()
-                    .setFilterByAuthorizedAccounts(false)
-                    .setServerClientId(resolveWebClientId())
-                    .build()
-            val request = GetCredentialRequest.Builder().addCredentialOption(googleIdOption).build()
-            val credentialManager = CredentialManager.create(activity)
-            val response = credentialManager.getCredential(activity, request)
-            val googleCred = GoogleIdTokenCredential.createFrom(response.credential.data)
-            val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-            val authResult = tenantAuth().signInWithCredential(firebaseCred).await()
-            val user = checkNotNull(authResult.user) { "Firebase Auth returned null user." }
-            val signedIn =
+        return runGatewayAuth {
+            gateway.signInWithGoogle(resolvedActivity).toSignedIn()
+        }
+    }
+
+    override suspend fun signInWithEmail(email: String, password: String): Result<AccountState.SignedIn> {
+        val cleanEmail = email.trim()
+        validateEmailAndPassword(cleanEmail, password)?.let { msg ->
+            return Result.failure(IllegalArgumentException(msg))
+        }
+        if (!gateway.isConfigured) {
+            val name = cleanEmail.substringBefore('@').replace('.', ' ').replaceFirstChar { it.uppercase() }
+            val preview =
                 AccountState.SignedIn(
-                    uid = user.uid,
-                    displayName = user.displayName ?: googleCred.displayName ?: "Google User",
-                    email = user.email ?: googleCred.id,
-                    provider = "Google + Firebase (${TenantConfig.APP_TENANT_ID})",
-                    isPreviewSession = false,
+                    uid = "preview-${TenantConfig.APP_TENANT_ID}-email",
+                    displayName = name.ifBlank { "AxleLog Driver" },
+                    email = cleanEmail,
+                    provider = "Email Account",
+                    isPreviewSession = true,
+                    authMethod = AuthMethod.EMAIL_PASSWORD,
                 )
-            _accountState.value = signedIn
-            signedIn
-        }.onFailure { err ->
-            if (err is CancellationException) throw err
+            previewLastSignInMs = nowMsProvider()
+            _accountState.value = preview
+            return Result.success(preview)
+        }
+        return runGatewayAuth {
+            gateway.signInWithEmail(cleanEmail, password).toSignedIn()
+        }
+    }
+
+    override suspend fun createAccountWithEmail(
+        email: String,
+        password: String,
+        displayName: String?,
+    ): Result<AccountState.SignedIn> {
+        val cleanEmail = email.trim()
+        validateEmailAndPassword(cleanEmail, password, requireStrongLength = true)?.let { msg ->
+            return Result.failure(IllegalArgumentException(msg))
+        }
+        if (!gateway.isConfigured) {
+            val resolvedName =
+                displayName?.trim()?.takeIf { it.isNotEmpty() }
+                    ?: cleanEmail.substringBefore('@').replaceFirstChar { it.uppercase() }
+            val preview =
+                AccountState.SignedIn(
+                    uid = "preview-${TenantConfig.APP_TENANT_ID}-email",
+                    displayName = resolvedName.ifBlank { "AxleLog Driver" },
+                    email = cleanEmail,
+                    provider = "Email Account",
+                    isPreviewSession = true,
+                    authMethod = AuthMethod.EMAIL_PASSWORD,
+                )
+            previewLastSignInMs = nowMsProvider()
+            _accountState.value = preview
+            return Result.success(preview)
+        }
+        return runGatewayAuth {
+            gateway.createAccountWithEmail(cleanEmail, password, displayName).toSignedIn()
+        }
+    }
+
+    override suspend fun sendPasswordReset(email: String): Result<Unit> {
+        val cleanEmail = email.trim()
+        if (!isValidEmail(cleanEmail)) {
+            return Result.failure(IllegalArgumentException("Enter a valid email address first."))
+        }
+        if (!gateway.isConfigured) {
+            return Result.success(Unit)
+        }
+        return try {
+            gateway.sendPasswordReset(cleanEmail)
+            Result.success(Unit)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (err: Throwable) {
+            Result.failure(IllegalStateException(PlayAuthErrorMapper.map(err), err))
+        }
+    }
+
+    override suspend fun reauthenticateWithGoogle(activity: Activity?): Result<Unit> {
+        val resolvedActivity = activity ?: PlayFirebaseEnv.unwrapActivity(context)
+        if (!gateway.isGoogleSignInConfigured || resolvedActivity == null) {
+            previewLastSignInMs = nowMsProvider()
+            return Result.success(Unit)
+        }
+        return try {
+            gateway.reauthenticateWithGoogle(resolvedActivity)
+            Result.success(Unit)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (err: Throwable) {
+            Result.failure(IllegalStateException(PlayAuthErrorMapper.map(err), err))
+        }
+    }
+
+    override suspend fun reauthenticateWithPassword(password: String): Result<Unit> {
+        if (password.isBlank()) {
+            return Result.failure(IllegalArgumentException("Enter your password to verify your account."))
+        }
+        if (!gateway.isConfigured) {
+            previewLastSignInMs = nowMsProvider()
+            return Result.success(Unit)
+        }
+        return try {
+            gateway.reauthenticateWithPassword(password)
+            Result.success(Unit)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (err: Throwable) {
+            Result.failure(IllegalStateException(PlayAuthErrorMapper.map(err), err))
+        }
+    }
+
+    override suspend fun deleteAccount(deleteCloudData: suspend (uid: String) -> Result<Unit>): DeleteAccountResult {
+        val current = _accountState.value as? AccountState.SignedIn
+            ?: return DeleteAccountResult.Failure("No signed-in account to delete.")
+
+        if (!gateway.isConfigured || current.isPreviewSession) {
+            val wipeResult = deleteCloudData(current.uid)
+            if (wipeResult.isFailure) {
+                val err = wipeResult.exceptionOrNull()
+                return DeleteAccountResult.Failure(err?.let { PlayAuthErrorMapper.map(it) } ?: "Delete failed.")
+            }
+            previewLastSignInMs = null
+            _accountState.value = AccountState.SignedOut
+            return DeleteAccountResult.Success
+        }
+
+        return executeLiveAccountDeletion(current.uid, deleteCloudData)
+    }
+
+    private suspend fun executeLiveAccountDeletion(
+        uid: String,
+        deleteCloudData: suspend (uid: String) -> Result<Unit>,
+    ): DeleteAccountResult {
+        return try {
+            // Step 1: Verify recent login BEFORE touching Firestore documents.
+            gateway.refreshToken()
+            val liveUser = gateway.currentUser()
+            val lastSignIn = liveUser?.lastSignInTimestampMs ?: 0L
+            val ageMs = nowMsProvider() - lastSignIn
+            if (lastSignIn <= 0L || ageMs > RECENT_LOGIN_WINDOW_MS) {
+                return DeleteAccountResult.RequiresRecentLogin
+            }
+
+            // Step 2: Wipe user's isolated Firestore documents.
+            val wipeResult = deleteCloudData(uid)
+            if (wipeResult.isFailure) {
+                val err = wipeResult.exceptionOrNull()
+                return DeleteAccountResult.Failure(
+                    err?.let { PlayAuthErrorMapper.map(it) } ?: "Could not delete cloud backup data.",
+                )
+            }
+
+            // Step 3: Delete the Firebase Auth user.
+            gateway.deleteCurrentUser()
+
+            // Step 4: Clear local auth state.
+            _accountState.value = AccountState.SignedOut
+            DeleteAccountResult.Success
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (_: FirebaseAuthRecentLoginRequiredException) {
+            DeleteAccountResult.RequiresRecentLogin
+        } catch (err: Throwable) {
+            if (isRecentLoginRequiredError(err)) {
+                DeleteAccountResult.RequiresRecentLogin
+            } else {
+                DeleteAccountResult.Failure(PlayAuthErrorMapper.map(err))
+            }
         }
     }
 
     override suspend fun signOut() {
-        if (!isRobolectric) {
-            runCatching {
-                if (FirebaseApp.getApps(context).isNotEmpty()) {
-                    tenantAuth().signOut()
-                }
-            }
-        }
+        gateway.signOut()
+        previewLastSignInMs = null
         _accountState.value = AccountState.SignedOut
+    }
+
+    private suspend fun runGatewayAuth(block: suspend () -> AccountState.SignedIn): Result<AccountState.SignedIn> =
+        try {
+            val signedIn = block()
+            _accountState.value = signedIn
+            Result.success(signedIn)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (err: Throwable) {
+            Result.failure(IllegalStateException(PlayAuthErrorMapper.map(err), err))
+        }
+
+    private fun PlayUserProfile.toSignedIn(): AccountState.SignedIn = AccountState.SignedIn(
+        uid = uid,
+        displayName = displayName,
+        email = email,
+        provider = if (isGoogleProvider) "Google Account" else "Email Account",
+        isPreviewSession = false,
+        authMethod = if (isGoogleProvider) AuthMethod.GOOGLE else AuthMethod.EMAIL_PASSWORD,
+    )
+
+    private fun validateEmailAndPassword(
+        email: String,
+        password: String,
+        requireStrongLength: Boolean = false,
+    ): String? = when {
+        !isValidEmail(email) -> "Enter a valid email address."
+        password.isBlank() -> "Enter your password."
+        requireStrongLength && password.length < MIN_PASSWORD_LEN ->
+            "Password must be at least $MIN_PASSWORD_LEN characters."
+        else -> null
+    }
+
+    private fun isValidEmail(email: String): Boolean =
+        EMAIL_REGEX.matches(email)
+
+    private fun isRecentLoginRequiredError(err: Throwable): Boolean =
+        err is FirebaseAuthRecentLoginRequiredException ||
+            err.message?.contains("REQUIRES_RECENT_LOGIN", ignoreCase = true) == true ||
+            err.message?.contains("requires-recent-login", ignoreCase = true) == true
+
+    private companion object {
+        const val MIN_PASSWORD_LEN = 6
+        const val RECENT_LOGIN_WINDOW_MS = 270_000L
+        val EMAIL_REGEX = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
     }
 }

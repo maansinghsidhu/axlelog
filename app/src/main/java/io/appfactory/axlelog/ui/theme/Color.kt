@@ -9,10 +9,10 @@ import androidx.compose.ui.graphics.Color
 // Tactile Instrument Cluster Palette — Carbon Dark & Technical-Manual Paper Light
 val TachometerAmber = Color(0xFFF59E0B)
 val AmberInkLight = Color(0xFFA84B00)
-val CautionRedDark = Color(0xFFEF4444)
+val CautionRedDark = Color(0xFFF87171)
 val CautionRedLight = Color(0xFFB91C1C)
-val CobaltTelemetryDark = Color(0xFF3B82F6)
-val CobaltTelemetryLight = Color(0xFF2563EB)
+val CobaltTelemetryDark = Color(0xFF60A5FA)
+val CobaltTelemetryLight = Color(0xFF1D4ED8)
 val OptimalEmeraldDark = Color(0xFF10B981)
 val OptimalEmeraldLight = Color(0xFF047857)
 

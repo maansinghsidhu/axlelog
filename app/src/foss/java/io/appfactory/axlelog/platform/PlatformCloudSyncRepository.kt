@@ -17,4 +17,6 @@ class PlatformCloudSyncRepository : CloudSyncRepository {
             isPreviewOnly = true,
         ),
     )
+
+    override suspend fun deleteUserCloudData(uid: String): Result<Unit> = Result.success(Unit)
 }

@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -58,6 +59,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -99,14 +101,19 @@ fun OcrScannerSheet(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var previewBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    var captureError by rememberSaveable { mutableStateOf<String?>(null) }
 
     val galleryLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null) {
                 scope.launch {
-                    loadSubsampledUriBitmap(context, uri)?.let { bmp ->
+                    val bmp = loadSubsampledUriBitmap(context, uri)
+                    if (bmp != null) {
+                        captureError = null
                         previewBitmap = bmp
                         onAnalyzeBitmap(bmp)
+                    } else {
+                        captureError = "Could not load selected image (unsupported format or exceeds 25 MB)."
                     }
                 }
             }
@@ -122,14 +129,18 @@ fun OcrScannerSheet(
             previewBitmap = previewBitmap,
             isScanning = isScanning,
             lastResult = lastResult,
+            captureError = captureError,
             currencyCode = currencyCode,
             onCapturedBitmap = { bmp ->
+                captureError = null
                 previewBitmap = bmp
                 onAnalyzeBitmap(bmp)
             },
+            onCaptureFailed = { msg -> captureError = msg },
             onPickFromGallery = { galleryLauncher.launch("image/*") },
             onAnalyzeDemo = { sample ->
                 scope.launch {
+                    captureError = null
                     val bmp = withContext(Dispatchers.Default) { DemoOcrBitmapFactory.renderSampleBitmap(sample) }
                     previewBitmap = bmp
                     onAnalyzeBitmap(bmp)
@@ -147,8 +158,10 @@ private fun OcrScannerSheetBody(
     previewBitmap: Bitmap?,
     isScanning: Boolean,
     lastResult: OcrParseResult?,
+    captureError: String?,
     currencyCode: String,
     onCapturedBitmap: (Bitmap) -> Unit,
+    onCaptureFailed: (String) -> Unit,
     onPickFromGallery: () -> Unit,
     onAnalyzeDemo: (io.appfactory.axlelog.platform.ocr.DemoOcrSample) -> Unit,
     onApplyResult: (OcrParseResult) -> Unit,
@@ -158,6 +171,7 @@ private fun OcrScannerSheetBody(
         modifier =
         Modifier
             .fillMaxWidth()
+            .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding()
             .verticalScroll(rememberScrollState())
@@ -165,7 +179,14 @@ private fun OcrScannerSheetBody(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         OcrHeaderRow(onDismiss)
-        OdometerCameraCaptureCard(onCapturedBitmap = onCapturedBitmap, onPickFromGallery = onPickFromGallery)
+        OdometerCameraCaptureCard(
+            onCapturedBitmap = onCapturedBitmap,
+            onPickFromGallery = onPickFromGallery,
+            onCaptureFailed = onCaptureFailed,
+        )
+        captureError?.let { err ->
+            Text(text = err, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        }
         previewBitmap?.let { OcrPreviewImageBox(it) }
         if (isScanning) OcrScanningProgressRow()
         lastResult?.let {
@@ -299,7 +320,11 @@ private fun OcrResultPreviewCard(result: OcrParseResult, currencyCode: String, o
 }
 
 @Composable
-private fun OdometerCameraCaptureCard(onCapturedBitmap: (Bitmap) -> Unit, onPickFromGallery: () -> Unit) {
+private fun OdometerCameraCaptureCard(
+    onCapturedBitmap: (Bitmap) -> Unit,
+    onPickFromGallery: () -> Unit,
+    onCaptureFailed: (String) -> Unit,
+) {
     val context = LocalContext.current
     var hasCameraPermission by remember {
         mutableStateOf(
@@ -307,7 +332,7 @@ private fun OdometerCameraCaptureCard(onCapturedBitmap: (Bitmap) -> Unit, onPick
                 PackageManager.PERMISSION_GRANTED,
         )
     }
-    var cameraUnavailable by remember { mutableStateOf(false) }
+    var cameraUnavailable by rememberSaveable { mutableStateOf(false) }
 
     val permissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -325,7 +350,13 @@ private fun OdometerCameraCaptureCard(onCapturedBitmap: (Bitmap) -> Unit, onPick
                 LiveCameraPreviewBlock(
                     onCapturedBitmap = onCapturedBitmap,
                     onPickFromGallery = onPickFromGallery,
-                    onCameraError = { cameraUnavailable = true },
+                    onCameraError = {
+                        cameraUnavailable = true
+                        onCaptureFailed("Camera capture failed. Try picking a photo or using the Demo Bench.")
+                    },
+                    onNotReady = {
+                        onCaptureFailed("Camera is still warming up. Wait a moment and try again.")
+                    },
                 )
             } else {
                 Text(
@@ -365,6 +396,7 @@ private fun LiveCameraPreviewBlock(
     onCapturedBitmap: (Bitmap) -> Unit,
     onPickFromGallery: () -> Unit,
     onCameraError: () -> Unit,
+    onNotReady: () -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -395,7 +427,9 @@ private fun LiveCameraPreviewBlock(
 
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Button(
-            onClick = { captureFrame(context, ioExecutor, imageCapture, onCapturedBitmap, onCameraError) },
+            onClick = {
+                captureFrame(context, ioExecutor, imageCapture, onCapturedBitmap, onCameraError, onNotReady)
+            },
             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
         ) {
             Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -442,14 +476,19 @@ private fun CameraXPreviewHost(
     AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
 }
 
+@Suppress("LongParameterList")
 private fun captureFrame(
     context: Context,
     ioExecutor: ExecutorService,
     capture: ImageCapture?,
     onCapturedBitmap: (Bitmap) -> Unit,
     onError: () -> Unit,
+    onNotReady: () -> Unit,
 ) {
-    val activeCapture = capture ?: return
+    val activeCapture = capture ?: run {
+        onNotReady()
+        return
+    }
     val tempDir = File(context.cacheDir, "camera_captures").apply { mkdirs() }
     val outFile = File(tempDir, "odo-${System.currentTimeMillis()}.jpg")
     val options = ImageCapture.OutputFileOptions.Builder(outFile).build()

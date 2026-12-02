@@ -58,7 +58,7 @@ private class DossierPaints {
         textSize = 9.5f
     }
     val monoRight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.rgb(37, 99, 235)
+        color = Color.rgb(29, 78, 216)
         typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
         textSize = 10f
         textAlign = Paint.Align.RIGHT
@@ -75,6 +75,7 @@ private data class PdfPageMeta(
     val pageNum: Int,
     val totalPages: Int,
     val vehicle: Vehicle,
+    val currencyCode: String,
     val paints: DossierPaints,
 )
 
@@ -83,17 +84,20 @@ private data class PdfPageMeta(
  * Renders a verified odometer timeline, vehicle specifications, VIN verification block,
  * efficiency metrics, and full chronological service history using Android [PdfDocument].
  */
+@Suppress("TooManyFunctions")
 object ResaleDossierPdfExporter {
     private const val PAGE_WIDTH = 595
     private const val PAGE_HEIGHT = 842
     private const val MARGIN = 38f
     private const val MAX_CONTENT_Y = PAGE_HEIGHT - 56f
+    private const val FUEL_ROWS_PER_PAGE = 28
 
     suspend fun exportResaleDossier(
         context: Context,
         snapshot: VehicleTelemetrySnapshot,
         fuelLogs: List<FuelLog>,
         serviceLogs: List<ServiceLog>,
+        currencyCode: String = "USD",
     ): File = withContext(Dispatchers.IO) {
         val doc = PdfDocument()
         try {
@@ -105,10 +109,11 @@ object ResaleDossierPdfExporter {
             val servicePages = paginateServiceLogs(sortedServices, firstPageCapacityY, contPageCapacityY)
             val firstChunk = servicePages.firstOrNull().orEmpty()
             val remainingChunks = if (servicePages.size > 1) servicePages.drop(1) else emptyList()
-            val totalPages = 1 + remainingChunks.size + if (sortedFuel.isNotEmpty()) 1 else 0
+            val fuelPages = sortedFuel.chunked(FUEL_ROWS_PER_PAGE)
+            val totalPages = 1 + remainingChunks.size + fuelPages.size
 
             drawCoverAndSummaryPage(
-                meta = PdfPageMeta(doc, 1, totalPages, snapshot.vehicle, paints),
+                meta = PdfPageMeta(doc, 1, totalPages, snapshot.vehicle, currencyCode, paints),
                 snapshot = snapshot,
                 services = firstChunk,
             )
@@ -116,15 +121,16 @@ object ResaleDossierPdfExporter {
             var currentPage = 2
             for (chunk in remainingChunks) {
                 drawContinuationServicePage(
-                    meta = PdfPageMeta(doc, currentPage++, totalPages, snapshot.vehicle, paints),
+                    meta = PdfPageMeta(doc, currentPage++, totalPages, snapshot.vehicle, currencyCode, paints),
                     services = chunk,
                 )
             }
 
-            if (sortedFuel.isNotEmpty()) {
+            fuelPages.forEachIndexed { pageIndex, chunk ->
                 drawOdometerTimelinePage(
-                    meta = PdfPageMeta(doc, currentPage, totalPages, snapshot.vehicle, paints),
-                    fuelLogs = sortedFuel.take(26),
+                    meta = PdfPageMeta(doc, currentPage++, totalPages, snapshot.vehicle, currencyCode, paints),
+                    fuelLogs = chunk,
+                    isContinuation = pageIndex > 0,
                 )
             }
 
@@ -166,16 +172,15 @@ object ResaleDossierPdfExporter {
             snapshot.fuelSummary.averageEconomy?.let {
                 String.format(Locale.US, "%.1f %s", it, snapshot.fuelSummary.economyUnit.label)
             } ?: "N/A"
-        val totalSvcCost = formatCents(snapshot.totalServiceCostCents)
-        val totalFuelCost = formatCents(snapshot.fuelSummary.totalFuelCostCents)
+        val totalSvcCost = ImportExportCodec.formatCurrencyCents(snapshot.totalServiceCostCents, meta.currencyCode)
+        val totalFuelCost = ImportExportCodec.formatCurrencyCents(
+            snapshot.fuelSummary.totalFuelCostCents,
+            meta.currencyCode,
+        )
 
         c.drawText("VEHICLE PROFILE & VERIFIED TELEMETRY", MARGIN + 12f, y + 20f, paints.sectionTitle)
-        c.drawText(
-            "Make/Model: ${v.modelYear ?: ""} ${v.make} ${v.model}".trim().ifEmpty { v.name },
-            MARGIN + 12f,
-            y + 38f,
-            paints.body,
-        )
+        val makeModelRaw = "${v.modelYear ?: ""} ${v.make} ${v.model}".trim().ifEmpty { v.name }
+        c.drawText("Make/Model: ${makeModelRaw.take(36)}", MARGIN + 12f, y + 38f, paints.body)
         c.drawText("Powertrain: ${v.fuelType.label} (${v.vehicleType.label})", MARGIN + 12f, y + 54f, paints.body)
         val vinInfo =
             if (v.vin.isNotBlank()) {
@@ -200,7 +205,7 @@ object ResaleDossierPdfExporter {
             c.drawText("No service records logged for this vehicle yet.", MARGIN, y, paints.body)
         } else {
             services.forEach { svc ->
-                y = drawServiceRow(c, svc, v, paints, MARGIN, right, y)
+                y = drawServiceRow(c, svc, v, meta.currencyCode, paints, MARGIN, right, y)
             }
         }
         drawFooter(c, meta.pageNum, meta.totalPages, paints)
@@ -212,23 +217,38 @@ object ResaleDossierPdfExporter {
         val c = page.canvas
         val right = PAGE_WIDTH - MARGIN
         var y = 52f
-        c.drawText("${meta.vehicle.name} — Service History (Continued)", MARGIN, y, meta.paints.sectionTitle)
+        c.drawText(
+            "${meta.vehicle.name.take(36)} — Service History (Continued)",
+            MARGIN,
+            y,
+            meta.paints.sectionTitle,
+        )
         y += 14f
         c.drawLine(MARGIN, y, right, y, meta.paints.divider)
         y += 20f
         services.forEach { svc ->
-            y = drawServiceRow(c, svc, meta.vehicle, meta.paints, MARGIN, right, y)
+            y = drawServiceRow(c, svc, meta.vehicle, meta.currencyCode, meta.paints, MARGIN, right, y)
         }
         drawFooter(c, meta.pageNum, meta.totalPages, meta.paints)
         meta.doc.finishPage(page)
     }
 
-    private fun drawOdometerTimelinePage(meta: PdfPageMeta, fuelLogs: List<FuelLog>) {
+    private fun drawOdometerTimelinePage(
+        meta: PdfPageMeta,
+        fuelLogs: List<FuelLog>,
+        isContinuation: Boolean,
+    ) {
         val page = meta.doc.startPage(PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, meta.pageNum).create())
         val c = page.canvas
         val right = PAGE_WIDTH - MARGIN
         var y = 52f
-        c.drawText("${meta.vehicle.name} — Verified Odometer & Refuel Audit Trail", MARGIN, y, meta.paints.sectionTitle)
+        val suffix = if (isContinuation) " (Continued)" else ""
+        c.drawText(
+            "${meta.vehicle.name.take(30)} — Verified Odometer & Refuel Audit Trail$suffix",
+            MARGIN,
+            y,
+            meta.paints.sectionTitle,
+        )
         y += 14f
         c.drawLine(MARGIN, y, right, y, meta.paints.divider)
         y += 20f
@@ -237,7 +257,9 @@ object ResaleDossierPdfExporter {
             val dateStr = ImportExportCodec.formatIsoDate(log.loggedAtMs)
             val odoStr = "${numFmt.format(log.odometer.toLong())} ${meta.vehicle.odometerUnit.shortLabel}"
             val volStr = String.format(Locale.US, "%.2f %s", log.volume, log.volumeUnit.shortLabel)
-            val costStr = log.totalCostCents?.let { formatCents(it.toLong()) } ?: "—"
+            val costStr = log.totalCostCents?.let {
+                ImportExportCodec.formatCurrencyCents(it.toLong(), meta.currencyCode)
+            } ?: "—"
             c.drawText("$dateStr   $odoStr   •   $volStr", MARGIN, y, meta.paints.mono)
             c.drawText(costStr, right, y, meta.paints.monoRight)
             y += 22f
@@ -252,7 +274,7 @@ object ResaleDossierPdfExporter {
         c.drawRect(0f, 88f, PAGE_WIDTH.toFloat(), 92f, paints.amberAccent)
         c.drawText("AXLELOG // VEHICLE RESALE DOSSIER", MARGIN, 40f, paints.bannerTitle)
         val bannerSubText =
-            "VERIFIED LOGBOOK · ${vehicle.name.uppercase()} · GENERATED " +
+            "VERIFIED LOGBOOK · ${vehicle.name.take(34).uppercase()} · GENERATED " +
                 ImportExportCodec.formatIsoDate(System.currentTimeMillis())
         c.drawText(
             bannerSubText,
@@ -267,6 +289,7 @@ object ResaleDossierPdfExporter {
         c: Canvas,
         svc: ServiceLog,
         vehicle: Vehicle,
+        currencyCode: String,
         paints: DossierPaints,
         left: Float,
         right: Float,
@@ -274,7 +297,9 @@ object ResaleDossierPdfExporter {
     ): Float {
         val dateStr = ImportExportCodec.formatIsoDate(svc.servicedAtMs)
         val odoStr = "${svc.odometer.toLong()} ${vehicle.odometerUnit.shortLabel}"
-        val costStr = svc.costCents?.let { formatCents(it.toLong()) } ?: "DIY / —"
+        val costStr = svc.costCents?.let {
+            ImportExportCodec.formatCurrencyCents(it.toLong(), currencyCode)
+        } ?: "DIY / —"
         c.drawText("$dateStr  [$odoStr]  ${svc.serviceType.shortBadge}: ${svc.title.take(36)}", left, y, paints.body)
         c.drawText(costStr, right, y, paints.monoRight)
         var nextY = y + 14f
@@ -319,6 +344,4 @@ object ResaleDossierPdfExporter {
             paints.muted,
         )
     }
-
-    private fun formatCents(cents: Long): String = String.format(Locale.US, "$%.2f", cents / 100.0)
 }

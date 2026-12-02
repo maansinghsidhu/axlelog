@@ -1,0 +1,17 @@
+appId: io.appfactory.axlelog
+---
+- launchApp:
+    clearState: true
+- assertVisible: "AxleLog"
+- assertVisible: "Add Your First Vehicle"
+- tapOn: "Load Demo Garage (Outback + EV)"
+- assertVisible: "2019 Outback 2.5i"
+- assertVisible: "+ Fill-Up"
+- tapOn: "Logbook"
+- assertVisible: "6 fill-ups · 3 services"
+- tapOn: "Guide"
+- assertVisible: "Offline Field Guide"
+- tapOn: "2019 Subaru Outback"
+- assertVisible: "VALID ISO-3779 CHECK DIGIT"
+- tapOn: "OBD-II Codes"
+- assertVisible: "P0101 · Air/Fuel"

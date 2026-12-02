@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -92,6 +93,9 @@ fun ServiceWearGaugeArc(
             MaterialTheme.colorScheme.outlineVariant
         }
 
+    val largeFont = LocalDensity.current.fontScale > 1.25f
+    val ringSize = if (largeFont && size == 124.dp) 140.dp else size
+
     Surface(
         modifier =
         modifier.semantics(mergeDescendants = true) {
@@ -105,12 +109,12 @@ fun ServiceWearGaugeArc(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(modifier = Modifier.size(size), contentAlignment = Alignment.Center) {
+            Box(modifier = Modifier.size(ringSize), contentAlignment = Alignment.Center) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     drawWearDial(animatedSweep, arcColor, clusterColors)
                 }
                 Column(
-                    modifier = Modifier.padding(horizontal = 18.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
@@ -249,12 +253,14 @@ fun OdometerDrumDisplay(odometer: Double, unit: OdometerUnit, modifier: Modifier
                         (slideOutVertically { it / 2 } + fadeOut())
                 },
                 label = "odometerRoll",
+                modifier = Modifier.weight(1f, fill = false),
             ) { valueText ->
                 Text(
                     text = valueText,
                     style = OdometerHeroStyle,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Text(

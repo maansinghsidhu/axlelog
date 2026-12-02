@@ -7,12 +7,16 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
+
+val LocalHapticsEnabled = staticCompositionLocalOf { true }
 
 @Composable
 fun AxleLogTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
+    hapticsEnabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val colorScheme =
@@ -27,7 +31,10 @@ fun AxleLogTheme(
 
     val clusterColors = if (darkTheme) DarkClusterColors else LightClusterColors
 
-    CompositionLocalProvider(LocalClusterColors provides clusterColors) {
+    CompositionLocalProvider(
+        LocalClusterColors provides clusterColors,
+        LocalHapticsEnabled provides hapticsEnabled,
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = AxleLogTypography,

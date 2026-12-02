@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.axlelog.domain.model.OdometerUnit
+import io.appfactory.axlelog.ui.theme.LocalHapticsEnabled
 import io.appfactory.axlelog.ui.theme.TelemetrySmallStyle
 import kotlin.math.max
 
@@ -44,6 +45,7 @@ fun OdometerStepperField(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
+    val hapticsEnabled = LocalHapticsEnabled.current
     val deltaRows = listOf(listOf(-100, -10, -1), listOf(1, 10, 100))
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -66,7 +68,9 @@ fun OdometerStepperField(
                     val text = if (delta > 0) "+$delta" else delta.toString()
                     OutlinedButton(
                         onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            if (hapticsEnabled) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
                             val current = valueText.trim().toDoubleOrNull()?.takeIf { it.isFinite() } ?: 0.0
                             val next = max(0.0, current + delta)
                             val formatted = if (next % 1.0 == 0.0) next.toLong().toString() else next.toString()
@@ -110,6 +114,7 @@ fun <T> SegmentedClusterSelector(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
+    val hapticsEnabled = LocalHapticsEnabled.current
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.small,
@@ -125,7 +130,9 @@ fun <T> SegmentedClusterSelector(
                 Surface(
                     onClick = {
                         if (!isSelected) {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            if (hapticsEnabled) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
                             onSelect(item)
                         }
                     },
@@ -174,6 +181,9 @@ fun SectionHeaderTag(title: String, badge: String? = null, modifier: Modifier = 
             text = title,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
         )
         if (!badge.isNullOrBlank()) {
             Spacer(modifier = Modifier.width(8.dp))
@@ -185,6 +195,8 @@ fun SectionHeaderTag(title: String, badge: String? = null, modifier: Modifier = 
                     text = badge,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                 )
             }

@@ -2,6 +2,11 @@ package io.appfactory.axlelog.ui
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -37,6 +42,8 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.axlelog.AppContainer
 import io.appfactory.axlelog.AxleLogApplication
@@ -50,6 +57,7 @@ import io.appfactory.axlelog.ui.components.OcrScannerSheet
 import io.appfactory.axlelog.ui.components.ProPreviewSheet
 import io.appfactory.axlelog.ui.components.ServiceEntrySheet
 import io.appfactory.axlelog.ui.components.VehicleEditorSheet
+import io.appfactory.axlelog.ui.screens.auth.AuthScreen
 import io.appfactory.axlelog.ui.screens.cluster.ClusterScreen
 import io.appfactory.axlelog.ui.screens.cluster.ClusterSheetState
 import io.appfactory.axlelog.ui.screens.cluster.ClusterUiState
@@ -62,6 +70,9 @@ import io.appfactory.axlelog.ui.screens.logbook.LogbookScreen
 import io.appfactory.axlelog.ui.screens.settings.GarageSettingsScreen
 import io.appfactory.axlelog.ui.screens.settings.GarageSettingsUiState
 import io.appfactory.axlelog.ui.screens.settings.GarageSettingsViewModel
+import io.appfactory.axlelog.ui.screens.settings.LegalInfoDialog
+import io.appfactory.axlelog.ui.screens.settings.LegalSheetKind
+import io.appfactory.axlelog.ui.screens.subscription.SubscriptionScreen
 import io.appfactory.axlelog.ui.theme.AxleLogTheme
 
 @Composable
@@ -95,11 +106,28 @@ fun AppRoot(
             ThemePreference.LIGHT -> false
         }
 
+    LaunchedEffect(darkTheme) {
+        runCatching {
+            val activity = context as? ComponentActivity ?: return@LaunchedEffect
+            val style =
+                if (darkTheme) {
+                    SystemBarStyle.dark(Color.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                }
+            activity.enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+        }
+    }
+
     AxleLogTheme(
         darkTheme = darkTheme,
         dynamicColor = settingsState.prefs.dynamicColor,
+        hapticsEnabled = settingsState.prefs.hapticsEnabled,
     ) {
         var selectedDestination by rememberSaveable { mutableStateOf(AxleDestination.CLUSTER) }
+        var isAuthScreenOpen by rememberSaveable { mutableStateOf(false) }
+        var isSubscriptionScreenOpen by rememberSaveable { mutableStateOf(false) }
+        var activeLegalSheet by rememberSaveable { mutableStateOf<LegalSheetKind?>(null) }
         val snackbarHostState = remember { SnackbarHostState() }
 
         AppRootSideEffects(
@@ -116,24 +144,79 @@ fun AppRoot(
             settingsVm = settingsVm,
         )
 
-        AppRootScaffold(
-            context = context,
-            selectedDestination = selectedDestination,
-            onSelectDestination = { selectedDestination = it },
-            snackbarHostState = snackbarHostState,
-            clusterState = clusterState,
-            guideState = guideState,
-            settingsState = settingsState,
-            clusterVm = clusterVm,
-            guideVm = guideVm,
-            settingsVm = settingsVm,
-            modifier = modifier,
-        )
+        when {
+            isAuthScreenOpen && !settingsState.isFossBuild -> {
+                BackHandler { isAuthScreenOpen = false }
+                AuthScreen(
+                    isBusy = settingsState.isAuthBusy,
+                    authError = settingsState.authError,
+                    onClearError = settingsVm::clearAuthError,
+                    onGoogleSignIn = { activity ->
+                        settingsVm.signInWithGoogle(activity) { isAuthScreenOpen = false }
+                    },
+                    onEmailSignIn = { email, pass ->
+                        settingsVm.signInWithEmail(email, pass) { isAuthScreenOpen = false }
+                    },
+                    onCreateAccount = { email, pass, name ->
+                        settingsVm.createAccountWithEmail(email, pass, name) { isAuthScreenOpen = false }
+                    },
+                    onSendPasswordReset = settingsVm::sendPasswordReset,
+                    onContinueOffline = {
+                        settingsVm.clearAuthError()
+                        isAuthScreenOpen = false
+                    },
+                )
+            }
+            isSubscriptionScreenOpen -> {
+                BackHandler { isSubscriptionScreenOpen = false }
+                SubscriptionScreen(
+                    currentTier = settingsState.tier,
+                    isFossBuild = settingsState.isFossBuild,
+                    isBillingLive = settingsState.isBillingLive,
+                    onUpgradeSelected = settingsVm::activatePlanPreview,
+                    onRestorePurchases = settingsVm::restorePurchases,
+                    onOpenPrivacyPolicy = { activeLegalSheet = LegalSheetKind.PRIVACY },
+                    onOpenTermsOfService = { activeLegalSheet = LegalSheetKind.TERMS },
+                    onReportStatus = settingsVm::reportStatus,
+                    onBack = { isSubscriptionScreenOpen = false },
+                )
+            }
+            else -> {
+                AppRootScaffold(
+                    context = context,
+                    selectedDestination = selectedDestination,
+                    onSelectDestination = { selectedDestination = it },
+                    onOpenAuthScreen = {
+                        settingsVm.clearAuthError()
+                        isAuthScreenOpen = true
+                    },
+                    onOpenSubscriptionScreen = { isSubscriptionScreenOpen = true },
+                    onOpenLegalSheet = { activeLegalSheet = it },
+                    snackbarHostState = snackbarHostState,
+                    clusterState = clusterState,
+                    guideState = guideState,
+                    settingsState = settingsState,
+                    clusterVm = clusterVm,
+                    guideVm = guideVm,
+                    settingsVm = settingsVm,
+                    modifier = modifier,
+                )
 
-        AppRootModals(
-            clusterState = clusterState,
-            clusterVm = clusterVm,
-        )
+                AppRootModals(
+                    clusterState = clusterState,
+                    clusterVm = clusterVm,
+                    onOpenPlans = { isSubscriptionScreenOpen = true },
+                )
+            }
+        }
+
+        activeLegalSheet?.let { kind ->
+            LegalInfoDialog(
+                kind = kind,
+                isFossBuild = settingsState.isFossBuild,
+                onDismiss = { activeLegalSheet = null },
+            )
+        }
     }
 }
 
@@ -210,11 +293,15 @@ private fun AppRootSideEffects(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+@Suppress("LongParameterList")
 @Composable
 private fun AppRootScaffold(
     context: Context,
     selectedDestination: AxleDestination,
     onSelectDestination: (AxleDestination) -> Unit,
+    onOpenAuthScreen: () -> Unit,
+    onOpenSubscriptionScreen: () -> Unit,
+    onOpenLegalSheet: (LegalSheetKind) -> Unit,
     snackbarHostState: SnackbarHostState,
     clusterState: ClusterUiState,
     guideState: FieldGuideUiState,
@@ -286,6 +373,9 @@ private fun AppRootScaffold(
                 AppRootDestinationBody(
                     context = context,
                     destination = selectedDestination,
+                    onOpenAuthScreen = onOpenAuthScreen,
+                    onOpenSubscriptionScreen = onOpenSubscriptionScreen,
+                    onOpenLegalSheet = onOpenLegalSheet,
                     clusterState = clusterState,
                     guideState = guideState,
                     settingsState = settingsState,
@@ -299,10 +389,14 @@ private fun AppRootScaffold(
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun AppRootDestinationBody(
     context: Context,
     destination: AxleDestination,
+    onOpenAuthScreen: () -> Unit,
+    onOpenSubscriptionScreen: () -> Unit,
+    onOpenLegalSheet: (LegalSheetKind) -> Unit,
     clusterState: ClusterUiState,
     guideState: FieldGuideUiState,
     settingsState: GarageSettingsUiState,
@@ -362,9 +456,12 @@ private fun AppRootDestinationBody(
                 onEditVehicle = { v -> clusterVm.openSheet(ClusterSheetState.VehicleEditor(v)) },
                 onDeleteVehicle = settingsVm::deleteVehicle,
                 onAddVehicle = { clusterVm.openSheet(ClusterSheetState.VehicleEditor(null)) },
+                onOpenAuthScreen = onOpenAuthScreen,
+                onOpenSubscriptionScreen = onOpenSubscriptionScreen,
                 onSetPreviewTier = settingsVm::setPreviewTier,
                 onSetTheme = settingsVm::setThemePreference,
                 onSetDynamicColor = settingsVm::setDynamicColor,
+                onSetHapticsEnabled = settingsVm::setHapticsEnabled,
                 onSetCurrency = settingsVm::setCurrencyCode,
                 onSetEconomyUnit = settingsVm::setEconomyUnit,
                 onToggleReminders = { enable -> settingsVm.toggleServiceReminders(context, enable) },
@@ -375,9 +472,16 @@ private fun AppRootDestinationBody(
                 onBuildServiceCsv = settingsVm::buildServiceCsv,
                 onImportCsv = settingsVm::importCsv,
                 onExportResalePdf = { clusterVm.exportResalePdf(context) },
-                onSignIn = settingsVm::signIn,
-                onSignOut = settingsVm::signOut,
                 onSyncCloud = settingsVm::syncCloud,
+                onSignOut = settingsVm::signOut,
+                onBeginDeleteAccount = settingsVm::beginDeleteAccount,
+                onAdvanceDeleteStepTwo = settingsVm::advanceDeleteAccountToStepTwo,
+                onConfirmDeleteAccount = settingsVm::confirmDeleteAccount,
+                onReauthGoogle = settingsVm::reauthenticateWithGoogleAndDelete,
+                onReauthPassword = settingsVm::reauthenticateWithPasswordAndDelete,
+                onDismissDeleteAccount = settingsVm::dismissDeleteAccount,
+                onClearCache = { settingsVm.clearAppCache(context) },
+                onOpenLegalSheet = onOpenLegalSheet,
                 onReportStatus = settingsVm::reportStatus,
                 modifier = modifier,
             )
@@ -385,7 +489,11 @@ private fun AppRootDestinationBody(
 }
 
 @Composable
-private fun AppRootModals(clusterState: ClusterUiState, clusterVm: ClusterViewModel) {
+private fun AppRootModals(
+    clusterState: ClusterUiState,
+    clusterVm: ClusterViewModel,
+    onOpenPlans: () -> Unit,
+) {
     val activeVehicle = clusterState.activeVehicle
     when (val sheet = clusterState.activeSheet) {
         ClusterSheetState.None -> Unit
@@ -402,6 +510,7 @@ private fun AppRootModals(clusterState: ClusterUiState, clusterVm: ClusterViewMo
                     ocrPrefill = clusterState.pendingOcrPrefill,
                     isPro = clusterState.tier == AppTier.PRO,
                     onOpenOcrScanner = clusterVm::openOcrScanner,
+                    onConsumeOcrPrefill = clusterVm::consumeOcrPrefill,
                     onSave = clusterVm::saveFuelLog,
                     onDismiss = clusterVm::dismissSheet,
                 )
@@ -437,6 +546,7 @@ private fun AppRootModals(clusterState: ClusterUiState, clusterVm: ClusterViewMo
                 featureTitle = sheet.featureTitle,
                 isProActive = clusterState.tier == AppTier.PRO,
                 onEnableProPreview = clusterVm::enableProPreview,
+                onOpenPlans = onOpenPlans,
                 onDismiss = clusterVm::dismissSheet,
             )
     }
@@ -455,24 +565,31 @@ private fun AppRootModals(clusterState: ClusterUiState, clusterVm: ClusterViewMo
 
 private class AxleViewModelFactory(private val container: AppContainer) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
-    override fun <T : ViewModel> create(modelClass: Class<T>): T = when {
-        modelClass.isAssignableFrom(ClusterViewModel::class.java) ->
-            ClusterViewModel(
-                repository = container.repository,
-                prefsRepository = container.preferencesRepository,
-                entitlementRepository = container.entitlementRepository,
-                ocrEngine = container.ocrEngine,
-            ) as T
-        modelClass.isAssignableFrom(FieldGuideViewModel::class.java) ->
-            FieldGuideViewModel(container.repository) as T
-        modelClass.isAssignableFrom(GarageSettingsViewModel::class.java) ->
-            GarageSettingsViewModel(
-                repository = container.repository,
-                prefsRepository = container.preferencesRepository,
-                entitlementRepository = container.entitlementRepository,
-                authRepository = container.accountAuthRepository,
-                cloudSyncRepository = container.cloudSyncRepository,
-            ) as T
-        else -> error("Unknown ViewModel class: ${modelClass.name}")
+    override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
+        val savedStateHandle = extras.createSavedStateHandle()
+        return when {
+            modelClass.isAssignableFrom(ClusterViewModel::class.java) ->
+                ClusterViewModel(
+                    repository = container.repository,
+                    prefsRepository = container.preferencesRepository,
+                    entitlementRepository = container.entitlementRepository,
+                    ocrEngine = container.ocrEngine,
+                    savedStateHandle = savedStateHandle,
+                ) as T
+            modelClass.isAssignableFrom(FieldGuideViewModel::class.java) ->
+                FieldGuideViewModel(
+                    repository = container.repository,
+                    savedStateHandle = savedStateHandle,
+                ) as T
+            modelClass.isAssignableFrom(GarageSettingsViewModel::class.java) ->
+                GarageSettingsViewModel(
+                    repository = container.repository,
+                    prefsRepository = container.preferencesRepository,
+                    entitlementRepository = container.entitlementRepository,
+                    authRepository = container.accountAuthRepository,
+                    cloudSyncRepository = container.cloudSyncRepository,
+                ) as T
+            else -> error("Unknown ViewModel class: ${modelClass.name}")
+        }
     }
 }

@@ -21,6 +21,7 @@ data class UserPreferencesSnapshot(
     val dynamicColor: Boolean = false,
     val themePreference: ThemePreference = ThemePreference.SYSTEM,
     val serviceRemindersEnabled: Boolean = false,
+    val hapticsEnabled: Boolean = true,
     val lastCloudSyncAtMs: Long = 0L,
     val lastCloudSyncSummary: String = "",
 )
@@ -36,6 +37,7 @@ class UserPreferencesRepository(private val context: Context) {
         val dynamicColor = booleanPreferencesKey("dynamic_color")
         val themePreference = stringPreferencesKey("theme_preference")
         val serviceReminders = booleanPreferencesKey("service_reminders_enabled")
+        val hapticsEnabled = booleanPreferencesKey("haptics_enabled")
         val lastCloudSyncAtMs = longPreferencesKey("last_cloud_sync_at_ms")
         val lastCloudSyncSummary = stringPreferencesKey("last_cloud_sync_summary")
     }
@@ -55,6 +57,7 @@ class UserPreferencesRepository(private val context: Context) {
                     runCatching { ThemePreference.valueOf(raw) }.getOrDefault(ThemePreference.SYSTEM)
                 } ?: ThemePreference.SYSTEM,
                 serviceRemindersEnabled = prefs[Keys.serviceReminders] ?: false,
+                hapticsEnabled = prefs[Keys.hapticsEnabled] ?: true,
                 lastCloudSyncAtMs = prefs[Keys.lastCloudSyncAtMs] ?: 0L,
                 lastCloudSyncSummary = prefs[Keys.lastCloudSyncSummary] ?: "",
             )
@@ -97,6 +100,10 @@ class UserPreferencesRepository(private val context: Context) {
 
     suspend fun setServiceRemindersEnabled(enabled: Boolean) {
         context.axleLogPrefsStore.edit { it[Keys.serviceReminders] = enabled }
+    }
+
+    suspend fun setHapticsEnabled(enabled: Boolean) {
+        context.axleLogPrefsStore.edit { it[Keys.hapticsEnabled] = enabled }
     }
 
     suspend fun recordCloudSync(syncedAtMs: Long, summary: String) {

@@ -26,11 +26,13 @@ data class CloudSyncOutcome(
 
 /**
  * Optional tenant-isolated cloud metadata sync.
- * Strictly scoped to `/tenants/axlelog/users/{uid}/...` in Play builds and
- * offline-only in FOSS builds. Never uploads PII (VIN, plate, email) or entitlements.
+ * Strictly scoped to `/tenants/axlelog/users/{uid}/...` in Play builds (named DB `axlelog`)
+ * and offline-only in FOSS builds. Never uploads PII (VIN, plate, email) or entitlements.
  */
 interface CloudSyncRepository {
     val isCloudSyncSupported: Boolean
 
     suspend fun syncGarage(request: CloudSyncRequest): Result<CloudSyncOutcome>
+
+    suspend fun deleteUserCloudData(uid: String): Result<Unit>
 }

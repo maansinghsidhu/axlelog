@@ -2,11 +2,9 @@ package io.appfactory.axlelog.platform
 
 import android.content.Context
 import android.os.Build
-import com.google.firebase.FirebaseApp
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FirebaseFirestore
-import io.appfactory.axlelog.BuildConfig
 import io.appfactory.axlelog.domain.backup.ImportExportCodec
 import io.appfactory.axlelog.domain.model.AppStatsSummary
 import io.appfactory.axlelog.domain.model.FuelLog
@@ -22,29 +20,17 @@ import java.util.Date
 import kotlin.math.max
 
 /**
- * Play-flavor tenant-isolated Firestore sync strictly matching `firebase/wave-3/firestore.rules`.
+ * Play-flavor tenant-isolated Firestore sync strictly scoped to named database `axlelog`.
  * Every document resides under `/tenants/axlelog/users/{uid}/...` with immutable `tenantId = "axlelog"`
  * and `ownerUid = uid`, zero PII (VIN is never uploaded), and zero entitlement fields.
  */
+@Suppress("TooManyFunctions")
 class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepository {
-    private val isRobolectric: Boolean =
-        Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
-
     override val isCloudSyncSupported: Boolean = true
 
-    private fun hasLiveFirebase(): Boolean = !isRobolectric &&
-        runCatching {
-            FirebaseApp.getApps(context).isNotEmpty() || FirebaseApp.initializeApp(context) != null
-        }.getOrDefault(false)
+    private fun hasLiveFirebase(): Boolean = PlayFirebaseEnv.ensureFirebaseInitialized(context)
 
-    private fun resolveFirestore(): FirebaseFirestore {
-        val dbId = BuildConfig.FIRESTORE_DATABASE_ID.trim()
-        return if (dbId.isNotEmpty() && dbId != "(default)") {
-            FirebaseFirestore.getInstance(FirebaseApp.getInstance(), dbId)
-        } else {
-            FirebaseFirestore.getInstance()
-        }
-    }
+    private fun resolveFirestore(): FirebaseFirestore = PlayFirebaseEnv.isolatedFirestore()
 
     override suspend fun syncGarage(request: CloudSyncRequest): Result<CloudSyncOutcome> = withContext(Dispatchers.IO) {
         try {
@@ -72,7 +58,55 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
         } catch (ce: CancellationException) {
             throw ce
         } catch (e: Exception) {
-            Result.failure(e)
+            Result.failure(IllegalStateException(PlayAuthErrorMapper.map(e), e))
+        }
+    }
+
+    override suspend fun deleteUserCloudData(uid: String): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            previewSnapshotFile().delete()
+            if (!hasLiveFirebase() || uid.isBlank()) {
+                return@withContext Result.success(Unit)
+            }
+            val firestore = resolveFirestore()
+            val userRoot =
+                firestore
+                    .collection("tenants")
+                    .document(TenantConfig.APP_TENANT_ID)
+                    .collection("users")
+                    .document(uid)
+
+            val deleted =
+                withTimeoutOrNull(SYNC_TIMEOUT_MS) {
+                    val subcollections = listOf("vehicles", "fuelLogs", "serviceLogs", "stats")
+                    for (name in subcollections) {
+                        deleteCollectionInBatches(firestore, userRoot.collection(name))
+                    }
+                    userRoot.delete().await()
+                    true
+                } ?: false
+            if (!deleted) {
+                return@withContext Result.failure(IllegalStateException("Cloud account cleanup timed out."))
+            }
+            Result.success(Unit)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (e: Exception) {
+            Result.failure(IllegalStateException(PlayAuthErrorMapper.map(e), e))
+        }
+    }
+
+    private suspend fun deleteCollectionInBatches(
+        firestore: FirebaseFirestore,
+        collection: com.google.firebase.firestore.CollectionReference,
+    ) {
+        while (true) {
+            val snapshot = collection.limit(DELETE_BATCH_LIMIT).get().await()
+            if (snapshot.isEmpty) break
+            val batch = firestore.batch()
+            snapshot.documents.forEach { doc -> batch.delete(doc.reference) }
+            batch.commit().await()
+            if (snapshot.size() < DELETE_BATCH_LIMIT) break
         }
     }
 
@@ -103,7 +137,7 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
                 val sCount = syncServiceLogs(userRoot, uid, serviceLogs, nowTs)
                 syncStats(userRoot, uid, stats, nowTs)
                 Triple(vCount, fCount, sCount)
-            } ?: return Result.failure(IllegalStateException("Firestore cloud sync timed out"))
+            } ?: return Result.failure(IllegalStateException("Cloud backup timed out. Try again shortly."))
 
         val path = "tenants/${TenantConfig.APP_TENANT_ID}/users/$uid"
         return Result.success(
@@ -114,8 +148,8 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
                 fuelLogsSynced = syncedCounts.second,
                 serviceLogsSynced = syncedCounts.third,
                 summary =
-                "Synced ${syncedCounts.first} vehicle(s), ${syncedCounts.second} fill-up(s), " +
-                    "and ${syncedCounts.third} service(s) to tenant '${TenantConfig.APP_TENANT_ID}'.",
+                "Backed up ${syncedCounts.first} vehicle(s), ${syncedCounts.second} fill-up(s), " +
+                    "and ${syncedCounts.third} service record(s) to cloud.",
                 isPreviewOnly = false,
             ),
         )
@@ -289,6 +323,11 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
         statsRef.set(payload).await()
     }
 
+    private fun previewSnapshotFile(): File {
+        val dir = File(context.filesDir, "tenant_preview").apply { mkdirs() }
+        return File(dir, "${TenantConfig.APP_TENANT_ID}-sync-preview.json")
+    }
+
     private fun writeLocalPreviewSnapshot(
         signedIn: AccountState.SignedIn?,
         vehicles: List<Vehicle>,
@@ -296,7 +335,6 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
         serviceLogs: List<ServiceLog>,
         nowMs: Long,
     ): Result<CloudSyncOutcome> {
-        val dir = File(context.filesDir, "tenant_preview").apply { mkdirs() }
         val previewJson =
             ImportExportCodec.encodeBackupJson(
                 vehicles = vehicles.map { it.copy(vin = "") },
@@ -305,9 +343,9 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
                 intervalRules = emptyList(),
                 nowMs = nowMs,
             )
-        File(dir, "${TenantConfig.APP_TENANT_ID}-sync-preview.json").writeText(previewJson, Charsets.UTF_8)
+        previewSnapshotFile().writeText(previewJson, Charsets.UTF_8)
         val uid = signedIn?.uid ?: "local-preview"
-        val path = "tenants/${TenantConfig.APP_TENANT_ID}/users/$uid (Preview)"
+        val path = "tenants/${TenantConfig.APP_TENANT_ID}/users/$uid"
         return Result.success(
             CloudSyncOutcome(
                 syncedAtMs = nowMs,
@@ -316,8 +354,8 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
                 fuelLogsSynced = fuelLogs.size,
                 serviceLogsSynced = serviceLogs.size,
                 summary =
-                "Local Preview synced ${vehicles.size} vehicle(s), ${fuelLogs.size} fill-up(s) " +
-                    "under '${TenantConfig.APP_TENANT_ID}'.",
+                "Saved backup snapshot of ${vehicles.size} vehicle(s), ${fuelLogs.size} fill-up(s), " +
+                    "and ${serviceLogs.size} service record(s).",
                 isPreviewOnly = true,
             ),
         )
@@ -332,5 +370,6 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
 
     private companion object {
         const val SYNC_TIMEOUT_MS = 18_000L
+        const val DELETE_BATCH_LIMIT = 400L
     }
 }
