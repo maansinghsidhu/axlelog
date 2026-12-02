@@ -161,18 +161,17 @@ class AuthSyncAndSubscriptionTest {
         override val isCloudSyncSupported: Boolean = true
         var cloudDeleted: Boolean = false
 
-        override suspend fun syncGarage(request: CloudSyncRequest): Result<CloudSyncOutcome> =
-            Result.success(
-                CloudSyncOutcome(
-                    syncedAtMs = 1_000L,
-                    destinationPath = "tenants/axlelog/users/uid-1",
-                    vehiclesSynced = request.vehicles.size,
-                    fuelLogsSynced = request.fuelLogs.size,
-                    serviceLogsSynced = request.serviceLogs.size,
-                    summary = "Synced",
-                    isPreviewOnly = false,
-                ),
-            )
+        override suspend fun syncGarage(request: CloudSyncRequest): Result<CloudSyncOutcome> = Result.success(
+            CloudSyncOutcome(
+                syncedAtMs = 1_000L,
+                destinationPath = "tenants/axlelog/users/uid-1",
+                vehiclesSynced = request.vehicles.size,
+                fuelLogsSynced = request.fuelLogs.size,
+                serviceLogsSynced = request.serviceLogs.size,
+                summary = "Synced",
+                isPreviewOnly = false,
+            ),
+        )
 
         override suspend fun deleteUserCloudData(uid: String): Result<Unit> {
             cloudDeleted = true

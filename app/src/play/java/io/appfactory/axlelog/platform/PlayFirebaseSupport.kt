@@ -35,10 +35,9 @@ internal object PlayFirebaseEnv {
     const val DEFAULT_TENANT_ID = "axlelog-ywrox"
     const val DEFAULT_DATABASE_ID = "axlelog"
 
-    fun isRobolectricHost(): Boolean =
-        Build.FINGERPRINT.contains("robolectric", ignoreCase = true) ||
-            Build.HARDWARE.contains("robolectric", ignoreCase = true) ||
-            runCatching { Class.forName("org.robolectric.Robolectric") }.isSuccess
+    fun isRobolectricHost(): Boolean = Build.FINGERPRINT.contains("robolectric", ignoreCase = true) ||
+        Build.HARDWARE.contains("robolectric", ignoreCase = true) ||
+        runCatching { Class.forName("org.robolectric.Robolectric") }.isSuccess
 
     fun configuredTenantId(): String = BuildConfig.FIREBASE_TENANT_ID
         .trim()

@@ -272,10 +272,11 @@ class PlatformAccountAuthRepository internal constructor(
 
     private fun isValidEmail(email: String): Boolean = EMAIL_REGEX.matches(email)
 
-    private fun isRecentLoginRequiredError(err: Throwable): Boolean =
-        err is FirebaseAuthRecentLoginRequiredException ||
+    private fun isRecentLoginRequiredError(err: Throwable): Boolean {
+        return err is FirebaseAuthRecentLoginRequiredException ||
             err.message?.contains("REQUIRES_RECENT_LOGIN", ignoreCase = true) == true ||
             err.message?.contains("requires-recent-login", ignoreCase = true) == true
+    }
 
     private companion object {
         const val MIN_PASSWORD_LEN = 6
