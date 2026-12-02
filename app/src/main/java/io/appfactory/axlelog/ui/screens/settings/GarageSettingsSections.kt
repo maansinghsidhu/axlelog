@@ -135,56 +135,7 @@ private fun SignedInAccountBody(
     onRequestLogout: () -> Unit,
     onRequestDeleteAccount: () -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Surface(
-            modifier = Modifier.size(44.dp),
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.primaryContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Text(
-                    text = account.initials(),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-            }
-        }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = account.displayName,
-                style = MaterialTheme.typography.titleSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (account.email.isNotBlank()) {
-                Text(
-                    text = account.email,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            val syncLabel =
-                if (uiState.prefs.lastCloudSyncAtMs > 0L) {
-                    "Last synced ${DateUtils.getRelativeTimeSpanString(uiState.prefs.lastCloudSyncAtMs)}"
-                } else {
-                    account.provider
-                }
-            Text(
-                text = syncLabel,
-                style = TelemetrySmallStyle,
-                color = MaterialTheme.colorScheme.secondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
+    SignedInProfileHeader(account = account, lastCloudSyncAtMs = uiState.prefs.lastCloudSyncAtMs)
 
     if (uiState.prefs.lastCloudSyncSummary.isNotBlank()) {
         Text(
@@ -222,6 +173,60 @@ private fun SignedInAccountBody(
         Icon(Icons.Outlined.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(modifier = Modifier.width(6.dp))
         Text("Delete Account")
+    }
+}
+
+@Composable
+private fun SignedInProfileHeader(account: AccountState.SignedIn, lastCloudSyncAtMs: Long) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Surface(
+            modifier = Modifier.size(44.dp),
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.primaryContainer,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text(
+                    text = account.initials(),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = account.displayName,
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (account.email.isNotBlank()) {
+                Text(
+                    text = account.email,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            val syncLabel =
+                if (lastCloudSyncAtMs > 0L) {
+                    "Last synced ${DateUtils.getRelativeTimeSpanString(lastCloudSyncAtMs)}"
+                } else {
+                    account.provider
+                }
+            Text(
+                text = syncLabel,
+                style = TelemetrySmallStyle,
+                color = MaterialTheme.colorScheme.secondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 

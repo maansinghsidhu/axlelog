@@ -86,40 +86,13 @@ fun LogbookScreen(
         modifier = modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    vehicle.name,
-                    style = MaterialTheme.typography.titleLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    "${uiState.activeFuelLogs.size} fill-ups · ${uiState.activeServiceLogs.size} services",
-                    style = TelemetrySmallStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            Spacer(modifier = Modifier.width(8.dp))
-            OutlinedButton(
-                onClick = onExportResalePdf,
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = if (uiState.tier == AppTier.PRO) "Resale PDF" else "PDF (Pro)",
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+        LogbookHeaderRow(
+            vehicleName = vehicle.name,
+            fuelCount = uiState.activeFuelLogs.size,
+            serviceCount = uiState.activeServiceLogs.size,
+            isPro = uiState.tier == AppTier.PRO,
+            onExportResalePdf = onExportResalePdf,
+        )
 
         SegmentedClusterSelector(
             items = LogbookTab.entries,
@@ -158,15 +131,79 @@ fun LogbookScreen(
         }
     }
 
+    LogbookDeleteDialogs(
+        pendingDeleteFuelId = pendingDeleteFuelId,
+        pendingDeleteServiceId = pendingDeleteServiceId,
+        onConfirmFuel = { id ->
+            onDeleteFuel(id)
+            pendingDeleteFuelId = null
+        },
+        onDismissFuel = { pendingDeleteFuelId = null },
+        onConfirmService = { id ->
+            onDeleteService(id)
+            pendingDeleteServiceId = null
+        },
+        onDismissService = { pendingDeleteServiceId = null },
+    )
+}
+
+@Composable
+private fun LogbookHeaderRow(
+    vehicleName: String,
+    fuelCount: Int,
+    serviceCount: Int,
+    isPro: Boolean,
+    onExportResalePdf: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                vehicleName,
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                "$fuelCount fill-ups · $serviceCount services",
+                style = TelemetrySmallStyle,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        OutlinedButton(onClick = onExportResalePdf, modifier = Modifier.heightIn(min = 48.dp)) {
+            Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = if (isPro) "Resale PDF" else "PDF (Pro)",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun LogbookDeleteDialogs(
+    pendingDeleteFuelId: String?,
+    pendingDeleteServiceId: String?,
+    onConfirmFuel: (String) -> Unit,
+    onDismissFuel: () -> Unit,
+    onConfirmService: (String) -> Unit,
+    onDismissService: () -> Unit,
+) {
     pendingDeleteFuelId?.let { id ->
         DeleteLogConfirmDialog(
             title = "Delete Fill-Up Record?",
             body = "This removes the fill-up entry and recalculates your vehicle odometer and fuel economy.",
-            onConfirm = {
-                onDeleteFuel(id)
-                pendingDeleteFuelId = null
-            },
-            onDismiss = { pendingDeleteFuelId = null },
+            onConfirm = { onConfirmFuel(id) },
+            onDismiss = onDismissFuel,
         )
     }
 
@@ -174,11 +211,8 @@ fun LogbookScreen(
         DeleteLogConfirmDialog(
             title = "Delete Service Record?",
             body = "This removes the maintenance record and updates your remaining service interval countdowns.",
-            onConfirm = {
-                onDeleteService(id)
-                pendingDeleteServiceId = null
-            },
-            onDismiss = { pendingDeleteServiceId = null },
+            onConfirm = { onConfirmService(id) },
+            onDismiss = onDismissService,
         )
     }
 }

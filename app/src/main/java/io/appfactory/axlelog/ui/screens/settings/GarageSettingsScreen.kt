@@ -169,14 +169,55 @@ fun GarageSettingsScreen(
         modifier = modifier,
     )
 
+    GarageSettingsDialogs(
+        uiState = uiState,
+        showLogoutConfirm = showLogoutConfirm,
+        pendingDeleteVehicleId = pendingDeleteVehicleId,
+        pendingCacheClearSummary = pendingCacheClearSummary,
+        onConfirmSignOut = {
+            showLogoutConfirm = false
+            onSignOut()
+        },
+        onDismissLogout = { showLogoutConfirm = false },
+        onConfirmDeleteVehicle = { vehicleId ->
+            pendingDeleteVehicleId = null
+            onDeleteVehicle(vehicleId)
+        },
+        onDismissDeleteVehicle = { pendingDeleteVehicleId = null },
+        onConfirmClearCache = {
+            pendingCacheClearSummary = null
+            onClearCache()
+        },
+        onDismissClearCache = { pendingCacheClearSummary = null },
+        onAdvanceDeleteStepTwo = onAdvanceDeleteStepTwo,
+        onConfirmDeleteAccount = onConfirmDeleteAccount,
+        onReauthGoogle = onReauthGoogle,
+        onReauthPassword = onReauthPassword,
+        onDismissDeleteAccount = onDismissDeleteAccount,
+    )
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun GarageSettingsDialogs(
+    uiState: GarageSettingsUiState,
+    showLogoutConfirm: Boolean,
+    pendingDeleteVehicleId: String?,
+    pendingCacheClearSummary: String?,
+    onConfirmSignOut: () -> Unit,
+    onDismissLogout: () -> Unit,
+    onConfirmDeleteVehicle: (String) -> Unit,
+    onDismissDeleteVehicle: () -> Unit,
+    onConfirmClearCache: () -> Unit,
+    onDismissClearCache: () -> Unit,
+    onAdvanceDeleteStepTwo: () -> Unit,
+    onConfirmDeleteAccount: () -> Unit,
+    onReauthGoogle: (Activity?) -> Unit,
+    onReauthPassword: (String) -> Unit,
+    onDismissDeleteAccount: () -> Unit,
+) {
     if (showLogoutConfirm) {
-        LogoutConfirmDialog(
-            onConfirm = {
-                showLogoutConfirm = false
-                onSignOut()
-            },
-            onDismiss = { showLogoutConfirm = false },
-        )
+        LogoutConfirmDialog(onConfirm = onConfirmSignOut, onDismiss = onDismissLogout)
     }
 
     pendingDeleteVehicleId?.let { id ->
@@ -184,25 +225,19 @@ fun GarageSettingsScreen(
         if (vehicle != null) {
             DeleteVehicleConfirmDialog(
                 vehicle = vehicle,
-                onConfirm = {
-                    pendingDeleteVehicleId = null
-                    onDeleteVehicle(vehicle.id)
-                },
-                onDismiss = { pendingDeleteVehicleId = null },
+                onConfirm = { onConfirmDeleteVehicle(vehicle.id) },
+                onDismiss = onDismissDeleteVehicle,
             )
         } else {
-            pendingDeleteVehicleId = null
+            onDismissDeleteVehicle()
         }
     }
 
     pendingCacheClearSummary?.let { summary ->
         ClearCacheConfirmDialog(
             cacheSummary = summary,
-            onConfirm = {
-                pendingCacheClearSummary = null
-                onClearCache()
-            },
-            onDismiss = { pendingCacheClearSummary = null },
+            onConfirm = onConfirmClearCache,
+            onDismiss = onDismissClearCache,
         )
     }
 

@@ -149,74 +149,16 @@ fun DeleteAccountDialogs(
     when (step) {
         DeleteAccountStep.None -> Unit
         DeleteAccountStep.StepOneWarning ->
-            AlertDialog(
-                onDismissRequest = { if (!isBusy) onDismiss() },
-                icon = {
-                    Icon(
-                        imageVector = Icons.Outlined.WarningAmber,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.error,
-                    )
-                },
-                title = { Text("Delete Cloud Account?") },
-                text = {
-                    Text(
-                        text =
-                        "Deleting your account permanently removes your AxleLog login and all synced cloud " +
-                            "backups. Your local on-device logbook stays intact unless you uninstall the app.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                },
-                confirmButton = {
-                    Button(
-                        onClick = onAdvanceToStepTwo,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.error,
-                            contentColor = MaterialTheme.colorScheme.onError,
-                        ),
-                    ) {
-                        Text("Continue")
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = onDismiss) { Text("Cancel") }
-                },
+            DeleteStepOneDialog(
+                isBusy = isBusy,
+                onAdvanceToStepTwo = onAdvanceToStepTwo,
+                onDismiss = onDismiss,
             )
         DeleteAccountStep.StepTwoFinalConfirm ->
-            AlertDialog(
-                onDismissRequest = { if (!isBusy) onDismiss() },
-                title = { Text("Confirm Permanent Deletion") },
-                text = {
-                    Text(
-                        text =
-                        "This action cannot be undone. Your synced cloud vehicles, fuel logs, service " +
-                            "records, and authentication account will be erased permanently.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                },
-                confirmButton = {
-                    Button(
-                        onClick = onConfirmDelete,
-                        enabled = !isBusy,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.error,
-                            contentColor = MaterialTheme.colorScheme.onError,
-                        ),
-                    ) {
-                        if (isBusy) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(16.dp),
-                                strokeWidth = 2.dp,
-                                color = MaterialTheme.colorScheme.onError,
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                        }
-                        Text("Delete Forever")
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = onDismiss, enabled = !isBusy) { Text("Keep Account") }
-                },
+            DeleteStepTwoDialog(
+                isBusy = isBusy,
+                onConfirmDelete = onConfirmDelete,
+                onDismiss = onDismiss,
             )
         is DeleteAccountStep.ReauthRequired ->
             ReauthForDeletionDialog(
@@ -228,6 +170,82 @@ fun DeleteAccountDialogs(
                 onDismiss = onDismiss,
             )
     }
+}
+
+@Composable
+private fun DeleteStepOneDialog(isBusy: Boolean, onAdvanceToStepTwo: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = { if (!isBusy) onDismiss() },
+        icon = {
+            Icon(
+                imageVector = Icons.Outlined.WarningAmber,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.error,
+            )
+        },
+        title = { Text("Delete Cloud Account?") },
+        text = {
+            Text(
+                text =
+                "Deleting your account permanently removes your AxleLog login and all synced cloud " +
+                    "backups. Your local on-device logbook stays intact unless you uninstall the app.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        },
+        confirmButton = {
+            Button(
+                onClick = onAdvanceToStepTwo,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+            ) {
+                Text("Continue")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        },
+    )
+}
+
+@Composable
+private fun DeleteStepTwoDialog(isBusy: Boolean, onConfirmDelete: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = { if (!isBusy) onDismiss() },
+        title = { Text("Confirm Permanent Deletion") },
+        text = {
+            Text(
+                text =
+                "This action cannot be undone. Your synced cloud vehicles, fuel logs, service " +
+                    "records, and authentication account will be erased permanently.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirmDelete,
+                enabled = !isBusy,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+            ) {
+                if (isBusy) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(16.dp),
+                        strokeWidth = 2.dp,
+                        color = MaterialTheme.colorScheme.onError,
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                }
+                Text("Delete Forever")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !isBusy) { Text("Keep Account") }
+        },
+    )
 }
 
 @Composable

@@ -124,99 +124,126 @@ fun AppRoot(
         dynamicColor = settingsState.prefs.dynamicColor,
         hapticsEnabled = settingsState.prefs.hapticsEnabled,
     ) {
-        var selectedDestination by rememberSaveable { mutableStateOf(AxleDestination.CLUSTER) }
-        var isAuthScreenOpen by rememberSaveable { mutableStateOf(false) }
-        var isSubscriptionScreenOpen by rememberSaveable { mutableStateOf(false) }
-        var activeLegalSheet by rememberSaveable { mutableStateOf<LegalSheetKind?>(null) }
-        val snackbarHostState = remember { SnackbarHostState() }
-
-        AppRootSideEffects(
+        AppRootContent(
             context = context,
             launchAction = launchAction,
             onLaunchActionHandled = onLaunchActionHandled,
-            onNavigate = { selectedDestination = it },
-            snackbarHostState = snackbarHostState,
             clusterState = clusterState,
             guideState = guideState,
             settingsState = settingsState,
             clusterVm = clusterVm,
             guideVm = guideVm,
             settingsVm = settingsVm,
+            modifier = modifier,
         )
+    }
+}
 
-        when {
-            isAuthScreenOpen && !settingsState.isFossBuild -> {
-                BackHandler { isAuthScreenOpen = false }
-                AuthScreen(
-                    isBusy = settingsState.isAuthBusy,
-                    authError = settingsState.authError,
-                    onClearError = settingsVm::clearAuthError,
-                    onGoogleSignIn = { activity ->
-                        settingsVm.signInWithGoogle(activity) { isAuthScreenOpen = false }
-                    },
-                    onEmailSignIn = { email, pass ->
-                        settingsVm.signInWithEmail(email, pass) { isAuthScreenOpen = false }
-                    },
-                    onCreateAccount = { email, pass, name ->
-                        settingsVm.createAccountWithEmail(email, pass, name) { isAuthScreenOpen = false }
-                    },
-                    onSendPasswordReset = settingsVm::sendPasswordReset,
-                    onContinueOffline = {
-                        settingsVm.clearAuthError()
-                        isAuthScreenOpen = false
-                    },
-                )
-            }
-            isSubscriptionScreenOpen -> {
-                BackHandler { isSubscriptionScreenOpen = false }
-                SubscriptionScreen(
-                    currentTier = settingsState.tier,
-                    isFossBuild = settingsState.isFossBuild,
-                    isBillingLive = settingsState.isBillingLive,
-                    onUpgradeSelected = settingsVm::activatePlanPreview,
-                    onRestorePurchases = settingsVm::restorePurchases,
-                    onOpenPrivacyPolicy = { activeLegalSheet = LegalSheetKind.PRIVACY },
-                    onOpenTermsOfService = { activeLegalSheet = LegalSheetKind.TERMS },
-                    onReportStatus = settingsVm::reportStatus,
-                    onBack = { isSubscriptionScreenOpen = false },
-                )
-            }
-            else -> {
-                AppRootScaffold(
-                    context = context,
-                    selectedDestination = selectedDestination,
-                    onSelectDestination = { selectedDestination = it },
-                    onOpenAuthScreen = {
-                        settingsVm.clearAuthError()
-                        isAuthScreenOpen = true
-                    },
-                    onOpenSubscriptionScreen = { isSubscriptionScreenOpen = true },
-                    onOpenLegalSheet = { activeLegalSheet = it },
-                    snackbarHostState = snackbarHostState,
-                    clusterState = clusterState,
-                    guideState = guideState,
-                    settingsState = settingsState,
-                    clusterVm = clusterVm,
-                    guideVm = guideVm,
-                    settingsVm = settingsVm,
-                    modifier = modifier,
-                )
+@Suppress("LongParameterList")
+@Composable
+private fun AppRootContent(
+    context: Context,
+    launchAction: String?,
+    onLaunchActionHandled: () -> Unit,
+    clusterState: ClusterUiState,
+    guideState: FieldGuideUiState,
+    settingsState: GarageSettingsUiState,
+    clusterVm: ClusterViewModel,
+    guideVm: FieldGuideViewModel,
+    settingsVm: GarageSettingsViewModel,
+    modifier: Modifier = Modifier,
+) {
+    var selectedDestination by rememberSaveable { mutableStateOf(AxleDestination.CLUSTER) }
+    var isAuthScreenOpen by rememberSaveable { mutableStateOf(false) }
+    var isSubscriptionScreenOpen by rememberSaveable { mutableStateOf(false) }
+    var activeLegalSheet by rememberSaveable { mutableStateOf<LegalSheetKind?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
 
-                AppRootModals(
-                    clusterState = clusterState,
-                    clusterVm = clusterVm,
-                    onOpenPlans = { isSubscriptionScreenOpen = true },
-                )
-            }
-        }
+    AppRootSideEffects(
+        context = context,
+        launchAction = launchAction,
+        onLaunchActionHandled = onLaunchActionHandled,
+        onNavigate = { selectedDestination = it },
+        snackbarHostState = snackbarHostState,
+        clusterState = clusterState,
+        guideState = guideState,
+        settingsState = settingsState,
+        clusterVm = clusterVm,
+        guideVm = guideVm,
+        settingsVm = settingsVm,
+    )
 
-        activeLegalSheet?.let { kind ->
-            LegalInfoDialog(
-                kind = kind,
-                isFossBuild = settingsState.isFossBuild,
-                onDismiss = { activeLegalSheet = null },
+    when {
+        isAuthScreenOpen && !settingsState.isFossBuild -> {
+            BackHandler { isAuthScreenOpen = false }
+            AuthScreen(
+                isBusy = settingsState.isAuthBusy,
+                authError = settingsState.authError,
+                onClearError = settingsVm::clearAuthError,
+                onGoogleSignIn = { activity ->
+                    settingsVm.signInWithGoogle(activity) { isAuthScreenOpen = false }
+                },
+                onEmailSignIn = { email, pass ->
+                    settingsVm.signInWithEmail(email, pass) { isAuthScreenOpen = false }
+                },
+                onCreateAccount = { email, pass, name ->
+                    settingsVm.createAccountWithEmail(email, pass, name) { isAuthScreenOpen = false }
+                },
+                onSendPasswordReset = settingsVm::sendPasswordReset,
+                onContinueOffline = {
+                    settingsVm.clearAuthError()
+                    isAuthScreenOpen = false
+                },
             )
         }
+        isSubscriptionScreenOpen -> {
+            BackHandler { isSubscriptionScreenOpen = false }
+            SubscriptionScreen(
+                currentTier = settingsState.tier,
+                isFossBuild = settingsState.isFossBuild,
+                isBillingLive = settingsState.isBillingLive,
+                onUpgradeSelected = settingsVm::activatePlanPreview,
+                onRestorePurchases = settingsVm::restorePurchases,
+                onOpenPrivacyPolicy = { activeLegalSheet = LegalSheetKind.PRIVACY },
+                onOpenTermsOfService = { activeLegalSheet = LegalSheetKind.TERMS },
+                onReportStatus = settingsVm::reportStatus,
+                onBack = { isSubscriptionScreenOpen = false },
+            )
+        }
+        else -> {
+            AppRootScaffold(
+                context = context,
+                selectedDestination = selectedDestination,
+                onSelectDestination = { selectedDestination = it },
+                onOpenAuthScreen = {
+                    settingsVm.clearAuthError()
+                    isAuthScreenOpen = true
+                },
+                onOpenSubscriptionScreen = { isSubscriptionScreenOpen = true },
+                onOpenLegalSheet = { activeLegalSheet = it },
+                snackbarHostState = snackbarHostState,
+                clusterState = clusterState,
+                guideState = guideState,
+                settingsState = settingsState,
+                clusterVm = clusterVm,
+                guideVm = guideVm,
+                settingsVm = settingsVm,
+                modifier = modifier,
+            )
+            AppRootModals(
+                clusterState = clusterState,
+                clusterVm = clusterVm,
+                onOpenPlans = { isSubscriptionScreenOpen = true },
+            )
+        }
+    }
+
+    activeLegalSheet?.let { kind ->
+        LegalInfoDialog(
+            kind = kind,
+            isFossBuild = settingsState.isFossBuild,
+            onDismiss = { activeLegalSheet = null },
+        )
     }
 }
 
@@ -450,42 +477,68 @@ private fun AppRootDestinationBody(
                 modifier = modifier,
             )
         AxleDestination.GARAGE ->
-            GarageSettingsScreen(
-                uiState = settingsState,
+            GarageSettingsDestination(
+                context = context,
+                settingsState = settingsState,
                 activeVehicle = clusterState.activeVehicle,
-                onEditVehicle = { v -> clusterVm.openSheet(ClusterSheetState.VehicleEditor(v)) },
-                onDeleteVehicle = settingsVm::deleteVehicle,
-                onAddVehicle = { clusterVm.openSheet(ClusterSheetState.VehicleEditor(null)) },
+                clusterVm = clusterVm,
+                settingsVm = settingsVm,
                 onOpenAuthScreen = onOpenAuthScreen,
                 onOpenSubscriptionScreen = onOpenSubscriptionScreen,
-                onSetPreviewTier = settingsVm::setPreviewTier,
-                onSetTheme = settingsVm::setThemePreference,
-                onSetDynamicColor = settingsVm::setDynamicColor,
-                onSetHapticsEnabled = settingsVm::setHapticsEnabled,
-                onSetCurrency = settingsVm::setCurrencyCode,
-                onSetEconomyUnit = settingsVm::setEconomyUnit,
-                onToggleReminders = { enable -> settingsVm.toggleServiceReminders(context, enable) },
-                onCheckRemindersNow = { settingsVm.checkRemindersNow(context) },
-                onBuildBackupJson = settingsVm::buildJsonBackup,
-                onRestoreBackupJson = settingsVm::restoreJsonBackup,
-                onBuildFuelCsv = settingsVm::buildFuelCsv,
-                onBuildServiceCsv = settingsVm::buildServiceCsv,
-                onImportCsv = settingsVm::importCsv,
-                onExportResalePdf = { clusterVm.exportResalePdf(context) },
-                onSyncCloud = settingsVm::syncCloud,
-                onSignOut = settingsVm::signOut,
-                onBeginDeleteAccount = settingsVm::beginDeleteAccount,
-                onAdvanceDeleteStepTwo = settingsVm::advanceDeleteAccountToStepTwo,
-                onConfirmDeleteAccount = settingsVm::confirmDeleteAccount,
-                onReauthGoogle = settingsVm::reauthenticateWithGoogleAndDelete,
-                onReauthPassword = settingsVm::reauthenticateWithPasswordAndDelete,
-                onDismissDeleteAccount = settingsVm::dismissDeleteAccount,
-                onClearCache = { settingsVm.clearAppCache(context) },
                 onOpenLegalSheet = onOpenLegalSheet,
-                onReportStatus = settingsVm::reportStatus,
                 modifier = modifier,
             )
     }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun GarageSettingsDestination(
+    context: Context,
+    settingsState: GarageSettingsUiState,
+    activeVehicle: io.appfactory.axlelog.domain.model.Vehicle?,
+    clusterVm: ClusterViewModel,
+    settingsVm: GarageSettingsViewModel,
+    onOpenAuthScreen: () -> Unit,
+    onOpenSubscriptionScreen: () -> Unit,
+    onOpenLegalSheet: (LegalSheetKind) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    GarageSettingsScreen(
+        uiState = settingsState,
+        activeVehicle = activeVehicle,
+        onEditVehicle = { v -> clusterVm.openSheet(ClusterSheetState.VehicleEditor(v)) },
+        onDeleteVehicle = settingsVm::deleteVehicle,
+        onAddVehicle = { clusterVm.openSheet(ClusterSheetState.VehicleEditor(null)) },
+        onOpenAuthScreen = onOpenAuthScreen,
+        onOpenSubscriptionScreen = onOpenSubscriptionScreen,
+        onSetPreviewTier = settingsVm::setPreviewTier,
+        onSetTheme = settingsVm::setThemePreference,
+        onSetDynamicColor = settingsVm::setDynamicColor,
+        onSetHapticsEnabled = settingsVm::setHapticsEnabled,
+        onSetCurrency = settingsVm::setCurrencyCode,
+        onSetEconomyUnit = settingsVm::setEconomyUnit,
+        onToggleReminders = { enable -> settingsVm.toggleServiceReminders(context, enable) },
+        onCheckRemindersNow = { settingsVm.checkRemindersNow(context) },
+        onBuildBackupJson = settingsVm::buildJsonBackup,
+        onRestoreBackupJson = settingsVm::restoreJsonBackup,
+        onBuildFuelCsv = settingsVm::buildFuelCsv,
+        onBuildServiceCsv = settingsVm::buildServiceCsv,
+        onImportCsv = settingsVm::importCsv,
+        onExportResalePdf = { clusterVm.exportResalePdf(context) },
+        onSyncCloud = settingsVm::syncCloud,
+        onSignOut = settingsVm::signOut,
+        onBeginDeleteAccount = settingsVm::beginDeleteAccount,
+        onAdvanceDeleteStepTwo = settingsVm::advanceDeleteAccountToStepTwo,
+        onConfirmDeleteAccount = settingsVm::confirmDeleteAccount,
+        onReauthGoogle = settingsVm::reauthenticateWithGoogleAndDelete,
+        onReauthPassword = settingsVm::reauthenticateWithPasswordAndDelete,
+        onDismissDeleteAccount = settingsVm::dismissDeleteAccount,
+        onClearCache = { settingsVm.clearAppCache(context) },
+        onOpenLegalSheet = onOpenLegalSheet,
+        onReportStatus = settingsVm::reportStatus,
+        modifier = modifier,
+    )
 }
 
 @Composable

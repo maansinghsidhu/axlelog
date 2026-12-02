@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -52,17 +53,6 @@ import io.appfactory.axlelog.ui.components.AxleLogBrandEmblem
 import io.appfactory.axlelog.ui.components.SectionHeaderTag
 import io.appfactory.axlelog.ui.theme.TelemetrySmallStyle
 
-enum class AxlePlanOption(
-    val title: String,
-    val price: String,
-    val cadence: String,
-    val badge: String?,
-) {
-    MONTHLY("Monthly Pass", "$2.99", "per month", null),
-    YEARLY("Annual Garage", "$19.99", "per year", "SAVE 44%"),
-    LIFETIME("Lifetime Driver", "$39.99", "one-time unlock", "BEST VALUE"),
-}
-
 private data class FeatureComparisonRow(
     val feature: String,
     val freeIncluded: Boolean,
@@ -96,7 +86,6 @@ fun SubscriptionScreen(
     onReportStatus: (String) -> Unit,
     onBack: () -> Unit,
 ) {
-    val context = LocalContext.current
     var selectedPlan by rememberSaveable { mutableStateOf(AxlePlanOption.YEARLY) }
 
     Scaffold(
@@ -115,85 +104,137 @@ fun SubscriptionScreen(
             )
         },
     ) { innerPadding ->
-        Column(
-            modifier =
-            Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+        SubscriptionContent(
+            innerPadding = innerPadding,
+            currentTier = currentTier,
+            selectedPlan = selectedPlan,
+            onSelectPlan = { selectedPlan = it },
+            isFossBuild = isFossBuild,
+            isBillingLive = isBillingLive,
+            onUpgradeSelected = onUpgradeSelected,
+            onRestorePurchases = onRestorePurchases,
+            onOpenPrivacyPolicy = onOpenPrivacyPolicy,
+            onOpenTermsOfService = onOpenTermsOfService,
+            onReportStatus = onReportStatus,
+        )
+    }
+}
+
+@Composable
+private fun SubscriptionContent(
+    innerPadding: PaddingValues,
+    currentTier: AppTier,
+    selectedPlan: AxlePlanOption,
+    onSelectPlan: (AxlePlanOption) -> Unit,
+    isFossBuild: Boolean,
+    isBillingLive: Boolean,
+    onUpgradeSelected: (AxlePlanOption) -> Unit,
+    onRestorePurchases: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
+    onOpenTermsOfService: () -> Unit,
+    onReportStatus: (String) -> Unit,
+) {
+    Column(
+        modifier =
+        Modifier
+            .fillMaxSize()
+            .padding(innerPadding)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        CurrentPlanStatusCard(currentTier = currentTier)
+        FeatureComparisonCard()
+        PricingPreviewSection(
+            selectedPlan = selectedPlan,
+            onSelectPlan = onSelectPlan,
+            isBillingLive = isBillingLive,
+            isFossBuild = isFossBuild,
+        )
+        SubscriptionActionsSection(
+            currentTier = currentTier,
+            selectedPlan = selectedPlan,
+            isFossBuild = isFossBuild,
+            isBillingLive = isBillingLive,
+            onUpgradeSelected = onUpgradeSelected,
+            onRestorePurchases = onRestorePurchases,
+            onOpenPrivacyPolicy = onOpenPrivacyPolicy,
+            onOpenTermsOfService = onOpenTermsOfService,
+            onReportStatus = onReportStatus,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun SubscriptionActionsSection(
+    currentTier: AppTier,
+    selectedPlan: AxlePlanOption,
+    isFossBuild: Boolean,
+    isBillingLive: Boolean,
+    onUpgradeSelected: (AxlePlanOption) -> Unit,
+    onRestorePurchases: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
+    onOpenTermsOfService: () -> Unit,
+    onReportStatus: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    Button(
+        onClick = { onUpgradeSelected(selectedPlan) },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+    ) {
+        Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text =
+            when {
+                currentTier == AppTier.PRO -> "Pro Toolkit Active"
+                isBillingLive -> "Upgrade to ${selectedPlan.title} (${selectedPlan.price})"
+                else -> "Try AxleLog Pro Free"
+            },
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+
+    if (!isFossBuild) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            CurrentPlanStatusCard(currentTier = currentTier)
-
-            FeatureComparisonCard()
-
-            PricingPreviewSection(
-                selectedPlan = selectedPlan,
-                onSelectPlan = { selectedPlan = it },
-                isBillingLive = isBillingLive,
-                isFossBuild = isFossBuild,
-            )
-
-            Button(
-                onClick = { onUpgradeSelected(selectedPlan) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            OutlinedButton(
+                onClick = onRestorePurchases,
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) {
-                Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text =
-                    when {
-                        currentTier == AppTier.PRO -> "Pro Toolkit Active"
-                        isBillingLive -> "Upgrade to ${selectedPlan.title} (${selectedPlan.price})"
-                        else -> "Try AxleLog Pro Free"
-                    },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                Text("Restore Purchases", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-
-            if (!isFossBuild) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    OutlinedButton(
-                        onClick = onRestorePurchases,
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    ) {
-                        Text("Restore Purchases", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            OutlinedButton(
+                onClick = {
+                    runCatching {
+                        val intent = Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse("https://play.google.com/store/account/subscriptions"),
+                        )
+                        context.startActivity(intent)
+                    }.onFailure {
+                        onReportStatus("Open Google Play Store > Payments & subscriptions to manage plans.")
                     }
-                    OutlinedButton(
-                        onClick = {
-                            runCatching {
-                                val intent = Intent(
-                                    Intent.ACTION_VIEW,
-                                    Uri.parse("https://play.google.com/store/account/subscriptions"),
-                                )
-                                context.startActivity(intent)
-                            }.onFailure {
-                                onReportStatus("Open Google Play Store > Payments & subscriptions to manage plans.")
-                            }
-                        },
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    ) {
-                        Text("Manage Plan", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
+                },
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) {
-                TextButton(onClick = onOpenTermsOfService) { Text("Terms of Service") }
-                Text("·", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                TextButton(onClick = onOpenPrivacyPolicy) { Text("Privacy Policy") }
+                Text("Manage Plan", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Spacer(modifier = Modifier.height(8.dp))
         }
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        TextButton(onClick = onOpenTermsOfService) { Text("Terms of Service") }
+        Text("·", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        TextButton(onClick = onOpenPrivacyPolicy) { Text("Privacy Policy") }
     }
 }
 
@@ -336,72 +377,11 @@ private fun PricingPreviewSection(
             badge = if (isBillingLive) "GOOGLE PLAY" else "PREVIEW",
         )
         AxlePlanOption.entries.forEach { option ->
-            val selected = option == selectedPlan
-            Surface(
-                onClick = { onSelectPlan(option) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
-                color = if (selected) {
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainerLow
-                },
-                border = BorderStroke(
-                    width = if (selected) 1.5.dp else 1.dp,
-                    color =
-                    if (selected) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.outlineVariant
-                    },
-                ),
-            ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text(option.title, style = MaterialTheme.typography.titleSmall)
-                            option.badge?.let { b ->
-                                Surface(
-                                    shape = MaterialTheme.shapes.extraSmall,
-                                    color = MaterialTheme.colorScheme.primary,
-                                ) {
-                                    Text(
-                                        text = b,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onPrimary,
-                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                                    )
-                                }
-                            }
-                        }
-                        Text(
-                            text = option.cadence,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Text(
-                        text = option.price,
-                        style = TelemetrySmallStyle.copy(
-                            fontSize = MaterialTheme.typography.titleMedium.fontSize,
-                            fontWeight = FontWeight.Bold,
-                        ),
-                        color =
-                        if (selected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
-                    )
-                }
-            }
+            PlanOptionCard(
+                option = option,
+                selected = option == selectedPlan,
+                onSelect = { onSelectPlan(option) },
+            )
         }
         if (!isBillingLive) {
             Text(
@@ -413,6 +393,79 @@ private fun PricingPreviewSection(
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlanOptionCard(
+    option: AxlePlanOption,
+    selected: Boolean,
+    onSelect: () -> Unit,
+) {
+    Surface(
+        onClick = onSelect,
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        color = if (selected) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        },
+        border = BorderStroke(
+            width = if (selected) 1.5.dp else 1.dp,
+            color =
+            if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            },
+        ),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(option.title, style = MaterialTheme.typography.titleSmall)
+                    option.badge?.let { b ->
+                        Surface(
+                            shape = MaterialTheme.shapes.extraSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        ) {
+                            Text(
+                                text = b,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            )
+                        }
+                    }
+                }
+                Text(
+                    text = option.cadence,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(
+                text = option.price,
+                style = TelemetrySmallStyle.copy(
+                    fontSize = MaterialTheme.typography.titleMedium.fontSize,
+                    fontWeight = FontWeight.Bold,
+                ),
+                color =
+                if (selected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
             )
         }
     }

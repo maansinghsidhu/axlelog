@@ -238,13 +238,15 @@ class AuthSyncAndSubscriptionTest {
             deleteCloudData: suspend (uid: String) -> Result<Unit>,
         ): DeleteAccountResult {
             val current = _state.value as? AccountState.SignedIn
-                ?: return DeleteAccountResult.Failure("Not signed in")
-            if (requireReauthFirst) {
-                return DeleteAccountResult.RequiresRecentLogin
+            return when {
+                current == null -> DeleteAccountResult.Failure("Not signed in")
+                requireReauthFirst -> DeleteAccountResult.RequiresRecentLogin
+                else -> {
+                    deleteCloudData(current.uid)
+                    _state.value = AccountState.SignedOut
+                    DeleteAccountResult.Success
+                }
             }
-            deleteCloudData(current.uid)
-            _state.value = AccountState.SignedOut
-            return DeleteAccountResult.Success
         }
 
         override suspend fun signOut() {
