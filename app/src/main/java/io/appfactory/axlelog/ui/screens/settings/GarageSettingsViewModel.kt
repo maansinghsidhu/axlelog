@@ -338,7 +338,6 @@ class GarageSettingsViewModel(
 
             when (result) {
                 DeleteAccountResult.Success -> {
-                    prefsRepository.recordCloudSync(0L, "")
                     localFlags.update {
                         it.copy(
                             isAuthBusy = false,
@@ -346,6 +345,7 @@ class GarageSettingsViewModel(
                             statusMessage = "Your cloud account and synced backups were deleted.",
                         )
                     }
+                    prefsRepository.recordCloudSync(0L, "")
                 }
                 DeleteAccountResult.RequiresRecentLogin -> {
                     localFlags.update {

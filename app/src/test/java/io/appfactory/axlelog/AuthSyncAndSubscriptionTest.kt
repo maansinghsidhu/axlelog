@@ -102,9 +102,12 @@ class AuthSyncAndSubscriptionTest {
 
         // Re-authenticate with password -> completes deletion cleanly
         vm.reauthenticateWithPasswordAndDelete("secret123")
-        withTimeout(5_000L) { vm.uiState.first { it.accountState == AccountState.SignedOut } }
+        withTimeout(5_000L) {
+            vm.uiState.first {
+                it.accountState == AccountState.SignedOut && it.deleteAccountStep == DeleteAccountStep.None
+            }
+        }
         assertTrue(fakeSync.cloudDeleted)
-        assertEquals(DeleteAccountStep.None, vm.uiState.value.deleteAccountStep)
         collector.cancel()
     }
 
