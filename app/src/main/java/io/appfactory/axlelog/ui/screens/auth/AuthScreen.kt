@@ -93,22 +93,7 @@ fun AuthScreen(
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = {
-            TopAppBar(
-                title = { Text("Cloud Backup Account", style = MaterialTheme.typography.titleLarge) },
-                navigationIcon = {
-                    IconButton(onClick = onContinueOffline) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = "Back to AxleLog",
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
-            )
-        },
+        topBar = { AuthTopBar(onBack = onContinueOffline) },
     ) { innerPadding ->
         AuthScreenBody(
             innerPadding = innerPadding,
@@ -166,6 +151,25 @@ fun AuthScreen(
             onDismiss = { showForgotDialog = false },
         )
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AuthTopBar(onBack: () -> Unit) {
+    TopAppBar(
+        title = { Text("Cloud Backup Account", style = MaterialTheme.typography.titleLarge) },
+        navigationIcon = {
+            IconButton(onClick = onBack) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                    contentDescription = "Back to AxleLog",
+                )
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+        ),
+    )
 }
 
 @Suppress("LongParameterList")

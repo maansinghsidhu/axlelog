@@ -176,24 +176,10 @@ private fun AppRootContent(
     when {
         isAuthScreenOpen && !settingsState.isFossBuild -> {
             BackHandler { isAuthScreenOpen = false }
-            AuthScreen(
-                isBusy = settingsState.isAuthBusy,
-                authError = settingsState.authError,
-                onClearError = settingsVm::clearAuthError,
-                onGoogleSignIn = { activity ->
-                    settingsVm.signInWithGoogle(activity) { isAuthScreenOpen = false }
-                },
-                onEmailSignIn = { email, pass ->
-                    settingsVm.signInWithEmail(email, pass) { isAuthScreenOpen = false }
-                },
-                onCreateAccount = { email, pass, name ->
-                    settingsVm.createAccountWithEmail(email, pass, name) { isAuthScreenOpen = false }
-                },
-                onSendPasswordReset = settingsVm::sendPasswordReset,
-                onContinueOffline = {
-                    settingsVm.clearAuthError()
-                    isAuthScreenOpen = false
-                },
+            AppRootAuthDestination(
+                settingsState = settingsState,
+                settingsVm = settingsVm,
+                onCloseAuth = { isAuthScreenOpen = false },
             )
         }
         isSubscriptionScreenOpen -> {
@@ -245,6 +231,29 @@ private fun AppRootContent(
             onDismiss = { activeLegalSheet = null },
         )
     }
+}
+
+@Composable
+private fun AppRootAuthDestination(
+    settingsState: GarageSettingsUiState,
+    settingsVm: GarageSettingsViewModel,
+    onCloseAuth: () -> Unit,
+) {
+    AuthScreen(
+        isBusy = settingsState.isAuthBusy,
+        authError = settingsState.authError,
+        onClearError = settingsVm::clearAuthError,
+        onGoogleSignIn = { activity -> settingsVm.signInWithGoogle(activity, onCloseAuth) },
+        onEmailSignIn = { email, pass -> settingsVm.signInWithEmail(email, pass, onCloseAuth) },
+        onCreateAccount = { email, pass, name ->
+            settingsVm.createAccountWithEmail(email, pass, name, onCloseAuth)
+        },
+        onSendPasswordReset = settingsVm::sendPasswordReset,
+        onContinueOffline = {
+            settingsVm.clearAuthError()
+            onCloseAuth()
+        },
+    )
 }
 
 @Suppress("LongParameterList")

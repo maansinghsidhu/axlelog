@@ -91,8 +91,8 @@ fun GarageSettingsScreen(
     var pendingCacheClearSummary by rememberSaveable { mutableStateOf<String?>(null) }
     var devPreviewExpanded by rememberSaveable { mutableStateOf(false) }
 
-    val launchExport =
-        rememberExportLauncher(
+    val launchers =
+        rememberSettingsLaunchers(
             context = context,
             vehicles = uiState.vehicles,
             activeVehicle = activeVehicle,
@@ -105,20 +105,11 @@ fun GarageSettingsScreen(
             onBuildFuelCsv = onBuildFuelCsv,
             onBuildServiceCsv = onBuildServiceCsv,
             onBuildBackupJson = onBuildBackupJson,
-            onReportStatus = onReportStatus,
-        )
-    val importJsonLauncher = rememberTextImportLauncher(context, onRestoreBackupJson, onReportStatus, "JSON")
-    val importCsvLauncher =
-        rememberCsvImportLauncher(
-            context = context,
-            targetVehicle = activeVehicle ?: uiState.vehicles.firstOrNull(),
+            onRestoreBackupJson = onRestoreBackupJson,
             onImportCsv = onImportCsv,
+            onToggleReminders = onToggleReminders,
             onReportStatus = onReportStatus,
         )
-    val notifPermLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            onToggleReminders(granted)
-        }
 
     SettingsListBody(
         uiState = uiState,
@@ -137,26 +128,26 @@ fun GarageSettingsScreen(
         onSetCurrency = onSetCurrency,
         onSetEconomyUnit = onSetEconomyUnit,
         onToggleReminders = { enable ->
-            handleReminderToggle(context, enable, notifPermLauncher::launch, onToggleReminders)
+            handleReminderToggle(context, enable, launchers::launchNotifPermission, onToggleReminders)
         },
         onCheckRemindersNow = onCheckRemindersNow,
-        onImportCsv = { importCsvLauncher.launch("*/*") },
+        onImportCsv = { launchers.importCsv.launch("*/*") },
         onExportFuelCsv = { veh ->
             pendingExportKindName = PendingExportKind.FUEL_CSV.name
             pendingExportVehicleId = veh.id
-            launchExport("axlelog-${veh.name.lowercase().replace(' ', '-')}-fuel.csv")
+            launchers.export("axlelog-${veh.name.lowercase().replace(' ', '-')}-fuel.csv")
         },
         onExportServiceCsv = { veh ->
             pendingExportKindName = PendingExportKind.SERVICE_CSV.name
             pendingExportVehicleId = veh.id
-            launchExport("axlelog-${veh.name.lowercase().replace(' ', '-')}-service.csv")
+            launchers.export("axlelog-${veh.name.lowercase().replace(' ', '-')}-service.csv")
         },
         onBackupJson = {
             pendingExportKindName = PendingExportKind.JSON_BACKUP.name
             pendingExportVehicleId = null
-            launchExport("axlelog-backup-${System.currentTimeMillis()}.json")
+            launchers.export("axlelog-backup-${System.currentTimeMillis()}.json")
         },
-        onRestoreJson = { importJsonLauncher.launch(arrayOf("application/json", "*/*")) },
+        onRestoreJson = { launchers.importJson.launch(arrayOf("application/json", "*/*")) },
         onExportResalePdf = onExportResalePdf,
         onSyncCloud = { onSyncCloud(BuildConfig.VERSION_NAME) },
         onRequestLogout = { showLogoutConfirm = true },
@@ -195,6 +186,62 @@ fun GarageSettingsScreen(
         onReauthPassword = onReauthPassword,
         onDismissDeleteAccount = onDismissDeleteAccount,
     )
+}
+
+private class SettingsLaunchers(
+    val export: (String) -> Unit,
+    val importJson: ManagedActivityResultLauncher<Array<String>, Uri?>,
+    val importCsv: ManagedActivityResultLauncher<String, Uri?>,
+    private val notifPerm: ManagedActivityResultLauncher<String, Boolean>,
+) {
+    fun launchNotifPermission(permission: String) {
+        notifPerm.launch(permission)
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun rememberSettingsLaunchers(
+    context: Context,
+    vehicles: List<Vehicle>,
+    activeVehicle: Vehicle?,
+    getPendingKind: () -> String?,
+    getPendingVehicleId: () -> String?,
+    clearPending: () -> Unit,
+    onBuildFuelCsv: suspend (Vehicle) -> String,
+    onBuildServiceCsv: suspend (Vehicle) -> String,
+    onBuildBackupJson: suspend () -> String,
+    onRestoreBackupJson: (String) -> Unit,
+    onImportCsv: (String, Vehicle) -> Unit,
+    onToggleReminders: (Boolean) -> Unit,
+    onReportStatus: (String) -> Unit,
+): SettingsLaunchers {
+    val export =
+        rememberExportLauncher(
+            context = context,
+            vehicles = vehicles,
+            activeVehicle = activeVehicle,
+            getPendingKind = getPendingKind,
+            getPendingVehicleId = getPendingVehicleId,
+            clearPending = clearPending,
+            onBuildFuelCsv = onBuildFuelCsv,
+            onBuildServiceCsv = onBuildServiceCsv,
+            onBuildBackupJson = onBuildBackupJson,
+            onReportStatus = onReportStatus,
+        )
+    val importJson = rememberTextImportLauncher(context, onRestoreBackupJson, onReportStatus, "JSON")
+    val importCsv =
+        rememberCsvImportLauncher(
+            context = context,
+            targetVehicle = activeVehicle ?: vehicles.firstOrNull(),
+            onImportCsv = onImportCsv,
+            onReportStatus = onReportStatus,
+        )
+    val notifPerm =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            onToggleReminders(granted)
+        }
+    return SettingsLaunchers(export, importJson, importCsv, notifPerm)
 }
 
 @Suppress("LongParameterList")
