@@ -468,13 +468,15 @@ private fun LazyListScope.settingsFooterItems(
             onOpenLicenses = { actions.onOpenLegalSheet(LegalSheetKind.LICENSES) },
         )
     }
-    item {
-        CollapsibleDeveloperPreviewCard(
-            expanded = devPreviewExpanded,
-            onToggleExpanded = onToggleDevPreview,
-            currentTier = uiState.tier,
-            onSetPreviewTier = actions.onSetPreviewTier,
-        )
+    if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+        item {
+            CollapsibleDeveloperPreviewCard(
+                expanded = devPreviewExpanded,
+                onToggleExpanded = onToggleDevPreview,
+                currentTier = uiState.tier,
+                onSetPreviewTier = actions.onSetPreviewTier,
+            )
+        }
     }
 }
 

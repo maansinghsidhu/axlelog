@@ -5,6 +5,7 @@ appId: io.appfactory.axlelog
 - assertVisible: "AxleLog"
 - tapOn: "Garage"
 - assertVisible: "Garage & Settings"
+- takeScreenshot: maestro-artifacts/04_garage_settings
 - scrollUntilVisible:
     element:
       text: "View Plans & Compare Free vs Pro"
@@ -12,6 +13,7 @@ appId: io.appfactory.axlelog
 - tapOn: "View Plans & Compare Free vs Pro"
 - assertVisible: "AxleLog Plans"
 - assertVisible: "Free Core vs AxleLog Pro"
+- takeScreenshot: maestro-artifacts/05_plans_comparison
 - tapOn: "Back to Settings"
 - scrollUntilVisible:
     element:

@@ -12,4 +12,6 @@ object PlatformFactory {
         PlatformCloudSyncRepository()
 
     fun createOcrEngine(context: Context): OcrEngine = PlatformOcrEngine(context)
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

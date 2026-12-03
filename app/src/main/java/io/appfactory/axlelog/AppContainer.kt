@@ -7,6 +7,7 @@ import io.appfactory.axlelog.data.repository.AxleLogRepository
 import io.appfactory.axlelog.platform.AccountAuthRepository
 import io.appfactory.axlelog.platform.CloudSyncRepository
 import io.appfactory.axlelog.platform.EntitlementRepository
+import io.appfactory.axlelog.platform.InAppReviewHelper
 import io.appfactory.axlelog.platform.LocalPreviewEntitlementRepository
 import io.appfactory.axlelog.platform.PlatformFactory
 import io.appfactory.axlelog.platform.ocr.OcrEngine
@@ -45,5 +46,9 @@ class AppContainer(private val context: Context, private val useInMemoryDb: Bool
 
     val ocrEngine: OcrEngine by lazy {
         PlatformFactory.createOcrEngine(context)
+    }
+
+    val inAppReviewHelper: InAppReviewHelper by lazy {
+        PlatformFactory.createInAppReviewHelper()
     }
 }
