@@ -1,11 +1,15 @@
 # AxleLog
 
+![AxleLog Feature Graphic](./fastlane/metadata/android/en-US/images/featureGraphic.png)
+
 > **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-F59E0B.svg)](./LICENSE)
 [![Platform: Android](https://img.shields.io/badge/Android-API%2026%E2%80%9335-2563EB.svg)](./app/build.gradle.kts)
 [![Stack: Kotlin & Compose](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-10B981.svg)](./gradle/libs.versions.toml)
 [![FOSS: Zero Internet](https://img.shields.io/badge/FOSS-100%25%20Offline-047857.svg)](./app/src/foss/AndroidManifest.xml)
+
+**Links:** [App Page](https://maansinghsidhu.github.io/northfield-software-ltd/apps/axlelog.html) · [GitHub Releases](https://github.com/maansinghsidhu/axlelog/releases)
 
 **AxleLog** (`io.appfactory.axlelog`) is an open-source, offline-first Android **car maintenance tracker, fuel mileage logbook, and vehicle service interval engine** crafted with an **Analog Instrument Cluster & Tactile Garage Logbook** visual identity ([`docs/DESIGN_IDENTITY.md`](./docs/DESIGN_IDENTITY.md)).
 
