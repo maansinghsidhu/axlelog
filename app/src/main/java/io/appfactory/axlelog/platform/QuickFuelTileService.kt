@@ -7,6 +7,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import io.appfactory.axlelog.MainActivity
+import io.appfactory.axlelog.R
 
 /**
  * Quick Settings Tile: 1-tap "Log Fill-Up" directly from the system Quick Settings shade.
@@ -16,9 +17,9 @@ class QuickFuelTileService : TileService() {
         super.onStartListening()
         qsTile?.apply {
             state = Tile.STATE_INACTIVE
-            label = "Log Fill-Up"
+            label = getString(R.string.tile_label)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                subtitle = "AxleLog"
+                subtitle = getString(R.string.app_name)
             }
             updateTile()
         }

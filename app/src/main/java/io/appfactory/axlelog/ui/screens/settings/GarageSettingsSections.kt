@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Feedback
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material.icons.outlined.Share
@@ -50,14 +51,20 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.axlelog.BuildConfig
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.model.EconomyDisplayUnit
 import io.appfactory.axlelog.domain.model.ThemePreference
 import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.platform.AccountState
+import io.appfactory.axlelog.platform.AppLocaleManager
 import io.appfactory.axlelog.platform.AppTier
 import io.appfactory.axlelog.ui.components.SectionHeaderTag
 import io.appfactory.axlelog.ui.components.SegmentedClusterSelector
@@ -73,11 +80,12 @@ internal fun AccountAndSyncCard(
     onQuickBackupJson: () -> Unit,
 ) {
     if (uiState.isFossBuild) {
-        SettingsCard(title = "Offline Privacy Edition", badge = "FOSS") {
+        SettingsCard(
+            title = stringResource(R.string.settings_foss_title),
+            badge = stringResource(R.string.settings_foss_badge),
+        ) {
             Text(
-                text =
-                "100% Offline Build: Zero Play Services, zero Firebase, and zero network permissions. " +
-                    "All vehicles, logs, and VINs remain strictly on your device.",
+                text = stringResource(R.string.settings_foss_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -87,22 +95,26 @@ internal fun AccountAndSyncCard(
             ) {
                 Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Export Local JSON Backup")
+                Text(stringResource(R.string.settings_btn_export_local_json))
             }
         }
         return
     }
 
     SettingsCard(
-        title = "Account & Cloud Backup",
-        badge = if (uiState.accountState is AccountState.SignedIn) "CONNECTED" else "OPTIONAL",
+        title = stringResource(R.string.settings_account_title),
+        badge = stringResource(
+            if (uiState.accountState is AccountState.SignedIn) {
+                R.string.settings_badge_connected
+            } else {
+                R.string.settings_badge_optional
+            },
+        ),
     ) {
         when (val acc = uiState.accountState) {
             AccountState.SignedOut -> {
                 Text(
-                    text =
-                    "AxleLog works 100% offline. Sign in optionally to back up your vehicles, fill-ups, " +
-                        "and service logs privately. VIN numbers always stay on-device.",
+                    text = stringResource(R.string.settings_account_signed_out_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -110,7 +122,7 @@ internal fun AccountAndSyncCard(
                     onClick = onOpenAuthScreen,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 ) {
-                    Text("Sign In / Create Account")
+                    Text(stringResource(R.string.settings_btn_sign_in_create))
                 }
             }
             is AccountState.SignedIn -> {
@@ -152,7 +164,10 @@ private fun SignedInAccountBody(
         ) {
             Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text(if (uiState.isSyncing) "Syncing…" else "Sync Now", maxLines = 1)
+            Text(
+                stringResource(if (uiState.isSyncing) R.string.settings_syncing else R.string.settings_btn_sync_now),
+                maxLines = 1,
+            )
         }
         OutlinedButton(
             onClick = onRequestLogout,
@@ -160,7 +175,7 @@ private fun SignedInAccountBody(
         ) {
             Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Log Out", maxLines = 1)
+            Text(stringResource(R.string.settings_btn_log_out), maxLines = 1)
         }
     }
 
@@ -171,7 +186,7 @@ private fun SignedInAccountBody(
     ) {
         Icon(Icons.Outlined.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(modifier = Modifier.width(6.dp))
-        Text("Delete Account")
+        Text(stringResource(R.string.settings_btn_delete_account))
     }
 }
 
@@ -214,7 +229,10 @@ private fun SignedInProfileHeader(account: AccountState.SignedIn, lastCloudSyncA
             }
             val syncLabel =
                 if (lastCloudSyncAtMs > 0L) {
-                    "Last synced ${DateUtils.getRelativeTimeSpanString(lastCloudSyncAtMs)}"
+                    stringResource(
+                        R.string.settings_last_synced,
+                        DateUtils.getRelativeTimeSpanString(lastCloudSyncAtMs),
+                    )
                 } else {
                     account.provider
                 }
@@ -233,16 +251,11 @@ private fun SignedInProfileHeader(account: AccountState.SignedIn, lastCloudSyncA
 internal fun PlanSummaryCard(tier: AppTier, onOpenSubscription: () -> Unit) {
     val isPro = tier == AppTier.PRO
     SettingsCard(
-        title = "Subscription & Plan",
-        badge = if (isPro) "PRO" else "FREE",
+        title = stringResource(R.string.settings_sub_title),
+        badge = stringResource(if (isPro) R.string.badge_pro else R.string.badge_free),
     ) {
         Text(
-            text =
-            if (isPro) {
-                "AxleLog Pro Toolkit is active — On-Device OCR, Predictive Anomaly Radar, and PDF Resale Dossiers."
-            } else {
-                "Free Core covers unlimited vehicles, fuel/EV telemetry, service gauges, VIN decoding, and OBD-II."
-            },
+            text = stringResource(if (isPro) R.string.settings_sub_pro_desc else R.string.settings_sub_free_desc),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -252,7 +265,9 @@ internal fun PlanSummaryCard(tier: AppTier, onOpenSubscription: () -> Unit) {
         ) {
             Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text(if (isPro) "Manage Plan & Benefits" else "View Plans & Compare Free vs Pro")
+            Text(
+                stringResource(if (isPro) R.string.settings_btn_manage_plan else R.string.settings_btn_view_plans),
+            )
         }
     }
 }
@@ -264,9 +279,12 @@ internal fun FleetManagementCard(
     onEditVehicle: (Vehicle) -> Unit,
     onRequestDeleteVehicle: (Vehicle) -> Unit,
 ) {
-    SettingsCard(title = "Garage Fleet", badge = "${vehicles.size} VEHICLES") {
+    SettingsCard(
+        title = stringResource(R.string.settings_fleet_title),
+        badge = stringResource(R.string.settings_fleet_badge, vehicles.size),
+    ) {
         if (vehicles.isEmpty()) {
-            Text("No vehicles yet.", style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.settings_fleet_empty), style = MaterialTheme.typography.bodySmall)
         } else {
             vehicles.forEach { v ->
                 Row(
@@ -281,8 +299,10 @@ internal fun FleetManagementCard(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        val odoUnit = stringResource(v.odometerUnit.shortLabelRes)
+                        val fuelLabel = stringResource(v.fuelType.labelRes)
                         Text(
-                            text = "${v.currentOdometer.toLong()} ${v.odometerUnit.shortLabel} · ${v.fuelType.label}",
+                            text = "${v.currentOdometer.toLong()} $odoUnit · $fuelLabel",
                             style = TelemetrySmallStyle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -290,16 +310,65 @@ internal fun FleetManagementCard(
                         )
                     }
                     IconButton(onClick = { onEditVehicle(v) }) {
-                        Icon(Icons.Outlined.Edit, contentDescription = "Edit ${v.name}")
+                        Icon(
+                            Icons.Outlined.Edit,
+                            contentDescription = stringResource(R.string.settings_cd_edit_vehicle, v.name),
+                        )
                     }
                     IconButton(onClick = { onRequestDeleteVehicle(v) }) {
-                        Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete ${v.name}")
+                        Icon(
+                            Icons.Outlined.DeleteOutline,
+                            contentDescription = stringResource(R.string.settings_cd_delete_vehicle, v.name),
+                        )
                     }
                 }
             }
         }
         OutlinedButton(onClick = onAddVehicle, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("+ Add Vehicle")
+            Text(stringResource(R.string.settings_btn_add_vehicle))
+        }
+    }
+}
+
+@Composable
+internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            AppLocaleManager.getSelectedLocaleTag(context),
+            stringResource(R.string.language_system_default),
+        )
+    Surface(
+        onClick = onOpenLanguagePicker,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_language_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
         }
     }
 }
@@ -314,30 +383,31 @@ internal fun UnitsAndAppearanceCard(
     onSetCurrency: (String) -> Unit,
     onSetEconomyUnit: (EconomyDisplayUnit?) -> Unit,
 ) {
-    SettingsCard(title = "App Preferences") {
-        Text("Theme Mode", style = MaterialTheme.typography.labelLarge)
+    val context = LocalContext.current
+    SettingsCard(title = stringResource(R.string.settings_prefs_title)) {
+        Text(stringResource(R.string.settings_theme_mode), style = MaterialTheme.typography.labelLarge)
         SegmentedClusterSelector(
             items = ThemePreference.entries,
             selected = uiState.prefs.themePreference,
-            labelProvider = { it.label },
+            labelProvider = { context.getString(it.labelRes) },
             onSelect = onSetTheme,
         )
 
         SettingsSwitchRow(
-            title = "Material You Dynamic Color",
-            subtitle = "Default off to keep AxleLog Amber & Carbon Cluster palette",
+            title = stringResource(R.string.settings_dynamic_color_title),
+            subtitle = stringResource(R.string.settings_dynamic_color_sub),
             checked = uiState.prefs.dynamicColor,
             onCheckedChange = onSetDynamicColor,
         )
 
         SettingsSwitchRow(
-            title = "Mechanical Tick Haptics",
-            subtitle = "Tactile feedback on odometer steppers and log commits",
+            title = stringResource(R.string.settings_haptics_title),
+            subtitle = stringResource(R.string.settings_haptics_sub),
             checked = uiState.prefs.hapticsEnabled,
             onCheckedChange = onSetHapticsEnabled,
         )
 
-        Text("Currency", style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.settings_currency), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf("USD", "EUR", "GBP", "CAD", "AUD").forEach { code ->
                 FilterChip(
@@ -349,19 +419,19 @@ internal fun UnitsAndAppearanceCard(
             }
         }
 
-        Text("Efficiency Unit Override", style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.settings_eco_unit_override), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(
                 selected = uiState.prefs.preferredEconomyUnit == null,
                 onClick = { onSetEconomyUnit(null) },
-                label = { Text("Auto") },
+                label = { Text(stringResource(R.string.action_auto)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
             EconomyDisplayUnit.entries.forEach { u ->
                 FilterChip(
                     selected = uiState.prefs.preferredEconomyUnit == u,
                     onClick = { onSetEconomyUnit(u) },
-                    label = { Text(u.label) },
+                    label = { Text(stringResource(u.labelRes)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -371,17 +441,17 @@ internal fun UnitsAndAppearanceCard(
 
 @Composable
 internal fun RemindersCard(remindersEnabled: Boolean, onToggle: (Boolean) -> Unit, onCheckNow: () -> Unit) {
-    SettingsCard(title = "Service Interval Reminders") {
+    SettingsCard(title = stringResource(R.string.settings_reminders_title)) {
         SettingsSwitchRow(
-            title = "Offline Maintenance Alerts",
-            subtitle = "Daily local AlarmManager check for due or overdue intervals",
+            title = stringResource(R.string.settings_reminders_switch_title),
+            subtitle = stringResource(R.string.settings_reminders_switch_sub),
             checked = remindersEnabled,
             onCheckedChange = onToggle,
         )
         OutlinedButton(onClick = onCheckNow, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.NotificationsActive, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Check Due Intervals Now")
+            Text(stringResource(R.string.settings_btn_check_reminders))
         }
     }
 }
@@ -401,7 +471,7 @@ internal fun DataAndPrivacyCard(
     onOpenPrivacyPolicy: () -> Unit,
     onOpenTermsOfService: () -> Unit,
 ) {
-    SettingsCard(title = "Data & Privacy") {
+    SettingsCard(title = stringResource(R.string.settings_data_privacy_title)) {
         OutlinedButton(
             onClick = onImportCsv,
             enabled = activeVehicle != null,
@@ -409,28 +479,32 @@ internal fun DataAndPrivacyCard(
         ) {
             Icon(Icons.Outlined.UploadFile, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Import Fuelio / Car Report / LubeLogger CSV", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.settings_btn_import_csv),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 onClick = { activeVehicle?.let(onExportFuelCsv) },
                 enabled = activeVehicle != null,
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) { Text("Fuel CSV", maxLines = 1) }
+            ) { Text(stringResource(R.string.settings_btn_fuel_csv), maxLines = 1) }
             OutlinedButton(
                 onClick = { activeVehicle?.let(onExportServiceCsv) },
                 enabled = activeVehicle != null,
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) { Text("Service CSV", maxLines = 1) }
+            ) { Text(stringResource(R.string.settings_btn_service_csv), maxLines = 1) }
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onBackupJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("JSON Backup", maxLines = 1)
+                Text(stringResource(R.string.settings_btn_json_backup), maxLines = 1)
             }
             OutlinedButton(onClick = onRestoreJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Text("Restore JSON", maxLines = 1)
+                Text(stringResource(R.string.settings_btn_restore_json), maxLines = 1)
             }
         }
         Button(
@@ -441,7 +515,9 @@ internal fun DataAndPrivacyCard(
             Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = if (isPro) "Export Vehicle Resale Dossier (PDF)" else "Resale Dossier PDF (Pro)",
+                text = stringResource(
+                    if (isPro) R.string.settings_btn_export_pdf_pro else R.string.settings_btn_export_pdf_free,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -452,12 +528,12 @@ internal fun DataAndPrivacyCard(
         ) {
             Icon(Icons.Outlined.CleaningServices, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Clear Temporary Cache")
+            Text(stringResource(R.string.settings_btn_clear_cache))
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            TextButton(onClick = onOpenPrivacyPolicy) { Text("Privacy Policy") }
-            TextButton(onClick = onOpenTermsOfService) { Text("Terms of Service") }
+            TextButton(onClick = onOpenPrivacyPolicy) { Text(stringResource(R.string.legal_privacy)) }
+            TextButton(onClick = onOpenTermsOfService) { Text(stringResource(R.string.legal_terms)) }
         }
     }
 }
@@ -470,17 +546,17 @@ internal fun AboutAndGrowthCard(
     onSendFeedback: () -> Unit,
     onOpenLicenses: () -> Unit,
 ) {
-    SettingsCard(title = "About & Growth", badge = distributionChannel) {
+    SettingsCard(title = stringResource(R.string.settings_about_title), badge = distributionChannel) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onRateApp, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.StarOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Rate App", maxLines = 1)
+                Text(stringResource(R.string.settings_btn_rate_app), maxLines = 1)
             }
             OutlinedButton(onClick = onShareApp, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Share", maxLines = 1)
+                Text(stringResource(R.string.action_share), maxLines = 1)
             }
         }
         OutlinedButton(
@@ -489,7 +565,7 @@ internal fun AboutAndGrowthCard(
         ) {
             Icon(Icons.Outlined.Feedback, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Send Feedback")
+            Text(stringResource(R.string.settings_btn_send_feedback))
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -497,11 +573,15 @@ internal fun AboutAndGrowthCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "AxleLog v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                text = stringResource(
+                    R.string.settings_version_format,
+                    BuildConfig.VERSION_NAME,
+                    BuildConfig.VERSION_CODE,
+                ),
                 style = TelemetrySmallStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            TextButton(onClick = onOpenLicenses) { Text("Open-Source Licenses") }
+            TextButton(onClick = onOpenLicenses) { Text(stringResource(R.string.legal_licenses)) }
         }
     }
 }
@@ -513,6 +593,7 @@ internal fun CollapsibleDeveloperPreviewCard(
     currentTier: AppTier,
     onSetPreviewTier: (AppTier) -> Unit,
 ) {
+    val context = LocalContext.current
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -530,29 +611,39 @@ internal fun CollapsibleDeveloperPreviewCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Developer & Tier Preview", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.settings_dev_title), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = "Evaluate Free Core or Pro Toolkit locally",
+                        text = stringResource(R.string.settings_dev_sub),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Icon(
                     imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = if (expanded) "Collapse preview options" else "Expand preview options",
+                    contentDescription = stringResource(
+                        if (expanded) R.string.settings_dev_cd_collapse else R.string.settings_dev_cd_expand,
+                    ),
                 )
             }
             AnimatedVisibility(visible = expanded) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Switch runtime feature tier anytime to test Pro OCR, Predictive Radar, and PDF Export.",
+                        text = stringResource(R.string.settings_dev_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     SegmentedClusterSelector(
                         items = AppTier.entries,
                         selected = currentTier,
-                        labelProvider = { if (it == AppTier.FREE) "Free Core" else "Pro Preview" },
+                        labelProvider = {
+                            context.getString(
+                                if (it == AppTier.FREE) {
+                                    R.string.settings_tier_free_core
+                                } else {
+                                    R.string.settings_tier_pro_preview
+                                },
+                            )
+                        },
                         onSelect = onSetPreviewTier,
                     )
                 }

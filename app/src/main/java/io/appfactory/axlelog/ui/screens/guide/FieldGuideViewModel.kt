@@ -1,8 +1,10 @@
 package io.appfactory.axlelog.ui.screens.guide
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.data.repository.AxleLogRepository
 import io.appfactory.axlelog.domain.engine.VinDecodeResult
 import io.appfactory.axlelog.domain.engine.VinDecoderEngine
@@ -18,10 +20,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class FieldGuideTab(val label: String) {
-    VIN("VIN Decoder"),
-    LIGHTS("Dash Lights"),
-    OBD("OBD-II Codes"),
+enum class FieldGuideTab(val label: String, @StringRes val labelRes: Int) {
+    VIN("VIN Decoder", R.string.guide_tab_vin),
+    LIGHTS("Dash Lights", R.string.guide_tab_lights),
+    OBD("OBD-II Codes", R.string.guide_tab_obd),
 }
 
 data class FieldGuideUiState(

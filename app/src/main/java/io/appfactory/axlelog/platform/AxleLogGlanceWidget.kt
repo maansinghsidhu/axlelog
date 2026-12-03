@@ -30,6 +30,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.axlelog.MainActivity
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.data.local.AxleLogDatabase
 import io.appfactory.axlelog.data.local.toDomain
 import io.appfactory.axlelog.data.preferences.UserPreferencesRepository
@@ -69,19 +70,21 @@ class AxleLogGlanceWidget : GlanceAppWidget() {
         val active =
             vehicles.firstOrNull { it.id == prefs.activeVehicleId } ?: vehicles.firstOrNull()
                 ?: return WidgetClusterSummary(
-                    vehicleName = "AXLELOG GARAGE",
-                    odometerLabel = "No Vehicle Yet",
-                    dueHeadline = "Tap +Fuel to set up your logbook",
+                    vehicleName = context.getString(R.string.widget_no_vehicle_title),
+                    odometerLabel = context.getString(R.string.widget_no_vehicle_odo),
+                    dueHeadline = context.getString(R.string.widget_no_vehicle_headline),
                     isUrgent = false,
                 )
 
         val services = db.serviceLogDao().getAllSnapshot().map { it.toDomain() }
         val rules = db.serviceIntervalDao().getForVehicle(active.id).map { it.toDomain() }
         val topDue = ServiceIntervalEngine.evaluateIntervals(active, rules, services).firstOrNull()
+        val unitLabel = context.getString(active.odometerUnit.shortLabelRes)
         val formattedOdo =
-            "${NumberFormat.getIntegerInstance(Locale.US).format(active.currentOdometer.toLong())} " +
-                active.odometerUnit.shortLabel
-        val dueLine = topDue?.formatCountdown(active.odometerUnit) ?: "All intervals clear"
+            "${NumberFormat.getIntegerInstance(Locale.US).format(active.currentOdometer.toLong())} $unitLabel"
+        val dueLine =
+            topDue?.formatCountdown(context, active.odometerUnit)
+                ?: context.getString(R.string.widget_all_clear)
         val urgent = topDue != null && topDue.status != IntervalStatus.OK
 
         return WidgetClusterSummary(
@@ -132,7 +135,12 @@ private fun AxleLogWidgetContent(context: Context, summary: WidgetClusterSummary
             )
             Spacer(modifier = GlanceModifier.defaultWeight())
             Text(
-                text = if (summary.isUrgent) "SERVICE DUE" else "CLUSTER OK",
+                text =
+                if (summary.isUrgent) {
+                    context.getString(R.string.widget_status_due)
+                } else {
+                    context.getString(R.string.widget_status_ok)
+                },
                 style =
                 TextStyle(
                     color = if (summary.isUrgent) red else muted,
@@ -200,7 +208,7 @@ private fun WidgetButtonsRow(context: Context, amber: ColorProvider, cobalt: Col
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {
             Text(
-                text = "+ Fuel",
+                text = context.getString(R.string.widget_btn_fuel),
                 style = TextStyle(color = amberInk, fontSize = 13.sp, fontWeight = FontWeight.Bold),
             )
         }
@@ -218,7 +226,7 @@ private fun WidgetButtonsRow(context: Context, amber: ColorProvider, cobalt: Col
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {
             Text(
-                text = "+ Service",
+                text = context.getString(R.string.widget_btn_service),
                 style = TextStyle(color = silver, fontSize = 13.sp, fontWeight = FontWeight.Bold),
             )
         }

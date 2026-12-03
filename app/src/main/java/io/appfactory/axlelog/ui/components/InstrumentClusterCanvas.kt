@@ -39,7 +39,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -47,6 +49,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.guide.GuideSeverity
 import io.appfactory.axlelog.domain.guide.WarningSymbolKind
 import io.appfactory.axlelog.domain.model.EconomyAnomaly
@@ -77,6 +80,7 @@ fun ServiceWearGaugeArc(
     modifier: Modifier = Modifier,
     size: Dp = 124.dp,
 ) {
+    val context = LocalContext.current
     val clusterColors = LocalClusterColors.current
     val animatedSweep by animateFloatAsState(
         targetValue = summary.wearRatio.coerceIn(0.04f, 1.0f),
@@ -95,11 +99,13 @@ fun ServiceWearGaugeArc(
 
     val largeFont = LocalDensity.current.fontScale > 1.25f
     val ringSize = if (largeFont && size == 124.dp) 140.dp else size
+    val countdownText = summary.formatCountdown(context, odometerUnit)
+    val a11yDesc = stringResource(R.string.gauge_cd, summary.rule.title, countdownText)
 
     Surface(
         modifier =
         modifier.semantics(mergeDescendants = true) {
-            contentDescription = "${summary.rule.title}: ${summary.formatCountdown(odometerUnit)}"
+            contentDescription = a11yDesc
         },
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -135,7 +141,7 @@ fun ServiceWearGaugeArc(
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = summary.rule.serviceType.shortBadge,
+                text = stringResource(summary.rule.serviceType.shortBadgeRes),
                 style = MaterialTheme.typography.labelMedium,
                 color = arcColor,
                 maxLines = 1,
@@ -159,18 +165,20 @@ private fun resolveWearColor(status: IntervalStatus, colors: ClusterGaugeColors)
     IntervalStatus.OK -> colors.cobaltTelemetry
 }
 
+@Composable
 private fun resolveCenterLabel(summary: ServiceDueSummary): String = when {
-    summary.remainingDistance != null && summary.remainingDistance <= 0.0 -> "DUE"
-    summary.remainingDays != null && summary.remainingDays <= 0L -> "DUE"
+    summary.remainingDistance != null && summary.remainingDistance <= 0.0 -> stringResource(R.string.gauge_due)
+    summary.remainingDays != null && summary.remainingDays <= 0L -> stringResource(R.string.gauge_due)
     summary.remainingDistance != null -> "${summary.remainingDistance.toInt()}"
     summary.remainingDays != null -> "${summary.remainingDays}d"
-    else -> "OK"
+    else -> stringResource(R.string.gauge_ok)
 }
 
+@Composable
 private fun resolveSubUnitLabel(summary: ServiceDueSummary, unit: OdometerUnit): String = when {
-    summary.status == IntervalStatus.OVERDUE -> "OVERDUE"
-    summary.remainingDistance != null -> "${unit.shortLabel} left"
-    else -> "days left"
+    summary.status == IntervalStatus.OVERDUE -> stringResource(R.string.gauge_overdue)
+    summary.remainingDistance != null -> stringResource(R.string.gauge_unit_left, stringResource(unit.shortLabelRes))
+    else -> stringResource(R.string.gauge_days_left)
 }
 
 private fun DrawScope.drawWearDial(sweepFraction: Float, arcColor: Color, clusterColors: ClusterGaugeColors) {
@@ -232,10 +240,12 @@ private fun DrawScope.drawWearDial(sweepFraction: Float, arcColor: Color, cluste
 @Composable
 fun OdometerDrumDisplay(odometer: Double, unit: OdometerUnit, modifier: Modifier = Modifier) {
     val formatted = NumberFormat.getIntegerInstance(Locale.US).format(odometer.toLong())
+    val unitLabel = stringResource(unit.shortLabelRes)
+    val a11yDesc = stringResource(R.string.odometer_cd, formatted, unitLabel)
     Surface(
         modifier =
         modifier.semantics(mergeDescendants = true) {
-            contentDescription = "Odometer $formatted ${unit.shortLabel}"
+            contentDescription = a11yDesc
         },
         shape = MaterialTheme.shapes.small,
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -264,7 +274,7 @@ fun OdometerDrumDisplay(odometer: Double, unit: OdometerUnit, modifier: Modifier
                 )
             }
             Text(
-                text = unit.shortLabel.uppercase(),
+                text = unitLabel.uppercase(),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(bottom = 4.dp),
@@ -298,7 +308,7 @@ fun FuelEconomyTelemetryChart(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = "Log at least 3 full fill-ups to plot economy trend & anomalies.",
+                text = stringResource(R.string.chart_need_more_fills),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -308,8 +318,7 @@ fun FuelEconomyTelemetryChart(
         return
     }
 
-    val desc =
-        "Fuel economy trend chart across ${segments.size} fill-ups with ${anomalies.size} anomalies."
+    val desc = stringResource(R.string.chart_cd, segments.size, anomalies.size)
     Canvas(
         modifier =
         modifier

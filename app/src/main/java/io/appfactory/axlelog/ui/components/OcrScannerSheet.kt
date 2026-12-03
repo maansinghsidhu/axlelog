@@ -66,12 +66,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.backup.ImportExportCodec
 import io.appfactory.axlelog.domain.model.OcrParseResult
 import io.appfactory.axlelog.platform.ocr.DemoOcrBitmapFactory
@@ -113,7 +115,7 @@ fun OcrScannerSheet(
                         previewBitmap = bmp
                         onAnalyzeBitmap(bmp)
                     } else {
-                        captureError = "Could not load selected image (unsupported format or exceeds 25 MB)."
+                        captureError = context.getString(R.string.ocr_err_load_image)
                     }
                 }
             }
@@ -205,15 +207,15 @@ private fun OcrHeaderRow(onDismiss: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text("Odometer & Pump OCR", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.ocr_title), style = MaterialTheme.typography.headlineSmall)
             Text(
-                "100% on-device digit & fuel display extraction",
+                stringResource(R.string.ocr_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         IconButton(onClick = onDismiss) {
-            Icon(Icons.Outlined.Close, contentDescription = "Close OCR scanner")
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.ocr_cd_close))
         }
     }
 }
@@ -228,7 +230,7 @@ private fun OcrPreviewImageBox(bmp: Bitmap) {
     ) {
         Image(
             bitmap = bmp.asImageBitmap(),
-            contentDescription = "Captured odometer or pump image",
+            contentDescription = stringResource(R.string.ocr_cd_preview),
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxSize().padding(6.dp),
         )
@@ -244,22 +246,25 @@ private fun OcrScanningProgressRow() {
     ) {
         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
         Spacer(modifier = Modifier.width(10.dp))
-        Text("Parsing cluster & pump digits…", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.ocr_scanning_msg), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
 @Composable
 private fun DemoOcrBenchSection(onAnalyzeDemo: (io.appfactory.axlelog.platform.ocr.DemoOcrSample) -> Unit) {
-    SectionHeaderTag(title = "Demo Cluster & Pump Bench", badge = "INSTANT TEST")
+    SectionHeaderTag(
+        title = stringResource(R.string.ocr_bench_title),
+        badge = stringResource(R.string.ocr_bench_badge),
+    )
     DemoOcrBitmapFactory.samples.forEach { sample ->
         OutlinedButton(
             onClick = { onAnalyzeDemo(sample) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text(sample.title, style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(sample.titleRes), style = MaterialTheme.typography.labelLarge)
                 Text(
-                    sample.subtitle,
+                    stringResource(sample.subtitleRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -281,30 +286,42 @@ private fun OcrResultPreviewCard(result: OcrParseResult, currencyCode: String, o
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(
-                    text = result.engineName.ifEmpty { "On-Device OCR" },
+                    text = result.engineName.ifEmpty { stringResource(R.string.ocr_engine_fallback) },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Text(
-                    text = "${(result.confidence * 100).toInt()}% conf",
+                    text = stringResource(R.string.ocr_confidence_format, (result.confidence * 100).toInt()),
                     style = TelemetrySmallStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            result.odometerReading?.let { Text("Detected Odometer: ${it.toLong()}", style = TelemetrySmallStyle) }
+            result.odometerReading?.let {
+                Text(stringResource(R.string.ocr_detected_odo, it.toLong()), style = TelemetrySmallStyle)
+            }
             result.fuelVolume?.let { vol ->
-                val unit = result.volumeUnit?.shortLabel ?: "units"
-                Text("Detected Volume: ${String.format(Locale.US, "%.2f", vol)} $unit", style = TelemetrySmallStyle)
+                val unit = result.volumeUnit?.let { stringResource(it.shortLabelRes) }
+                    ?: stringResource(R.string.ocr_unit_fallback)
+                Text(
+                    stringResource(R.string.ocr_detected_vol, String.format(Locale.US, "%.2f", vol), unit),
+                    style = TelemetrySmallStyle,
+                )
             }
             result.totalCostCents?.let { cents ->
                 Text(
-                    "Detected Total: ${ImportExportCodec.formatCurrencyCents(cents.toLong(), currencyCode)}",
+                    stringResource(
+                        R.string.ocr_detected_total,
+                        ImportExportCodec.formatCurrencyCents(cents.toLong(), currencyCode),
+                    ),
                     style = TelemetrySmallStyle,
                 )
             }
             if (!hasAny) {
                 Text(
-                    text = "No clear odometer or pump values parsed. Raw: ${result.rawText.ifBlank { "(none)" }}",
+                    text = stringResource(
+                        R.string.ocr_no_clear_values,
+                        result.rawText.ifBlank { stringResource(R.string.ocr_raw_none) },
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -312,7 +329,7 @@ private fun OcrResultPreviewCard(result: OcrParseResult, currencyCode: String, o
                 Button(onClick = onApply, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Apply Extracted Fields")
+                    Text(stringResource(R.string.ocr_btn_apply))
                 }
             }
         }
@@ -352,20 +369,17 @@ private fun OdometerCameraCaptureCard(
                     onPickFromGallery = onPickFromGallery,
                     onCameraError = {
                         cameraUnavailable = true
-                        onCaptureFailed("Camera capture failed. Try picking a photo or using the Demo Bench.")
+                        onCaptureFailed(context.getString(R.string.ocr_err_capture_failed))
                     },
                     onNotReady = {
-                        onCaptureFailed("Camera is still warming up. Wait a moment and try again.")
+                        onCaptureFailed(context.getString(R.string.ocr_err_camera_warming))
                     },
                 )
             } else {
                 Text(
-                    text =
-                    if (cameraUnavailable) {
-                        "Live camera unavailable on this device. Pick a dash/pump photo or use Demo Bench below."
-                    } else {
-                        "Grant camera access to snap an odometer or gas pump live, or import from gallery."
-                    },
+                    text = stringResource(
+                        if (cameraUnavailable) R.string.ocr_camera_unavailable else R.string.ocr_grant_camera,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -377,13 +391,13 @@ private fun OdometerCameraCaptureCard(
                         ) {
                             Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Enable Camera")
+                            Text(stringResource(R.string.ocr_btn_enable_camera))
                         }
                     }
                     OutlinedButton(onClick = onPickFromGallery, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                         Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Pick Photo")
+                        Text(stringResource(R.string.ocr_btn_pick_photo))
                     }
                 }
             }
@@ -417,7 +431,7 @@ private fun LiveCameraPreviewBlock(
             color = MaterialTheme.colorScheme.surface.copy(alpha = 0.86f),
         ) {
             Text(
-                text = "ALIGN ODO OR PUMP DIGITS",
+                text = stringResource(R.string.ocr_align_badge),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -434,10 +448,13 @@ private fun LiveCameraPreviewBlock(
         ) {
             Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text("Snap & Parse")
+            Text(stringResource(R.string.ocr_btn_snap_parse))
         }
         OutlinedButton(onClick = onPickFromGallery, modifier = Modifier.heightIn(min = 48.dp)) {
-            Icon(Icons.Outlined.PhotoLibrary, contentDescription = "Pick photo from gallery")
+            Icon(
+                Icons.Outlined.PhotoLibrary,
+                contentDescription = stringResource(R.string.ocr_cd_pick_gallery),
+            )
         }
     }
 }

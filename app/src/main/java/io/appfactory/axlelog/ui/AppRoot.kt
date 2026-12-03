@@ -37,6 +37,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModel
@@ -48,6 +49,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.axlelog.AppContainer
 import io.appfactory.axlelog.AxleLogApplication
 import io.appfactory.axlelog.MainActivity
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.model.EconomyDisplayUnit
 import io.appfactory.axlelog.domain.model.ThemePreference
 import io.appfactory.axlelog.platform.AppTier
@@ -321,9 +323,11 @@ private fun AppRootSideEffects(
                     putExtra(Intent.EXTRA_STREAM, uri)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
-            context.startActivity(Intent.createChooser(share, "Share Vehicle Resale Dossier"))
+            context.startActivity(
+                Intent.createChooser(share, context.getString(R.string.share_resale_dossier_chooser)),
+            )
         }.onFailure {
-            snackbarHostState.showSnackbar("PDF saved to ${file.name}")
+            snackbarHostState.showSnackbar(context.getString(R.string.pdf_saved_fallback, file.name))
         }
         clusterVm.consumeExportedPdf()
     }
@@ -356,7 +360,9 @@ private fun AppRootScaffold(
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             topBar = {
                 CenterAlignedTopAppBar(
-                    title = { Text(text = "AxleLog", style = MaterialTheme.typography.titleLarge) },
+                    title = {
+                        Text(text = stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
+                    },
                     actions = {
                         if (clusterState.tier == AppTier.PRO) {
                             Surface(
@@ -365,7 +371,7 @@ private fun AppRootScaffold(
                                 modifier = Modifier.padding(end = 12.dp),
                             ) {
                                 Text(
-                                    text = "PRO",
+                                    text = stringResource(R.string.badge_pro),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -387,7 +393,7 @@ private fun AppRootScaffold(
                                 selected = selectedDestination == dest,
                                 onClick = { onSelectDestination(dest) },
                                 icon = { Icon(dest.icon, contentDescription = null) },
-                                label = { Text(dest.label) },
+                                label = { Text(stringResource(dest.labelRes)) },
                             )
                         }
                     }
@@ -402,7 +408,7 @@ private fun AppRootScaffold(
                                 selected = selectedDestination == dest,
                                 onClick = { onSelectDestination(dest) },
                                 icon = { Icon(dest.icon, contentDescription = null) },
-                                label = { Text(dest.label) },
+                                label = { Text(stringResource(dest.labelRes)) },
                             )
                         }
                     }
@@ -608,7 +614,7 @@ private fun AppRootModals(clusterState: ClusterUiState, clusterVm: ClusterViewMo
             }
         is ClusterSheetState.ProUpgradePreview ->
             ProPreviewSheet(
-                featureTitle = sheet.featureTitle,
+                featureTitle = sheet.featureTitleRes?.let { stringResource(it) } ?: sheet.featureTitle,
                 isProActive = clusterState.tier == AppTier.PRO,
                 onEnableProPreview = clusterVm::enableProPreview,
                 onOpenPlans = onOpenPlans,

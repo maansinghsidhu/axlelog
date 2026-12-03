@@ -1,5 +1,6 @@
 package io.appfactory.axlelog.ui.components
 
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -46,10 +47,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.engine.FuelEconomyEngine
 import io.appfactory.axlelog.domain.engine.ServiceIntervalEngine
 import io.appfactory.axlelog.domain.model.EconomyDisplayUnit
@@ -120,6 +124,7 @@ private fun FuelEntryFormBody(
     onSave: (FuelLog) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
     val state = rememberFuelFormState(vehicle, existingLog, lastOdometer, ocrPrefill, onConsumeOcrPrefill)
     val haptics = LocalHapticFeedback.current
     val hapticsEnabled = LocalHapticsEnabled.current
@@ -135,15 +140,12 @@ private fun FuelEntryFormBody(
             .padding(horizontal = 18.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SheetHeaderRow(
-            title = if (existingLog == null) "Log Fill-Up" else "Edit Fill-Up",
-            subtitle = vehicle.name,
-            onDismiss = onDismiss,
-        )
+        val titleRes = if (existingLog == null) R.string.sheet_fuel_title_new else R.string.sheet_fuel_title_edit
+        SheetHeaderRow(title = stringResource(titleRes), subtitle = vehicle.name, onDismiss = onDismiss)
         OutlinedButton(onClick = onOpenOcrScanner, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text(if (isPro) "Scan Odometer / Pump Display" else "Scan Odometer / Pump (Pro)")
+            Text(stringResource(if (isPro) R.string.sheet_fuel_btn_scan_pro else R.string.sheet_fuel_btn_scan_free))
         }
         OdometerStepperField(
             valueText = state.odometerText,
@@ -180,7 +182,7 @@ private fun FuelEntryFormBody(
         }
         Button(
             onClick = {
-                state.buildValidated(vehicle, existingLog, currencyCode).fold(
+                state.buildValidated(context, vehicle, existingLog, currencyCode).fold(
                     onSuccess = {
                         if (hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         onSave(it)
@@ -190,7 +192,9 @@ private fun FuelEntryFormBody(
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
         ) {
-            Text(if (existingLog == null) "Save Fill-Up" else "Update Fill-Up")
+            val saveLabel =
+                if (existingLog == null) R.string.sheet_fuel_btn_save else R.string.sheet_fuel_btn_update
+            Text(stringResource(saveLabel))
         }
         Spacer(modifier = Modifier.height(10.dp))
     }
@@ -218,22 +222,27 @@ private class FuelFormState() {
     var notesText by mutableStateOf("")
     var errorMsg by mutableStateOf<String?>(null)
 
-    fun buildValidated(vehicle: Vehicle, existingLog: FuelLog?, currencyCode: String): Result<FuelLog> =
-        LogFormValidator.buildFuelLog(
-            FuelFormInput(
-                vehicle,
-                existingLog,
-                odometerText,
-                volumeText,
-                totalCostText,
-                volumeUnit,
-                currencyCode,
-                fullTank,
-                missedPrevious,
-                gradeText,
-                notesText,
-            ),
-        )
+    fun buildValidated(
+        context: Context,
+        vehicle: Vehicle,
+        existingLog: FuelLog?,
+        currencyCode: String,
+    ): Result<FuelLog> = LogFormValidator.buildFuelLog(
+        context,
+        FuelFormInput(
+            vehicle,
+            existingLog,
+            odometerText,
+            volumeText,
+            totalCostText,
+            volumeUnit,
+            currencyCode,
+            fullTank,
+            missedPrevious,
+            gradeText,
+            notesText,
+        ),
+    )
 }
 
 @Composable
@@ -293,14 +302,14 @@ private val FuelFormSaver =
 @Composable
 private fun FuelTogglesAndNotes(state: FuelFormState) {
     FuelToggleRow(
-        title = "Full Tank / Full Charge",
-        subtitle = "Required for accurate full-to-full segment calculation",
+        title = stringResource(R.string.sheet_fuel_full_tank_title),
+        subtitle = stringResource(R.string.sheet_fuel_full_tank_sub),
         checked = state.fullTank,
         onCheckedChange = { state.fullTank = it },
     )
     FuelToggleRow(
-        title = "Missed Previous Fill-Up",
-        subtitle = "Resets segment baseline so skipped receipts don't skew MPG",
+        title = stringResource(R.string.sheet_fuel_missed_title),
+        subtitle = stringResource(R.string.sheet_fuel_missed_sub),
         checked = state.missedPrevious,
         onCheckedChange = { state.missedPrevious = it },
     )
@@ -322,15 +331,15 @@ private fun FuelNotesAndGradeInputs(
     OutlinedTextField(
         value = gradeText,
         onValueChange = onGradeChange,
-        label = { Text("Fuel Grade / Charger (optional)") },
-        placeholder = { Text("e.g. 91 Premium, Diesel, L2 Home") },
+        label = { Text(stringResource(R.string.sheet_fuel_grade_label)) },
+        placeholder = { Text(stringResource(R.string.sheet_fuel_grade_placeholder)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
         value = notesText,
         onValueChange = onNotesChange,
-        label = { Text("Notes (optional)") },
+        label = { Text(stringResource(R.string.sheet_notes_optional)) },
         maxLines = 3,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -347,11 +356,12 @@ private fun FuelVolumeAndUnitInputs(
     onSelectUnit: (VolumeUnit) -> Unit,
     currencyCode: String,
 ) {
+    val volShort = stringResource(volumeUnit.shortLabelRes)
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedTextField(
             value = volumeText,
             onValueChange = onVolumeChange,
-            label = { Text("Volume (${volumeUnit.shortLabel})") },
+            label = { Text(stringResource(R.string.sheet_fuel_volume_label, volShort)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.weight(1f),
@@ -359,7 +369,7 @@ private fun FuelVolumeAndUnitInputs(
         OutlinedTextField(
             value = totalCostText,
             onValueChange = onCostChange,
-            label = { Text("Total ($currencyCode)") },
+            label = { Text(stringResource(R.string.sheet_fuel_total_label, currencyCode)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.weight(1f),
@@ -370,7 +380,7 @@ private fun FuelVolumeAndUnitInputs(
             FilterChip(
                 selected = volumeUnit == u,
                 onClick = { onSelectUnit(u) },
-                label = { Text(u.shortLabel) },
+                label = { Text(stringResource(u.shortLabelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -442,6 +452,8 @@ private fun FuelLiveDeltaCard(
             null
         }
     if (delta != null && delta > 0.0) {
+        val odoUnit = stringResource(vehicle.odometerUnit.shortLabelRes)
+        val ecoLabel = stringResource(economyUnit.labelRes)
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.small,
@@ -452,13 +464,17 @@ private fun FuelLiveDeltaCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "+${delta.toInt()} ${vehicle.odometerUnit.shortLabel} trip",
+                    text = stringResource(R.string.sheet_fuel_trip_delta, delta.toInt(), odoUnit),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
                 if (estEco != null) {
                     Text(
-                        text = "Est. ${String.format(Locale.US, "%.1f", estEco)} ${economyUnit.label}",
+                        text = stringResource(
+                            R.string.sheet_fuel_est_eco,
+                            String.format(Locale.US, "%.1f", estEco),
+                            ecoLabel,
+                        ),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
@@ -500,6 +516,7 @@ private fun ServiceEntryFormBody(
     onSave: (ServiceLog) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
     val state = rememberServiceFormState(vehicle, existingLog)
     val haptics = LocalHapticFeedback.current
     val hapticsEnabled = LocalHapticsEnabled.current
@@ -515,8 +532,10 @@ private fun ServiceEntryFormBody(
             .padding(horizontal = 18.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        val svcTitleRes =
+            if (existingLog == null) R.string.sheet_service_title_new else R.string.sheet_service_title_edit
         SheetHeaderRow(
-            title = if (existingLog == null) "Log Service" else "Edit Service",
+            title = stringResource(svcTitleRes),
             subtitle = vehicle.name,
             onDismiss = onDismiss,
         )
@@ -527,7 +546,7 @@ private fun ServiceEntryFormBody(
                 state.titleText = it
                 state.errorMsg = null
             },
-            label = { Text("Service Title") },
+            label = { Text(stringResource(R.string.sheet_service_label_title)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -545,12 +564,12 @@ private fun ServiceEntryFormBody(
             nextDueOdoText = state.nextDueOdoText,
             onNextDueChange = { state.nextDueOdoText = it },
             currencyCode = currencyCode,
-            unitLabel = vehicle.odometerUnit.shortLabel,
+            unitLabel = stringResource(vehicle.odometerUnit.shortLabelRes),
         )
         OutlinedTextField(
             value = state.notesText,
             onValueChange = { state.notesText = it },
-            label = { Text("Shop, Parts, Torque Specs, Notes") },
+            label = { Text(stringResource(R.string.sheet_service_label_notes)) },
             maxLines = 3,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -559,7 +578,7 @@ private fun ServiceEntryFormBody(
         }
         Button(
             onClick = {
-                state.buildValidated(vehicle, existingLog, currencyCode, intervalRules).fold(
+                state.buildValidated(context, vehicle, existingLog, currencyCode, intervalRules).fold(
                     onSuccess = {
                         if (hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         onSave(it)
@@ -569,7 +588,9 @@ private fun ServiceEntryFormBody(
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
         ) {
-            Text(if (existingLog == null) "Save Service Record" else "Update Service Record")
+            val saveRes =
+                if (existingLog == null) R.string.sheet_service_btn_save else R.string.sheet_service_btn_update
+            Text(stringResource(saveRes))
         }
         Spacer(modifier = Modifier.height(10.dp))
     }
@@ -592,11 +613,13 @@ private class ServiceFormState(
     var errorMsg by mutableStateOf<String?>(null)
 
     fun buildValidated(
+        context: Context,
         vehicle: Vehicle,
         existingLog: ServiceLog?,
         currencyCode: String,
         intervalRules: List<ServiceIntervalRule>,
     ): Result<ServiceLog> = LogFormValidator.buildServiceLog(
+        context,
         ServiceFormInput(
             vehicle,
             existingLog,
@@ -613,17 +636,19 @@ private class ServiceFormState(
 }
 
 @Composable
-private fun rememberServiceFormState(vehicle: Vehicle, existingLog: ServiceLog?): ServiceFormState =
-    rememberSaveable(existingLog?.id, vehicle.id, saver = ServiceFormSaver) {
+private fun rememberServiceFormState(vehicle: Vehicle, existingLog: ServiceLog?): ServiceFormState {
+    val defaultOilTitle = stringResource(ServiceType.OIL_CHANGE.labelRes)
+    return rememberSaveable(existingLog?.id, vehicle.id, saver = ServiceFormSaver) {
         ServiceFormState(
             initialType = existingLog?.serviceType ?: ServiceType.OIL_CHANGE,
-            initialTitle = existingLog?.title ?: ServiceType.OIL_CHANGE.label,
+            initialTitle = existingLog?.title ?: defaultOilTitle,
             initialOdo = formatNum(existingLog?.odometer ?: vehicle.currentOdometer),
             initialCost = existingLog?.costCents?.let { String.format(Locale.US, "%.2f", it / 100.0) } ?: "",
             initialNextDue = existingLog?.nextDueOdometer?.let { formatNum(it) } ?: "",
             initialNotes = existingLog?.notes ?: "",
         )
     }
+}
 
 private val ServiceFormSaver =
     listSaver<ServiceFormState, Any?>(
@@ -652,13 +677,18 @@ private val ServiceFormSaver =
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ServiceTypeChipStrip(state: ServiceFormState, intervalRules: List<ServiceIntervalRule>) {
+    val context = LocalContext.current
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         ServiceType.entries.forEach { st ->
             FilterChip(
                 selected = state.serviceType == st,
                 onClick = {
-                    if (state.titleText == state.serviceType.label || state.titleText.isBlank()) {
-                        state.titleText = st.label
+                    val prevLabel = context.getString(state.serviceType.labelRes)
+                    if (state.titleText == prevLabel ||
+                        state.titleText == state.serviceType.label ||
+                        state.titleText.isBlank()
+                    ) {
+                        state.titleText = context.getString(st.labelRes)
                     }
                     state.serviceType = st
                     val rule = intervalRules.firstOrNull { it.serviceType == st }
@@ -667,7 +697,7 @@ private fun ServiceTypeChipStrip(state: ServiceFormState, intervalRules: List<Se
                         state.nextDueOdoText = formatNum(curOdo + rule.intervalDistance)
                     }
                 },
-                label = { Text(st.shortBadge) },
+                label = { Text(stringResource(st.shortBadgeRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -687,7 +717,7 @@ private fun ServiceCostAndDueRow(
         OutlinedTextField(
             value = costText,
             onValueChange = onCostChange,
-            label = { Text("Cost ($currencyCode)") },
+            label = { Text(stringResource(R.string.sheet_service_label_cost, currencyCode)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.weight(1f),
@@ -695,7 +725,7 @@ private fun ServiceCostAndDueRow(
         OutlinedTextField(
             value = nextDueOdoText,
             onValueChange = onNextDueChange,
-            label = { Text("Next Due ($unitLabel)") },
+            label = { Text(stringResource(R.string.sheet_service_label_next_due, unitLabel)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.weight(1f),
@@ -717,13 +747,15 @@ private data class ServiceFormInput(
 )
 
 private object LogFormValidator {
-    fun buildFuelLog(input: FuelFormInput): Result<FuelLog> {
+    fun buildFuelLog(context: Context, input: FuelFormInput): Result<FuelLog> {
         val odo = input.odometerText.toFiniteDoubleOrNull()
         val vol = input.volumeText.toFiniteDoubleOrNull()
-        val parsedCost = parseOptionalCostCents(input.totalCostText)
+        val parsedCost = parseOptionalCostCents(context, input.totalCostText)
         return when {
-            odo == null || odo < 0.0 -> Result.failure(IllegalArgumentException("Enter a valid odometer reading."))
-            vol == null || vol <= 0.0 -> Result.failure(IllegalArgumentException("Enter a volume greater than 0."))
+            odo == null || odo < 0.0 ->
+                Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_odometer)))
+            vol == null || vol <= 0.0 ->
+                Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_volume)))
             parsedCost.isFailure -> Result.failure(parsedCost.exceptionOrNull()!!)
             else -> {
                 val now = System.currentTimeMillis()
@@ -749,19 +781,21 @@ private object LogFormValidator {
         }
     }
 
-    fun buildServiceLog(input: ServiceFormInput): Result<ServiceLog> {
+    fun buildServiceLog(context: Context, input: ServiceFormInput): Result<ServiceLog> {
         val cleanTitle = input.titleText.trim()
         val odo = input.odometerText.toFiniteDoubleOrNull()
-        val parsedCost = parseOptionalCostCents(input.costText)
-        val parsedNextOdo = parseOptionalNonNegativeOdo(input.nextDueOdoText)
+        val parsedCost = parseOptionalCostCents(context, input.costText)
+        val parsedNextOdo = parseOptionalNonNegativeOdo(context, input.nextDueOdoText)
         val rawNextOdo = parsedNextOdo.getOrNull()
         return when {
-            cleanTitle.isEmpty() -> Result.failure(IllegalArgumentException("Enter a service title."))
-            odo == null || odo < 0.0 -> Result.failure(IllegalArgumentException("Enter a valid odometer reading."))
+            cleanTitle.isEmpty() ->
+                Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_service_title)))
+            odo == null || odo < 0.0 ->
+                Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_odometer)))
             parsedCost.isFailure -> Result.failure(parsedCost.exceptionOrNull()!!)
             parsedNextOdo.isFailure -> Result.failure(parsedNextOdo.exceptionOrNull()!!)
             rawNextOdo != null && rawNextOdo <= odo ->
-                Result.failure(IllegalArgumentException("Next-due odometer must be greater than current odometer."))
+                Result.failure(IllegalArgumentException(context.getString(R.string.err_next_due_must_be_greater)))
             else -> {
                 val nextOdo = rawNextOdo
                 val matchingRule = input.intervalRules.firstOrNull { it.serviceType == input.serviceType }
@@ -791,24 +825,24 @@ private object LogFormValidator {
         }
     }
 
-    private fun parseOptionalCostCents(raw: String): Result<Int?> {
+    private fun parseOptionalCostCents(context: Context, raw: String): Result<Int?> {
         val trimmed = raw.trim()
         val value = trimmed.toFiniteDoubleOrNull()
         return when {
             trimmed.isEmpty() -> Result.success(null)
             value == null || value < 0.0 || value * 100.0 > Int.MAX_VALUE ->
-                Result.failure(IllegalArgumentException("Enter a valid non-negative cost."))
+                Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_cost)))
             else -> Result.success((value * 100.0).roundToInt().coerceAtLeast(0))
         }
     }
 
-    private fun parseOptionalNonNegativeOdo(raw: String): Result<Double?> {
+    private fun parseOptionalNonNegativeOdo(context: Context, raw: String): Result<Double?> {
         val trimmed = raw.trim()
         val value = trimmed.toFiniteDoubleOrNull()
         return when {
             trimmed.isEmpty() -> Result.success(null)
             value == null || value < 0.0 ->
-                Result.failure(IllegalArgumentException("Enter a valid next-due odometer."))
+                Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_next_due_odo)))
             else -> Result.success(value)
         }
     }
@@ -834,7 +868,7 @@ internal fun SheetHeaderRow(title: String, subtitle: String, onDismiss: () -> Un
             }
         }
         IconButton(onClick = onDismiss) {
-            Icon(Icons.Outlined.Close, contentDescription = "Dismiss dialog")
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_dismiss_dialog))
         }
     }
 }

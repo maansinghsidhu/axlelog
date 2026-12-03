@@ -2,6 +2,8 @@ package io.appfactory.axlelog.platform.ocr
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import androidx.annotation.StringRes
+import io.appfactory.axlelog.R
 import kotlin.math.roundToInt
 
 data class DemoOcrSample(
@@ -11,7 +13,23 @@ data class DemoOcrSample(
     val primaryText: String,
     val secondaryText: String?,
     val isDarkLcd: Boolean,
-)
+) {
+    @get:StringRes
+    val titleRes: Int
+        get() = when (id) {
+            "subaru_odo" -> R.string.demo_ocr_subaru_title
+            "pump_gal" -> R.string.demo_ocr_pump_title
+            else -> R.string.demo_ocr_ev_title
+        }
+
+    @get:StringRes
+    val subtitleRes: Int
+        get() = when (id) {
+            "subaru_odo" -> R.string.demo_ocr_subaru_sub
+            "pump_gal" -> R.string.demo_ocr_pump_sub
+            else -> R.string.demo_ocr_ev_sub
+        }
+}
 
 private data class SevenSegSpec(
     val text: String,

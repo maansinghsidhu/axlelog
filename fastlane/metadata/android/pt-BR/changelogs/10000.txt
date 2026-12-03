@@ -1,0 +1,7 @@
+AxleLog v1.0.0 — Lançamento Inicial:
+• Garagem multiveículo (Combustão/Híbrido/EV/Moto) com cálculo de consumo tanque a tanque
+• Medidores de intervalos por tempo e distância, contagens regressivas e lembretes locais
+• Decodificador VIN ISO-3779 offline, luzes do painel e guia de códigos OBD-II
+• Importação/exportação CSV (Fuelio, Car Report, LubeLogger) e backup JSON
+• Prévia Pro: OCR local, alertas preditivos e dossiê PDF de revenda
+• Widget Glance, bloco rápido e atalhos do app

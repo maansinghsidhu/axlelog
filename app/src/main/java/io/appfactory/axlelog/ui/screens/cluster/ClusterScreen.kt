@@ -41,9 +41,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.backup.ImportExportCodec
 import io.appfactory.axlelog.domain.model.EconomyAnomaly
 import io.appfactory.axlelog.domain.model.FuelLog
@@ -76,6 +79,7 @@ fun ClusterScreen(
 ) {
     val active = uiState.activeVehicle
     val telemetry = uiState.telemetry
+    val context = LocalContext.current
 
     if (active == null || telemetry == null) {
         EmptyGarageLanding(onAddVehicle = onAddVehicle, onLoadSampleGarage = onLoadSampleGarage, modifier = modifier)
@@ -94,7 +98,10 @@ fun ClusterScreen(
             HeroClusterCard(telemetry, uiState.currencyCode, onLogFuel, onOpenOcrScanner, onLogService)
         }
         item {
-            SectionHeaderTag(title = "Service-Wear Gauges", badge = "${telemetry.dueSummaries.size} TRACKED")
+            SectionHeaderTag(
+                title = stringResource(R.string.cluster_section_wear_gauges),
+                badge = stringResource(R.string.cluster_badge_tracked, telemetry.dueSummaries.size),
+            )
             Spacer(modifier = Modifier.height(10.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(telemetry.dueSummaries, key = { it.rule.id }) { summary ->
@@ -110,7 +117,9 @@ fun ClusterScreen(
             PredictiveClusterCard(
                 snapshot = telemetry,
                 isPro = uiState.tier == AppTier.PRO,
-                onOpenProPreview = { onOpenProPreview("Predictive Service & Economy Anomaly Engine") },
+                onOpenProPreview = {
+                    onOpenProPreview(context.getString(R.string.cluster_predictive_feature_title))
+                },
             )
         }
         item {
@@ -154,11 +163,12 @@ private fun EmptyGarageLanding(
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(48.dp),
                 )
-                Text(text = "AxleLog Garage Cluster", style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    text =
-                    "Track fuel economy, service countdowns, VIN decoding, and OBD-II fault guides " +
-                        "100% offline with zero ads or accounts.",
+                    text = stringResource(R.string.cluster_empty_title),
+                    style = MaterialTheme.typography.headlineMedium,
+                )
+                Text(
+                    text = stringResource(R.string.cluster_empty_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -166,10 +176,10 @@ private fun EmptyGarageLanding(
                 Button(onClick = onAddVehicle, modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp)) {
                     Icon(Icons.Outlined.DirectionsCar, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Add Your First Vehicle")
+                    Text(stringResource(R.string.cluster_btn_add_first_vehicle))
                 }
                 OutlinedButton(onClick = onLoadSampleGarage, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                    Text("Load Demo Garage (Outback + EV)")
+                    Text(stringResource(R.string.cluster_btn_load_demo))
                 }
             }
         }
@@ -206,7 +216,7 @@ private fun VehicleSwitcherBar(
             ) {
                 Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Vehicle")
+                Text(stringResource(R.string.cluster_btn_add_vehicle_short))
             }
         }
     }
@@ -223,9 +233,10 @@ private fun HeroClusterCard(
     val v = snapshot.vehicle
     val fuel = snapshot.fuelSummary
     val avgEco = fuel.averageEconomy?.let { String.format(Locale.US, "%.1f", it) } ?: "—"
+    val unitShort = stringResource(v.odometerUnit.shortLabelRes)
     val costPerDist =
         fuel.costPerDistanceCents?.let { cents ->
-            "$currencyCode ${String.format(Locale.US, "%.2f", cents / 100.0)}/${v.odometerUnit.shortLabel}"
+            "$currencyCode ${String.format(Locale.US, "%.2f", cents / 100.0)}/$unitShort"
         } ?: "—"
 
     Surface(
@@ -238,9 +249,13 @@ private fun HeroClusterCard(
             HeroClusterHeader(snapshot)
             OdometerDrumDisplay(odometer = v.currentOdometer, unit = v.odometerUnit, modifier = Modifier.fillMaxWidth())
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                TelemetryKpiBox(label = fuel.economyUnit.label, value = avgEco, modifier = Modifier.weight(1f))
                 TelemetryKpiBox(
-                    label = "Fuel Cost / ${v.odometerUnit.shortLabel}",
+                    label = stringResource(fuel.economyUnit.labelRes),
+                    value = avgEco,
+                    modifier = Modifier.weight(1f),
+                )
+                TelemetryKpiBox(
+                    label = stringResource(R.string.cluster_fuel_cost_per_unit, unitShort),
                     value = costPerDist,
                     modifier = Modifier.weight(1f),
                 )
@@ -253,6 +268,7 @@ private fun HeroClusterCard(
 @Composable
 private fun HeroClusterHeader(snapshot: VehicleTelemetrySnapshot) {
     val v = snapshot.vehicle
+    val context = LocalContext.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -261,7 +277,7 @@ private fun HeroClusterHeader(snapshot: VehicleTelemetrySnapshot) {
         Column(modifier = Modifier.weight(1f)) {
             Text(v.name, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                "${v.fuelType.label} · ${v.vehicleType.label}",
+                "${stringResource(v.fuelType.labelRes)} · ${stringResource(v.vehicleType.labelRes)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -269,7 +285,7 @@ private fun HeroClusterHeader(snapshot: VehicleTelemetrySnapshot) {
         snapshot.highestUrgencyDue?.let { due ->
             Surface(shape = MaterialTheme.shapes.extraSmall, color = MaterialTheme.colorScheme.primaryContainer) {
                 Text(
-                    text = due.formatCountdown(v.odometerUnit),
+                    text = due.formatCountdown(context, v.odometerUnit),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -305,7 +321,7 @@ private fun FuelActionButton(onClick: () -> Unit, contentPadding: PaddingValues,
     Button(onClick = onClick, modifier = modifier, contentPadding = contentPadding) {
         Icon(Icons.Outlined.LocalGasStation, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(modifier = Modifier.width(6.dp))
-        Text("+ Fill-Up", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.cluster_btn_fill_up), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -318,7 +334,7 @@ private fun OcrActionButton(onClick: () -> Unit) {
     ) {
         Icon(
             Icons.Outlined.CameraAlt,
-            contentDescription = "Scan odometer or pump",
+            contentDescription = stringResource(R.string.cluster_cd_scan_ocr),
             modifier = Modifier.size(18.dp),
         )
     }
@@ -338,7 +354,7 @@ private fun ServiceActionButton(onClick: () -> Unit, contentPadding: PaddingValu
     ) {
         Icon(Icons.Outlined.Build, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(modifier = Modifier.width(6.dp))
-        Text("+ Service", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.cluster_btn_service), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -378,19 +394,20 @@ private fun PredictiveClusterCard(snapshot: VehicleTelemetrySnapshot, isPro: Boo
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SectionHeaderTag(title = "Predictive Telemetry & Anomaly Radar", badge = if (isPro) "PRO ACTIVE" else "PRO")
+            SectionHeaderTag(
+                title = stringResource(R.string.cluster_predictive_title),
+                badge = stringResource(if (isPro) R.string.cluster_badge_pro_active else R.string.badge_pro),
+            )
             if (!isPro) {
                 Text(
-                    text =
-                    "Unlock Pro Preview in Settings to chart rolling economy baselines, detect >=15% fuel drops, " +
-                        "and forecast upcoming service calendar dates from your daily driving velocity.",
+                    text = stringResource(R.string.cluster_predictive_locked_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 OutlinedButton(onClick = onOpenProPreview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Preview Predictive Analytics")
+                    Text(stringResource(R.string.cluster_btn_preview_predictive))
                 }
             } else {
                 PredictiveProContent(snapshot)
@@ -402,10 +419,11 @@ private fun PredictiveClusterCard(snapshot: VehicleTelemetrySnapshot, isPro: Boo
 @Composable
 private fun PredictiveProContent(snapshot: VehicleTelemetrySnapshot) {
     val vel = snapshot.velocityEstimate
+    val paceStr = String.format(Locale.US, "%.1f", vel.distancePerDay)
+    val unitStr = stringResource(snapshot.vehicle.odometerUnit.shortLabelRes)
+    val confStr = stringResource(vel.confidence.labelRes)
     Text(
-        text =
-        "Driving pace: ${String.format(Locale.US, "%.1f", vel.distancePerDay)} " +
-            "${snapshot.vehicle.odometerUnit.shortLabel}/day (${vel.confidence.name} confidence)",
+        text = stringResource(R.string.cluster_driving_pace, paceStr, unitStr, confStr),
         style = TelemetrySmallStyle,
         color = MaterialTheme.colorScheme.secondary,
     )
@@ -419,7 +437,7 @@ private fun PredictiveProContent(snapshot: VehicleTelemetrySnapshot) {
     topForecast?.let { fc ->
         val dateStr = ImportExportCodec.formatIsoDate(fc.projectedDueDateMs!!)
         Text(
-            text = "Next forecast: ${fc.dueSummary.rule.title} projected around $dateStr",
+            text = stringResource(R.string.cluster_next_forecast, fc.dueSummary.rule.title, dateStr),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -429,6 +447,12 @@ private fun PredictiveProContent(snapshot: VehicleTelemetrySnapshot) {
 @Composable
 private fun EconomyAnomalyAlertBox(anomaly: EconomyAnomaly) {
     val red = LocalClusterColors.current.cautionRed
+    val causesJoined =
+        if (anomaly.segment.economyUnit.isElectric) {
+            "${stringResource(R.string.anomaly_ev_cause_1)} · ${stringResource(R.string.anomaly_ev_cause_2)}"
+        } else {
+            "${stringResource(R.string.anomaly_ice_cause_1)} · ${stringResource(R.string.anomaly_ice_cause_2)}"
+        }
     Surface(
         shape = MaterialTheme.shapes.small,
         color = red.copy(alpha = 0.14f),
@@ -439,18 +463,24 @@ private fun EconomyAnomalyAlertBox(anomaly: EconomyAnomaly) {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.Top,
         ) {
-            Icon(Icons.Outlined.WarningAmber, contentDescription = "Fuel economy anomaly", tint = red)
+            Icon(
+                Icons.Outlined.WarningAmber,
+                contentDescription = stringResource(R.string.cluster_cd_anomaly),
+                tint = red,
+            )
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text =
-                    "Economy Drop: -${anomaly.percentDrop.toInt()}% vs baseline " +
-                        "(${String.format(Locale.US, "%.1f", anomaly.segment.economyValue)} " +
-                        "${anomaly.segment.economyUnit.label})",
+                    text = stringResource(
+                        R.string.cluster_anomaly_drop,
+                        anomaly.percentDrop.toInt(),
+                        String.format(Locale.US, "%.1f", anomaly.segment.economyValue),
+                        stringResource(anomaly.segment.economyUnit.labelRes),
+                    ),
                     style = MaterialTheme.typography.labelLarge,
                     color = red,
                 )
                 Text(
-                    text = "Check: ${anomaly.suspectedCauses.take(2).joinToString(" · ")}",
+                    text = stringResource(R.string.cluster_anomaly_check, causesJoined),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -469,11 +499,12 @@ private fun RecentActivitySection(
     onEditFuel: (FuelLog) -> Unit,
     onEditService: (ServiceLog) -> Unit,
 ) {
+    val odoUnit = stringResource(vehicle.odometerUnit.shortLabelRes)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionHeaderTag(title = "Recent Logbook Entries")
+        SectionHeaderTag(title = stringResource(R.string.cluster_recent_entries))
         if (fuelLogs.isEmpty() && serviceLogs.isEmpty()) {
             Text(
-                text = "Tap + Fill-Up or + Service above to start your verified odometer trail.",
+                text = stringResource(R.string.cluster_recent_empty),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -491,14 +522,15 @@ private fun RecentActivitySection(
             when (entry) {
                 is EitherLog.Fuel -> {
                     val f = entry.log
-                    val volTxt = "${String.format(Locale.US, "%.2f", f.volume)} ${f.volumeUnit.shortLabel}"
+                    val volUnit = stringResource(f.volumeUnit.shortLabelRes)
+                    val volTxt = "${String.format(Locale.US, "%.2f", f.volume)} $volUnit"
                     val costTxt =
                         f.totalCostCents?.let {
                             " · ${ImportExportCodec.formatCurrencyCents(it.toLong(), currencyCode)}"
                         }.orEmpty()
                     ActivityTile(
-                        badge = "FUEL",
-                        title = "$volTxt @ ${f.odometer.toLong()} ${vehicle.odometerUnit.shortLabel}",
+                        badge = stringResource(R.string.cluster_badge_fuel),
+                        title = stringResource(R.string.cluster_fuel_entry_title, volTxt, f.odometer.toLong(), odoUnit),
                         subtitle = "${ImportExportCodec.formatIsoDate(f.loggedAtMs)}$costTxt",
                         onClick = { onEditFuel(f) },
                     )
@@ -510,11 +542,11 @@ private fun RecentActivitySection(
                             " · ${ImportExportCodec.formatCurrencyCents(it.toLong(), currencyCode)}"
                         }.orEmpty()
                     ActivityTile(
-                        badge = s.serviceType.shortBadge,
+                        badge = stringResource(s.serviceType.shortBadgeRes),
                         title = s.title,
                         subtitle =
                         "${ImportExportCodec.formatIsoDate(s.servicedAtMs)} · " +
-                            "${s.odometer.toLong()} ${vehicle.odometerUnit.shortLabel}$costTxt",
+                            "${s.odometer.toLong()} $odoUnit$costTxt",
                         onClick = { onEditService(s) },
                     )
                 }

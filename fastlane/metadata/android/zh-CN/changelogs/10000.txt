@@ -1,0 +1,7 @@
+AxleLog v1.0.0 — 首次发布：
+• 支持燃油/混动/纯电/摩托车的多车库管理，满箱法计算 L/100km、MPG 与 kWh/100km
+• 里程+时间双维保养周期仪表盘、超期倒计时与本地提醒
+• 离线 ISO-3779 VIN 解码器、仪表警示灯与 OBD-II 故障码指南
+• Fuelio、Car Report、LubeLogger CSV 导入导出及 JSON 备份
+• Pro 预览：端侧 OCR 识别、预测警报与 PDF 转售档案
+• Glance 小组件、快捷设置磁贴与桌面快捷方式

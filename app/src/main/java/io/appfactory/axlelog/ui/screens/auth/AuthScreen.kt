@@ -1,6 +1,8 @@
 package io.appfactory.axlelog.ui.screens.auth
 
 import android.app.Activity
+import android.content.Context
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -52,18 +54,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.ui.components.AxleLogBrandEmblem
 import io.appfactory.axlelog.ui.components.SegmentedClusterSelector
 
-private enum class AuthFormMode(val label: String) {
-    SIGN_IN("Sign In"),
-    CREATE_ACCOUNT("Create Account"),
+private enum class AuthFormMode(@StringRes val labelRes: Int) {
+    SIGN_IN(R.string.auth_mode_sign_in),
+    CREATE_ACCOUNT(R.string.auth_mode_create),
 }
 
 /**
@@ -83,6 +87,7 @@ fun AuthScreen(
     onSendPasswordReset: (email: String) -> Unit,
     onContinueOffline: () -> Unit,
 ) {
+    val context = LocalContext.current
     var mode by rememberSaveable { mutableStateOf(AuthFormMode.SIGN_IN) }
     var displayName by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
@@ -128,7 +133,7 @@ fun AuthScreen(
             },
             onForgotPassword = { showForgotDialog = true },
             onSubmit = {
-                val err = validateAuthInputs(mode, email, password)
+                val err = validateAuthInputs(context, mode, email, password)
                 if (err != null) {
                     localError = err
                 } else if (mode == AuthFormMode.SIGN_IN) {
@@ -157,12 +162,12 @@ fun AuthScreen(
 @Composable
 private fun AuthTopBar(onBack: () -> Unit) {
     TopAppBar(
-        title = { Text("Cloud Backup Account", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.auth_topbar_title), style = MaterialTheme.typography.titleLarge) },
         navigationIcon = {
             IconButton(onClick = onBack) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                    contentDescription = "Back to AxleLog",
+                    contentDescription = stringResource(R.string.auth_cd_back),
                 )
             }
         },
@@ -229,7 +234,7 @@ private fun AuthScreenBody(
             enabled = !isBusy,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
-            Text("Continue Offline Without Account")
+            Text(stringResource(R.string.auth_btn_continue_offline))
         }
         Spacer(modifier = Modifier.height(8.dp))
     }
@@ -253,7 +258,7 @@ private fun GoogleSignInCta(isBusy: Boolean, onClick: () -> Unit) {
             Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
         }
-        Text("Continue with Google")
+        Text(stringResource(R.string.auth_btn_google))
     }
 }
 
@@ -272,14 +277,12 @@ private fun AuthHeroCard() {
         ) {
             AxleLogBrandEmblem(size = 76.dp, needleFraction = 0.72f)
             Text(
-                text = "Back Up Your Garage Logbook",
+                text = stringResource(R.string.auth_hero_title),
                 style = MaterialTheme.typography.headlineSmall,
                 textAlign = TextAlign.Center,
             )
             Text(
-                text =
-                "Sync your vehicles, fill-ups, and maintenance records privately across devices. " +
-                    "Sensitive VIN numbers stay strictly on your device.",
+                text = stringResource(R.string.auth_hero_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -300,7 +303,7 @@ private fun AuthHeroCard() {
                         modifier = Modifier.size(14.dp),
                     )
                     Text(
-                        text = "Optional · Zero Ads · VINs Never Uploaded",
+                        text = stringResource(R.string.auth_hero_badge),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
@@ -319,7 +322,7 @@ private fun OrDividerRow() {
     ) {
         HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
         Text(
-            text = "OR USE EMAIL",
+            text = stringResource(R.string.auth_or_divider),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -345,6 +348,7 @@ private fun EmailAuthCard(
     onForgotPassword: () -> Unit,
     onSubmit: () -> Unit,
 ) {
+    val context = LocalContext.current
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -355,7 +359,7 @@ private fun EmailAuthCard(
             SegmentedClusterSelector(
                 items = AuthFormMode.entries,
                 selected = mode,
-                labelProvider = { it.label },
+                labelProvider = { context.getString(it.labelRes) },
                 onSelect = onModeChange,
             )
             EmailPasswordFields(
@@ -390,7 +394,15 @@ private fun EmailAuthCard(
                 enabled = !isBusy,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
             ) {
-                Text(if (mode == AuthFormMode.SIGN_IN) "Sign In with Email" else "Create AxleLog Account")
+                Text(
+                    stringResource(
+                        if (mode == AuthFormMode.SIGN_IN) {
+                            R.string.auth_btn_sign_in_email
+                        } else {
+                            R.string.auth_btn_create_account
+                        },
+                    ),
+                )
             }
         }
     }
@@ -416,7 +428,7 @@ private fun EmailPasswordFields(
         OutlinedTextField(
             value = displayName,
             onValueChange = onDisplayNameChange,
-            label = { Text("Driver Name (optional)") },
+            label = { Text(stringResource(R.string.auth_label_driver_name)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
             modifier = Modifier.fillMaxWidth(),
@@ -426,7 +438,7 @@ private fun EmailPasswordFields(
     OutlinedTextField(
         value = email,
         onValueChange = onEmailChange,
-        label = { Text("Email Address") },
+        label = { Text(stringResource(R.string.auth_label_email)) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Email,
@@ -438,9 +450,9 @@ private fun EmailPasswordFields(
     OutlinedTextField(
         value = password,
         onValueChange = onPasswordChange,
-        label = { Text("Password") },
+        label = { Text(stringResource(R.string.auth_label_password)) },
         supportingText = if (mode == AuthFormMode.CREATE_ACCOUNT) {
-            { Text("Minimum 6 characters") }
+            { Text(stringResource(R.string.auth_password_min_hint)) }
         } else {
             null
         },
@@ -455,7 +467,9 @@ private fun EmailPasswordFields(
             IconButton(onClick = onTogglePasswordVisible) {
                 Icon(
                     imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                    contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                    contentDescription = stringResource(
+                        if (passwordVisible) R.string.cd_hide_password else R.string.cd_show_password,
+                    ),
                 )
             }
         },
@@ -472,7 +486,7 @@ private fun EmailPasswordFields(
             TextButton(onClick = onForgotPassword, enabled = !isBusy) {
                 Icon(Icons.Outlined.LockReset, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text("Forgot Password?")
+                Text(stringResource(R.string.auth_btn_forgot_password))
             }
         }
     }
@@ -480,16 +494,17 @@ private fun EmailPasswordFields(
 
 @Composable
 private fun ForgotPasswordDialog(initialEmail: String, onSendReset: (String) -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     var resetEmail by rememberSaveable { mutableStateOf(initialEmail) }
     var errorMsg by rememberSaveable { mutableStateOf<String?>(null) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Reset Password") },
+        title = { Text(stringResource(R.string.auth_reset_dialog_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    "Enter the email associated with your AxleLog account and we'll send a password reset link.",
+                    stringResource(R.string.auth_reset_dialog_desc),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 OutlinedTextField(
@@ -498,7 +513,7 @@ private fun ForgotPasswordDialog(initialEmail: String, onSendReset: (String) -> 
                         resetEmail = it
                         errorMsg = null
                     },
-                    label = { Text("Email Address") },
+                    label = { Text(stringResource(R.string.auth_label_email)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     modifier = Modifier.fillMaxWidth(),
@@ -513,28 +528,28 @@ private fun ForgotPasswordDialog(initialEmail: String, onSendReset: (String) -> 
                 onClick = {
                     val trimmed = resetEmail.trim()
                     if (!EMAIL_PATTERN.matches(trimmed)) {
-                        errorMsg = "Enter a valid email address."
+                        errorMsg = context.getString(R.string.auth_err_invalid_email)
                     } else {
                         onSendReset(trimmed)
                     }
                 },
             ) {
-                Text("Send Reset Link")
+                Text(stringResource(R.string.auth_btn_send_reset))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
 
-private fun validateAuthInputs(mode: AuthFormMode, email: String, password: String): String? {
+private fun validateAuthInputs(context: Context, mode: AuthFormMode, email: String, password: String): String? {
     val cleanEmail = email.trim()
     return when {
-        !EMAIL_PATTERN.matches(cleanEmail) -> "Please enter a valid email address."
-        password.isBlank() -> "Please enter your password."
+        !EMAIL_PATTERN.matches(cleanEmail) -> context.getString(R.string.auth_val_invalid_email)
+        password.isBlank() -> context.getString(R.string.auth_val_empty_password)
         mode == AuthFormMode.CREATE_ACCOUNT && password.length < 6 ->
-            "Choose a password with at least 6 characters."
+            context.getString(R.string.auth_val_short_password)
         else -> null
     }
 }

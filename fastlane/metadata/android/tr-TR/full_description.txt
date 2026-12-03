@@ -1,0 +1,28 @@
+AxleLog, verilerinin kontrolünü elinde tutmak isteyen sürücüler için analog gösterge paneli estetiğiyle tasarlanmış, reklamsız ve çevrimdışı çalışan hassas bir araç bakım ve yakıt tüketim takip uygulamasıdır.
+Hesap açmadan, izleme olmadan ve anında açılışla günlük bakım aralıklarınızı ve kilometre kayıtlarınızı zahmetsizce tutun.
+İçten yanmalı, hibrit, elektrikli (EV) araçlarınızı ve motosikletlerinizi tek bir dokunsal Android kayıt defterinde yönetin.
+
+ÜCRETSİZ GARAJ VE TELEMETRİ ÖZELLİKLERİ
+• Çoklu Araç Garajı: Özel yakıt ve enerji birimleriyle sınırsız otomobil, kamyonet, hibrit, EV ve motosiklet.
+• Yakıt ve Şarj Verimliliği Motoru: Tam depo bazlı L/100km, km/L, MPG, Wh/km ve kWh/100km hesaplamaları, mesafe başı maliyet ve etkileşimli tüketim grafikleri.
+• Bakım Aralığı Motoru: Yağ değişimi, filtreler, lastikler, frenler, muayene ve aküyü kilometre ve süre bazında RPM tarzı aşınma göstergeleri ve yerel hatırlatıcılarla takip edin.
+• Çevrimdışı VIN Çözücü: WMI üreticisi, model yılı, fabrika ve kontrol basamağı doğrulamasıyla %100 çevrimdışı ISO-3779 17 karakterli şasi no (VIN) çözücü.
+• Çevrimdışı Uyarı Işıkları ve OBD-II Rehberi: Çekmeyen kapalı otoparklarda bile aranabilen gösterge uyarı ışıkları ve genel SAE OBD-II P-kodları rehberi.
+• Açık Yedekleme ve Geçiş: Fuelio, Car Report ve LubeLogger CSV içe/dışa aktarımı ile eksiksiz taşınabilir JSON yedekleri.
+
+PRO ÖZELLİKLER (UYGULAMA İÇİ YEREL PRO ÖNİZLEME İLE TEST EDİLEBİLİR)
+• Cihaz İçi Kilometre ve Pompa OCR: Kilometre, yakıt miktarı ve toplam tutarı otomatik doldurmak için kamerayla gösterge veya pompa ekranını tarayın.
+• Öngörülü Bakım ve Anomali Uyarıları: Günlük sürüş hızınızdan sonraki bakım tarihlerini tahmin edin ve ani yakıt verimliliği düşüşlerini otomatik yakalayın.
+• PDF Araç Satış Dosyası: İkinci el satışlar için doğrulanmış kilometre geçmişi ve bakım kayıtlarını içeren çok sayfalı PDF dosyası dışa aktarın.
+
+YEREL ANDROID GÜÇLERİ
+• Jetpack Glance Ana Ekran Widget'ı: Canlı kilometre okuması, sonraki bakım geri sayımı ve tek dokunuşla +Yakıt / +Bakım düğmeleri.
+• Hızlı Ayarlar Kutucuğu: Akaryakıt istasyonunda bildirim panelinden doğrudan "Yakıt Kaydet" ekranını açın.
+• Başlatıcı Uygulama Kısayolları: Anında Yakıt Kaydet, Bakım Kaydet veya Uyarı Işıkları için AxleLog simgesine uzun basın.
+• Dokunsal Material 3 Tasarımı: Kokpit Karbon koyu tema, Servis Kılavuzu Kağıdı açık tema, tablo hizalı JetBrains Mono rakamlar, mekanik dokunsal geri bildirim ve isteğe bağlı Material You dinamik renk.
+
+GİZLİLİK VE AÇIK KAYNAK GARANTİSİ
+• Sıfır reklam, sıfır analiz SDK'sı, zorunlu üyelik duvarı yok.
+• FOSS derlemeleri %100 çevrimdışı çalışmayı garanti etmek için bildirim düzeyinde INTERNET ve ACCESS_NETWORK_STATE izinlerini kaldırır.
+• İsteğe bağlı Google Play sürümü bulut eşitlemeyi Ayarlar'da tamamen kullanıcı tercihine bırakır.
+• Apache-2.0 lisanslı açık kaynak Kotlin & Jetpack Compose kod tabanı.

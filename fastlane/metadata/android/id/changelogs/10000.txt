@@ -1,0 +1,7 @@
+AxleLog v1.0.0 — Rilis Perdana:
+• Garasi multi-kendaraan (ICE/Hibrida/EV/Motor) dengan perhitungan konsumsi penuh-ke-penuh
+• Meteran interval servis waktu + jarak, hitungan mundur terlambat & pengingat lokal
+• Dekoder VIN ISO-3779 offline, lampu peringatan dasbor & panduan kode P OBD-II
+• Impor/ekspor CSV Fuelio, Car Report & LubeLogger + cadangan JSON
+• Pratinjau Pro: OCR di perangkat, peringatan prediktif & berkas PDF jual kembali
+• Widget Glance, ubin Pengaturan Cepat & pintasan aplikasi

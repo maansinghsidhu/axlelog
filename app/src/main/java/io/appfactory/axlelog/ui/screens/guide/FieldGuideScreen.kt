@@ -39,9 +39,12 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.engine.VinDecodeResult
 import io.appfactory.axlelog.domain.engine.VinDecoderEngine
 import io.appfactory.axlelog.domain.guide.GuideSeverity
@@ -67,14 +70,15 @@ fun FieldGuideScreen(
     onObdSearch: (String, GuideSeverity?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     Column(
         modifier = modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column {
-            Text("Offline Field Guide", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.guide_title), style = MaterialTheme.typography.headlineSmall)
             Text(
-                "Zero internet required · ISO-3779 VIN math, dash telltales & OBD-II",
+                stringResource(R.string.guide_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -83,7 +87,7 @@ fun FieldGuideScreen(
         SegmentedClusterSelector(
             items = FieldGuideTab.entries,
             selected = uiState.activeTab,
-            labelProvider = { it.label },
+            labelProvider = { context.getString(it.labelRes) },
             onSelect = onSelectTab,
         )
 
@@ -118,9 +122,11 @@ private fun VinDecoderPane(
             OutlinedTextField(
                 value = uiState.vinInput,
                 onValueChange = onVinChange,
-                label = { Text("17-Character VIN") },
-                placeholder = { Text("e.g. 4S4BSANC1K3214567") },
-                supportingText = { Text("${result.normalizedVin.length}/17 chars · I, O, Q forbidden by ISO-3779") },
+                label = { Text(stringResource(R.string.guide_vin_label)) },
+                placeholder = { Text(stringResource(R.string.guide_vin_placeholder)) },
+                supportingText = {
+                    Text(stringResource(R.string.guide_vin_supporting, result.normalizedVin.length))
+                },
                 singleLine = true,
                 textStyle = TelemetryMetricStyle,
                 modifier = Modifier.fillMaxWidth(),
@@ -131,7 +137,7 @@ private fun VinDecoderPane(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 VinDecoderEngine.sampleVins.forEach { (vin, label) ->
                     OutlinedButton(onClick = { onVinChange(vin) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(label, style = MaterialTheme.typography.labelLarge)
+                        Text(sampleVinLabel(vin, label), style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -141,6 +147,14 @@ private fun VinDecoderPane(
             VinResultCard(result = result, activeVehicle = activeVehicle, onApplyVin = onApplyVinToVehicle)
         }
     }
+}
+
+@Composable
+private fun sampleVinLabel(vin: String, fallback: String): String = when (vin) {
+    "4S4BSANC1K3214567" -> stringResource(R.string.guide_sample_vin_outback)
+    "KM8KRDAF2PU148920" -> stringResource(R.string.guide_sample_vin_ioniq)
+    "1FTFW1E5XNFA00112" -> stringResource(R.string.guide_sample_vin_f150)
+    else -> fallback
 }
 
 @Composable
@@ -157,11 +171,14 @@ private fun VinResultCard(result: VinDecodeResult, activeVehicle: Vehicle?, onAp
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(statusText, style = MaterialTheme.typography.labelMedium, color = statusTint)
-            VinRow("Manufacturer (WMI)", "${result.manufacturer} [${result.wmi.ifEmpty { "—" }}]")
-            VinRow("Origin Region", result.countryOrRegion)
-            VinRow("Model Year", result.modelYear?.toString() ?: "—")
-            VinRow("VDS / Descriptor", result.vds.ifEmpty { "—" })
-            VinRow("Plant / Serial", serialDesc)
+            VinRow(
+                stringResource(R.string.guide_vin_row_manufacturer),
+                "${result.manufacturer} [${result.wmi.ifEmpty { "—" }}]",
+            )
+            VinRow(stringResource(R.string.guide_vin_row_origin), result.countryOrRegion)
+            VinRow(stringResource(R.string.guide_vin_row_year), result.modelYear?.toString() ?: "—")
+            VinRow(stringResource(R.string.guide_vin_row_vds), result.vds.ifEmpty { "—" })
+            VinRow(stringResource(R.string.guide_vin_row_plant_serial), serialDesc)
 
             result.validationErrors.forEach { err ->
                 Text(err, style = MaterialTheme.typography.bodySmall, color = cautionColor)
@@ -175,7 +192,7 @@ private fun VinResultCard(result: VinDecodeResult, activeVehicle: Vehicle?, onAp
                 ) {
                     Icon(Icons.Outlined.CheckCircle, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Save VIN Locally to ${activeVehicle.name}")
+                    Text(stringResource(R.string.guide_vin_save_to_vehicle, activeVehicle.name))
                 }
             }
         }
@@ -186,12 +203,13 @@ private fun VinResultCard(result: VinDecodeResult, activeVehicle: Vehicle?, onAp
 private fun resolveVinBanner(result: VinDecodeResult): Pair<String, androidx.compose.ui.graphics.Color> {
     val clusterColors = LocalClusterColors.current
     return when {
-        result.normalizedVin.isEmpty() -> "ENTER VIN TO DECODE" to clusterColors.cautionRed
+        result.normalizedVin.isEmpty() ->
+            stringResource(R.string.guide_vin_banner_empty) to clusterColors.cautionRed
         result.isFormatValid && result.isCheckDigitValid ->
-            "VALID ISO-3779 CHECK DIGIT" to clusterColors.optimalEmerald
+            stringResource(R.string.guide_vin_banner_valid) to clusterColors.optimalEmerald
         result.isFormatValid && !result.isNorthAmericanCheckDigitRequired ->
-            "VALID 17-CHAR FORMAT (NON-NA WMI)" to clusterColors.tachAmber
-        else -> "VALIDATION NOTICE" to clusterColors.cautionRed
+            stringResource(R.string.guide_vin_banner_non_na) to clusterColors.tachAmber
+        else -> stringResource(R.string.guide_vin_banner_notice) to clusterColors.cautionRed
     }
 }
 
@@ -231,7 +249,7 @@ private fun WarningLightsPane(
             value = uiState.lightsQuery,
             onValueChange = { onSearchChange(it, uiState.lightsSeverity) },
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-            placeholder = { Text("Search warning light (oil, ABS, battery, EV)…") },
+            placeholder = { Text(stringResource(R.string.guide_lights_search_placeholder)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -247,7 +265,7 @@ private fun WarningLightsPane(
             if (uiState.filteredLights.isEmpty()) {
                 item {
                     Text(
-                        text = "No warning lights match your filter. Clear search or switch severity.",
+                        text = stringResource(R.string.guide_lights_empty),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = 12.dp),
@@ -269,14 +287,14 @@ private fun WarningLightsPane(
                     ) {
                         WarningLightBadgeCanvas(kind = light.symbolKind, severity = light.severity)
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(light.name, style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(light.nameRes), style = MaterialTheme.typography.titleSmall)
                             Text(
-                                text = light.severity.label,
+                                text = stringResource(light.severity.labelRes),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = severityColor(light.severity),
                             )
                             Text(
-                                text = light.meaning,
+                                text = stringResource(light.meaningRes),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -295,7 +313,7 @@ private fun ObdCodesPane(uiState: FieldGuideUiState, onSearchChange: (String, Gu
             value = uiState.obdQuery,
             onValueChange = { onSearchChange(it, uiState.obdSeverity) },
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-            placeholder = { Text("Search P-code or symptom (P0420, misfire, lean)…") },
+            placeholder = { Text(stringResource(R.string.guide_obd_search_placeholder)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -311,7 +329,7 @@ private fun ObdCodesPane(uiState: FieldGuideUiState, onSearchChange: (String, Gu
             if (uiState.filteredObdCodes.isEmpty()) {
                 item {
                     Text(
-                        text = "No OBD-II codes match your query. Try P0420, P0300, P0171, or ABS/EV codes.",
+                        text = stringResource(R.string.guide_obd_empty),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = 12.dp),
@@ -338,7 +356,7 @@ private fun ObdCodeCard(entry: ObdCodeEntry) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "${entry.code} · ${entry.system}",
+                    text = "${entry.code} · ${stringResource(entry.systemRes)}",
                     style = TelemetrySmallStyle.copy(fontWeight = FontWeight.Medium),
                     color = severityColor(entry.severity),
                     maxLines = 1,
@@ -347,21 +365,21 @@ private fun ObdCodeCard(entry: ObdCodeEntry) {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = entry.severity.label,
+                    text = stringResource(entry.severity.labelRes),
                     style = MaterialTheme.typography.labelSmall,
                     color = severityColor(entry.severity),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Text(entry.title, style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(entry.titleRes), style = MaterialTheme.typography.titleSmall)
             Text(
-                text = "Symptoms: ${entry.symptoms}",
+                text = stringResource(R.string.guide_obd_symptoms, stringResource(entry.symptomsRes)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "Quick Check: ${entry.quickCheck}",
+                text = stringResource(R.string.guide_obd_quick_check, stringResource(entry.quickCheckRes)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.secondary,
             )
@@ -376,14 +394,14 @@ private fun SeverityFilterRow(selected: GuideSeverity?, onSelect: (GuideSeverity
         FilterChip(
             selected = selected == null,
             onClick = { onSelect(null) },
-            label = { Text("All") },
+            label = { Text(stringResource(R.string.action_all)) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
         GuideSeverity.entries.forEach { sev ->
             FilterChip(
                 selected = selected == sev,
                 onClick = { onSelect(if (selected == sev) null else sev) },
-                label = { Text(sev.label) },
+                label = { Text(stringResource(sev.labelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -413,23 +431,23 @@ private fun WarningLightDetailSheet(entry: WarningLightEntry, onDismiss: () -> U
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 WarningLightBadgeCanvas(kind = entry.symbolKind, severity = entry.severity)
                 Column {
-                    Text(entry.name, style = MaterialTheme.typography.headlineSmall)
+                    Text(stringResource(entry.nameRes), style = MaterialTheme.typography.headlineSmall)
                     Text(
-                        entry.severity.label,
+                        stringResource(entry.severity.labelRes),
                         style = MaterialTheme.typography.labelMedium,
                         color = severityColor(entry.severity),
                     )
                 }
             }
-            Text(entry.meaning, style = MaterialTheme.typography.bodyLarge)
-            SectionHeaderTag(title = "Roadside Action")
-            Text(entry.roadsideAction, style = MaterialTheme.typography.bodyMedium)
-            SectionHeaderTag(title = "Common Causes")
-            entry.commonCauses.forEach { cause ->
-                Text("• $cause", style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(entry.meaningRes), style = MaterialTheme.typography.bodyLarge)
+            SectionHeaderTag(title = stringResource(R.string.guide_sheet_roadside_action))
+            Text(stringResource(entry.roadsideActionRes), style = MaterialTheme.typography.bodyMedium)
+            SectionHeaderTag(title = stringResource(R.string.guide_sheet_common_causes))
+            entry.commonCausesRes.forEach { causeRes ->
+                Text("• ${stringResource(causeRes)}", style = MaterialTheme.typography.bodySmall)
             }
             Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text("Got It")
+                Text(stringResource(R.string.action_got_it))
             }
             Spacer(modifier = Modifier.height(10.dp))
         }

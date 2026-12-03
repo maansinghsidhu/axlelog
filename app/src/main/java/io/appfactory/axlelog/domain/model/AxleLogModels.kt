@@ -1,5 +1,8 @@
 package io.appfactory.axlelog.domain.model
 
+import android.content.Context
+import androidx.annotation.StringRes
+import io.appfactory.axlelog.R
 import kotlinx.serialization.Serializable
 
 /**
@@ -16,6 +19,19 @@ enum class VehicleType(val firestoreValue: String, val label: String) {
     HYBRID("hybrid", "Hybrid / PHEV"),
     OTHER("other", "Other"),
     ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            CAR -> R.string.vehicle_type_car
+            SUV -> R.string.vehicle_type_suv
+            TRUCK -> R.string.vehicle_type_truck
+            MOTORCYCLE -> R.string.vehicle_type_motorcycle
+            VAN -> R.string.vehicle_type_van
+            EV -> R.string.vehicle_type_ev
+            HYBRID -> R.string.vehicle_type_hybrid
+            OTHER -> R.string.vehicle_type_other
+        }
 
     companion object {
         fun fromString(raw: String): VehicleType = entries.firstOrNull {
@@ -38,6 +54,18 @@ enum class FuelType(val firestoreValue: String, val label: String, val defaultVo
     OTHER("other", "Other", VolumeUnit.LITERS),
     ;
 
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            GASOLINE -> R.string.fuel_type_gasoline
+            DIESEL -> R.string.fuel_type_diesel
+            ELECTRIC -> R.string.fuel_type_electric
+            HYBRID -> R.string.fuel_type_hybrid
+            LPG -> R.string.fuel_type_lpg
+            CNG -> R.string.fuel_type_cng
+            OTHER -> R.string.fuel_type_other
+        }
+
     companion object {
         fun fromString(raw: String): FuelType = entries.firstOrNull {
             it.name.equals(raw, ignoreCase = true) || it.firestoreValue.equals(raw, ignoreCase = true)
@@ -50,6 +78,13 @@ enum class OdometerUnit(val firestoreValue: String, val shortLabel: String) {
     KM("km", "km"),
     MI("mi", "mi"),
     ;
+
+    @get:StringRes
+    val shortLabelRes: Int
+        get() = when (this) {
+            KM -> R.string.unit_odo_km
+            MI -> R.string.unit_odo_mi
+        }
 
     companion object {
         fun fromString(raw: String): OdometerUnit = entries.firstOrNull {
@@ -65,6 +100,15 @@ enum class VolumeUnit(val firestoreValue: String, val shortLabel: String) {
     GAL_UK("gal_uk", "UK gal"),
     KWH("kWh", "kWh"),
     ;
+
+    @get:StringRes
+    val shortLabelRes: Int
+        get() = when (this) {
+            LITERS -> R.string.unit_vol_liters
+            GAL_US -> R.string.unit_vol_gal_us
+            GAL_UK -> R.string.unit_vol_gal_uk
+            KWH -> R.string.unit_vol_kwh
+        }
 
     companion object {
         fun fromString(raw: String): VolumeUnit = entries.firstOrNull {
@@ -85,6 +129,18 @@ enum class EconomyDisplayUnit(val label: String, val higherIsBetter: Boolean, va
     KWH_PER_100KM("kWh/100km", higherIsBetter = false, isElectric = true),
     WH_PER_KM("Wh/km", higherIsBetter = false, isElectric = true),
     ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            MPG_US -> R.string.eco_mpg_us
+            MPG_UK -> R.string.eco_mpg_uk
+            L_PER_100KM -> R.string.eco_l_per_100km
+            KM_PER_L -> R.string.eco_km_per_l
+            MI_PER_KWH -> R.string.eco_mi_per_kwh
+            KWH_PER_100KM -> R.string.eco_kwh_per_100km
+            WH_PER_KM -> R.string.eco_wh_per_km
+        }
 
     companion object {
         fun defaultFor(fuelType: FuelType, odometerUnit: OdometerUnit): EconomyDisplayUnit = when {
@@ -109,6 +165,34 @@ enum class ServiceType(val firestoreValue: String, val label: String, val shortB
     OTHER("other", "Other", "MISC"),
     ;
 
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            OIL_CHANGE -> R.string.service_type_oil_change
+            TIRES -> R.string.service_type_tires
+            BRAKES -> R.string.service_type_brakes
+            BATTERY -> R.string.service_type_battery
+            INSPECTION -> R.string.service_type_inspection
+            FILTERS -> R.string.service_type_filters
+            FLUIDS -> R.string.service_type_fluids
+            REPAIR -> R.string.service_type_repair
+            OTHER -> R.string.service_type_other
+        }
+
+    @get:StringRes
+    val shortBadgeRes: Int
+        get() = when (this) {
+            OIL_CHANGE -> R.string.service_badge_oil
+            TIRES -> R.string.service_badge_tires
+            BRAKES -> R.string.service_badge_brakes
+            BATTERY -> R.string.service_badge_battery
+            INSPECTION -> R.string.service_badge_inspection
+            FILTERS -> R.string.service_badge_filters
+            FLUIDS -> R.string.service_badge_fluids
+            REPAIR -> R.string.service_badge_repair
+            OTHER -> R.string.service_badge_other
+        }
+
     companion object {
         fun fromString(raw: String): ServiceType = entries.firstOrNull {
             it.name.equals(raw, ignoreCase = true) || it.firestoreValue.equals(raw, ignoreCase = true)
@@ -120,6 +204,15 @@ enum class ThemePreference(val label: String) {
     SYSTEM("System"),
     DARK("Carbon Dark"),
     LIGHT("Manual Paper"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            SYSTEM -> R.string.theme_system
+            DARK -> R.string.theme_dark
+            LIGHT -> R.string.theme_light
+        }
 }
 
 @Serializable
@@ -220,6 +313,24 @@ data class ServiceDueSummary(
             else -> "${rule.title} OK"
         }
     }
+
+    fun formatCountdown(context: Context, unit: OdometerUnit): String {
+        val dist = remainingDistance
+        val days = remainingDays
+        val shortName = context.getString(rule.serviceType.shortBadgeRes)
+        val unitLabel = context.getString(unit.shortLabelRes)
+        return when {
+            dist != null && dist <= 0.0 ->
+                context.getString(R.string.countdown_overdue_dist, shortName, kotlin.math.abs(dist).toInt(), unitLabel)
+            days != null && days <= 0L ->
+                context.getString(R.string.countdown_overdue_days, shortName, kotlin.math.abs(days).toInt())
+            dist != null && (days == null || wearRatio >= 0.5f) ->
+                context.getString(R.string.countdown_due_dist, rule.title.substringBefore(" "), dist.toInt(), unitLabel)
+            days != null ->
+                context.getString(R.string.countdown_due_days, rule.title.substringBefore(" "), days.toInt())
+            else -> context.getString(R.string.countdown_ok, rule.title)
+        }
+    }
 }
 
 data class FuelEconomySegment(
@@ -248,6 +359,15 @@ enum class ForecastConfidence {
     LOW,
     MEDIUM,
     HIGH,
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            LOW -> R.string.confidence_low
+            MEDIUM -> R.string.confidence_medium
+            HIGH -> R.string.confidence_high
+        }
 }
 
 data class DrivingVelocityEstimate(

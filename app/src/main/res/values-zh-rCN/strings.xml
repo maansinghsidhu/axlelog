@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">车轴日志</string>
+    <string name="widget_label">AxleLog 车库仪表盘</string>
+    <string name="widget_description">实时车辆里程表、下次保养倒计时及一键 +加油 / +保养 快捷入口。</string>
+    <string name="tile_label">记录加油</string>
+    <string name="shortcut_fuel_short">记录加油</string>
+    <string name="shortcut_fuel_long">记录加油或电动车充电</string>
+    <string name="shortcut_service_short">记录保养</string>
+    <string name="shortcut_service_long">记录车辆保养与维修</string>
+    <string name="shortcut_lights_short">故障灯指南</string>
+    <string name="shortcut_lights_long">仪表盘警示灯现场指南</string>
+
+    <!-- Navigation & App Root -->
+    <string name="nav_cluster">仪表</string>
+    <string name="nav_logbook">账本</string>
+    <string name="nav_guide">指南</string>
+    <string name="nav_garage">车库</string>
+    <string name="badge_pro">专业版</string>
+    <string name="badge_free">免费版</string>
+    <string name="share_resale_dossier_chooser">分享车辆转售档案</string>
+    <string name="pdf_saved_fallback">PDF 已保存至 %1$s</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_delete">删除</string>
+    <string name="action_continue">继续</string>
+    <string name="action_got_it">知道了</string>
+    <string name="action_share">分享</string>
+    <string name="action_auto">自动</string>
+    <string name="action_all">全部</string>
+    <string name="cd_dismiss_dialog">关闭弹窗</string>
+    <string name="cd_hide_password">隐藏密码</string>
+    <string name="cd_show_password">显示密码</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Domain: Vehicle Types -->
+    <string name="vehicle_type_car">轿车 / 轿跑</string>
+    <string name="vehicle_type_suv">SUV / 跨界车</string>
+    <string name="vehicle_type_truck">皮卡</string>
+    <string name="vehicle_type_motorcycle">摩托车</string>
+    <string name="vehicle_type_van">面包车 / 房车</string>
+    <string name="vehicle_type_ev">纯电动车</string>
+    <string name="vehicle_type_hybrid">混动 / 插混</string>
+    <string name="vehicle_type_other">其他</string>
+
+    <!-- Domain: Fuel Types -->
+    <string name="fuel_type_gasoline">汽油</string>
+    <string name="fuel_type_diesel">柴油</string>
+    <string name="fuel_type_electric">纯电 (EV)</string>
+    <string name="fuel_type_hybrid">混合动力</string>
+    <string name="fuel_type_lpg">液化气 (LPG)</string>
+    <string name="fuel_type_cng">天然气 (CNG)</string>
+    <string name="fuel_type_other">其他</string>
+
+    <!-- Domain: Units -->
+    <string name="unit_odo_km">km</string>
+    <string name="unit_odo_mi">mi</string>
+    <string name="unit_vol_liters">L</string>
+    <string name="unit_vol_gal_us">gal</string>
+    <string name="unit_vol_gal_uk">英制加仑</string>
+    <string name="unit_vol_kwh">kWh</string>
+    <string name="eco_mpg_us">MPG (美制)</string>
+    <string name="eco_mpg_uk">MPG (英制)</string>
+    <string name="eco_l_per_100km">L/100km</string>
+    <string name="eco_km_per_l">km/L</string>
+    <string name="eco_mi_per_kwh">mi/kWh</string>
+    <string name="eco_kwh_per_100km">kWh/100km</string>
+    <string name="eco_wh_per_km">Wh/km</string>
+
+    <!-- Domain: Service Types & Badges -->
+    <string name="service_type_oil_change">机油与机滤</string>
+    <string name="service_type_tires">轮胎与换位</string>
+    <string name="service_type_brakes">刹车与刹车片</string>
+    <string name="service_type_battery">12V / 动力电池</string>
+    <string name="service_type_inspection">年检与排查</string>
+    <string name="service_type_filters">空气与空调滤芯</string>
+    <string name="service_type_fluids">冷却液 / 变速箱油</string>
+    <string name="service_type_repair">维修</string>
+    <string name="service_type_other">其他</string>
+    <string name="service_badge_oil">机油</string>
+    <string name="service_badge_tires">轮胎</string>
+    <string name="service_badge_brakes">刹车</string>
+    <string name="service_badge_battery">电池</string>
+    <string name="service_badge_inspection">年检</string>
+    <string name="service_badge_filters">滤芯</string>
+    <string name="service_badge_fluids">油液</string>
+    <string name="service_badge_repair">维修</string>
+    <string name="service_badge_other">其他</string>
+
+    <!-- Domain: Theme & Forecast Confidence -->
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_dark">碳黑仪表</string>
+    <string name="theme_light">手册白纸</string>
+    <string name="confidence_low">低</string>
+    <string name="confidence_medium">中</string>
+    <string name="confidence_high">高</string>
+
+    <!-- Service Countdown Formats -->
+    <string name="countdown_overdue_dist">%1$s 已超 %2$d %3$s</string>
+    <string name="countdown_overdue_days">%1$s 已超 %2$d天</string>
+    <string name="countdown_due_dist">%1$s 还有 %2$d %3$s</string>
+    <string name="countdown_due_days">%1$s 还有 %2$d天</string>
+    <string name="countdown_ok">%1$s 正常</string>
+
+    <!-- Widget & Service Reminders -->
+    <string name="widget_no_vehicle_title">AXLELOG 车库</string>
+    <string name="widget_no_vehicle_odo">暂无车辆</string>
+    <string name="widget_no_vehicle_headline">点击 +加油 开始记录您的养车账本</string>
+    <string name="widget_all_clear">所有保养周期均正常</string>
+    <string name="widget_status_due">保养到期</string>
+    <string name="widget_status_ok">状态正常</string>
+    <string name="widget_btn_fuel">+ 加油</string>
+    <string name="widget_btn_service">+ 保养</string>
+    <string name="reminder_channel_name">保养周期倒计时</string>
+    <string name="reminder_channel_desc">机油、轮胎、刹车或年检临近时的离线本地提醒。</string>
+    <string name="reminder_add_vehicle_first">请先添加车辆以评估保养周期。</string>
+    <string name="reminder_all_healthy">全部 %1$d 辆车的保养周期均处于健康状态。</string>
+    <string name="reminder_notif_title">AxleLog 保养提醒 (%1$d)</string>
+
+    <!-- Cluster Screen & Canvas -->
+    <string name="cluster_empty_title">AxleLog 车库仪表盘</string>
+    <string name="cluster_empty_body" formatted="false">100% 离线追踪油耗电耗、保养倒计时、VIN 解码和 OBD-II 故障码指南，零广告、无需登录。</string>
+    <string name="cluster_btn_add_first_vehicle">添加第一辆车</string>
+    <string name="cluster_btn_load_demo">加载演示车库 (Outback + EV)</string>
+    <string name="cluster_btn_add_vehicle_short">车辆</string>
+    <string name="cluster_fuel_cost_per_unit">能耗费用 / %1$s</string>
+    <string name="cluster_btn_fill_up">+ 加油</string>
+    <string name="cluster_btn_service">+ 保养</string>
+    <string name="cluster_cd_scan_ocr">扫描里程表或加油机</string>
+    <string name="cluster_section_wear_gauges">保养损耗仪表</string>
+    <string name="cluster_badge_tracked">追踪 %1$d 项</string>
+    <string name="cluster_predictive_feature_title">预测性保养与能耗异常引擎</string>
+    <string name="cluster_predictive_title">预测遥测与异常雷达</string>
+    <string name="cluster_badge_pro_active">专业版已激活</string>
+    <string name="cluster_predictive_locked_desc" formatted="false">在设置中开启专业版预览，即可绘制能耗基准线、检测 &gt;=15% 的能效骤降并根据日均里程预测保养日期。</string>
+    <string name="cluster_btn_preview_predictive">预览预测分析</string>
+    <string name="cluster_driving_pace">日均里程: %1$s %2$s/天 (置信度 %3$s)</string>
+    <string name="cluster_next_forecast">下次预测: %1$s 预计在 %2$s 前后</string>
+    <string name="cluster_cd_anomaly">能耗异常</string>
+    <string name="cluster_anomaly_drop">能效下降: 较基准 -%1$d%% (%2$s %3$s)</string>
+    <string name="cluster_anomaly_check">排查建议: %1$s</string>
+    <string name="cluster_recent_entries">近期账本记录</string>
+    <string name="cluster_recent_empty">点击上方 + 加油 或 + 保养 开始记录经过验证的里程轨迹。</string>
+    <string name="cluster_badge_fuel">能源</string>
+    <string name="cluster_fuel_entry_title">%1$s @ %2$d %3$s</string>
+    <string name="gauge_due">到期</string>
+    <string name="gauge_ok">正常</string>
+    <string name="gauge_overdue">超期</string>
+    <string name="gauge_unit_left">余 %1$s</string>
+    <string name="gauge_days_left">剩余天数</string>
+    <string name="gauge_cd">%1$s: %2$s</string>
+    <string name="odometer_cd">里程表 %1$s %2$s</string>
+    <string name="chart_need_more_fills">至少记录 3 次加满/充满即可绘制能耗趋势与异常。</string>
+    <string name="chart_cd">跨 %1$d 次加油的能耗趋势图，含 %2$d 处异常。</string>
+    <string name="anomaly_ev_cause_1">环境温度过低 / 空调暖风负载</string>
+    <string name="anomaly_ev_cause_2">胎压不足（滚动阻力增大）</string>
+    <string name="anomaly_ev_cause_3">车顶行李架 / 高速持续行驶</string>
+    <string name="anomaly_ice_cause_1">胎压偏低或刹车卡钳拖滞</string>
+    <string name="anomaly_ice_cause_2">空气滤芯堵塞或火花塞老化</string>
+    <string name="anomaly_ice_cause_3">氧传感器 / 空气流量计漂移或冬季燃油</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_tab_fuel">加油/充电</string>
+    <string name="logbook_tab_services">保养记录</string>
+    <string name="logbook_tab_intervals">周期规则</string>
+    <string name="logbook_counts_summary">%1$d 次补能 · %2$d 次保养</string>
+    <string name="logbook_btn_resale_pdf">转售 PDF</string>
+    <string name="logbook_btn_pdf_pro">PDF (Pro)</string>
+    <string name="logbook_delete_fuel_title">删除加油记录？</string>
+    <string name="logbook_delete_fuel_body">将移除此条补能记录并重新计算车辆里程和平均能耗。</string>
+    <string name="logbook_delete_service_title">删除保养记录？</string>
+    <string name="logbook_delete_service_body">将移除此条保养记录并更新剩余保养周期倒计时。</string>
+    <string name="logbook_empty_title">未选择车辆</string>
+    <string name="logbook_empty_body">请在仪表标签页中添加车辆以查看补能与维保台账。</string>
+    <string name="logbook_btn_log_fuel">记录加油/充电</string>
+    <string name="logbook_fuel_empty">%1$s 暂无补能记录。记录 2 次以上加满即可计算能耗。</string>
+    <string name="logbook_badge_partial">未加满</string>
+    <string name="logbook_cd_delete_fuel">删除补能记录</string>
+    <string name="logbook_btn_log_service">记录维修保养</string>
+    <string name="logbook_service_empty">%1$s 暂无维保记录。可记录机油、轮胎或刹车项目。</string>
+    <string name="logbook_next_due_at">下次到期 %1$d %2$s</string>
+    <string name="logbook_cd_delete_service">删除保养记录</string>
+    <string name="logbook_btn_add_interval">添加自定义保养周期</string>
+    <string name="logbook_interval_every_dist">每 %1$d %2$s</string>
+    <string name="logbook_interval_every_months">每 %1$d 个月</string>
+
+    <!-- Field Guide Screen & VIN Decoder -->
+    <string name="guide_title">离线现场指南</string>
+    <string name="guide_subtitle">无需联网 · ISO-3779 VIN 校验、仪表指示灯与 OBD-II</string>
+    <string name="guide_tab_vin">VIN 解码</string>
+    <string name="guide_tab_lights">仪表警示灯</string>
+    <string name="guide_tab_obd">OBD-II 故障码</string>
+    <string name="guide_vin_label">17 位车架号 (VIN)</string>
+    <string name="guide_vin_placeholder">例如 4S4BSANC1K3214567</string>
+    <string name="guide_vin_supporting">%1$d/17 位 · ISO-3779 禁用字母 I、O、Q</string>
+    <string name="guide_vin_row_manufacturer">制造商 (WMI)</string>
+    <string name="guide_vin_row_origin">原产地区</string>
+    <string name="guide_vin_row_year">年款</string>
+    <string name="guide_vin_row_vds">VDS / 车辆特征</string>
+    <string name="guide_vin_row_plant_serial">工厂 / 序列号</string>
+    <string name="guide_vin_save_to_vehicle">将 VIN 仅本地保存至 %1$s</string>
+    <string name="guide_vin_banner_empty">输入 VIN 进行解码</string>
+    <string name="guide_vin_banner_valid">ISO-3779 校验位有效</string>
+    <string name="guide_vin_banner_non_na">17 位格式有效 (非北美 WMI)</string>
+    <string name="guide_vin_banner_notice">校验提示</string>
+    <string name="guide_sample_vin_outback">2019 Subaru Outback</string>
+    <string name="guide_sample_vin_ioniq">2023 Hyundai Ioniq 5</string>
+    <string name="guide_sample_vin_f150">2022 Ford F-150</string>
+    <string name="guide_lights_search_placeholder">搜索警示灯 (机油, ABS, 电池, EV)…</string>
+    <string name="guide_lights_empty">没有匹配的警示灯。请清除搜索词或切换严重等级。</string>
+    <string name="guide_obd_search_placeholder">搜索 P 代码或症状 (P0420, 缺火, 过稀)…</string>
+    <string name="guide_obd_empty">没有匹配的 OBD-II 代码。试试 P0420、P0300、P0171 或 ABS/EV 代码。</string>
+    <string name="guide_obd_symptoms">症状: %1$s</string>
+    <string name="guide_obd_quick_check">快速排查: %1$s</string>
+    <string name="guide_sheet_roadside_action">路边应急处理</string>
+    <string name="guide_sheet_common_causes">常见原因</string>
+
+    <!-- Diagnostic Guide Severities -->
+    <string name="severity_critical_stop">立即靠边停车</string>
+    <string name="severity_critical_stop_summary">请尽快在安全地点停车并熄火。</string>
+    <string name="severity_caution_service">尽快检修</string>
+    <string name="severity_caution_service_summary">可谨慎完成必要行程，请尽早检测维修。</string>
+    <string name="severity_info">提示</string>
+    <string name="severity_info_summary">系统激活或常规提醒，可安全驾驶。</string>
+
+    <!-- Diagnostic Guide: Warning Lights -->
+    <string name="wl_oil_pressure_name">发动机机油压力过低</string>
+    <string name="wl_oil_pressure_meaning">机油循环压力低于安全润滑阈值。</string>
+    <string name="wl_oil_pressure_action">立即靠边熄火，等待 3 分钟后拔出机油尺检查油位。</string>
+    <string name="wl_oil_pressure_cause_1">机油严重亏损</string>
+    <string name="wl_oil_pressure_cause_2">机油泵故障</string>
+    <string name="wl_oil_pressure_cause_3">油压传感器损坏</string>
+
+    <string name="wl_coolant_temp_name">冷却液温度过高</string>
+    <string name="wl_coolant_temp_meaning">发动机冷却液过热（&gt;115°C），有冲缸垫变形风险。</string>
+    <string name="wl_coolant_temp_action">关空调、开最大暖风并安全停车；切勿在高温时拧开水箱盖。</string>
+    <string name="wl_coolant_temp_cause_1">冷却水管爆裂</string>
+    <string name="wl_coolant_temp_cause_2">节温器卡在关闭位置</string>
+    <string name="wl_coolant_temp_cause_3">散热风扇故障</string>
+
+    <string name="wl_brake_fluid_name">制动系统 / 刹车油液位低</string>
+    <string name="wl_brake_fluid_meaning">手刹未松开，或液压刹车油/制动压力严重不足。</string>
+    <string name="wl_brake_fluid_action">确认手刹已放下；若仍点亮，轻踩试探刹车并停车。</string>
+    <string name="wl_brake_fluid_cause_1">油管或卡钳漏油</string>
+    <string name="wl_brake_fluid_cause_2">刹车片严重磨损</string>
+    <string name="wl_brake_fluid_cause_3">ABS 调节器故障</string>
+
+    <string name="wl_charging_alt_name">充电 / 12V 发电机故障</string>
+    <string name="wl_charging_alt_meaning">发电机或 DC-DC 转换器未给 12V 蓄电池充电，车辆即将熄火。</string>
+    <string name="wl_charging_alt_action">关闭空调和座椅加热，直接开往安全地点或维修厂。</string>
+    <string name="wl_charging_alt_cause_1">发电机损坏</string>
+    <string name="wl_charging_alt_cause_2">附件皮带断裂</string>
+    <string name="wl_charging_alt_cause_3">电瓶桩头氧化腐蚀</string>
+
+    <string name="wl_ev_isolation_name">电动车高压 / 功率受限</string>
+    <string name="wl_ev_isolation_meaning">高压绝缘故障或逆变器过热限功率（“乌龟模式”）。</string>
+    <string name="wl_ev_isolation_action">尽快驶离高速；挂入 P 档后车辆可能无法再次上电。</string>
+    <string name="wl_ev_isolation_cause_1">高压冷却回路故障</string>
+    <string name="wl_ev_isolation_cause_2">接触器/绝缘漏电</string>
+    <string name="wl_ev_isolation_cause_3">12V 小电瓶电压跌落</string>
+
+    <string name="wl_mil_flashing_name">发动机故障灯（闪烁）</string>
+    <string name="wl_mil_flashing_meaning">当前发生剧烈缺火，未燃燃油正排入三元催化器。</string>
+    <string name="wl_mil_flashing_action">松开油门并靠边停车；继续行驶会烧毁三元催化器。</string>
+    <string name="wl_mil_flashing_cause_1">点火线圈损坏</string>
+    <string name="wl_mil_flashing_cause_2">火花塞积碳严重</string>
+    <string name="wl_mil_flashing_cause_3">喷油嘴卡滞</string>
+
+    <string name="wl_mil_steady_name">发动机故障灯（常亮）</string>
+    <string name="wl_mil_steady_meaning">ECU 存储了排放或动力总成故障码（OBD-II DTC 激活）。</string>
+    <string name="wl_mil_steady_action">检查油箱盖密封；若动力平顺可平稳驾驶并尽快读码。</string>
+    <string name="wl_mil_steady_cause_1">油箱盖未拧紧 (P0455)</string>
+    <string name="wl_mil_steady_cause_2">氧传感器 / 催化器 (P0420)</string>
+    <string name="wl_mil_steady_cause_3">空气流量计 / 碳罐电磁阀</string>
+
+    <string name="wl_srs_airbag_name">SRS 安全气囊故障</string>
+    <string name="wl_srs_airbag_meaning">发生碰撞时安全气囊或预紧式安全带可能无法展开。</string>
+    <string name="wl_srs_airbag_action">可开往维修厂，但检修前被动安全保护降级。</string>
+    <string name="wl_srs_airbag_cause_1">座椅下方插头松脱</string>
+    <string name="wl_srs_airbag_cause_2">方向盘游丝损坏</string>
+    <string name="wl_srs_airbag_cause_3">12V 低电压历史记录</string>
+
+    <string name="wl_eps_steering_name">电动助力转向故障</string>
+    <string name="wl_eps_steering_meaning">转向助力离线，低速泊车时方向盘会变得非常沉重。</string>
+    <string name="wl_eps_steering_action">靠边停车熄火 30 秒重启尝试复位 EPS；双手紧握方向盘。</string>
+    <string name="wl_eps_steering_cause_1">12V 蓄电池亏电</string>
+    <string name="wl_eps_steering_cause_2">转向角传感器漂移</string>
+    <string name="wl_eps_steering_cause_3">EPS 电机过热</string>
+
+    <string name="wl_abs_fault_name">ABS 防抱死制动故障</string>
+    <string name="wl_abs_fault_meaning">常规液压刹车仍有效，但防抱死点刹功能已停用。</string>
+    <string name="wl_abs_fault_action">湿滑路面增大车距，检查各车轮轮速传感器。</string>
+    <string name="wl_abs_fault_cause_1">轮速传感器线束磨损</string>
+    <string name="wl_abs_fault_cause_2">齿圈或磁环损坏</string>
+    <string name="wl_abs_fault_cause_3">蓄电池电压过低</string>
+
+    <string name="wl_tpms_tire_name">胎压监测报警 (TPMS)</string>
+    <string name="wl_tpms_tire_meaning" formatted="false">胎压低于冷胎标准 &gt;=25%，或胎压传感器电池耗尽。</string>
+    <string name="wl_tpms_tire_action">用胎压表测量四轮+备胎；先闪后常亮通常表示传感器没电。</string>
+    <string name="wl_tpms_tire_cause_1">扎钉慢性漏气</string>
+    <string name="wl_tpms_tire_cause_2">冷空气导致胎压下降</string>
+    <string name="wl_tpms_tire_cause_3">TPMS 传感器电池老化</string>
+
+    <string name="wl_esc_traction_name">牵引力 / 车身稳定控制</string>
+    <string name="wl_esc_traction_meaning">闪烁 = 正在干预打滑；常亮 = ESC 已关闭或传感器故障。</string>
+    <string name="wl_esc_traction_action">湿滑路面收油门；若常亮请避免急打方向。</string>
+    <string name="wl_esc_traction_cause_1">湿滑/砂石路面打滑</string>
+    <string name="wl_esc_traction_cause_2">转向角标定异常</string>
+    <string name="wl_esc_traction_cause_3">ABS 轮速传感器</string>
+
+    <string name="wl_dpf_regen_name">柴油颗粒捕集器 DPF</string>
+    <string name="wl_dpf_regen_meaning">柴油颗粒过滤器需要高速行驶进行高温再生清灰。</string>
+    <string name="wl_dpf_regen_action">以 &gt;70 km/h 匀速行驶 20–30 分钟；避免长时间原地怠速。</string>
+    <string name="wl_dpf_regen_cause_1">长期市区短途行驶</string>
+    <string name="wl_dpf_regen_cause_2">压差传感器胶管开裂</string>
+    <string name="wl_dpf_regen_cause_3">排气温度过低</string>
+
+    <string name="wl_low_fuel_name">低油量 / 低电量警告</string>
+    <string name="wl_low_fuel_meaning" formatted="false">燃油或高压动力电池剩余约 10–15%。</string>
+    <string name="wl_low_fuel_action">请尽快加油以保持油箱内油泵浸没散热。</string>
+    <string name="wl_low_fuel_cause_1">已达备用余量</string>
+
+    <string name="wl_washer_fluid_name">玻璃水液位低</string>
+    <string name="wl_washer_fluid_meaning">挡风玻璃清洗液储液壶液位不足。</string>
+    <string name="wl_washer_fluid_action">补充合规玻璃水（严寒地区请用防冻型）。</string>
+    <string name="wl_washer_fluid_cause_1">储液壶已空</string>
+
+    <!-- Diagnostic Guide: OBD-II Systems -->
+    <string name="obd_sys_air_fuel">进气/燃油</string>
+    <string name="obd_sys_cooling">冷却系统</string>
+    <string name="obd_sys_fuel_trim">燃油修正</string>
+    <string name="obd_sys_ignition">点火系统</string>
+    <string name="obd_sys_timing">正时系统</string>
+    <string name="obd_sys_emissions">排放控制</string>
+    <string name="obd_sys_evap">燃油蒸发</string>
+    <string name="obd_sys_drivetrain">传动系统</string>
+    <string name="obd_sys_idle">怠速控制</string>
+    <string name="obd_sys_electrical">电气系统</string>
+    <string name="obd_sys_transmission">变速箱</string>
+    <string name="obd_sys_hybrid_ev">混动/纯电</string>
+    <string name="obd_sys_diesel">柴油系统</string>
+    <string name="obd_sys_throttle">节气门</string>
+    <string name="obd_sys_chassis_abs">底盘/ABS</string>
+    <string name="obd_sys_network">CAN 网络</string>
+
+    <!-- Diagnostic Guide: OBD-II Codes -->
+    <string name="obd_p0101_title">空气流量计 (MAF) 范围/性能故障</string>
+    <string name="obd_p0101_symptoms">加速犹豫、怠速不稳、油耗升高</string>
+    <string name="obd_p0101_check">检查进气卡箍并用 MAF 专用清洗剂清洁热丝。</string>
+
+    <string name="obd_p0113_title">进气温度传感器 (IAT) 输入电压过高</string>
+    <string name="obd_p0113_symptoms">冷启动困难、混合气偏浓</string>
+    <string name="obd_p0113_check">检查空滤盒上的传感器插头是否插紧。</string>
+
+    <string name="obd_p0128_title">冷却液节温器低于调节温度</string>
+    <string name="obd_p0128_symptoms">暖风升温慢、高速油耗偏高</string>
+    <string name="obd_p0128_check">热车时摸水箱上水管温升；通常需更换节温器。</string>
+
+    <string name="obd_p0171_title">燃油系统混合气过稀 (第 1 排)</string>
+    <string name="obd_p0171_symptoms">怠速游车、稀薄顿挫、油耗波动</string>
+    <string name="obd_p0171_check">倾听进气歧管周围真空管是否有漏气嘶嘶声。</string>
+
+    <string name="obd_p0172_title">燃油系统混合气过浓 (第 1 排)</string>
+    <string name="obd_p0172_symptoms">汽油味重、油耗高、排气管黑烟</string>
+    <string name="obd_p0172_check">查看燃油修正值并闻机油尺是否有汽油味。</string>
+
+    <string name="obd_p0174_title">燃油系统混合气过稀 (第 2 排)</string>
+    <string name="obd_p0174_symptoms">V6/V8 发动机怠速粗糙抖动</string>
+    <string name="obd_p0174_check">检查公用进气管路并对进气系统做烟雾测漏。</string>
+
+    <string name="obd_p0300_title">随机 / 多缸检测到失火</string>
+    <string name="obd_p0300_symptoms">怠速剧烈抖动、故障灯闪烁、动力丧失</string>
+    <string name="obd_p0300_check">若故障灯闪烁立即停车；检查点火线圈和进气真空漏气。</string>
+
+    <string name="obd_p0301_title">检测到 1 缸失火</string>
+    <string name="obd_p0301_symptoms">负载下抖动、怠速不稳</string>
+    <string name="obd_p0301_check">将 1 号与 2 号点火线圈互换，看故障码是否变为 P0302。</string>
+
+    <string name="obd_p0302_title">检测到 2 缸失火</string>
+    <string name="obd_p0302_symptoms">怠速不平顺、加速无力</string>
+    <string name="obd_p0302_check">将 2 号线圈与相邻气缸互换以隔离排查。</string>
+
+    <string name="obd_p0303_title">检测到 3 缸失火</string>
+    <string name="obd_p0303_symptoms">怠速振动、尾气有燃油味</string>
+    <string name="obd_p0303_check">检查线圈胶套是否有击穿痕迹或火花塞孔漏油。</string>
+
+    <string name="obd_p0304_title">检测到 4 缸失火</string>
+    <string name="obd_p0304_symptoms">发动机顿挫、油耗变差</string>
+    <string name="obd_p0304_check">检查线圈插头卡扣及火花塞电极间隙。</string>
+
+    <string name="obd_p0325_title">爆震传感器 1 电路故障</string>
+    <string name="obd_p0325_symptoms">点火推迟、加速肉、油耗上升</string>
+    <string name="obd_p0325_check">测量爆震传感器电阻并检查线束是否鼠咬破损。</string>
+
+    <string name="obd_p0335_title">曲轴位置传感器 A 电路故障</string>
+    <string name="obd_p0335_symptoms">启动机运转但无法着车或突然熄火</string>
+    <string name="obd_p0335_check">检查变速箱壳/皮带轮附近的曲轴传感器插头。</string>
+
+    <string name="obd_p0340_title">凸轮轴位置传感器 A 电路故障</string>
+    <string name="obd_p0340_symptoms">启动时间长、跛行模式、熄火</string>
+    <string name="obd_p0340_check">立即检查发动机机油液位并排查凸轮轴传感器插头。</string>
+
+    <string name="obd_p0401_title">检测到 EGR 废气再循环流量不足</string>
+    <string name="obd_p0401_symptoms">轻踩油门时出现敲缸爆震声</string>
+    <string name="obd_p0401_check">清理积碳堵塞的 EGR 气道并测试阀体动作。</string>
+
+    <string name="obd_p0420_title">三元催化器效率低于阈值 (B1)</string>
+    <string name="obd_p0420_symptoms">通常无体感，偶有臭鸡蛋硫磺味</string>
+    <string name="obd_p0420_check">更换催化器前先检查排气波纹管是否漏气。</string>
+
+    <string name="obd_p0430_title">三元催化器效率低于阈值 (B2)</string>
+    <string name="obd_p0430_symptoms">故障灯常亮、尾气排放检测不通过</string>
+    <string name="obd_p0430_check">对比上游与下游氧传感器信号波形。</string>
+
+    <string name="obd_p0440_title">蒸发排放控制系统 (EVAP) 故障</string>
+    <string name="obd_p0440_symptoms">汽油蒸汽味、故障灯常亮</string>
+    <string name="obd_p0440_check">拧紧油箱盖，清除故障码后重新路试验证。</string>
+
+    <string name="obd_p0442_title">检测到 EVAP 系统微小泄漏</string>
+    <string name="obd_p0442_symptoms">无明显驾驶异常</string>
+    <string name="obd_p0442_check">更换老化的油箱盖密封圈或盖体，检查碳罐电磁阀。</string>
+
+    <string name="obd_p0455_title">检测到 EVAP 系统大量泄漏</string>
+    <string name="obd_p0455_symptoms">后轮附近汽油味、故障灯常亮</string>
+    <string name="obd_p0455_check">重新拧紧油箱盖至咔嗒声，检查加油管颈。</string>
+
+    <string name="obd_p0456_title">检测到 EVAP 系统极微泄漏 (0.020 in)</string>
+    <string name="obd_p0456_symptoms">无症状，故障灯反复点亮</string>
+    <string name="obd_p0456_check">清洁加油口金属边缘与油箱盖橡胶密封圈。</string>
+
+    <string name="obd_p0500_title">车速传感器 (VSS) 故障</string>
+    <string name="obd_p0500_symptoms">时速表归零、换挡顿挫、ABS 灯亮</string>
+    <string name="obd_p0500_check">检查轮毂 ABS 插头和变速箱输出轴速度传感器。</string>
+
+    <string name="obd_p0505_title">怠速空气控制系统故障</string>
+    <string name="obd_p0505_symptoms">等红灯时转速波动或熄火</string>
+    <string name="obd_p0505_check">使用节气门清洗剂清洗节气门体内部积碳。</string>
+
+    <string name="obd_p0562_title">系统电压过低</string>
+    <string name="obd_p0562_symptoms">灯光暗淡、仪表指针乱跳、伴随虚假故障码</string>
+    <string name="obd_p0562_check">负载测试 12V 电瓶（静态 12.6V / 着车 13.8-14.4V）。</string>
+
+    <string name="obd_p0700_title">变速箱控制系统故障</string>
+    <string name="obd_p0700_symptoms">锁挡保护、换挡延迟</string>
+    <string name="obd_p0700_check">读取变速箱电脑 P07xx 子代码并检查 ATF 油位。</string>
+
+    <string name="obd_p0715_title">输入轴 / 涡轮转速传感器电路</string>
+    <string name="obd_p0715_symptoms">换挡冲击、打滑、锁在 2/3 挡</string>
+    <string name="obd_p0715_check">检查变速箱转速传感器插头及油液金属碎屑。</string>
+
+    <string name="obd_p0740_title">液力变矩器锁止离合器 (TCC) 电路</string>
+    <string name="obd_p0740_symptoms">高速巡航转速偏高且油耗变大</string>
+    <string name="obd_p0740_check">检查变速箱油色与油位，测试 TCC 锁止电磁阀。</string>
+
+    <string name="obd_p0a80_title">更换混合动力电池组</string>
+    <string name="obd_p0a80_symptoms">发动机持续启动、电量格掉得快、油耗升高</string>
+    <string name="obd_p0a80_check">请先清理堵塞的混动电池散热进气滤网！</string>
+
+    <string name="obd_p2002_title">颗粒捕集器效率低于阈值</string>
+    <string name="obd_p2002_symptoms">限扭跛行、频繁再生、冒黑烟</string>
+    <string name="obd_p2002_check">检查 DPF 压差传感器的硅胶软管是否老化开裂。</string>
+
+    <string name="obd_p2135_title">节气门/油门踏板位置相关性故障</string>
+    <string name="obd_p2135_symptoms">突然降功率 / 进入跛行模式</string>
+    <string name="obd_p2135_check">熄火重启测试恢复情况，清洁电子节气门插头。</string>
+
+    <string name="obd_p2187_title">怠速时混合气过稀 (第 1 排)</string>
+    <string name="obd_p2187_symptoms">怠速抖动但高速行驶后变平顺</string>
+    <string name="obd_p2187_check">检查 PCV 阀膜片吸力及机油尺 O 型圈密封。</string>
+
+    <string name="obd_c0035_title">左前轮速传感器电路</string>
+    <string name="obd_c0035_symptoms">ABS 与车身稳定灯同时点亮</string>
+    <string name="obd_c0035_check">检查左前轮刹车盘后方的传感器线束。</string>
+
+    <string name="obd_u0100_title">与发动机电脑 ECM/PCM 失去通信</string>
+    <string name="obd_u0100_symptoms">无法启动或仪表报警灯连锁亮起</string>
+    <string name="obd_u0100_check">检查蓄电池接线柱及机舱主保险丝。</string>
+
+    <!-- Modals & Entry Sheets -->
+    <string name="sheet_fuel_title_new">记录加油/充电</string>
+    <string name="sheet_fuel_title_edit">编辑补能记录</string>
+    <string name="sheet_fuel_btn_scan_pro">扫描里程表 / 加油机</string>
+    <string name="sheet_fuel_btn_scan_free">扫描里程表 / 加油机 (Pro)</string>
+    <string name="sheet_fuel_btn_save">保存补能记录</string>
+    <string name="sheet_fuel_btn_update">更新记录</string>
+    <string name="sheet_fuel_full_tank_title">加满油箱 / 充满电</string>
+    <string name="sheet_fuel_full_tank_sub">准确计算分段平均能耗所必需</string>
+    <string name="sheet_fuel_missed_title">上次补能未记录</string>
+    <string name="sheet_fuel_missed_sub">重置分段基准，避免漏记账单拉偏能耗</string>
+    <string name="sheet_fuel_grade_label">油品标号 / 充电桩 (选填)</string>
+    <string name="sheet_fuel_grade_placeholder">例如 95号汽油、柴油、家用慢充</string>
+    <string name="sheet_notes_optional">备注 (选填)</string>
+    <string name="sheet_fuel_volume_label">数量 (%1$s)</string>
+    <string name="sheet_fuel_total_label">总金额 (%1$s)</string>
+    <string name="sheet_fuel_trip_delta">本次行驶 +%1$d %2$s</string>
+    <string name="sheet_fuel_est_eco">预计 %1$s %2$s</string>
+    <string name="sheet_service_title_new">记录保养</string>
+    <string name="sheet_service_title_edit">编辑保养</string>
+    <string name="sheet_service_label_title">保养项目标题</string>
+    <string name="sheet_service_label_notes">门店、配件、扭矩规格、备注</string>
+    <string name="sheet_service_btn_save">保存保养记录</string>
+    <string name="sheet_service_btn_update">更新保养记录</string>
+    <string name="sheet_service_label_cost">费用 (%1$s)</string>
+    <string name="sheet_service_label_next_due">下次到期 (%1$s)</string>
+    <string name="err_invalid_odometer">请输入有效的里程表读数。</string>
+    <string name="err_invalid_volume">请输入大于 0 的数量。</string>
+    <string name="err_invalid_service_title">请输入保养项目标题。</string>
+    <string name="err_next_due_must_be_greater">下次到期里程必须大于当前里程。</string>
+    <string name="err_invalid_cost">请输入有效的非负金额。</string>
+    <string name="err_invalid_next_due_odo">请输入有效的下次到期里程。</string>
+    <string name="stepper_odometer_label">里程表 (%1$s)</string>
+
+    <!-- Vehicle & Interval Sheets -->
+    <string name="vehicle_sheet_add">添加车辆</string>
+    <string name="vehicle_sheet_edit">编辑车辆</string>
+    <string name="vehicle_sheet_sub">本地离线存储 · 车库容量无上限</string>
+    <string name="vehicle_label_name">显示名称 *</string>
+    <string name="vehicle_placeholder_name">例如 2019 Outback 2.5i</string>
+    <string name="vehicle_btn_save">保存车辆</string>
+    <string name="vehicle_btn_update">更新车辆</string>
+    <string name="vehicle_label_current_odo">当前里程 (%1$s)</string>
+    <string name="vehicle_label_vin">VIN 车架号 (17位 · 仅存本地设备)</string>
+    <string name="vehicle_label_notes">备注 (配置、轮胎规格、机油粘度)</string>
+    <string name="vehicle_label_class">车辆类型</string>
+    <string name="vehicle_label_powertrain">动力形式与里程单位</string>
+    <string name="vehicle_odometer_in_unit">单位: %1$s</string>
+    <string name="vehicle_label_year">年份</string>
+    <string name="vehicle_label_make">品牌</string>
+    <string name="vehicle_label_model">车型</string>
+    <string name="err_vehicle_name_empty">请输入车辆名称。</string>
+    <string name="err_vehicle_odo_invalid">请输入有效的非负里程数。</string>
+    <string name="interval_sheet_add">添加保养周期规则</string>
+    <string name="interval_sheet_edit">编辑保养周期规则</string>
+    <string name="interval_btn_save">保存规则</string>
+    <string name="interval_label_rule">规则名称</string>
+    <string name="interval_label_every_dist">每隔 (%1$s)</string>
+    <string name="interval_label_every_months">或每隔 (月)</string>
+    <string name="interval_active_tracking">启用追踪</string>
+    <string name="err_rule_title_empty">请填写规则名称。</string>
+    <string name="err_rule_dist_invalid">请输入有效的正数里程。</string>
+    <string name="err_rule_months_invalid">请输入有效的正数月数。</string>
+    <string name="err_rule_both_empty">请至少填写里程周期或月份周期之一。</string>
+
+    <!-- OCR Scanner & Pro Gate -->
+    <string name="ocr_err_load_image">无法加载所选图片（格式不支持或超过 25 MB）。</string>
+    <string name="ocr_title">里程表与油机 OCR</string>
+    <string name="ocr_subtitle" formatted="false">100% 本地端数字与金额识别</string>
+    <string name="ocr_cd_close">关闭 OCR 扫描器</string>
+    <string name="ocr_cd_preview">拍摄的里程表或加油机图片</string>
+    <string name="ocr_scanning_msg">正在识别仪表与油机数字…</string>
+    <string name="ocr_bench_title">演示仪表与油机测试台</string>
+    <string name="ocr_bench_badge">即时测试</string>
+    <string name="ocr_engine_fallback">本地 OCR</string>
+    <string name="ocr_confidence_format">置信度 %1$d%%</string>
+    <string name="ocr_detected_odo">识别里程: %1$d</string>
+    <string name="ocr_unit_fallback">单位</string>
+    <string name="ocr_detected_vol">识别数量: %1$s %2$s</string>
+    <string name="ocr_detected_total">识别总额: %1$s</string>
+    <string name="ocr_no_clear_values">未解析出清晰数值。原始文本: %1$s</string>
+    <string name="ocr_raw_none">(无)</string>
+    <string name="ocr_btn_apply">应用提取的字段</string>
+    <string name="ocr_err_capture_failed">拍照失败，请从相册选择或使用演示测试台。</string>
+    <string name="ocr_err_camera_warming">相机正在预热，请稍候重试。</string>
+    <string name="ocr_camera_unavailable">当前设备无法使用实时相机，请选择照片或使用下方演示测试台。</string>
+    <string name="ocr_grant_camera">授予相机权限以实时拍摄里程表或加油机，或从相册导入。</string>
+    <string name="ocr_btn_enable_camera">启用相机</string>
+    <string name="ocr_btn_pick_photo">选择照片</string>
+    <string name="ocr_align_badge">请对准里程或油机数字</string>
+    <string name="ocr_btn_snap_parse">拍照并识别</string>
+    <string name="ocr_cd_pick_gallery">从相册选择照片</string>
+    <string name="demo_ocr_subaru_title">琥珀色仪表盘里程表</string>
+    <string name="demo_ocr_subaru_sub">66,745 mi · 背光仪表 LCD</string>
+    <string name="demo_ocr_pump_title">加油机液晶屏 (美制加仑)</string>
+    <string name="demo_ocr_pump_sub">14.82 GAL · $53.94</string>
+    <string name="demo_ocr_ev_title">电动车快充桩屏幕</string>
+    <string name="demo_ocr_ev_sub">48.60 kWh · $19.44</string>
+    <string name="pro_sheet_title">AxleLog 专业工具箱</string>
+    <string name="pro_sheet_intro">%1$s 属于 AxleLog 专业版功能。您可通过应用内预览免费体验全部专业特性或对比方案。</string>
+    <string name="pro_bullet_ocr_title">本地端里程表与油机 OCR</string>
+    <string name="pro_bullet_ocr_sub">通过 CameraX 和本地识别离线提取里程、加油量与总金额。</string>
+    <string name="pro_bullet_pred_title">预测性保养与油耗异常引擎</string>
+    <string name="pro_bullet_pred_sub" formatted="false">根据日均行驶里程预测保养日期，自动捕捉 &gt;=15% 的能效下滑。</string>
+    <string name="pro_bullet_pdf_title">品牌多页 PDF 车辆转售档案</string>
+    <string name="pro_bullet_pdf_sub">导出经核验的里程轨迹和完整维保台账，助力二手车私下交易。</string>
+    <string name="pro_sheet_btn_active">专业版预览已开启</string>
+    <string name="pro_sheet_btn_try">免费试用专业版功能</string>
+    <string name="pro_sheet_btn_compare">对比免费版与专业版</string>
+    <string name="pro_sheet_btn_keep_free">继续使用免费核心版</string>
+
+    <!-- Subscription & Plans -->
+    <string name="plan_monthly_title">月度通行证</string>
+    <string name="plan_monthly_cadence">每月</string>
+    <string name="plan_yearly_title">年度车库版</string>
+    <string name="plan_yearly_cadence">每年</string>
+    <string name="plan_yearly_badge" formatted="false">省 44%</string>
+    <string name="plan_lifetime_title">终身车主版</string>
+    <string name="plan_lifetime_cadence">一次买断解锁</string>
+    <string name="plan_lifetime_badge">超值推荐</string>
+    <string name="sub_screen_title">AxleLog 订阅方案</string>
+    <string name="sub_cd_back">返回设置</string>
+    <string name="sub_btn_pro_active">专业工具箱已激活</string>
+    <string name="sub_btn_upgrade_live">升级至 %1$s (%2$s)</string>
+    <string name="sub_btn_try_free">免费试用 AxleLog 专业版</string>
+    <string name="sub_btn_restore">恢复购买</string>
+    <string name="sub_btn_manage">管理订阅</string>
+    <string name="sub_manage_fallback_status">请前往 Google Play 商店 &gt; 付款和订阅 管理您的方案。</string>
+    <string name="sub_badge_pro_active">AXLELOG 专业版已激活</string>
+    <string name="sub_badge_free_core">免费核心版</string>
+    <string name="sub_status_pro_title">完整诊断与 OCR 套件已解锁</string>
+    <string name="sub_status_free_title">已包含完整离线车库功能</string>
+    <string name="sub_status_pro_desc">本地 OCR 扫描、预测性异常提醒和 PDF 转售档案已激活。</string>
+    <string name="sub_status_free_desc">随时升级即可解锁 OCR 识别、预测分析与 PDF 转售档案。</string>
+    <string name="sub_compare_heading">免费核心版 vs AxleLog 专业版</string>
+    <string name="sub_col_capability">功能项目</string>
+    <string name="sub_col_free">免费</string>
+    <string name="sub_col_pro">专业</string>
+    <string name="sub_cd_included">包含</string>
+    <string name="sub_cd_not_included">未包含</string>
+    <string name="sub_row_1">无限制多车辆车库</string>
+    <string name="sub_row_2">燃油与电耗统计 + 单位里程成本</string>
+    <string name="sub_row_3">转速表式保养仪表与本地提醒</string>
+    <string name="sub_row_4">离线 VIN 解码器与 OBD-II 指南</string>
+    <string name="sub_row_5">CSV 导入/导出与 JSON 备份</string>
+    <string name="sub_row_6">本地端里程表与油机 OCR</string>
+    <string name="sub_row_7">预测性保养与异常雷达</string>
+    <string name="sub_row_8">品牌多页 PDF 车辆转售档案</string>
+    <string name="sub_pricing_heading">专业版会员方案</string>
+    <string name="sub_badge_google_play">GOOGLE PLAY</string>
+    <string name="sub_badge_preview">预览</string>
+    <string name="sub_note_foss">此开源版本允许您在本地免费体验所有专业版功能，无需任何付费。</string>
+    <string name="sub_note_play_preview">上架 Google Play 后将开放正式订阅，您今天即可免费评估全部专业版功能。</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_mode_sign_in">登录</string>
+    <string name="auth_mode_create">创建账号</string>
+    <string name="auth_topbar_title">云端备份账号</string>
+    <string name="auth_cd_back">返回 AxleLog</string>
+    <string name="auth_btn_continue_offline">不登录账号离线继续</string>
+    <string name="auth_btn_google">使用 Google 账号继续</string>
+    <string name="auth_hero_title">备份您的车库账本</string>
+    <string name="auth_hero_desc">跨设备私密同步车辆、加油和保养记录。敏感的车架号 (VIN) 仅保留在本地设备。</string>
+    <string name="auth_hero_badge">可选 · 零广告 · 绝不上传 VIN</string>
+    <string name="auth_or_divider">或使用邮箱</string>
+    <string name="auth_btn_sign_in_email">邮箱登录</string>
+    <string name="auth_btn_create_account">创建 AxleLog 账号</string>
+    <string name="auth_label_driver_name">车主名称 (选填)</string>
+    <string name="auth_label_email">电子邮箱</string>
+    <string name="auth_label_password">密码</string>
+    <string name="auth_password_min_hint">至少 6 个字符</string>
+    <string name="auth_btn_forgot_password">忘记密码？</string>
+    <string name="auth_reset_dialog_title">重置密码</string>
+    <string name="auth_reset_dialog_desc">输入与您的 AxleLog 账号关联的邮箱，我们将发送密码重置链接。</string>
+    <string name="auth_err_invalid_email">请输入有效的电子邮箱。</string>
+    <string name="auth_btn_send_reset">发送重置链接</string>
+    <string name="auth_val_invalid_email">请输入有效的电子邮箱地址。</string>
+    <string name="auth_val_empty_password">请输入密码。</string>
+    <string name="auth_val_short_password">请选择至少 6 位字符的密码。</string>
+
+    <!-- Garage & Settings -->
+    <string name="settings_title">车库与设置</string>
+    <string name="settings_foss_title">离线隐私开源版</string>
+    <string name="settings_foss_badge">FOSS</string>
+    <string name="settings_foss_desc" formatted="false">100% 离线构建：零 Play 服务、零 Firebase、零网络权限。所有车辆、记录和 VIN 严格保存在您的设备上。</string>
+    <string name="settings_btn_export_local_json">导出本地 JSON 备份</string>
+    <string name="settings_account_title">账号与云端备份</string>
+    <string name="settings_badge_connected">已连接</string>
+    <string name="settings_badge_optional">可选</string>
+    <string name="settings_account_signed_out_desc" formatted="false">AxleLog 可 100% 离线使用。登录为可选项，用于私密备份车辆、加油和保养记录，VIN 始终保留在本地。</string>
+    <string name="settings_btn_sign_in_create">登录 / 创建账号</string>
+    <string name="settings_syncing">正在同步…</string>
+    <string name="settings_btn_sync_now">立即同步</string>
+    <string name="settings_btn_log_out">退出登录</string>
+    <string name="settings_btn_delete_account">删除账号</string>
+    <string name="settings_last_synced">上次同步 %1$s</string>
+    <string name="settings_sub_title">订阅与方案</string>
+    <string name="settings_sub_pro_desc">AxleLog 专业工具箱已激活 — 支持本地 OCR、异常雷达与 PDF 转售档案。</string>
+    <string name="settings_sub_free_desc">免费核心版涵盖无限车辆、能耗遥测、保养仪表、VIN 解码及 OBD-II。</string>
+    <string name="settings_btn_manage_plan">管理方案与权益</string>
+    <string name="settings_btn_view_plans">查看方案并对比免费版与专业版</string>
+    <string name="settings_fleet_title">车库车队</string>
+    <string name="settings_fleet_badge">%1$d 辆车</string>
+    <string name="settings_fleet_empty">暂无车辆。</string>
+    <string name="settings_cd_edit_vehicle">编辑 %1$s</string>
+    <string name="settings_cd_delete_vehicle">删除 %1$s</string>
+    <string name="settings_btn_add_vehicle">+ 添加车辆</string>
+    <string name="settings_prefs_title">应用偏好</string>
+    <string name="settings_theme_mode">主题模式</string>
+    <string name="settings_dynamic_color_title">Material You 动态取色</string>
+    <string name="settings_dynamic_color_sub">默认关闭以保留 AxleLog 琥珀与碳黑仪表配色</string>
+    <string name="settings_haptics_title">机械刻度触感反馈</string>
+    <string name="settings_haptics_sub">调整里程步进器与保存记录时的清脆震动反馈</string>
+    <string name="settings_currency">货币</string>
+    <string name="settings_eco_unit_override">能耗单位覆盖</string>
+    <string name="settings_reminders_title">保养周期提醒</string>
+    <string name="settings_reminders_switch_title">离线保养提醒</string>
+    <string name="settings_reminders_switch_sub">每日本地检查即将到期或超期的保养周期</string>
+    <string name="settings_btn_check_reminders">立即检查到期周期</string>
+    <string name="settings_data_privacy_title">数据与隐私</string>
+    <string name="settings_btn_import_csv">导入 Fuelio / Car Report / LubeLogger CSV</string>
+    <string name="settings_btn_fuel_csv">加油 CSV</string>
+    <string name="settings_btn_service_csv">保养 CSV</string>
+    <string name="settings_btn_json_backup">JSON 备份</string>
+    <string name="settings_btn_restore_json">恢复 JSON</string>
+    <string name="settings_btn_export_pdf_pro">导出车辆转售档案 (PDF)</string>
+    <string name="settings_btn_export_pdf_free">转售档案 PDF (Pro)</string>
+    <string name="settings_btn_clear_cache">清除临时缓存</string>
+    <string name="settings_about_title">关于与社区</string>
+    <string name="settings_btn_rate_app">评价应用</string>
+    <string name="settings_btn_send_feedback">发送反馈</string>
+    <string name="settings_version_format">AxleLog v%1$s (%2$d)</string>
+    <string name="settings_dev_title">开发者与等级预览</string>
+    <string name="settings_dev_sub">在本地体验免费核心版或专业工具箱</string>
+    <string name="settings_dev_cd_collapse">收起预览选项</string>
+    <string name="settings_dev_cd_expand">展开预览选项</string>
+    <string name="settings_dev_desc">随时切换运行时等级，测试专业版 OCR、预测雷达和 PDF 导出。</string>
+    <string name="settings_tier_free_core">免费核心版</string>
+    <string name="settings_tier_pro_preview">专业版预览</string>
+    <string name="settings_status_rate_fallback">访问 %1$s 为 AxleLog 评分或加星。</string>
+    <string name="settings_share_text">使用 AxleLog 离线记录油耗、保养周期和 OBD-II 故障码：https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_share_chooser">分享 AxleLog</string>
+    <string name="settings_share_fallback">分享 AxleLog：https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_feedback_subject">AxleLog v%1$s 反馈</string>
+    <string name="settings_feedback_chooser">发送反馈</string>
+    <string name="settings_feedback_fallback">请在 github.com/maansinghsidhu/axlelog/issues 提交反馈</string>
+    <string name="settings_export_saved">已保存导出文件</string>
+    <string name="settings_export_failed">导出失败：%1$s</string>
+    <string name="settings_export_write_err">无法写入文件</string>
+    <string name="settings_import_read_err">无法读取 %1$s：%2$s</string>
+    <string name="settings_import_io_err">读写错误</string>
+    <string name="settings_import_csv_err">无法读取 CSV：%1$s</string>
+
+    <!-- Account & Legal Dialogs -->
+    <string name="legal_privacy">隐私政策</string>
+    <string name="legal_terms">服务条款</string>
+    <string name="legal_licenses">开源许可</string>
+    <string name="dialog_logout_title">退出登录 AxleLog？</string>
+    <string name="dialog_logout_body">您的车辆、加油、保养记录和 VIN 将安全保留在此设备上。云端备份将暂停直至您再次登录。</string>
+    <string name="dialog_delete_vehicle_title">删除 %1$s？</string>
+    <string name="dialog_delete_vehicle_body">这将从此设备永久移除 %1$s 及其所有加油、保养记录和周期规则。</string>
+    <string name="dialog_delete_vehicle_confirm">删除车辆</string>
+    <string name="dialog_clear_cache_title">清除临时缓存？</string>
+    <string name="dialog_clear_cache_body">清除临时 PDF 导出和相机拍摄缓存文件 (%1$s)。您的车辆、加油记录和保养历史绝不会被删除。</string>
+    <string name="dialog_clear_cache_confirm">清除缓存</string>
+    <string name="dialog_delete_account_step1_title">删除云端账号？</string>
+    <string name="dialog_delete_account_step1_body">删除账号将永久清除您的 AxleLog 登录凭证和云端同步备份。除非卸载应用，本地账本数据将保留。</string>
+    <string name="dialog_delete_account_step2_title">确认永久删除</string>
+    <string name="dialog_delete_account_step2_body">此操作不可撤销。您在云端同步的车辆、加油、保养记录及认证账号将被永久抹除。</string>
+    <string name="dialog_delete_account_forever">永久删除</string>
+    <string name="dialog_delete_account_keep">保留账号</string>
+    <string name="dialog_reauth_title">验证您的身份</string>
+    <string name="dialog_reauth_body">为保障安全，请在永久删除云端数据和账号前再次验证登录。</string>
+    <string name="dialog_reauth_password_label">当前密码</string>
+    <string name="dialog_reauth_verifying">验证中…</string>
+    <string name="dialog_reauth_verify_google">使用 Google 验证</string>
+    <string name="dialog_reauth_deleting">删除中…</string>
+    <string name="dialog_reauth_verify_delete">验证并删除</string>
+    <string name="legal_privacy_h1">离线存储优先</string>
+    <string name="legal_privacy_b1">您的车辆、加油、保养日志及 VIN 均私密保存在 AxleLog 本地 Room/SQLite 数据库中。</string>
+    <string name="legal_privacy_h2">可选云端备份</string>
+    <string name="legal_privacy_b2_foss">此 FOSS 构建移除了所有网络权限、Play 服务和 Firebase SDK。除非您手动导出 CSV 或 JSON 文件，否则数据绝不会离开设备。</string>
+    <string name="legal_privacy_b2_play">登录完全自愿。若使用 Google 或邮箱登录，AxleLog 仅将车辆和记录备份至您专属隔离的云端数据库，VIN 绝不上传。</string>
+    <string name="legal_privacy_h3">相机与文件</string>
+    <string name="legal_privacy_b3">相机权限仅用于在本地识别里程表或加油机屏幕，图片绝不上传。文件权限仅在导入或导出备份时使用。</string>
+    <string name="legal_privacy_h4">零追踪与账号删除</string>
+    <string name="legal_privacy_b4">AxleLog 不含任何广告 SDK 或行为分析追踪器。您可随时在设置中永久删除云端账号及同步备份。</string>
+    <string name="legal_terms_h1">开源协议</string>
+    <string name="legal_terms_b1">AxleLog 是基于 Apache License 2.0 许可协议发布的开源软件。</string>
+    <string name="legal_terms_h2">驾驶安全与准确性</string>
+    <string name="legal_terms_b2">警示灯说明、OBD-II 故障码、VIN 解码及保养倒计时仅供参考。切勿在驾驶时操作 AxleLog。车辆诊断与安全维修请务必咨询持证技师。</string>
+    <string name="legal_terms_h3">专业版方案与免责声明</string>
+    <string name="legal_terms_b3">可选专业版功能可通过 Google Play 解锁或在本地预览。AxleLog 按“现状”提供，不附带任何明示或暗示担保。</string>
+    <string name="legal_licenses_h1">AxleLog 核心</string>
+    <string name="legal_licenses_b1">Apache License 2.0 — Kotlin, Jetpack Compose, Material 3, Room, DataStore, Glance.</string>
+    <string name="legal_licenses_h2">字体排印</string>
+    <string name="legal_licenses_b2">Space Grotesk、IBM Plex Sans 与 JetBrains Mono (SIL Open Font License 1.1)。</string>
+    <string name="legal_licenses_h3">相机与识别</string>
+    <string name="legal_licenses_b3_foss">AndroidX CameraX (Apache-2.0) + 本地对比度七段数码管识别器。</string>
+    <string name="legal_licenses_b3_play">AndroidX CameraX (Apache-2.0)、Google ML Kit 文本识别（本地）、Credential Manager 及 Firebase Auth/Firestore。</string>
+</resources>

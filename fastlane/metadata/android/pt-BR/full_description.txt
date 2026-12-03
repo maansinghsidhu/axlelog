@@ -1,0 +1,28 @@
+AxleLog é um rastreador offline de manutenção automotiva e diário de combustível sem anúncios — construído como um painel de instrumentos analógico para motoristas donos dos seus dados.
+Use-o como seu controle diário de intervalos de revisão e hodômetro sem contas, sem rastreamento e com abertura instantânea.
+Gerencie carros a combustão, híbridos, elétricos (EV) e motos em um diário Android tátil e organizado.
+
+RECURSOS GRATUITOS DE GARAGEM E TELEMETRIA
+• Garagem Multiveículo: Carros, picapes, híbridos, EVs e motos ilimitados com unidades personalizadas de combustível e energia.
+• Motor de Consumo e Recarga: Cálculos tanque a tanque em km/L, L/100km, MPG, Wh/km e kWh/100km, custo por distância e gráficos interativos.
+• Motor de Intervalos de Revisão: Acompanhe trocas de óleo, filtros, pneus, freios, inspeções e baterias por distância e tempo com arcos estilo RPM e lembretes locais.
+• Decodificador VIN Offline: Decodificador ISO-3779 de 17 caracteres com fabricante WMI, ano, fábrica e dígito verificador 100% offline.
+• Guia de Luzes de Alerta e OBD-II: Guia pesquisável de luzes do painel e códigos P OBD-II pronto mesmo em garagens sem sinal.
+• Backup e Migração Abertos: Importe e exporte CSV do Fuelio, Car Report e LubeLogger, além de backups completos em JSON.
+
+RECURSOS PRO (TESTÁVEIS VIA PRÉVIA PRO LOCAL)
+• OCR de Hodômetro e Bomba no Dispositivo: Escaneie o painel ou visor da bomba com a câmera para preencher quilometragem, volume e valor total.
+• Alertas Preditivos de Revisão e Anomalias: Preveja datas das próximas revisões pelo ritmo diário de rodagem e detecte quedas repentinas de consumo.
+• Dossiê PDF de Revenda: Exporte um histórico completo em PDF multipágina com linha do tempo verificada do hodômetro para compradores.
+
+SUPERPODERES NATIVOS DO ANDROID
+• Widget Jetpack Glance: Hodômetro ao vivo, contagem regressiva da próxima revisão e atalhos +Abastecer e +Revisão em 1 toque.
+• Bloco de Configurações Rápidas: Toque em "Registrar Abastecimento" direto da barra de notificações.
+• Atalhos no Ícone: Pressione o ícone do AxleLog para abrir Abastecimento, Revisão ou Luzes de Alerta.
+• Design Tátil Material 3: Tema escuro Carbono, tema claro Papel de Manual, números tabulares JetBrains Mono, háptica mecânica e cor dinâmica Material You opcional.
+
+PRIVACIDADE E CÓDIGO ABERTO
+• Zero anúncios, zero SDKs de telemetria, zero login obrigatório.
+• Compilações FOSS removem INTERNET e ACCESS_NETWORK_STATE do manifesto para operação 100% offline.
+• A versão opcional do Google Play mantém a sincronização em nuvem estritamente opcional nas Configurações.
+• Código aberto em Kotlin e Jetpack Compose sob licença Apache-2.0.

@@ -22,11 +22,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.model.OdometerUnit
 import io.appfactory.axlelog.ui.theme.LocalHapticsEnabled
 import io.appfactory.axlelog.ui.theme.TelemetrySmallStyle
@@ -41,19 +43,20 @@ fun OdometerStepperField(
     valueText: String,
     onValueChange: (String) -> Unit,
     unit: OdometerUnit,
-    label: String = "Odometer (${unit.shortLabel})",
+    label: String = stringResource(R.string.stepper_odometer_label, stringResource(unit.shortLabelRes)),
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
     val hapticsEnabled = LocalHapticsEnabled.current
     val deltaRows = listOf(listOf(-100, -10, -1), listOf(1, 10, 100))
+    val unitLabel = stringResource(unit.shortLabelRes)
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
             value = valueText,
             onValueChange = onValueChange,
             label = { Text(label) },
-            suffix = { Text(unit.shortLabel, style = TelemetrySmallStyle) },
+            suffix = { Text(unitLabel, style = TelemetrySmallStyle) },
             singleLine = true,
             textStyle = TelemetrySmallStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),

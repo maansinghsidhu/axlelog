@@ -1,0 +1,28 @@
+AxleLog ist ein präziser Offline-Wartungstracker und ein werbefreies Tankbuch — gestaltet wie ein analoges Kombiinstrument für Fahrer, denen ihre Daten gehören.
+Nutze es als tägliches Service-Intervall- und Kilometerstand-Logbuch ohne Konto, ohne Tracking und mit sofortigem Kaltstart.
+Verwalte Verbrenner, Hybride, E-Autos (EV) und Motorräder in einem ruhigen, taktilen Android-Logbuch.
+
+KOSTENLOSE GARAGE- & TELEMETRIE-FUNKTIONEN
+• Multi-Fahrzeug-Garage: Unbegrenzt Autos, Transporter, Hybride, E-Autos und Motorräder mit eigenen Kraftstoff- und Energieeinheiten.
+• Verbrauchs- & Lade-Engine: Voll-zu-Voll-Berechnung in L/100km, MPG, km/L, Wh/km und kWh/100km, Kosten pro Strecke und interaktive Verbrauchsdiagramme.
+• Service-Intervall-Engine: Verfolge Ölwechsel, Filter, Reifen, Bremsen, HU/Inspektion und Batterien nach Strecke und Zeit mit Drehzahlmesser-Bögen und lokalen Erinnerungen.
+• Offline-VIN-Decoder: ISO-3779 17-stelliger FIN/VIN-Decoder mit WMI-Hersteller, Modelljahr, Werk und Prüfziffer-Check — 100 % offline.
+• Offline-Warnleuchten & OBD-II-Guide: Durchsuchbarer Ratgeber für Kontrollleuchten und SAE OBD-II P-Codes für jede Tiefgarage ohne Empfang.
+• Offene Backups & Migration: CSV-Import/-Export für Fuelio, Car Report und LubeLogger sowie vollständige JSON-Backups.
+
+PRO-FUNKTIONEN (ÜBER LOKALE PRO-VORSCHAU TESTBAR)
+• On-Device Tacho- & Zapfsäulen-OCR: Scanne Kilometerstand oder Zapfsäulen-Display per Kamera, um Stand, Menge und Gesamtbetrag vorauszufüllen.
+• Prädiktive Wartung & Anomalie-Alarme: Prognostiziere nächste Servicedaten aus der täglichen Fahrleistung und erkenne plötzliche Verbrauchseinbrüche.
+• PDF-Verkaufsdossier: Exportiere ein mehrseitiges PDF-Fahrzeugheft mit verifizierter Kilometerhistorie und Wartungsnachweisen für den Privatverkauf.
+
+NATIVE ANDROID-STÄRKEN
+• Jetpack Glance Home-Widget: Live-Kilometerstand, nächster fälliger Service und 1-Tap-Tasten +Tanken / +Service.
+• Schnelleinstellungen-Kachel: Starte „Tankfüllung erfassen“ direkt aus der Benachrichtigungsleiste.
+• App-Verknüpfungen: Langes Drücken auf das AxleLog-Symbol öffnet direkt Tanken, Service oder Warnleuchten.
+• Taktiles Material 3 Design: Cockpit-Carbon-Dunkelmodus, Handbuch-Papier-Hellmodus, tabellarische JetBrains-Mono-Ziffern, mechanische Haptik und optionales Material You.
+
+DATENSCHUTZ & OPEN-SOURCE-GARANTIE
+• Keine Werbung, keine Analyse-SDKs, kein Konto-Zwang.
+• FOSS-Builds entfernen INTERNET und ACCESS_NETWORK_STATE im Manifest für garantiert 100 % Offline-Betrieb.
+• Google-Play-Versionen halten Cloud-Sync streng optional in den Einstellungen.
+• Open Source in Kotlin & Jetpack Compose unter Apache-2.0-Lizenz.

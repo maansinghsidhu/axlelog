@@ -3,6 +3,7 @@ package io.appfactory.axlelog.ui.screens.settings
 import android.Manifest
 import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -11,26 +12,43 @@ import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.appfactory.axlelog.BuildConfig
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.model.EconomyDisplayUnit
 import io.appfactory.axlelog.domain.model.ThemePreference
 import io.appfactory.axlelog.domain.model.Vehicle
+import io.appfactory.axlelog.platform.AppLocaleManager
 import io.appfactory.axlelog.platform.AppTier
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -89,6 +107,7 @@ fun GarageSettingsScreen(
 ) {
     val context = LocalContext.current
     var showLogoutConfirm by rememberSaveable { mutableStateOf(false) }
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
     var pendingDeleteVehicleId by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingCacheClearSummary by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -100,6 +119,7 @@ fun GarageSettingsScreen(
         onRequestDeleteVehicle = { veh -> pendingDeleteVehicleId = veh.id },
         onRequestLogout = { showLogoutConfirm = true },
         onRequestClearCache = { pendingCacheClearSummary = computeCacheSummary(context) },
+        onOpenLanguagePicker = { showLanguageDialog = true },
         modifier = modifier,
     )
 
@@ -107,14 +127,17 @@ fun GarageSettingsScreen(
         uiState = uiState,
         actions = actions,
         showLogoutConfirm = showLogoutConfirm,
+        showLanguageDialog = showLanguageDialog,
         pendingDeleteVehicleId = pendingDeleteVehicleId,
         pendingCacheClearSummary = pendingCacheClearSummary,
         onDismissLogout = { showLogoutConfirm = false },
+        onDismissLanguage = { showLanguageDialog = false },
         onDismissDeleteVehicle = { pendingDeleteVehicleId = null },
         onDismissClearCache = { pendingCacheClearSummary = null },
     )
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun GarageSettingsContentHost(
     context: Context,
@@ -124,6 +147,7 @@ private fun GarageSettingsContentHost(
     onRequestDeleteVehicle: (Vehicle) -> Unit,
     onRequestLogout: () -> Unit,
     onRequestClearCache: () -> Unit,
+    onOpenLanguagePicker: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var pendingExportKindName by rememberSaveable { mutableStateOf<String?>(null) }
@@ -160,6 +184,7 @@ private fun GarageSettingsContentHost(
         onRequestDeleteVehicle = onRequestDeleteVehicle,
         onRequestLogout = onRequestLogout,
         onRequestClearCache = onRequestClearCache,
+        onOpenLanguagePicker = onOpenLanguagePicker,
         modifier = modifier,
     )
 }
@@ -224,9 +249,11 @@ private fun GarageSettingsDialogs(
     uiState: GarageSettingsUiState,
     actions: GarageSettingsActions,
     showLogoutConfirm: Boolean,
+    showLanguageDialog: Boolean,
     pendingDeleteVehicleId: String?,
     pendingCacheClearSummary: String?,
     onDismissLogout: () -> Unit,
+    onDismissLanguage: () -> Unit,
     onDismissDeleteVehicle: () -> Unit,
     onDismissClearCache: () -> Unit,
 ) {
@@ -238,6 +265,10 @@ private fun GarageSettingsDialogs(
             },
             onDismiss = onDismissLogout,
         )
+    }
+
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = onDismissLanguage)
     }
 
     pendingDeleteVehicleId?.let { id ->
@@ -278,6 +309,59 @@ private fun GarageSettingsDialogs(
     )
 }
 
+@Composable
+private fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 @Suppress("LongParameterList")
 @Composable
 private fun SettingsListBody(
@@ -292,6 +376,7 @@ private fun SettingsListBody(
     onRequestDeleteVehicle: (Vehicle) -> Unit,
     onRequestLogout: () -> Unit,
     onRequestClearCache: () -> Unit,
+    onOpenLanguagePicker: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -299,7 +384,7 @@ private fun SettingsListBody(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Text("Garage & Settings", style = MaterialTheme.typography.headlineSmall) }
+        item { Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall) }
         item {
             AccountAndSyncCard(
                 uiState = uiState,
@@ -324,6 +409,9 @@ private fun SettingsListBody(
                 onEditVehicle = actions.onEditVehicle,
                 onRequestDeleteVehicle = onRequestDeleteVehicle,
             )
+        }
+        item {
+            LanguageSectionCard(onOpenLanguagePicker = onOpenLanguagePicker)
         }
         item {
             UnitsAndAppearanceCard(
@@ -476,7 +564,7 @@ private fun launchRateApp(context: Context, isFoss: Boolean, onReportStatus: (St
     runCatching {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     }.onFailure {
-        onReportStatus("Visit $url to rate or star AxleLog.")
+        onReportStatus(context.getString(R.string.settings_status_rate_fallback, url))
     }
 }
 
@@ -485,15 +573,11 @@ private fun launchShareApp(context: Context, onReportStatus: (String) -> Unit) {
         val shareIntent =
             Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(
-                    Intent.EXTRA_TEXT,
-                    "Track fuel mileage, service intervals, and OBD-II codes offline with AxleLog: " +
-                        "https://github.com/maansinghsidhu/axlelog",
-                )
+                putExtra(Intent.EXTRA_TEXT, context.getString(R.string.settings_share_text))
             }
-        context.startActivity(Intent.createChooser(shareIntent, "Share AxleLog"))
+        context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.settings_share_chooser)))
     }.onFailure {
-        onReportStatus("Share AxleLog: https://github.com/maansinghsidhu/axlelog")
+        onReportStatus(context.getString(R.string.settings_share_fallback))
     }
 }
 
@@ -501,11 +585,14 @@ private fun launchFeedback(context: Context, onReportStatus: (String) -> Unit) {
     runCatching {
         val mailIntent =
             Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
-                putExtra(Intent.EXTRA_SUBJECT, "AxleLog v${BuildConfig.VERSION_NAME} Feedback")
+                putExtra(
+                    Intent.EXTRA_SUBJECT,
+                    context.getString(R.string.settings_feedback_subject, BuildConfig.VERSION_NAME),
+                )
             }
-        context.startActivity(Intent.createChooser(mailIntent, "Send Feedback"))
+        context.startActivity(Intent.createChooser(mailIntent, context.getString(R.string.settings_feedback_chooser)))
     }.onFailure {
-        onReportStatus("Report feedback at github.com/maansinghsidhu/axlelog/issues")
+        onReportStatus(context.getString(R.string.settings_feedback_fallback))
     }
 }
 
@@ -541,9 +628,10 @@ private fun rememberExportLauncher(
                         onBuildServiceCsv = onBuildServiceCsv,
                         onBuildBackupJson = onBuildBackupJson,
                     ).onSuccess {
-                        onReportStatus("Saved export file")
+                        onReportStatus(context.getString(R.string.settings_export_saved))
                     }.onFailure { err ->
-                        onReportStatus("Export failed: ${err.message ?: "Unable to write file"}")
+                        val reason = err.message ?: context.getString(R.string.settings_export_write_err)
+                        onReportStatus(context.getString(R.string.settings_export_failed, reason))
                     }
                 }
             }
@@ -564,7 +652,10 @@ private fun rememberTextImportLauncher(
             scope.launch {
                 readUriText(context, uri)
                     .onSuccess(onTextReady)
-                    .onFailure { err -> onReportStatus("Could not read $label: ${err.message ?: "I/O error"}") }
+                    .onFailure { err ->
+                        val reason = err.message ?: context.getString(R.string.settings_import_io_err)
+                        onReportStatus(context.getString(R.string.settings_import_read_err, label, reason))
+                    }
             }
         }
     }
@@ -583,7 +674,10 @@ private fun rememberCsvImportLauncher(
             scope.launch {
                 readUriText(context, uri)
                     .onSuccess { text -> onImportCsv(text, targetVehicle) }
-                    .onFailure { err -> onReportStatus("Could not read CSV: ${err.message ?: "I/O error"}") }
+                    .onFailure { err ->
+                        val reason = err.message ?: context.getString(R.string.settings_import_io_err)
+                        onReportStatus(context.getString(R.string.settings_import_csv_err, reason))
+                    }
             }
         }
     }

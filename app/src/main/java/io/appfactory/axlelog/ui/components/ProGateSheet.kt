@@ -34,7 +34,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 
 /**
  * Pro Toolkit preview sheet offering instant local evaluation or full plan comparison.
@@ -88,29 +90,27 @@ private fun ProPreviewSheetContent(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Text(text = "AxleLog Pro Toolkit", style = MaterialTheme.typography.headlineSmall)
+            Text(text = stringResource(R.string.pro_sheet_title), style = MaterialTheme.typography.headlineSmall)
         }
         Text(
-            text =
-            "$featureTitle is part of AxleLog Pro. Try every Pro capability free with an in-app preview " +
-                "or compare plans.",
+            text = stringResource(R.string.pro_sheet_intro, featureTitle),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         ProFeatureBullet(
             icon = Icons.Outlined.CameraAlt,
-            title = "On-Device Odometer & Gas Pump OCR",
-            subtitle = "Parse dash mileage, volume, and total cost offline via CameraX and local recognition.",
+            title = stringResource(R.string.pro_bullet_ocr_title),
+            subtitle = stringResource(R.string.pro_bullet_ocr_sub),
         )
         ProFeatureBullet(
             icon = Icons.AutoMirrored.Outlined.ShowChart,
-            title = "Predictive Service & MPG Anomaly Engine",
-            subtitle = "Forecast calendar service due dates from driving velocity and catch >=15% economy drops.",
+            title = stringResource(R.string.pro_bullet_pred_title),
+            subtitle = stringResource(R.string.pro_bullet_pred_sub),
         )
         ProFeatureBullet(
             icon = Icons.Outlined.PictureAsPdf,
-            title = "Branded Multi-Page PDF Resale Dossier",
-            subtitle = "Export a verified odometer trail and complete maintenance ledger for private car buyers.",
+            title = stringResource(R.string.pro_bullet_pdf_title),
+            subtitle = stringResource(R.string.pro_bullet_pdf_sub),
         )
         Spacer(modifier = Modifier.height(4.dp))
         Button(
@@ -120,7 +120,9 @@ private fun ProPreviewSheetContent(
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
         ) {
-            Text(if (isProActive) "Pro Preview Active" else "Try Pro Features Free")
+            Text(
+                stringResource(if (isProActive) R.string.pro_sheet_btn_active else R.string.pro_sheet_btn_try),
+            )
         }
         OutlinedButton(
             onClick = {
@@ -129,10 +131,10 @@ private fun ProPreviewSheetContent(
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
-            Text("Compare Free vs Pro Plans")
+            Text(stringResource(R.string.pro_sheet_btn_compare))
         }
         TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text("Keep Using Free Core")
+            Text(stringResource(R.string.pro_sheet_btn_keep_free))
         }
         Spacer(modifier = Modifier.height(10.dp))
     }

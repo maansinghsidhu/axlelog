@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AxleLog</string>
+    <string name="widget_label">Quadro Garage AxleLog</string>
+    <string name="widget_description">Chilometraggio in tempo reale, conto alla rovescia tagliandi e scorciatoie +Riforn. / +Manutenz. in 1 tocco.</string>
+    <string name="tile_label">Registra Riforn.</string>
+    <string name="shortcut_fuel_short">Registra Riforn.</string>
+    <string name="shortcut_fuel_long">Registra rifornimento o ricarica EV</string>
+    <string name="shortcut_service_short">Registra Manut.</string>
+    <string name="shortcut_service_long">Registra intervento di manutenzione</string>
+    <string name="shortcut_lights_short">Spie Cruscotto</string>
+    <string name="shortcut_lights_long">Guida alle spie del quadro strumenti</string>
+
+    <!-- Navigation & App Root -->
+    <string name="nav_cluster">Quadro</string>
+    <string name="nav_logbook">Registro</string>
+    <string name="nav_guide">Guida</string>
+    <string name="nav_garage">Garage</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="share_resale_dossier_chooser">Condividi Dossier di Rivendita</string>
+    <string name="pdf_saved_fallback">PDF salvato in %1$s</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_cancel">Annulla</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_got_it">Ho capito</string>
+    <string name="action_share">Condividi</string>
+    <string name="action_auto">Auto</string>
+    <string name="action_all">Tutte</string>
+    <string name="cd_dismiss_dialog">Chiudi finestra</string>
+    <string name="cd_hide_password">Nascondi password</string>
+    <string name="cd_show_password">Mostra password</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Predefinito di sistema</string>
+    <string name="settings_language_title">Lingua</string>
+    <string name="settings_language_dialog_title">Scegli lingua</string>
+
+    <!-- Domain: Vehicle Types -->
+    <string name="vehicle_type_car">Berlina / Coupé</string>
+    <string name="vehicle_type_suv">SUV / Crossover</string>
+    <string name="vehicle_type_truck">Pick-up</string>
+    <string name="vehicle_type_motorcycle">Moto</string>
+    <string name="vehicle_type_van">Van / Camper</string>
+    <string name="vehicle_type_ev">Elettrica EV</string>
+    <string name="vehicle_type_hybrid">Ibrida / PHEV</string>
+    <string name="vehicle_type_other">Altro</string>
+
+    <!-- Domain: Fuel Types -->
+    <string name="fuel_type_gasoline">Benzina</string>
+    <string name="fuel_type_diesel">Diesel</string>
+    <string name="fuel_type_electric">Elettrica (EV)</string>
+    <string name="fuel_type_hybrid">Ibrida</string>
+    <string name="fuel_type_lpg">GPL</string>
+    <string name="fuel_type_cng">Metano (CNG)</string>
+    <string name="fuel_type_other">Altro</string>
+
+    <!-- Domain: Units -->
+    <string name="unit_odo_km">km</string>
+    <string name="unit_odo_mi">mi</string>
+    <string name="unit_vol_liters">L</string>
+    <string name="unit_vol_gal_us">gal</string>
+    <string name="unit_vol_gal_uk">gal UK</string>
+    <string name="unit_vol_kwh">kWh</string>
+    <string name="eco_mpg_us">MPG (US)</string>
+    <string name="eco_mpg_uk">MPG (UK)</string>
+    <string name="eco_l_per_100km">L/100km</string>
+    <string name="eco_km_per_l">km/L</string>
+    <string name="eco_mi_per_kwh">mi/kWh</string>
+    <string name="eco_kwh_per_100km">kWh/100km</string>
+    <string name="eco_wh_per_km">Wh/km</string>
+
+    <!-- Domain: Service Types & Badges -->
+    <string name="service_type_oil_change">Olio e Filtro</string>
+    <string name="service_type_tires">Gomme e Inversione</string>
+    <string name="service_type_brakes">Freni e Pastiglie</string>
+    <string name="service_type_battery">Batteria 12V / HV</string>
+    <string name="service_type_inspection">Revisione</string>
+    <string name="service_type_filters">Filtri Aria e Abitacolo</string>
+    <string name="service_type_fluids">Liquido / Cambio</string>
+    <string name="service_type_repair">Riparazione</string>
+    <string name="service_type_other">Altro</string>
+    <string name="service_badge_oil">OLIO</string>
+    <string name="service_badge_tires">GOMME</string>
+    <string name="service_badge_brakes">FRENI</string>
+    <string name="service_badge_battery">BATT</string>
+    <string name="service_badge_inspection">REV</string>
+    <string name="service_badge_filters">FILT</string>
+    <string name="service_badge_fluids">LIQ</string>
+    <string name="service_badge_repair">RIPAR</string>
+    <string name="service_badge_other">VARIE</string>
+
+    <!-- Domain: Theme & Forecast Confidence -->
+    <string name="theme_system">Sistema</string>
+    <string name="theme_dark">Carbonio Scuro</string>
+    <string name="theme_light">Carta Manuale</string>
+    <string name="confidence_low">BASSA</string>
+    <string name="confidence_medium">MEDIA</string>
+    <string name="confidence_high">ALTA</string>
+
+    <!-- Service Countdown Formats -->
+    <string name="countdown_overdue_dist">%1$s SCADUTO %2$d %3$s</string>
+    <string name="countdown_overdue_days">%1$s SCADUTO %2$dg</string>
+    <string name="countdown_due_dist">%1$s tra %2$d %3$s</string>
+    <string name="countdown_due_days">%1$s tra %2$dg</string>
+    <string name="countdown_ok">%1$s OK</string>
+
+    <!-- Widget & Service Reminders -->
+    <string name="widget_no_vehicle_title">GARAGE AXLELOG</string>
+    <string name="widget_no_vehicle_odo">Nessun veicolo</string>
+    <string name="widget_no_vehicle_headline">Tocca +Carburante per configurare il registro</string>
+    <string name="widget_all_clear">Tutti gli intervalli regolari</string>
+    <string name="widget_status_due">TAGLIANDO DOVUTO</string>
+    <string name="widget_status_ok">QUADRO OK</string>
+    <string name="widget_btn_fuel">+ Carburante</string>
+    <string name="widget_btn_service">+ Manutenz.</string>
+    <string name="reminder_channel_name">Scadenze Manutenzione</string>
+    <string name="reminder_channel_desc">Promemoria offline all\'avvicinarsi di cambi olio, gomme, freni o revisioni.</string>
+    <string name="reminder_add_vehicle_first">Aggiungi prima un veicolo per valutare gli intervalli.</string>
+    <string name="reminder_all_healthy">Tutti gli intervalli di %1$d veicolo/i sono regolari.</string>
+    <string name="reminder_notif_title">Avviso Manutenzione AxleLog (%1$d)</string>
+
+    <!-- Cluster Screen & Canvas -->
+    <string name="cluster_empty_title">Quadro Garage AxleLog</string>
+    <string name="cluster_empty_body" formatted="false">Monitora consumi, scadenze tagliandi, decodifica VIN e codici OBD-II 100% offline senza pubblicità né account.</string>
+    <string name="cluster_btn_add_first_vehicle">Aggiungi il primo veicolo</string>
+    <string name="cluster_btn_load_demo">Carica garage demo (Outback + EV)</string>
+    <string name="cluster_btn_add_vehicle_short">Veicolo</string>
+    <string name="cluster_fuel_cost_per_unit">Costo / %1$s</string>
+    <string name="cluster_btn_fill_up">+ Riforn.</string>
+    <string name="cluster_btn_service">+ Manutenz.</string>
+    <string name="cluster_cd_scan_ocr">Scansiona contachilometri o pompa</string>
+    <string name="cluster_section_wear_gauges">Indicatori di Usura</string>
+    <string name="cluster_badge_tracked">%1$d ATTIVI</string>
+    <string name="cluster_predictive_feature_title">Motore predittivo manutenzione e anomalie</string>
+    <string name="cluster_predictive_title">Telemetria Predittiva &amp; Radar Anomalie</string>
+    <string name="cluster_badge_pro_active">PRO ATTIVO</string>
+    <string name="cluster_predictive_locked_desc" formatted="false">Attiva Anteprima Pro in Impostazioni per tracciare i consumi, rilevare cali &gt;=15% e stimare le date dei tagliandi.</string>
+    <string name="cluster_btn_preview_predictive">Anteprima Analisi Predittiva</string>
+    <string name="cluster_driving_pace">Percorrenza: %1$s %2$s/giorno (affidabilità %3$s)</string>
+    <string name="cluster_next_forecast">Prossima previsione: %1$s stimato verso %2$s</string>
+    <string name="cluster_cd_anomaly">Anomalia consumo</string>
+    <string name="cluster_anomaly_drop">Calo efficienza: -%1$d%% vs media (%2$s %3$s)</string>
+    <string name="cluster_anomaly_check">Controlla: %1$s</string>
+    <string name="cluster_recent_entries">Voci Recenti</string>
+    <string name="cluster_recent_empty">Tocca + Riforn. o + Manutenz. sopra per iniziare lo storico certificato.</string>
+    <string name="cluster_badge_fuel">CARB</string>
+    <string name="cluster_fuel_entry_title">%1$s a %2$d %3$s</string>
+    <string name="gauge_due">SCAD</string>
+    <string name="gauge_ok">OK</string>
+    <string name="gauge_overdue">SCADUTO</string>
+    <string name="gauge_unit_left">%1$s rim.</string>
+    <string name="gauge_days_left">gg rim.</string>
+    <string name="gauge_cd">%1$s: %2$s</string>
+    <string name="odometer_cd">Contachilometri %1$s %2$s</string>
+    <string name="chart_need_more_fills">Registra almeno 3 pieni completi per tracciare tendenza e anomalie.</string>
+    <string name="chart_cd">Grafico andamento consumi su %1$d rifornimenti con %2$d anomalie.</string>
+    <string name="anomaly_ev_cause_1">Bassa temperatura esterna / carico climatizzatore HVAC</string>
+    <string name="anomaly_ev_cause_2">Pneumatici sgonfi (+resistenza al rotolamento)</string>
+    <string name="anomaly_ev_cause_3">Box da tetto / alta velocità in autostrada</string>
+    <string name="anomaly_ice_cause_1">Pressione gomme bassa o pinza freno bloccata</string>
+    <string name="anomaly_ice_cause_2">Filtro aria intasato o candele usurate</string>
+    <string name="anomaly_ice_cause_3">Deriva sonda O2 / debimetro MAF o carburante invernale</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_tab_fuel">Rifornimenti</string>
+    <string name="logbook_tab_services">Interventi</string>
+    <string name="logbook_tab_intervals">Intervalli</string>
+    <string name="logbook_counts_summary">%1$d riforn. · %2$d interventi</string>
+    <string name="logbook_btn_resale_pdf">PDF Rivendita</string>
+    <string name="logbook_btn_pdf_pro">PDF (Pro)</string>
+    <string name="logbook_delete_fuel_title">Eliminare rifornimento?</string>
+    <string name="logbook_delete_fuel_body">Rimuove la voce e ricalcola chilometraggio e consumi del veicolo.</string>
+    <string name="logbook_delete_service_title">Eliminare intervento?</string>
+    <string name="logbook_delete_service_body">Rimuove la voce di manutenzione e aggiorna le scadenze residue.</string>
+    <string name="logbook_empty_title">Nessun veicolo selezionato</string>
+    <string name="logbook_empty_body">Aggiungi un veicolo nella scheda Quadro per visualizzare i registri.</string>
+    <string name="logbook_btn_log_fuel">Registra Rifornimento</string>
+    <string name="logbook_fuel_empty">Nessun rifornimento per %1$s. Registra 2+ pieni completi per calcolare i consumi.</string>
+    <string name="logbook_badge_partial">PARZIALE</string>
+    <string name="logbook_cd_delete_fuel">Elimina rifornimento</string>
+    <string name="logbook_btn_log_service">Registra Manutenzione</string>
+    <string name="logbook_service_empty">Nessuna manutenzione per %1$s. Registra olio, gomme o freni.</string>
+    <string name="logbook_next_due_at">Prossimo a %1$d %2$s</string>
+    <string name="logbook_cd_delete_service">Elimina intervento</string>
+    <string name="logbook_btn_add_interval">Aggiungi Intervallo Personalizzato</string>
+    <string name="logbook_interval_every_dist">Ogni %1$d %2$s</string>
+    <string name="logbook_interval_every_months">Ogni %1$d mesi</string>
+
+    <!-- Field Guide Screen & VIN Decoder -->
+    <string name="guide_title">Guida Pratica Offline</string>
+    <string name="guide_subtitle">Senza internet · Calcolo VIN ISO-3779, spie e OBD-II</string>
+    <string name="guide_tab_vin">Decoder VIN</string>
+    <string name="guide_tab_lights">Spie Quadro</string>
+    <string name="guide_tab_obd">Codici OBD-II</string>
+    <string name="guide_vin_label">VIN a 17 caratteri</string>
+    <string name="guide_vin_placeholder">es. 4S4BSANC1K3214567</string>
+    <string name="guide_vin_supporting">%1$d/17 car. · I, O, Q vietati da ISO-3779</string>
+    <string name="guide_vin_row_manufacturer">Costruttore (WMI)</string>
+    <string name="guide_vin_row_origin">Regione di origine</string>
+    <string name="guide_vin_row_year">Anno modello</string>
+    <string name="guide_vin_row_vds">VDS / Descrittore</string>
+    <string name="guide_vin_row_plant_serial">Stabilimento / Serie</string>
+    <string name="guide_vin_save_to_vehicle">Salva VIN localmente su %1$s</string>
+    <string name="guide_vin_banner_empty">INSERISCI UN VIN DA DECODIFICARE</string>
+    <string name="guide_vin_banner_valid">CIFRA DI CONTROLLO ISO-3779 VALIDA</string>
+    <string name="guide_vin_banner_non_na">FORMATO 17 CAR. VALIDO (WMI NON-NA)</string>
+    <string name="guide_vin_banner_notice">AVVISO DI VALIDAZIONE</string>
+    <string name="guide_sample_vin_outback">Subaru Outback 2019</string>
+    <string name="guide_sample_vin_ioniq">Hyundai Ioniq 5 2023</string>
+    <string name="guide_sample_vin_f150">Ford F-150 2022</string>
+    <string name="guide_lights_search_placeholder">Cerca spia (olio, ABS, batteria, EV)…</string>
+    <string name="guide_lights_empty">Nessuna spia corrisponde al filtro. Cancella la ricerca o cambia gravità.</string>
+    <string name="guide_obd_search_placeholder">Cerca codice P o sintomo (P0420, mancata accensione)…</string>
+    <string name="guide_obd_empty">Nessun codice OBD-II trovato. Prova P0420, P0300, P0171 o ABS/EV.</string>
+    <string name="guide_obd_symptoms">Sintomi: %1$s</string>
+    <string name="guide_obd_quick_check">Controllo rapido: %1$s</string>
+    <string name="guide_sheet_roadside_action">Azione su Strada</string>
+    <string name="guide_sheet_common_causes">Cause Comuni</string>
+
+    <!-- Diagnostic Guide Severities -->
+    <string name="severity_critical_stop">FERMATI SUBITO</string>
+    <string name="severity_critical_stop_summary">Accosta in sicurezza appena possibile e spegni il motore.</string>
+    <string name="severity_caution_service">CONTROLLA PRESTO</string>
+    <string name="severity_caution_service_summary">Puoi terminare il tragitto essenziale con prudenza; fai diagnosi presto.</string>
+    <string name="severity_info">AVVISO</string>
+    <string name="severity_info_summary">Sistema attivo o promemoria minore; guida sicura.</string>
+
+    <!-- Diagnostic Guide: Warning Lights -->
+    <string name="wl_oil_pressure_name">Pressione Olio Motore Bassa</string>
+    <string name="wl_oil_pressure_meaning">La pressione di lubrificazione è scesa sotto la soglia sicura.</string>
+    <string name="wl_oil_pressure_action">Accosta subito, spegni il motore, attendi 3 min e controlla l\'astina.</string>
+    <string name="wl_oil_pressure_cause_1">Livello olio critico</string>
+    <string name="wl_oil_pressure_cause_2">Guasto pompa olio</string>
+    <string name="wl_oil_pressure_cause_3">Sensore pressione difettoso</string>
+
+    <string name="wl_coolant_temp_name">Surriscaldamento Liquido Motore</string>
+    <string name="wl_coolant_temp_meaning">Liquido di raffreddamento troppo caldo (&gt;115 °C); rischio testata.</string>
+    <string name="wl_coolant_temp_action">Clima spento, riscaldamento al massimo, accosta; MAI aprire il tappo caldo.</string>
+    <string name="wl_coolant_temp_cause_1">Manicotto rotto</string>
+    <string name="wl_coolant_temp_cause_2">Termostato bloccato chiuso</string>
+    <string name="wl_coolant_temp_cause_3">Guasto elettroventola</string>
+
+    <string name="wl_brake_fluid_name">Impianto Freni / Liquido Basso</string>
+    <string name="wl_brake_fluid_meaning">Freno a mano inserito OPPURE livello/pressione fluido freni critico.</string>
+    <string name="wl_brake_fluid_action">Verifica il freno a mano; se resta accesa, prova il pedale piano e fermati.</string>
+    <string name="wl_brake_fluid_cause_1">Perdita da tubo o pinza</string>
+    <string name="wl_brake_fluid_cause_2">Pastiglie usurate</string>
+    <string name="wl_brake_fluid_cause_3">Guasto modulatore ABS</string>
+
+    <string name="wl_charging_alt_name">Anomalia Ricarica / Alternatore 12V</string>
+    <string name="wl_charging_alt_meaning">Alternatore o convertitore DC-DC non carica la 12V; il motore si spegnerà.</string>
+    <string name="wl_charging_alt_action">Spegni clima/sedili riscaldati e raggiungi un punto sicuro o l\'officina.</string>
+    <string name="wl_charging_alt_cause_1">Alternatore guasto</string>
+    <string name="wl_charging_alt_cause_2">Cinghia servizi spezzata</string>
+    <string name="wl_charging_alt_cause_3">Morsetto ossidato</string>
+
+    <string name="wl_ev_isolation_name">EV Alta Tensione / Potenza Limitata</string>
+    <string name="wl_ev_isolation_meaning">Guasto isolamento HV o limite termico inverter (\'Modalità Tartaruga\').</string>
+    <string name="wl_ev_isolation_action">Esci subito dall\'autostrada; l\'auto potrebbe non riavviarsi dopo Park.</string>
+    <string name="wl_ev_isolation_cause_1">Guasto circuito raffreddamento HV</string>
+    <string name="wl_ev_isolation_cause_2">Dispersione isolamento / contattore</string>
+    <string name="wl_ev_isolation_cause_3">Calo batteria ausiliaria 12V</string>
+
+    <string name="wl_mil_flashing_name">Avaria Motore (Lampeggiante)</string>
+    <string name="wl_mil_flashing_meaning">Mancata accensione attiva che invia carburante incombusto al catalizzatore.</string>
+    <string name="wl_mil_flashing_action">Rilascia l\'acceleratore e accosta; continuare danneggia il catalizzatore.</string>
+    <string name="wl_mil_flashing_cause_1">Bobina di accensione guasta</string>
+    <string name="wl_mil_flashing_cause_2">Candela sporca</string>
+    <string name="wl_mil_flashing_cause_3">Iniettore bloccato</string>
+
+    <string name="wl_mil_steady_name">Avaria Motore (Fissa)</string>
+    <string name="wl_mil_steady_meaning">Errore emissioni o motore memorizzato in centralina (OBD-II attivo).</string>
+    <string name="wl_mil_steady_action">Controlla il tappo serbatoio; guida con calma se fluida e fai diagnosi.</string>
+    <string name="wl_mil_steady_cause_1">Tappo serbatoio allentato (P0455)</string>
+    <string name="wl_mil_steady_cause_2">Sonda lambda / cat (P0420)</string>
+    <string name="wl_mil_steady_cause_3">Sensore MAF / valvola EVAP</string>
+
+    <string name="wl_srs_airbag_name">Anomalia Airbag SRS</string>
+    <string name="wl_srs_airbag_meaning">Airbag o pretensionatori potrebbero non attivarsi in caso d\'urto.</string>
+    <string name="wl_srs_airbag_action">Guidabile fino in officina; protezione passiva ridotta fino a verifica.</string>
+    <string name="wl_srs_airbag_cause_1">Connettore sotto sedile allentato</string>
+    <string name="wl_srs_airbag_cause_2">Contatto spiralato volante</string>
+    <string name="wl_srs_airbag_cause_3">Storico tensione 12V bassa</string>
+
+    <string name="wl_eps_steering_name">Guasto Servosterzo Elettrico</string>
+    <string name="wl_eps_steering_meaning">Assistenza sterzo disattivata; volante duro in manovra.</string>
+    <string name="wl_eps_steering_action">Fermati, riavvia dopo 30s per resettare EPS; tieni il volante con due mani.</string>
+    <string name="wl_eps_steering_cause_1">Batteria 12V debole</string>
+    <string name="wl_eps_steering_cause_2">Deriva sensore angolo sterzo</string>
+    <string name="wl_eps_steering_cause_3">Surriscaldamento motore EPS</string>
+
+    <string name="wl_abs_fault_name">Sistema Antibloccaggio ABS</string>
+    <string name="wl_abs_fault_meaning">I freni idraulici funzionano, ma l\'antibloccaggio è disattivato.</string>
+    <string name="wl_abs_fault_action">Aumenta la distanza di sicurezza sul bagnato; controlla i sensori ruota.</string>
+    <string name="wl_abs_fault_cause_1">Cavo sensore ruota danneggiato</string>
+    <string name="wl_abs_fault_cause_2">Ruota fonica rovinata</string>
+    <string name="wl_abs_fault_cause_3">Tensione batteria bassa</string>
+
+    <string name="wl_tpms_tire_name">Pressione Pneumatici Bassa (TPMS)</string>
+    <string name="wl_tpms_tire_meaning" formatted="false">Pressione &gt;=25% sotto il valore a freddo, o batteria sensore scarica.</string>
+    <string name="wl_tpms_tire_action">Controlla le 4 gomme + ruota di scorta; lampeggio poi fissa = sensore scarico.</string>
+    <string name="wl_tpms_tire_cause_1">Foratura lenta da chiodo</string>
+    <string name="wl_tpms_tire_cause_2">Calo termico per freddo</string>
+    <string name="wl_tpms_tire_cause_3">Batteria TPMS esaurita</string>
+
+    <string name="wl_esc_traction_name">Controllo Trazione / Stabilità</string>
+    <string name="wl_esc_traction_meaning">Lampeggiante = correzione slittamento. Fissa = ESC disattivato o guasto sensore.</string>
+    <string name="wl_esc_traction_action">Riduci gas su fondo scivoloso; evita manovre brusche se resta fissa.</string>
+    <string name="wl_esc_traction_cause_1">Slittamento su bagnato o ghiaia</string>
+    <string name="wl_esc_traction_cause_2">Calibrazione sterzo</string>
+    <string name="wl_esc_traction_cause_3">Sensore ABS</string>
+
+    <string name="wl_dpf_regen_name">Filtro Antiparticolato Diesel DPF</string>
+    <string name="wl_dpf_regen_meaning">Il filtro DPF richiede una rigenerazione su strada per bruciare il particolato.</string>
+    <string name="wl_dpf_regen_action">Guida 20–30 min costanti sopra 70 km/h; evita soste prolungate al minimo.</string>
+    <string name="wl_dpf_regen_cause_1">Frequenti brevi tragitti urbani</string>
+    <string name="wl_dpf_regen_cause_2">Tubo pressione differenziale fessurato</string>
+    <string name="wl_dpf_regen_cause_3">Temperatura scarico bassa</string>
+
+    <string name="wl_low_fuel_name">Riserva Carburante / Batteria</string>
+    <string name="wl_low_fuel_meaning" formatted="false">Rimane circa il 10–15% di carburante o carica HV.</string>
+    <string name="wl_low_fuel_action">Fai rifornimento presto per mantenere la pompa immersa e raffreddata.</string>
+    <string name="wl_low_fuel_cause_1">Livello di riserva raggiunto</string>
+
+    <string name="wl_washer_fluid_name">Liquido Lavavetri Basso</string>
+    <string name="wl_washer_fluid_meaning">La vaschetta del liquido tergicristalli è quasi vuota.</string>
+    <string name="wl_washer_fluid_action">Rabbocca con liquido lavavetri adatto (antigelo in inverno).</string>
+    <string name="wl_washer_fluid_cause_1">Vaschetta vuota</string>
+
+    <!-- Diagnostic Guide: OBD-II Systems -->
+    <string name="obd_sys_air_fuel">Aria/Carburante</string>
+    <string name="obd_sys_cooling">Raffreddamento</string>
+    <string name="obd_sys_fuel_trim">Carburazione</string>
+    <string name="obd_sys_ignition">Accensione</string>
+    <string name="obd_sys_timing">Fasatura</string>
+    <string name="obd_sys_emissions">Emissioni</string>
+    <string name="obd_sys_evap">EVAP</string>
+    <string name="obd_sys_drivetrain">Trasmissione</string>
+    <string name="obd_sys_idle">Minimo</string>
+    <string name="obd_sys_electrical">Elettrico</string>
+    <string name="obd_sys_transmission">Cambio</string>
+    <string name="obd_sys_hybrid_ev">Ibrido/EV</string>
+    <string name="obd_sys_diesel">Diesel</string>
+    <string name="obd_sys_throttle">Farfalla</string>
+    <string name="obd_sys_chassis_abs">Telaio/ABS</string>
+    <string name="obd_sys_network">Rete CAN</string>
+
+    <!-- Diagnostic Guide: OBD-II Codes -->
+    <string name="obd_p0101_title">Gamma/Prestazioni sensore MAF</string>
+    <string name="obd_p0101_symptoms">Esitazioni, minimo irregolare, consumi più alti</string>
+    <string name="obd_p0101_check">Controlla fascette aspirazione e pulisci il MAF con spray specifico.</string>
+
+    <string name="obd_p0113_title">Segnale alto sensore temp. aria (IAT)</string>
+    <string name="obd_p0113_symptoms">Avviamenti a freddo difficili, miscela ricca</string>
+    <string name="obd_p0113_check">Verifica che il connettore sull\'airbox sia ben inserito.</string>
+
+    <string name="obd_p0128_title">Termostato sotto temperatura di esercizio</string>
+    <string name="obd_p0128_symptoms">Riscaldamento lento, consumi maggiori su extraurbano</string>
+    <string name="obd_p0128_check">Controlla il tubo superiore in riscaldamento; sostituisci il termostato.</string>
+
+    <string name="obd_p0171_title">Miscela troppo magra (Bancata 1)</string>
+    <string name="obd_p0171_symptoms">Minimo oscillante, strappi, variazione consumi</string>
+    <string name="obd_p0171_check">Ascolta eventuali fischi d\'aspirazione aria intorno al collettore.</string>
+
+    <string name="obd_p0172_title">Miscela troppo ricca (Bancata 1)</string>
+    <string name="obd_p0172_symptoms">Odore di benzina, consumi elevati, fuliggine</string>
+    <string name="obd_p0172_check">Controlla i correttori fuel trim e l\'astina olio per odore di benzina.</string>
+
+    <string name="obd_p0174_title">Miscela troppo magra (Bancata 2)</string>
+    <string name="obd_p0174_symptoms">Minimo ruvido su motori V6/V8</string>
+    <string name="obd_p0174_check">Ispeziona i condotti comuni ed esegui prova fumo aspirazione.</string>
+
+    <string name="obd_p0300_title">Mancate accensioni casuali / multiple</string>
+    <string name="obd_p0300_symptoms">Motore che vibra al minimo, spia lampeggiante, calo potenza</string>
+    <string name="obd_p0300_check">Fermati se la spia lampeggia; controlla bobine e depressione.</string>
+
+    <string name="obd_p0301_title">Mancata accensione Cilindro 1</string>
+    <string name="obd_p0301_symptoms">Vibrazioni sotto carico, minimo irregolare</string>
+    <string name="obd_p0301_check">Scambia bobina #1 con #2 per vedere se l\'errore passa a P0302.</string>
+
+    <string name="obd_p0302_title">Mancata accensione Cilindro 2</string>
+    <string name="obd_p0302_symptoms">Minimo irregolare, accelerazione lenta</string>
+    <string name="obd_p0302_check">Scambia la bobina #2 con un cilindro adiacente per isolare.</string>
+
+    <string name="obd_p0303_title">Mancata accensione Cilindro 3</string>
+    <string name="obd_p0303_symptoms">Vibrazioni al minimo, odore di carburante</string>
+    <string name="obd_p0303_check">Controlla la pipetta bobina per scariche o olio nel pozzetto.</string>
+
+    <string name="obd_p0304_title">Mancata accensione Cilindro 4</string>
+    <string name="obd_p0304_symptoms">Seghettamento motore, resa ridotta</string>
+    <string name="obd_p0304_check">Verifica blocco connettore bobina e distanza elettrodi candela.</string>
+
+    <string name="obd_p0325_title">Anomalia circuito sensore battito in testa 1</string>
+    <string name="obd_p0325_symptoms">Anticipo ritardato, poca ripresa, consumi maggiori</string>
+    <string name="obd_p0325_check">Controlla resistenza e cablaggio del sensore di detonazione.</string>
+
+    <string name="obd_p0335_title">Circuito sensore A posizione albero motore</string>
+    <string name="obd_p0335_symptoms">Gira ma non parte o si spegne di colpo</string>
+    <string name="obd_p0335_check">Controlla il connettore sensore giri vicino a puleggia/volano.</string>
+
+    <string name="obd_p0340_title">Circuito sensore A albero a camme</string>
+    <string name="obd_p0340_symptoms">Avviamento lungo, recovery, spegnimento</string>
+    <string name="obd_p0340_check">Controlla subito il livello olio motore e la spina sensore fase.</string>
+
+    <string name="obd_p0401_title">Flusso EGR insufficiente rilevato</string>
+    <string name="obd_p0401_symptoms">Battito in testa a carico leggero</string>
+    <string name="obd_p0401_check">Pulisci i condotti EGR incrostati e verifica la valvola.</string>
+
+    <string name="obd_p0420_title">Efficienza catalizzatore sotto soglia (B1)</string>
+    <string name="obd_p0420_symptoms">Di solito nessuno; occasionale odore di zolfo</string>
+    <string name="obd_p0420_check">Controlla perdite sul flessibile di scarico prima di cambiare il cat.</string>
+
+    <string name="obd_p0430_title">Efficienza catalizzatore sotto soglia (B2)</string>
+    <string name="obd_p0430_symptoms">Spia fissa, revisione gas non superata</string>
+    <string name="obd_p0430_check">Confronta i segnali delle sonde O2 a monte e a valle.</string>
+
+    <string name="obd_p0440_title">Guasto sistema controllo evaporazione EVAP</string>
+    <string name="obd_p0440_symptoms">Odore di vapori benzina, spia fissa</string>
+    <string name="obd_p0440_check">Stringi il tappo serbatoio; cancella il codice e riprova.</string>
+
+    <string name="obd_p0442_title">Piccola perdita sistema EVAP rilevata</string>
+    <string name="obd_p0442_symptoms">Nessun sintomo alla guida</string>
+    <string name="obd_p0442_check">Sostituisci guarnizione o tappo serbatoio; verifica valvola purge.</string>
+
+    <string name="obd_p0455_title">Grande perdita sistema EVAP rilevata</string>
+    <string name="obd_p0455_symptoms">Odore benzina vicino ruota posteriore, spia fissa</string>
+    <string name="obd_p0455_check">Chiudi il tappo fino allo scatto; ispeziona bocchettone.</string>
+
+    <string name="obd_p0456_title">Micro-perdita EVAP rilevata (0,020 poll.)</string>
+    <string name="obd_p0456_symptoms">Nessun sintomo; spia ricorrente</string>
+    <string name="obd_p0456_check">Pulisci bordo bocchettone e guarnizione in gomma del tappo.</string>
+
+    <string name="obd_p0500_title">Anomalia sensore velocità veicolo (VSS)</string>
+    <string name="obd_p0500_symptoms">Tachimetro a zero, cambiate brusche, spia ABS</string>
+    <string name="obd_p0500_check">Controlla connettori ABS mozzo ruota e sensore cambio.</string>
+
+    <string name="obd_p0505_title">Anomalia controllo aria al minimo</string>
+    <string name="obd_p0505_symptoms">Minimo instabile o spegnimenti ai semafori</string>
+    <string name="obd_p0505_check">Pulisci il corpo farfallato con detergente specifico.</string>
+
+    <string name="obd_p0562_title">Tensione di sistema bassa</string>
+    <string name="obd_p0562_symptoms">Luci fioche, lancette impazzite, errori fantasma</string>
+    <string name="obd_p0562_check">Testa la batteria 12V sotto carico (12,6V spenta / 13,8–14,4V in moto).</string>
+
+    <string name="obd_p0700_title">Guasto sistema controllo trasmissione</string>
+    <string name="obd_p0700_symptoms">Marcia di emergenza bloccata, cambiate lente</string>
+    <string name="obd_p0700_check">Leggi i sottocodici P07xx della TCM e controlla livello olio ATF.</string>
+
+    <string name="obd_p0715_title">Circuito sensore velocità turbina/ingresso</string>
+    <string name="obd_p0715_symptoms">Strappi, slittamenti, bloccato in 2ª/3ª</string>
+    <string name="obd_p0715_check">Controlla connettore sensore cambio e stato dell\'olio.</string>
+
+    <string name="obd_p0740_title">Circuito frizione convertitore di coppia</string>
+    <string name="obd_p0740_symptoms">Giri motore alti in autostrada e consumi peggiori</string>
+    <string name="obd_p0740_check">Controlla colore/livello ATF e testa elettrovalvola TCC.</string>
+
+    <string name="obd_p0a80_title">Sostituire pacco batteria ibrida</string>
+    <string name="obd_p0a80_symptoms">Motore termico sempre acceso, tacche scendono rapide</string>
+    <string name="obd_p0a80_check">Pulisci prima il filtro presa aria raffreddamento batteria HV!</string>
+
+    <string name="obd_p2002_title">Efficienza filtro antiparticolato sotto soglia</string>
+    <string name="obd_p2002_symptoms">Recovery, rigenerazioni frequenti, fuliggine</string>
+    <string name="obd_p2002_check">Controlla crepe sui tubicini in silicone del sensore DPF.</string>
+
+    <string name="obd_p2135_title">Correlazione posizione farfalla/pedale</string>
+    <string name="obd_p2135_symptoms">Calo improvviso potenza / modalità recovery</string>
+    <string name="obd_p2135_check">Spegni e riaccendi il quadro per test; pulisci spina farfalla.</string>
+
+    <string name="obd_p2187_title">Miscela troppo magra al minimo (Bancata 1)</string>
+    <string name="obd_p2187_symptoms">Minimo irregolare che sparisce in autostrada</string>
+    <string name="obd_p2187_check">Controlla membrana valvola PCV e guarnizione astina olio.</string>
+
+    <string name="obd_c0035_title">Circuito sensore velocità ruota ant. sx</string>
+    <string name="obd_c0035_symptoms">Spie ABS e controllo trazione accese</string>
+    <string name="obd_c0035_check">Ispeziona il cablaggio nel passaruota ant. sx dietro il disco.</string>
+
+    <string name="obd_u0100_title">Perdita comunicazione con ECM/PCM</string>
+    <string name="obd_u0100_symptoms">Mancato avviamento o cascata di spie</string>
+    <string name="obd_u0100_check">Controlla morsetti batteria e fusibili principali vano motore.</string>
+
+    <!-- Modals & Entry Sheets -->
+    <string name="sheet_fuel_title_new">Registra Rifornimento</string>
+    <string name="sheet_fuel_title_edit">Modifica Rifornimento</string>
+    <string name="sheet_fuel_btn_scan_pro">Scansiona Contachilometri / Pompa</string>
+    <string name="sheet_fuel_btn_scan_free">Scansiona Contachilometri / Pompa (Pro)</string>
+    <string name="sheet_fuel_btn_save">Salva Rifornimento</string>
+    <string name="sheet_fuel_btn_update">Aggiorna Rifornimento</string>
+    <string name="sheet_fuel_full_tank_title">Pieno Completo / Ricarica 100%</string>
+    <string name="sheet_fuel_full_tank_sub">Necessario per il calcolo esatto da pieno a pieno</string>
+    <string name="sheet_fuel_missed_title">Rifornimento precedente mancante</string>
+    <string name="sheet_fuel_missed_sub">Azzera il segmento per non falsare la media consumi</string>
+    <string name="sheet_fuel_grade_label">Carburante / Colonnina (opzionale)</string>
+    <string name="sheet_fuel_grade_placeholder">es. Benzina 100 ott., Diesel, Wallbox</string>
+    <string name="sheet_notes_optional">Note (opzionale)</string>
+    <string name="sheet_fuel_volume_label">Quantità (%1$s)</string>
+    <string name="sheet_fuel_total_label">Totale (%1$s)</string>
+    <string name="sheet_fuel_trip_delta">+%1$d %2$s percorsi</string>
+    <string name="sheet_fuel_est_eco">Stima %1$s %2$s</string>
+    <string name="sheet_service_title_new">Registra Manutenzione</string>
+    <string name="sheet_service_title_edit">Modifica Manutenzione</string>
+    <string name="sheet_service_label_title">Titolo intervento</string>
+    <string name="sheet_service_label_notes">Officina, Ricambi, Coppie serraggio, Note</string>
+    <string name="sheet_service_btn_save">Salva Manutenzione</string>
+    <string name="sheet_service_btn_update">Aggiorna Manutenzione</string>
+    <string name="sheet_service_label_cost">Costo (%1$s)</string>
+    <string name="sheet_service_label_next_due">Prossimo (%1$s)</string>
+    <string name="err_invalid_odometer">Inserisci un chilometraggio valido.</string>
+    <string name="err_invalid_volume">Inserisci una quantità maggiore di 0.</string>
+    <string name="err_invalid_service_title">Inserisci il titolo dell\'intervento.</string>
+    <string name="err_next_due_must_be_greater">La prossima scadenza deve superare il chilometraggio attuale.</string>
+    <string name="err_invalid_cost">Inserisci un costo valido non negativo.</string>
+    <string name="err_invalid_next_due_odo">Inserisci un prossimo chilometraggio valido.</string>
+    <string name="stepper_odometer_label">Contachilometri (%1$s)</string>
+
+    <!-- Vehicle & Interval Sheets -->
+    <string name="vehicle_sheet_add">Aggiungi Veicolo</string>
+    <string name="vehicle_sheet_edit">Modifica Veicolo</string>
+    <string name="vehicle_sheet_sub">Salvato localmente offline · garage illimitato</string>
+    <string name="vehicle_label_name">Nome visualizzato *</string>
+    <string name="vehicle_placeholder_name">es. 2019 Outback 2.5i</string>
+    <string name="vehicle_btn_save">Salva Veicolo</string>
+    <string name="vehicle_btn_update">Aggiorna Veicolo</string>
+    <string name="vehicle_label_current_odo">Chilometraggio attuale (%1$s)</string>
+    <string name="vehicle_label_vin">VIN / Telaio (17 car. · solo su dispositivo)</string>
+    <string name="vehicle_label_notes">Note (allestimento, gomme, gradazione olio)</string>
+    <string name="vehicle_label_class">Categoria Veicolo</string>
+    <string name="vehicle_label_powertrain">Alimentazione &amp; Unità Distanza</string>
+    <string name="vehicle_odometer_in_unit">Contachilometri in %1$s</string>
+    <string name="vehicle_label_year">Anno</string>
+    <string name="vehicle_label_make">Marca</string>
+    <string name="vehicle_label_model">Modello</string>
+    <string name="err_vehicle_name_empty">Inserisci il nome del veicolo.</string>
+    <string name="err_vehicle_odo_invalid">Inserisci un chilometraggio valido non negativo.</string>
+    <string name="interval_sheet_add">Aggiungi Regola Intervallo</string>
+    <string name="interval_sheet_edit">Modifica Regola Intervallo</string>
+    <string name="interval_btn_save">Salva Regola</string>
+    <string name="interval_label_rule">Nome regola</string>
+    <string name="interval_label_every_dist">Ogni (%1$s)</string>
+    <string name="interval_label_every_months">Oppure ogni (mesi)</string>
+    <string name="interval_active_tracking">Monitoraggio attivo</string>
+    <string name="err_rule_title_empty">Specifica un titolo per la regola.</string>
+    <string name="err_rule_dist_invalid">Inserisci una distanza positiva valida.</string>
+    <string name="err_rule_months_invalid">Inserisci un intervallo di mesi positivo.</string>
+    <string name="err_rule_both_empty">Specifica almeno una distanza o un intervallo in mesi.</string>
+
+    <!-- OCR Scanner & Pro Gate -->
+    <string name="ocr_err_load_image">Impossibile caricare l\'immagine (formato non supportato o oltre 25 MB).</string>
+    <string name="ocr_title">OCR Contachilometri e Pompa</string>
+    <string name="ocr_subtitle" formatted="false">Estrazione 100% sul dispositivo di cifre e importi</string>
+    <string name="ocr_cd_close">Chiudi scanner OCR</string>
+    <string name="ocr_cd_preview">Immagine acquisita del quadro o pompa</string>
+    <string name="ocr_scanning_msg">Lettura cifre in corso…</string>
+    <string name="ocr_bench_title">Banco Demo Quadro e Pompa</string>
+    <string name="ocr_bench_badge">TEST RAPIDO</string>
+    <string name="ocr_engine_fallback">OCR Locale</string>
+    <string name="ocr_confidence_format">%1$d%% aff.</string>
+    <string name="ocr_detected_odo">Chilometraggio rilevato: %1$d</string>
+    <string name="ocr_unit_fallback">unità</string>
+    <string name="ocr_detected_vol">Quantità rilevata: %1$s %2$s</string>
+    <string name="ocr_detected_total">Totale rilevato: %1$s</string>
+    <string name="ocr_no_clear_values">Nessun valore chiaro letto. Grezzo: %1$s</string>
+    <string name="ocr_raw_none">(nessuno)</string>
+    <string name="ocr_btn_apply">Applica Dati Estratti</string>
+    <string name="ocr_err_capture_failed">Scatto fallito. Scegli una foto o usa il Banco Demo.</string>
+    <string name="ocr_err_camera_warming">La fotocamera si sta avviando. Attendi un attimo e riprova.</string>
+    <string name="ocr_camera_unavailable">Fotocamera live non disponibile. Scegli una foto o usa il Banco Demo.</string>
+    <string name="ocr_grant_camera">Consenti la fotocamera per inquadrare quadro o pompa, oppure importa dalla galleria.</string>
+    <string name="ocr_btn_enable_camera">Attiva Fotocamera</string>
+    <string name="ocr_btn_pick_photo">Scegli Foto</string>
+    <string name="ocr_align_badge">ALLINEA LE CIFRE</string>
+    <string name="ocr_btn_snap_parse">Scatta e Leggi</string>
+    <string name="ocr_cd_pick_gallery">Scegli foto dalla galleria</string>
+    <string name="demo_ocr_subaru_title">Contachilometri Ambra Cruscotto</string>
+    <string name="demo_ocr_subaru_sub">66.745 mi · LCD retroilluminato</string>
+    <string name="demo_ocr_pump_title">Display Pompa (Gal US)</string>
+    <string name="demo_ocr_pump_sub">14.82 GAL · $53.94</string>
+    <string name="demo_ocr_ev_title">Schermo Colonnina Rapida EV</string>
+    <string name="demo_ocr_ev_sub">48.60 kWh · $19.44</string>
+    <string name="pro_sheet_title">AxleLog Pro Toolkit</string>
+    <string name="pro_sheet_intro">%1$s fa parte di AxleLog Pro. Prova tutte le funzioni Pro gratis in anteprima o confronta i piani.</string>
+    <string name="pro_bullet_ocr_title">OCR Locale Contachilometri e Pompa</string>
+    <string name="pro_bullet_ocr_sub">Rileva chilometraggio, litri/kWh e totale offline tramite CameraX.</string>
+    <string name="pro_bullet_pred_title">Motore Predittivo Tagliandi e Consumi</string>
+    <string name="pro_bullet_pred_sub" formatted="false">Stima le date dei tagliandi dalla percorrenza e rileva cali &gt;=15% di efficienza.</string>
+    <string name="pro_bullet_pdf_title">Dossier PDF Multipagina di Rivendita</string>
+    <string name="pro_bullet_pdf_sub">Esporta uno storico certificato di chilometraggio e manutenzione per chi acquista.</string>
+    <string name="pro_sheet_btn_active">Anteprima Pro Attiva</string>
+    <string name="pro_sheet_btn_try">Prova Funzioni Pro Gratis</string>
+    <string name="pro_sheet_btn_compare">Confronta Piani Gratis vs Pro</string>
+    <string name="pro_sheet_btn_keep_free">Continua con Core Gratis</string>
+
+    <!-- Subscription & Plans -->
+    <string name="plan_monthly_title">Pass Mensile</string>
+    <string name="plan_monthly_cadence">al mese</string>
+    <string name="plan_yearly_title">Garage Annuale</string>
+    <string name="plan_yearly_cadence">all\'anno</string>
+    <string name="plan_yearly_badge" formatted="false">RISPARMIA 44%</string>
+    <string name="plan_lifetime_title">Guida a Vita</string>
+    <string name="plan_lifetime_cadence">acquisto unico</string>
+    <string name="plan_lifetime_badge">MIGLIOR VALORE</string>
+    <string name="sub_screen_title">Piani AxleLog</string>
+    <string name="sub_cd_back">Torna alle Impostazioni</string>
+    <string name="sub_btn_pro_active">Pro Toolkit Attivo</string>
+    <string name="sub_btn_upgrade_live">Passa a %1$s (%2$s)</string>
+    <string name="sub_btn_try_free">Prova AxleLog Pro Gratis</string>
+    <string name="sub_btn_restore">Ripristina Acquisti</string>
+    <string name="sub_btn_manage">Gestisci Piano</string>
+    <string name="sub_manage_fallback_status">Apri Google Play Store &gt; Pagamenti e abbonamenti per gestire i piani.</string>
+    <string name="sub_badge_pro_active">AXLELOG PRO ATTIVO</string>
+    <string name="sub_badge_free_core">PIANO CORE GRATIS</string>
+    <string name="sub_status_pro_title">Suite Diagnostica e OCR Sbloccata</string>
+    <string name="sub_status_free_title">Garage Offline Completo Incluso</string>
+    <string name="sub_status_pro_desc">Scansione OCR locale, avvisi predittivi e dossier PDF di rivendita sono attivi.</string>
+    <string name="sub_status_free_desc">Passa a Pro in qualsiasi momento per OCR, previsioni e dossier PDF.</string>
+    <string name="sub_compare_heading">Core Gratis vs AxleLog Pro</string>
+    <string name="sub_col_capability">FUNZIONE</string>
+    <string name="sub_col_free">GRATIS</string>
+    <string name="sub_col_pro">PRO</string>
+    <string name="sub_cd_included">Incluso</string>
+    <string name="sub_cd_not_included">Non incluso</string>
+    <string name="sub_row_1">Garage Multi-Veicolo Illimitato</string>
+    <string name="sub_row_2">Consumi Carburante / EV + Costo/Distanza</string>
+    <string name="sub_row_3">Indicatori RPM e Avvisi Locali</string>
+    <string name="sub_row_4">Decoder VIN &amp; Guida OBD-II Offline</string>
+    <string name="sub_row_5">Import/Export CSV &amp; Backup JSON</string>
+    <string name="sub_row_6">OCR Locale Contachilometri e Pompa</string>
+    <string name="sub_row_7">Manutenzione Predittiva &amp; Radar Anomalie</string>
+    <string name="sub_row_8">Dossier PDF Multipagina di Rivendita</string>
+    <string name="sub_pricing_heading">Opzioni Abbonamento Pro</string>
+    <string name="sub_badge_google_play">GOOGLE PLAY</string>
+    <string name="sub_badge_preview">ANTEPRIMA</string>
+    <string name="sub_note_foss">Questa edizione open source permette di provare tutte le funzioni Pro localmente senza costi.</string>
+    <string name="sub_note_play_preview">Gli abbonamenti apriranno su Google Play. Puoi valutare tutte le funzioni Pro gratis oggi.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_mode_sign_in">Accedi</string>
+    <string name="auth_mode_create">Crea Account</string>
+    <string name="auth_topbar_title">Account Backup Cloud</string>
+    <string name="auth_cd_back">Torna ad AxleLog</string>
+    <string name="auth_btn_continue_offline">Continua offline senza account</string>
+    <string name="auth_btn_google">Continua con Google</string>
+    <string name="auth_hero_title">Esegui il Backup del Registro</string>
+    <string name="auth_hero_desc">Sincronizza veicoli, rifornimenti e manutenzioni in modo privato tra dispositivi. I numeri VIN restano solo sul dispositivo.</string>
+    <string name="auth_hero_badge">Opzionale · Zero Pubblicità · VIN Mai Caricati</string>
+    <string name="auth_or_divider">OPPURE VIA EMAIL</string>
+    <string name="auth_btn_sign_in_email">Accedi con Email</string>
+    <string name="auth_btn_create_account">Crea Account AxleLog</string>
+    <string name="auth_label_driver_name">Nome conducente (opzionale)</string>
+    <string name="auth_label_email">Indirizzo Email</string>
+    <string name="auth_label_password">Password</string>
+    <string name="auth_password_min_hint">Minimo 6 caratteri</string>
+    <string name="auth_btn_forgot_password">Password dimenticata?</string>
+    <string name="auth_reset_dialog_title">Reimposta Password</string>
+    <string name="auth_reset_dialog_desc">Inserisci l\'email associata al tuo account AxleLog per ricevere un link di ripristino.</string>
+    <string name="auth_err_invalid_email">Inserisci un indirizzo email valido.</string>
+    <string name="auth_btn_send_reset">Invia Link</string>
+    <string name="auth_val_invalid_email">Inserisci un indirizzo email valido.</string>
+    <string name="auth_val_empty_password">Inserisci la password.</string>
+    <string name="auth_val_short_password">Scegli una password di almeno 6 caratteri.</string>
+
+    <!-- Garage & Settings -->
+    <string name="settings_title">Garage e Impostazioni</string>
+    <string name="settings_foss_title">Edizione Privacy Offline</string>
+    <string name="settings_foss_badge">FOSS</string>
+    <string name="settings_foss_desc" formatted="false">Build 100% offline: zero Play Services, zero Firebase e zero permessi di rete. Veicoli, registri e VIN restano solo sul tuo dispositivo.</string>
+    <string name="settings_btn_export_local_json">Esporta Backup JSON Locale</string>
+    <string name="settings_account_title">Account e Backup Cloud</string>
+    <string name="settings_badge_connected">CONNESSO</string>
+    <string name="settings_badge_optional">OPZIONALE</string>
+    <string name="settings_account_signed_out_desc" formatted="false">AxleLog funziona 100% offline. Accedi facoltativamente per salvare veicoli e registri in privato. I VIN restano sempre sul dispositivo.</string>
+    <string name="settings_btn_sign_in_create">Accedi / Crea Account</string>
+    <string name="settings_syncing">Sincronizzazione…</string>
+    <string name="settings_btn_sync_now">Sincronizza Ora</string>
+    <string name="settings_btn_log_out">Esci</string>
+    <string name="settings_btn_delete_account">Elimina Account</string>
+    <string name="settings_last_synced">Ultima sincronizzazione %1$s</string>
+    <string name="settings_sub_title">Abbonamento e Piano</string>
+    <string name="settings_sub_pro_desc">AxleLog Pro Toolkit attivo — OCR sul dispositivo, Radar Predittivo e Dossier PDF di Rivendita.</string>
+    <string name="settings_sub_free_desc">Core Gratis include veicoli illimitati, telemetria, indicatori tagliandi, VIN e OBD-II.</string>
+    <string name="settings_btn_manage_plan">Gestisci Piano e Vantaggi</string>
+    <string name="settings_btn_view_plans">Vedi Piani e Confronta Gratis vs Pro</string>
+    <string name="settings_fleet_title">Flotta del Garage</string>
+    <string name="settings_fleet_badge">%1$d VEICOLI</string>
+    <string name="settings_fleet_empty">Nessun veicolo ancora.</string>
+    <string name="settings_cd_edit_vehicle">Modifica %1$s</string>
+    <string name="settings_cd_delete_vehicle">Elimina %1$s</string>
+    <string name="settings_btn_add_vehicle">+ Aggiungi Veicolo</string>
+    <string name="settings_prefs_title">Preferenze App</string>
+    <string name="settings_theme_mode">Tema Visivo</string>
+    <string name="settings_dynamic_color_title">Colore Dinamico Material You</string>
+    <string name="settings_dynamic_color_sub">Disattivato di default per mantenere la palette Ambra e Carbonio</string>
+    <string name="settings_haptics_title">Feedback Tattile Meccanico</string>
+    <string name="settings_haptics_sub">Vibrazione tattile su selettori e salvataggi</string>
+    <string name="settings_currency">Valuta</string>
+    <string name="settings_eco_unit_override">Unità di Efficienza</string>
+    <string name="settings_reminders_title">Promemoria Manutenzione</string>
+    <string name="settings_reminders_switch_title">Avvisi Offline Manutenzione</string>
+    <string name="settings_reminders_switch_sub">Controllo locale giornaliero per scadenze vicine o superate</string>
+    <string name="settings_btn_check_reminders">Controlla Scadenze Ora</string>
+    <string name="settings_data_privacy_title">Dati e Privacy</string>
+    <string name="settings_btn_import_csv">Importa CSV (Fuelio / Car Report / LubeLogger)</string>
+    <string name="settings_btn_fuel_csv">CSV Rifornimenti</string>
+    <string name="settings_btn_service_csv">CSV Manutenzioni</string>
+    <string name="settings_btn_json_backup">Backup JSON</string>
+    <string name="settings_btn_restore_json">Ripristina JSON</string>
+    <string name="settings_btn_export_pdf_pro">Esporta Dossier Rivendita (PDF)</string>
+    <string name="settings_btn_export_pdf_free">Dossier Rivendita PDF (Pro)</string>
+    <string name="settings_btn_clear_cache">Svuota Cache Temporanea</string>
+    <string name="settings_about_title">Info e Community</string>
+    <string name="settings_btn_rate_app">Valuta App</string>
+    <string name="settings_btn_send_feedback">Invia Feedback</string>
+    <string name="settings_version_format">AxleLog v%1$s (%2$d)</string>
+    <string name="settings_dev_title">Sviluppatore &amp; Anteprima Livello</string>
+    <string name="settings_dev_sub">Valuta Core Gratis o Pro Toolkit localmente</string>
+    <string name="settings_dev_cd_collapse">Comprimi opzioni anteprima</string>
+    <string name="settings_dev_cd_expand">Espandi opzioni anteprima</string>
+    <string name="settings_dev_desc">Cambia livello in tempo reale per testare OCR Pro, Radar Predittivo ed Export PDF.</string>
+    <string name="settings_tier_free_core">Core Gratis</string>
+    <string name="settings_tier_pro_preview">Anteprima Pro</string>
+    <string name="settings_status_rate_fallback">Visita %1$s per valutare AxleLog.</string>
+    <string name="settings_share_text">Monitora consumi, tagliandi e codici OBD-II offline con AxleLog: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_share_chooser">Condividi AxleLog</string>
+    <string name="settings_share_fallback">Condividi AxleLog: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_feedback_subject">Feedback AxleLog v%1$s</string>
+    <string name="settings_feedback_chooser">Invia Feedback</string>
+    <string name="settings_feedback_fallback">Invia feedback su github.com/maansinghsidhu/axlelog/issues</string>
+    <string name="settings_export_saved">File esportato salvato</string>
+    <string name="settings_export_failed">Esportazione fallita: %1$s</string>
+    <string name="settings_export_write_err">Impossibile scrivere il file</string>
+    <string name="settings_import_read_err">Impossibile leggere %1$s: %2$s</string>
+    <string name="settings_import_io_err">Errore I/O</string>
+    <string name="settings_import_csv_err">Impossibile leggere CSV: %1$s</string>
+
+    <!-- Account & Legal Dialogs -->
+    <string name="legal_privacy">Informativa sulla Privacy</string>
+    <string name="legal_terms">Termini di Servizio</string>
+    <string name="legal_licenses">Licenze Open Source</string>
+    <string name="dialog_logout_title">Uscire da AxleLog?</string>
+    <string name="dialog_logout_body">Veicoli, rifornimenti, manutenzioni e VIN restano salvati su questo dispositivo. Il backup cloud sarà sospeso fino al prossimo accesso.</string>
+    <string name="dialog_delete_vehicle_title">Eliminare %1$s?</string>
+    <string name="dialog_delete_vehicle_body">Rimuove definitivamente %1$s e tutti i relativi rifornimenti, manutenzioni e intervalli da questo dispositivo.</string>
+    <string name="dialog_delete_vehicle_confirm">Elimina Veicolo</string>
+    <string name="dialog_clear_cache_title">Svuotare la cache temporanea?</string>
+    <string name="dialog_clear_cache_body">Elimina PDF temporanei e foto di cattura (%1$s). Veicoli, rifornimenti e storico non vengono mai eliminati.</string>
+    <string name="dialog_clear_cache_confirm">Svuota Cache</string>
+    <string name="dialog_delete_account_step1_title">Eliminare l\'account cloud?</string>
+    <string name="dialog_delete_account_step1_body">L\'eliminazione rimuove per sempre il tuo accesso AxleLog e i backup cloud. Il registro locale resta intatto salvo disinstallazione.</string>
+    <string name="dialog_delete_account_step2_title">Conferma eliminazione definitiva</string>
+    <string name="dialog_delete_account_step2_body">Azione irreversibile. Veicoli, rifornimenti, manutenzioni e account cloud saranno cancellati per sempre.</string>
+    <string name="dialog_delete_account_forever">Elimina per Sempre</string>
+    <string name="dialog_delete_account_keep">Mantieni Account</string>
+    <string name="dialog_reauth_title">Verifica la tua Identità</string>
+    <string name="dialog_reauth_body">Per sicurezza, conferma nuovamente l\'accesso prima di eliminare definitivamente account e dati cloud.</string>
+    <string name="dialog_reauth_password_label">Password Attuale</string>
+    <string name="dialog_reauth_verifying">Verifica…</string>
+    <string name="dialog_reauth_verify_google">Verifica con Google</string>
+    <string name="dialog_reauth_deleting">Eliminazione…</string>
+    <string name="dialog_reauth_verify_delete">Verifica ed Elimina</string>
+    <string name="legal_privacy_h1">Archiviazione Offline Prima di Tutto</string>
+    <string name="legal_privacy_b1">Veicoli, rifornimenti, manutenzioni e VIN sono salvati privatamente sul dispositivo nel database locale Room/SQLite di AxleLog.</string>
+    <string name="legal_privacy_h2">Backup Cloud Opzionale</string>
+    <string name="legal_privacy_b2_foss">Questa build FOSS rimuove ogni permesso di rete, Play Services e SDK Firebase. Nessun dato lascia il dispositivo salvo esportazione manuale.</string>
+    <string name="legal_privacy_b2_play">L\'accesso è opzionale. Con Google o Email, AxleLog salva veicoli e registri in un database isolato per il tuo account. I VIN non vengono mai caricati.</string>
+    <string name="legal_privacy_h3">Fotocamera e File</string>
+    <string name="legal_privacy_b3">La fotocamera è usata solo sul dispositivo per leggere contachilometri o pompe. Le immagini non vengono mai inviate. I file solo per import/export.</string>
+    <string name="legal_privacy_h4">Zero Tracker ed Eliminazione Account</string>
+    <string name="legal_privacy_b4">AxleLog non include SDK pubblicitari né tracker. Puoi eliminare definitivamente il tuo account cloud e i backup in qualsiasi momento dalle Impostazioni.</string>
+    <string name="legal_terms_h1">Licenza Open Source</string>
+    <string name="legal_terms_b1">AxleLog è un software open source con licenza Apache License 2.0.</string>
+    <string name="legal_terms_h2">Sicurezza alla Guida e Precisione</string>
+    <string name="legal_terms_b2">Descrizioni spie, codici OBD-II, decodifica VIN e scadenze sono solo informativi. Non usare mai AxleLog alla guida. Rivolgiti sempre a un meccanico qualificato.</string>
+    <string name="legal_terms_h3">Piani Pro e Garanzia</string>
+    <string name="legal_terms_b3">Le funzioni Pro opzionali si sbloccano su Google Play o si provano localmente. AxleLog è fornito \"così com\'è\" senza garanzie.</string>
+    <string name="legal_licenses_h1">Core AxleLog</string>
+    <string name="legal_licenses_b1">Apache License 2.0 — Kotlin, Jetpack Compose, Material 3, Room, DataStore, Glance.</string>
+    <string name="legal_licenses_h2">Tipografia</string>
+    <string name="legal_licenses_b2">Space Grotesk, IBM Plex Sans e JetBrains Mono (SIL Open Font License 1.1).</string>
+    <string name="legal_licenses_h3">Fotocamera e Riconoscimento</string>
+    <string name="legal_licenses_b3_foss">AndroidX CameraX (Apache-2.0) + lettore locale di cifre a 7 segmenti.</string>
+    <string name="legal_licenses_b3_play">AndroidX CameraX (Apache-2.0), Google ML Kit Text Recognition (su dispositivo), Credential Manager e Firebase Auth/Firestore.</string>
+</resources>

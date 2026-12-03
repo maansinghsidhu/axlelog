@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أكسل لوج</string>
+    <string name="widget_label">لوحة مرآب أكسل لوج</string>
+    <string name="widget_description">عداد المسافات المباشر، والعد التنازلي للصيانة القادمة، واختصارات +وقود / +صيانة بنقرة واحدة.</string>
+    <string name="tile_label">تسجيل تعبئة</string>
+    <string name="shortcut_fuel_short">تسجيل تعبئة</string>
+    <string name="shortcut_fuel_long">تسجيل تعبئة وقود أو شحن كهربائي</string>
+    <string name="shortcut_service_short">تسجيل صيانة</string>
+    <string name="shortcut_service_long">تسجيل خدمة صيانة المركبة</string>
+    <string name="shortcut_lights_short">أضواء التحذير</string>
+    <string name="shortcut_lights_long">دليل أضواء تحذير لوحة العدادات</string>
+
+    <!-- Navigation & App Root -->
+    <string name="nav_cluster">العدادات</string>
+    <string name="nav_logbook">السجل</string>
+    <string name="nav_guide">الدليل</string>
+    <string name="nav_garage">المرآب</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">مجاني</string>
+    <string name="share_resale_dossier_chooser">مشاركة ملف إعادة بيع المركبة</string>
+    <string name="pdf_saved_fallback">تم حفظ ملف PDF في %1$s</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_got_it">فهمت</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_auto">تلقائي</string>
+    <string name="action_all">الكل</string>
+    <string name="cd_dismiss_dialog">إغلاق النافذة</string>
+    <string name="cd_hide_password">إخفاء كلمة المرور</string>
+    <string name="cd_show_password">إظهار كلمة المرور</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">افتراضي النظام</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Domain: Vehicle Types -->
+    <string name="vehicle_type_car">سيدان / كوبيه</string>
+    <string name="vehicle_type_suv">دفع رباعي / كروس أوفر</string>
+    <string name="vehicle_type_truck">شاحنة بيك أب</string>
+    <string name="vehicle_type_motorcycle">دراجة نارية</string>
+    <string name="vehicle_type_van">فان / كرفان</string>
+    <string name="vehicle_type_ev">كهربائية بالكامل (EV)</string>
+    <string name="vehicle_type_hybrid">هجينة / PHEV</string>
+    <string name="vehicle_type_other">أخرى</string>
+
+    <!-- Domain: Fuel Types -->
+    <string name="fuel_type_gasoline">بنزين</string>
+    <string name="fuel_type_diesel">ديزل</string>
+    <string name="fuel_type_electric">كهرباء (EV)</string>
+    <string name="fuel_type_hybrid">هجينة</string>
+    <string name="fuel_type_lpg">غاز مسال (LPG)</string>
+    <string name="fuel_type_cng">غاز طبيعي (CNG)</string>
+    <string name="fuel_type_other">أخرى</string>
+
+    <!-- Domain: Units -->
+    <string name="unit_odo_km">كم</string>
+    <string name="unit_odo_mi">ميل</string>
+    <string name="unit_vol_liters">لتر</string>
+    <string name="unit_vol_gal_us">غالون</string>
+    <string name="unit_vol_gal_uk">غالون بريطاني</string>
+    <string name="unit_vol_kwh">ك.و.س</string>
+    <string name="eco_mpg_us">ميل/غالون (أمريكي)</string>
+    <string name="eco_mpg_uk">ميل/غالون (بريطاني)</string>
+    <string name="eco_l_per_100km">لتر/100كم</string>
+    <string name="eco_km_per_l">كم/لتر</string>
+    <string name="eco_mi_per_kwh">ميل/ك.و.س</string>
+    <string name="eco_kwh_per_100km">ك.و.س/100كم</string>
+    <string name="eco_wh_per_km">واط.س/كم</string>
+
+    <!-- Domain: Service Types & Badges -->
+    <string name="service_type_oil_change">الزيت والفلتر</string>
+    <string name="service_type_tires">الإطارات والتدوير</string>
+    <string name="service_type_brakes">المكابح والأقمشة</string>
+    <string name="service_type_battery">بطارية 12V / عالية الجهد</string>
+    <string name="service_type_inspection">فحص دوري</string>
+    <string name="service_type_filters">فلاتر الهواء والمقصورة</string>
+    <string name="service_type_fluids">سائل التبريد / القير</string>
+    <string name="service_type_repair">إصلاح</string>
+    <string name="service_type_other">أخرى</string>
+    <string name="service_badge_oil">زيت</string>
+    <string name="service_badge_tires">إطار</string>
+    <string name="service_badge_brakes">مكبح</string>
+    <string name="service_badge_battery">بطارية</string>
+    <string name="service_badge_inspection">فحص</string>
+    <string name="service_badge_filters">فلتر</string>
+    <string name="service_badge_fluids">سائل</string>
+    <string name="service_badge_repair">إصلاح</string>
+    <string name="service_badge_other">متنوع</string>
+
+    <!-- Domain: Theme & Forecast Confidence -->
+    <string name="theme_system">النظام</string>
+    <string name="theme_dark">كربون داكن</string>
+    <string name="theme_light">ورق الدليل</string>
+    <string name="confidence_low">منخفض</string>
+    <string name="confidence_medium">متوسط</string>
+    <string name="confidence_high">مرتفع</string>
+
+    <!-- Service Countdown Formats -->
+    <string name="countdown_overdue_dist">%1$s متأخر %2$d %3$s</string>
+    <string name="countdown_overdue_days">%1$s متأخر %2$dي</string>
+    <string name="countdown_due_dist">%1$s خلال %2$d %3$s</string>
+    <string name="countdown_due_days">%1$s خلال %2$dي</string>
+    <string name="countdown_ok">%1$s سليم</string>
+
+    <!-- Widget & Service Reminders -->
+    <string name="widget_no_vehicle_title">مرآب أكسل لوج</string>
+    <string name="widget_no_vehicle_odo">لا توجد مركبة بعد</string>
+    <string name="widget_no_vehicle_headline">انقر +وقود لبدء سجل الصيانة</string>
+    <string name="widget_all_clear">جميع الفترات سليمة</string>
+    <string name="widget_status_due">موعد صيانة</string>
+    <string name="widget_status_ok">العدادات سليمة</string>
+    <string name="widget_btn_fuel">+ وقود</string>
+    <string name="widget_btn_service">+ صيانة</string>
+    <string name="reminder_channel_name">العد التنازلي لفترات الصيانة</string>
+    <string name="reminder_channel_desc">تذكيرات محلية عند اقتراب مواعيد الزيت أو الإطارات أو المكابح أو الفحص.</string>
+    <string name="reminder_add_vehicle_first">أضف مركبة أولاً لتقييم فترات الصيانة.</string>
+    <string name="reminder_all_healthy">جميع فترات الصيانة (%1$d) بحالة سليمة.</string>
+    <string name="reminder_notif_title">تنبيه صيانة أكسل لوج (%1$d)</string>
+
+    <!-- Cluster Screen & Canvas -->
+    <string name="cluster_empty_title">لوحة مرآب أكسل لوج</string>
+    <string name="cluster_empty_body" formatted="false">تتبّع استهلاك الوقود، والعد التنازلي للصيانة، وفك رموز VIN، وأدلة أعطال OBD-II بنسبة 100% دون إنترنت وبلا إعلانات أو حسابات.</string>
+    <string name="cluster_btn_add_first_vehicle">أضف مركبتك الأولى</string>
+    <string name="cluster_btn_load_demo">تحميل مرآب تجريبي (Outback + EV)</string>
+    <string name="cluster_btn_add_vehicle_short">مركبة</string>
+    <string name="cluster_fuel_cost_per_unit">تكلفة الوقود / %1$s</string>
+    <string name="cluster_btn_fill_up">+ تعبئة</string>
+    <string name="cluster_btn_service">+ صيانة</string>
+    <string name="cluster_cd_scan_ocr">مسح عداد المسافات أو مضخة الوقود</string>
+    <string name="cluster_section_wear_gauges">مؤشرات استهلاك الصيانة</string>
+    <string name="cluster_badge_tracked">%1$d مُتتبَّع</string>
+    <string name="cluster_predictive_feature_title">محرك التنبؤ بالصيانة وشذوذ الاستهلاك</string>
+    <string name="cluster_predictive_title">القياس التنبؤي ورادار الشذوذ</string>
+    <string name="cluster_badge_pro_active">PRO مُفعّل</string>
+    <string name="cluster_predictive_locked_desc" formatted="false">فعّل معاينة Pro في الإعدادات لعرض رسوم خط الأساس، واكتشاف انخفاض الكفاءة &gt;=15%، والتنبؤ بمواعيد الصيانة من معدل قيادتك اليومي.</string>
+    <string name="cluster_btn_preview_predictive">معاينة التحليلات التنبؤية</string>
+    <string name="cluster_driving_pace">معدل القيادة: %1$s %2$s/يوم (ثقة %3$s)</string>
+    <string name="cluster_next_forecast">التوقع التالي: %1$s متوقع حول %2$s</string>
+    <string name="cluster_cd_anomaly">شذوذ في كفاءة الوقود</string>
+    <string name="cluster_anomaly_drop">انخفاض الكفاءة: -%1$d%% مقارنة بالأساس (%2$s %3$s)</string>
+    <string name="cluster_anomaly_check">افحص: %1$s</string>
+    <string name="cluster_recent_entries">أحدث إدخالات السجل</string>
+    <string name="cluster_recent_empty">انقر + تعبئة أو + صيانة أعلاه لبدء سجل عداد المسافات الموثّق.</string>
+    <string name="cluster_badge_fuel">وقود</string>
+    <string name="cluster_fuel_entry_title">%1$s @ %2$d %3$s</string>
+    <string name="gauge_due">مستحق</string>
+    <string name="gauge_ok">جيد</string>
+    <string name="gauge_overdue">متأخر</string>
+    <string name="gauge_unit_left">متبقي %1$s</string>
+    <string name="gauge_days_left">يوم متبقٍ</string>
+    <string name="gauge_cd">%1$s: %2$s</string>
+    <string name="odometer_cd">عداد المسافات %1$s %2$s</string>
+    <string name="chart_need_more_fills">سجّل 3 تعبئات كاملة على الأقل لرسم اتجاه الكفاءة والشذوذ.</string>
+    <string name="chart_cd">مخطط اتجاه كفاءة الوقود عبر %1$d تعبئات مع %2$d حالات شذوذ.</string>
+    <string name="anomaly_ev_cause_1">برودة الجو / حمل تكييف المقصورة</string>
+    <string name="anomaly_ev_cause_2">انخفاض ضغط الإطارات (+مقاومة التدحرج)</string>
+    <string name="anomaly_ev_cause_3">حامل السقف / سرعة عالية على الطريق السريع</string>
+    <string name="anomaly_ice_cause_1">انخفاض ضغط الإطارات أو احتكاك فكّي المكابح</string>
+    <string name="anomaly_ice_cause_2">انسداد فلتر هواء المحرك أو تلف شمعات الإشعال</string>
+    <string name="anomaly_ice_cause_3">انحراف حساس O2 / MAF أو خلطة وقود الشتاء</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_tab_fuel">التعبئات</string>
+    <string name="logbook_tab_services">الصيانة</string>
+    <string name="logbook_tab_intervals">الفترات</string>
+    <string name="logbook_counts_summary">%1$d تعبئات · %2$d صيانات</string>
+    <string name="logbook_btn_resale_pdf">ملف البيع PDF</string>
+    <string name="logbook_btn_pdf_pro">PDF (Pro)</string>
+    <string name="logbook_delete_fuel_title">حذف سجل التعبئة؟</string>
+    <string name="logbook_delete_fuel_body">سيؤدي هذا إلى إزالة سجل التعبئة وإعادة حساب عداد المسافات وكفاءة الوقود لمركبتك.</string>
+    <string name="logbook_delete_service_title">حذف سجل الصيانة؟</string>
+    <string name="logbook_delete_service_body">سيؤدي هذا إلى إزالة سجل الصيانة وتحديث العد التنازلي لفترات الصيانة المتبقية.</string>
+    <string name="logbook_empty_title">لم يتم اختيار مركبة</string>
+    <string name="logbook_empty_body">أضف مركبة في تبويب العدادات لعرض سجلات الوقود والصيانة.</string>
+    <string name="logbook_btn_log_fuel">تسجيل تعبئة وقود</string>
+    <string name="logbook_fuel_empty">لا توجد تعبئات مسجلة لـ %1$s بعد. سجّل خزّانين كاملين أو أكثر لحساب الكفاءة.</string>
+    <string name="logbook_badge_partial">جزئي</string>
+    <string name="logbook_cd_delete_fuel">حذف التعبئة</string>
+    <string name="logbook_btn_log_service">تسجيل خدمة صيانة</string>
+    <string name="logbook_service_empty">لا توجد سجلات صيانة لـ %1$s بعد. سجّل أعمال الزيت أو الإطارات أو المكابح.</string>
+    <string name="logbook_next_due_at">الموعد القادم عند %1$d %2$s</string>
+    <string name="logbook_cd_delete_service">حذف سجل الصيانة</string>
+    <string name="logbook_btn_add_interval">إضافة فترة صيانة مخصصة</string>
+    <string name="logbook_interval_every_dist">كل %1$d %2$s</string>
+    <string name="logbook_interval_every_months">كل %1$d شهر</string>
+
+    <!-- Field Guide Screen & VIN Decoder -->
+    <string name="guide_title">الدليل الميداني دون إنترنت</string>
+    <string name="guide_subtitle">لا يلزم إنترنت · حسابات VIN ISO-3779 وأضواء الطبلون وOBD-II</string>
+    <string name="guide_tab_vin">فاكّ VIN</string>
+    <string name="guide_tab_lights">أضواء الطبلون</string>
+    <string name="guide_tab_obd">رموز OBD-II</string>
+    <string name="guide_vin_label">رقم VIN من 17 خانة</string>
+    <string name="guide_vin_placeholder">مثال: 4S4BSANC1K3214567</string>
+    <string name="guide_vin_supporting">%1$d/17 خانة · الأحرف I وO وQ محظورة وفق ISO-3779</string>
+    <string name="guide_vin_row_manufacturer">الشركة المصنعة (WMI)</string>
+    <string name="guide_vin_row_origin">منطقة المنشأ</string>
+    <string name="guide_vin_row_year">سنة الطراز</string>
+    <string name="guide_vin_row_vds">واصف المركبة (VDS)</string>
+    <string name="guide_vin_row_plant_serial">المصنع / الرقم التسلسلي</string>
+    <string name="guide_vin_save_to_vehicle">حفظ VIN محليًا في %1$s</string>
+    <string name="guide_vin_banner_empty">أدخل VIN لفك الرمز</string>
+    <string name="guide_vin_banner_valid">رقم تحقق ISO-3779 صالح</string>
+    <string name="guide_vin_banner_non_na">صيغة 17 خانة صالحة (WMI خارج أمريكا الشمالية)</string>
+    <string name="guide_vin_banner_notice">ملاحظة التحقق</string>
+    <string name="guide_sample_vin_outback">2019 Subaru Outback</string>
+    <string name="guide_sample_vin_ioniq">2023 Hyundai Ioniq 5</string>
+    <string name="guide_sample_vin_f150">2022 Ford F-150</string>
+    <string name="guide_lights_search_placeholder">ابحث عن ضوء تحذير (زيت، ABS، بطارية، EV)…</string>
+    <string name="guide_lights_empty">لا توجد أضواء تحذير مطابقة. امسح البحث أو بدّل درجة الخطورة.</string>
+    <string name="guide_obd_search_placeholder">ابحث عن رمز P أو عَرَض (P0420، تقطيع، خليط فقير)…</string>
+    <string name="guide_obd_empty">لا توجد رموز OBD-II مطابقة. جرّب P0420 أو P0300 أو P0171 أو رموز ABS/EV.</string>
+    <string name="guide_obd_symptoms">الأعراض: %1$s</string>
+    <string name="guide_obd_quick_check">فحص سريع: %1$s</string>
+    <string name="guide_sheet_roadside_action">الإجراء على جانب الطريق</string>
+    <string name="guide_sheet_common_causes">الأسباب الشائعة</string>
+
+    <!-- Diagnostic Guide Severities -->
+    <string name="severity_critical_stop">توقف فورًا بأمان</string>
+    <string name="severity_critical_stop_summary">توقف بأمان في أقرب وقت ممكن وأطفئ المحرك.</string>
+    <string name="severity_caution_service">افحص قريبًا</string>
+    <string name="severity_caution_service_summary">يمكن إكمال الرحلة الضرورية بحذر؛ افحص قريبًا.</string>
+    <string name="severity_info">إرشادي</string>
+    <string name="severity_info_summary">نظام نشط أو تذكير بسيط؛ القيادة آمنة.</string>
+
+    <!-- Diagnostic Guide: Warning Lights -->
+    <string name="wl_oil_pressure_name">انخفاض ضغط زيت المحرك</string>
+    <string name="wl_oil_pressure_meaning">انخفض ضغط دوران الزيت عن حد التزييت الآمن.</string>
+    <string name="wl_oil_pressure_action">توقف جانبًا فورًا، أطفئ المحرك، انتظر 3 دقائق، افحص مقياس الزيت.</string>
+    <string name="wl_oil_pressure_cause_1">نقص حاد في الزيت</string>
+    <string name="wl_oil_pressure_cause_2">تعطل مضخة الزيت</string>
+    <string name="wl_oil_pressure_cause_3">عطل حساس الضغط</string>
+
+    <string name="wl_coolant_temp_name">ارتفاع حرارة سائل التبريد</string>
+    <string name="wl_coolant_temp_meaning">سخونة زائدة لسائل التبريد (&gt;115°C / 240°F)؛ خطر التواء رأس المحرك.</string>
+    <string name="wl_coolant_temp_action">أطفئ التكييف، شغّل التدفئة على الأقصى، توقف بأمان؛ لا تفتح غطاء الرديتر ساخنًا أبدًا.</string>
+    <string name="wl_coolant_temp_cause_1">انفجار خرطوم التبريد</string>
+    <string name="wl_coolant_temp_cause_2">ثرموستات عالق مغلقًا</string>
+    <string name="wl_coolant_temp_cause_3">عطل المروحة</string>
+
+    <string name="wl_brake_fluid_name">نظام المكابح / نقص السائل</string>
+    <string name="wl_brake_fluid_meaning">فرامل اليد مشدودة أو نقص حرج في سائل أو ضغط المكابح الهيدروليكي.</string>
+    <string name="wl_brake_fluid_action">تأكد من تحرير فرامل اليد؛ إن بقي مضاءً اختبر الدواسة بحذر وتوقف.</string>
+    <string name="wl_brake_fluid_cause_1">تسرب في أنبوب أو فكّ المكابح</string>
+    <string name="wl_brake_fluid_cause_2">تآكل أقمشة المكابح</string>
+    <string name="wl_brake_fluid_cause_3">عطل منظم ABS</string>
+
+    <string name="wl_charging_alt_name">عطل الشحن / مولد 12V</string>
+    <string name="wl_charging_alt_meaning">المولد أو محول DC-DC لا يشحن بطارية 12V؛ سيتوقف المحرك.</string>
+    <string name="wl_charging_alt_action">أطفئ التكييف وتدفئة المقاعد واتجه مباشرة لمكان آمن أو ورشة.</string>
+    <string name="wl_charging_alt_cause_1">عطل المولد (الدينامو)</string>
+    <string name="wl_charging_alt_cause_2">انقطاع سير المحرك</string>
+    <string name="wl_charging_alt_cause_3">تآكل أصابع البطارية</string>
+
+    <string name="wl_ev_isolation_name">الجهد العالي EV / حد القدرة</string>
+    <string name="wl_ev_isolation_meaning">عطل عزل الجهد العالي أو حد حرارة العاكس (\'وضع السلحفاة\').</string>
+    <string name="wl_ev_isolation_action">اخرج من الطريق السريع فورًا؛ قد ترفض السيارة التشغيل بعد النقل إلى Park.</string>
+    <string name="wl_ev_isolation_cause_1">عطل دائرة تبريد الجهد العالي</string>
+    <string name="wl_ev_isolation_cause_2">تسرب عزل أو قاطع</string>
+    <string name="wl_ev_isolation_cause_3">ضعف بطارية 12V المساعدة</string>
+
+    <string name="wl_mil_flashing_name">فحص المحرك (وامض)</string>
+    <string name="wl_mil_flashing_meaning">تقطيع إشعال نشط يضخ وقودًا غير محترق نحو دبة التلوث.</string>
+    <string name="wl_mil_flashing_action">ارفع قدمك عن الوقود وتوقف جانبًا؛ متابعة القيادة تتلف المحول الحفاز.</string>
+    <string name="wl_mil_flashing_cause_1">عطل ملف الإشعال (الكويل)</string>
+    <string name="wl_mil_flashing_cause_2">تلف شمعة الإشعال</string>
+    <string name="wl_mil_flashing_cause_3">التصاق بخاخ الوقود</string>
+
+    <string name="wl_mil_steady_name">فحص المحرك (ثابت)</string>
+    <string name="wl_mil_steady_meaning">عطل انبعاثات أو نقل حركة مسجل في الكمبيوتر (رمز OBD-II نشط).</string>
+    <string name="wl_mil_steady_action">افحص غطاء الوقود؛ القيادة الهادئة آمنة إن كان الأداء سلسًا؛ افحص OBD-II.</string>
+    <string name="wl_mil_steady_cause_1">غطاء وقود مرتخٍ (P0455)</string>
+    <string name="wl_mil_steady_cause_2">حساس O2 / المحول الحفاز (P0420)</string>
+    <string name="wl_mil_steady_cause_3">حساس MAF / صمام EVAP</string>
+
+    <string name="wl_srs_airbag_name">عطل الوسائد الهوائية SRS</string>
+    <string name="wl_srs_airbag_meaning">قد لا تنتفخ الوسائد الهوائية أو شدادات الأحزمة عند التصادم.</string>
+    <string name="wl_srs_airbag_action">يمكن القيادة للورشة؛ الحماية التصادمية منخفضة حتى الفحص.</string>
+    <string name="wl_srs_airbag_cause_1">ارتخاء فيش تحت المقعد</string>
+    <string name="wl_srs_airbag_cause_2">شريط عجلة القيادة الحلزوني</string>
+    <string name="wl_srs_airbag_cause_3">سجل انخفاض جهد 12V</string>
+
+    <string name="wl_eps_steering_name">عطل التوجيه الكهربائي EPS</string>
+    <string name="wl_eps_steering_meaning">تعطل مساعد التوجيه؛ ستشعر بثقل المقود في السرعات البطيئة.</string>
+    <string name="wl_eps_steering_action">توقف جانبًا، أعد التشغيل بعد 30 ثانية لإعادة ضبط EPS؛ أمسك المقود بكلتا يديك.</string>
+    <string name="wl_eps_steering_cause_1">ضعف بطارية 12V</string>
+    <string name="wl_eps_steering_cause_2">انحراف حساس زاوية المقود</string>
+    <string name="wl_eps_steering_cause_3">سخونة زائدة لمحرك EPS</string>
+
+    <string name="wl_abs_fault_name">نظام منع انغلاق المكابح ABS</string>
+    <string name="wl_abs_fault_meaning">المكابح الهيدروليكية لا تزال تعمل، لكن نبض منع الانغلاق معطّل.</string>
+    <string name="wl_abs_fault_action">اترك مسافة توقف إضافية على الطرق المبللة؛ افحص حساسات سرعة العجلات.</string>
+    <string name="wl_abs_fault_cause_1">تلف سلك حساس العجلة</string>
+    <string name="wl_abs_fault_cause_2">تضرر حلقة الاستشعار</string>
+    <string name="wl_abs_fault_cause_3">انخفاض جهد البطارية</string>
+
+    <string name="wl_tpms_tire_name">انخفاض ضغط الإطارات (TPMS)</string>
+    <string name="wl_tpms_tire_meaning" formatted="false">ضغط الإطار أقل بنسبة &gt;=25% من المواصفة الباردة أو نفدت بطارية الحساس.</string>
+    <string name="wl_tpms_tire_action">افحص الإطارات الـ 4 + الاحتياطي بمقياس؛ الوميض ثم الثبات يعني تلف الحساس.</string>
+    <string name="wl_tpms_tire_cause_1">ثقب بطيء بمسمار</string>
+    <string name="wl_tpms_tire_cause_2">انخفاض الضغط في الطقس البارد</string>
+    <string name="wl_tpms_tire_cause_3">تقدم عمر بطارية TPMS</string>
+
+    <string name="wl_esc_traction_name">التحكم بالجر / الثبات</string>
+    <string name="wl_esc_traction_meaning">وميض = تصحيح الانزلاق نشط. ثابت = إيقاف ESC أو عطل حساس.</string>
+    <string name="wl_esc_traction_action">خفف الوقود على الأسطح الزلقة؛ تجنب المناورات الحادة إن كان ثابتًا.</string>
+    <string name="wl_esc_traction_cause_1">انزلاق عجلة على ماء أو حصى</string>
+    <string name="wl_esc_traction_cause_2">معايرة التوجيه</string>
+    <string name="wl_esc_traction_cause_3">حساس ABS</string>
+
+    <string name="wl_dpf_regen_name">مرشح سخام الديزل DPF</string>
+    <string name="wl_dpf_regen_meaning">مرشح جسيمات الديزل يحتاج لتجديد بالحرق على الطريق السريع.</string>
+    <string name="wl_dpf_regen_action">قد بسرعة ثابتة &gt;45 ميل/س أو 70 كم/س لمدة 20–30 دقيقة؛ تجنب التوقف مع تشغيل المحرك.</string>
+    <string name="wl_dpf_regen_cause_1">كثرة الرحلات القصيرة بالمدينة</string>
+    <string name="wl_dpf_regen_cause_2">خرطوم ضغط العادم</string>
+    <string name="wl_dpf_regen_cause_3">انخفاض حرارة غاز العادم</string>
+
+    <string name="wl_low_fuel_name">انخفاض الوقود / احتياطي الشحن</string>
+    <string name="wl_low_fuel_meaning" formatted="false">يتبقى نحو 10–15% من الوقود أو احتياطي البطارية عالية الجهد.</string>
+    <string name="wl_low_fuel_action">تزود بالوقود قريبًا لتبقى مضخة الخزان مغمورة ومبردة.</string>
+    <string name="wl_low_fuel_cause_1">الوصول إلى الاحتياطي</string>
+
+    <string name="wl_washer_fluid_name">انخفاض سائل مساحات الزجاج</string>
+    <string name="wl_washer_fluid_meaning">خزان سائل تنظيف الزجاج الأمامي منخفض.</string>
+    <string name="wl_washer_fluid_action">املأ بسائل مساحات مخصص (مضاد تجمد في الأجواء الباردة).</string>
+    <string name="wl_washer_fluid_cause_1">الخزان فارغ</string>
+
+    <!-- Diagnostic Guide: OBD-II Systems -->
+    <string name="obd_sys_air_fuel">الهواء/الوقود</string>
+    <string name="obd_sys_cooling">التبريد</string>
+    <string name="obd_sys_fuel_trim">معايرة الوقود</string>
+    <string name="obd_sys_ignition">الإشعال</string>
+    <string name="obd_sys_timing">التوقيت</string>
+    <string name="obd_sys_emissions">الانبعاثات</string>
+    <string name="obd_sys_evap">تبخر الوقود EVAP</string>
+    <string name="obd_sys_drivetrain">نقل الحركة</string>
+    <string name="obd_sys_idle">التوقف (Idle)</string>
+    <string name="obd_sys_electrical">الكهرباء</string>
+    <string name="obd_sys_transmission">ناقل الحركة</string>
+    <string name="obd_sys_hybrid_ev">هجين/كهربائي</string>
+    <string name="obd_sys_diesel">ديزل</string>
+    <string name="obd_sys_throttle">الخانق</string>
+    <string name="obd_sys_chassis_abs">الشاصي/ABS</string>
+    <string name="obd_sys_network">الشبكة</string>
+
+    <!-- Diagnostic Guide: OBD-II Codes -->
+    <string name="obd_p0101_title">نطاق/أداء حساس تدفق الهواء (MAF)</string>
+    <string name="obd_p0101_symptoms">تردد بالتسارع، اهتزاز بالوقوف، زيادة الاستهلاك</string>
+    <string name="obd_p0101_check">افحص مشابك السحب ونظّف حساس MAF برذاذ مخصص له.</string>
+
+    <string name="obd_p0113_title">إشارة مرتفعة لحساس حرارة الهواء الداخل (IAT)</string>
+    <string name="obd_p0113_symptoms">صعوبة التشغيل البارد، خليط غني بالوقود</string>
+    <string name="obd_p0113_check">تأكد من تثبيت قابس حساس علبة الهواء بإحكام.</string>
+
+    <string name="obd_p0128_title">حرارة الثرموستات دون حد التنظيم</string>
+    <string name="obd_p0128_symptoms">بطء تدفئة المقصورة، انخفاض الكفاءة على السريع</string>
+    <string name="obd_p0128_check">افحص خرطوم الرديتر العلوي أثناء التسخين؛ استبدل الثرموستات.</string>
+
+    <string name="obd_p0171_title">الخليط فقير جدًا (الضفة 1)</string>
+    <string name="obd_p0171_symptoms">تذبذب الوقوف، تقطيع خليط فقير، تغير الاستهلاك</string>
+    <string name="obd_p0171_check">استمع لصوت صفير تسرب هواء في خراطيم الفاكيوم حول الثلاجة.</string>
+
+    <string name="obd_p0172_title">الخليط غني جدًا (الضفة 1)</string>
+    <string name="obd_p0172_symptoms">رائحة وقود، ضعف الكفاءة، سخام عادم داكن</string>
+    <string name="obd_p0172_check">افحص قيم معايرة الوقود وشم مقياس الزيت لاحتمال اختلاط الوقود.</string>
+
+    <string name="obd_p0174_title">الخليط فقير جدًا (الضفة 2)</string>
+    <string name="obd_p0174_symptoms">اهتزاز عند الوقوف في محركات V6/V8</string>
+    <string name="obd_p0174_check">افحص مجاري الهواء المشتركة وقم باختبار الدخان للسحب.</string>
+
+    <string name="obd_p0300_title">تقطيع إشعال عشوائي / متعدد الأسطوانات</string>
+    <string name="obd_p0300_symptoms">اهتزاز بالوقوف، وميض لمبة المحرك، فقدان عزم</string>
+    <string name="obd_p0300_check">توقف عن القيادة إذا ومضت اللمبة؛ افحص الكويلات وتسرب الهواء.</string>
+
+    <string name="obd_p0301_title">اكتشاف تقطيع في الأسطوانة 1</string>
+    <string name="obd_p0301_symptoms">اهتزاز تحت الحمل، وقوف خشن</string>
+    <string name="obd_p0301_check">بدّل الكويل #1 مع #2 لترى إن انتقل العطل إلى P0302.</string>
+
+    <string name="obd_p0302_title">اكتشاف تقطيع في الأسطوانة 2</string>
+    <string name="obd_p0302_symptoms">وقوف خشن، تسارع بطيء</string>
+    <string name="obd_p0302_check">بدّل الكويل #2 مع الأسطوانة المجاورة لعزل العطل.</string>
+
+    <string name="obd_p0303_title">اكتشاف تقطيع في الأسطوانة 3</string>
+    <string name="obd_p0303_symptoms">اهتزاز بالوقوف، رائحة وقود</string>
+    <string name="obd_p0303_check">افحص غطاء الكويل بحثًا عن آثار شرارة أو زيت في البئر.</string>
+
+    <string name="obd_p0304_title">اكتشاف تقطيع في الأسطوانة 4</string>
+    <string name="obd_p0304_symptoms">تعثر المحرك، زيادة الاستهلاك</string>
+    <string name="obd_p0304_check">تحقق من قفل فيش الكويل وخلوص شمعة الإشعال.</string>
+
+    <string name="obd_p0325_title">عطل دائرة حساس الطرق (Knock) رقم 1</string>
+    <string name="obd_p0325_symptoms">تأخير التوقيت، ضعف العزم، كفاءة أقل</string>
+    <string name="obd_p0325_check">افحص مقاومة فيش حساس الطرق والأسلاك.</string>
+
+    <string name="obd_p0335_title">عطل دائرة A لحساس موضع الكرنك</string>
+    <string name="obd_p0335_symptoms">دوران السلف دون تشغيل أو توقف مفاجئ</string>
+    <string name="obd_p0335_check">افحص موصل حساس الكرنك قرب الحذافة أو البكرة.</string>
+
+    <string name="obd_p0340_title">عطل دائرة A لحساس عمود الكامات</string>
+    <string name="obd_p0340_symptoms">تأخر التشغيل، وضع الطوارئ، انطفاء</string>
+    <string name="obd_p0340_check">افحص مستوى زيت المحرك فورًا؛ وافحص فيش حساس الكامات.</string>
+
+    <string name="obd_p0401_title">تدفق EGR غير كافٍ</string>
+    <string name="obd_p0401_symptoms">طرقعة شرارة عند الضغط الخفيف على الوقود</string>
+    <string name="obd_p0401_check">نظّف ممرات EGR وتحقق من حركة الصمام.</string>
+
+    <string name="obd_p0420_title">كفاءة المحول الحفاز دون الحد (B1)</string>
+    <string name="obd_p0420_symptoms">غالبًا بلا أعراض؛ رائحة كبريت أحيانًا</string>
+    <string name="obd_p0420_check">افحص وصلة العادم المرنة بحثًا عن تسرب قبل استبدال دبة البيئة.</string>
+
+    <string name="obd_p0430_title">كفاءة المحول الحفاز دون الحد (B2)</string>
+    <string name="obd_p0430_symptoms">لمبة محرك ثابتة، رسوب فحص الانبعاثات</string>
+    <string name="obd_p0430_check">قارن إشارات حساس O2 الأمامي بالخلفي.</string>
+
+    <string name="obd_p0440_title">عطل نظام التحكم بتبخر الوقود (EVAP)</string>
+    <string name="obd_p0440_symptoms">رائحة بخار وقود، لمبة محرك ثابتة</string>
+    <string name="obd_p0440_check">أحكم إغلاق غطاء خزان الوقود؛ امسح الرمز وأعد الاختبار.</string>
+
+    <string name="obd_p0442_title">تسرب صغير في نظام EVAP</string>
+    <string name="obd_p0442_symptoms">لا توجد أعراض قيادة</string>
+    <string name="obd_p0442_check">استبدل جلدة غطاء البنزين أو الغطاء؛ افحص صمام التبخير.</string>
+
+    <string name="obd_p0455_title">تسرب كبير في نظام EVAP</string>
+    <string name="obd_p0455_symptoms">رائحة وقود قرب العجلة الخلفية، لمبة ثابتة</string>
+    <string name="obd_p0455_check">أعد إغلاق غطاء البنزين حتى يطقطق؛ افحص عنق التعبئة.</string>
+
+    <string name="obd_p0456_title">تسرب دقيق جدًا في نظام EVAP (0.020 بوصة)</string>
+    <string name="obd_p0456_symptoms">بلا أعراض؛ لمبة متكررة</string>
+    <string name="obd_p0456_check">نظّف حافة فتحة التعبئة وجلدة غطاء الوقود.</string>
+
+    <string name="obd_p0500_title">عطل حساس سرعة المركبة (VSS)</string>
+    <string name="obd_p0500_symptoms">تعطل عداد السرعة، تبديلات قاسية، ضوء ABS</string>
+    <string name="obd_p0500_check">افحص فيش ABS بالفلنجات وحساس سرعة القير.</string>
+
+    <string name="obd_p0505_title">عطل نظام التحكم بهواء الوقوف (IAC)</string>
+    <string name="obd_p0505_symptoms">تذبذب أو انطفاء عند الإشارات المرورية</string>
+    <string name="obd_p0505_check">نظّف بوابة الهواء (الثروتل) بمنظف مخصص للخانق.</string>
+
+    <string name="obd_p0562_title">جهد النظام منخفض</string>
+    <string name="obd_p0562_symptoms">إضاءة خافتة، عدادات متقلبة، رموز وهمية</string>
+    <string name="obd_p0562_check">اختبر بطارية 12V تحت الحمل (12.6V متوقفة / 13.8-14.4V شغالة).</string>
+
+    <string name="obd_p0700_title">عطل نظام التحكم بناقل الحركة</string>
+    <string name="obd_p0700_symptoms">قفل الترس بوضع الطوارئ، تأخر التبديل</string>
+    <string name="obd_p0700_check">اقرأ الرموز الفرعية P07xx لكمبيوتر القير وافحص مستوى زيت ATF.</string>
+
+    <string name="obd_p0715_title">دائرة حساس سرعة الدخل / التوربين</string>
+    <string name="obd_p0715_symptoms">تبديلات خشنة، انزلاق، ثبات على الترس 2/3</string>
+    <string name="obd_p0715_check">افحص فيش حساس سرعة القير وحالة السائل.</string>
+
+    <string name="obd_p0740_title">دائرة قابض محول العزم (TCC)</string>
+    <string name="obd_p0740_symptoms">ارتفاع RPM على السريع وانخفاض الكفاءة</string>
+    <string name="obd_p0740_check">افحص لون ومستوى زيت ATF؛ اختبر صمام قفل TCC.</string>
+
+    <string name="obd_p0a80_title">استبدل حزمة البطارية الهجينة</string>
+    <string name="obd_p0a80_symptoms">عمل المحرك باستمرار، هبوط سريع للشحن، ضعف الكفاءة</string>
+    <string name="obd_p0a80_check">نظّف فلتر هواء تبريد البطارية الهجينة المسدود أولاً!</string>
+
+    <string name="obd_p2002_title">كفاءة مصيدة الجسيمات دون الحد</string>
+    <string name="obd_p2002_symptoms">وضع الطوارئ، تكرار التجديد، سخام</string>
+    <string name="obd_p2002_check">افحص خراطيم السيليكون لحساس ضغط DPF بحثًا عن تشققات.</string>
+
+    <string name="obd_p2135_title">تطابق موضع الخانق / الدعسة</string>
+    <string name="obd_p2135_symptoms">انخفاض مفاجئ بقدرة المحرك / وضع الطوارئ</string>
+    <string name="obd_p2135_check">أطفئ وشغّل السويتش لاختبار التعافي؛ نظّف موصل الثروتل.</string>
+
+    <string name="obd_p2187_title">الخليط فقير جدًا عند الوقوف (الضفة 1)</string>
+    <string name="obd_p2187_symptoms">وقوف خشن يتحسن على سرعة الطريق السريع</string>
+    <string name="obd_p2187_check">افحص شفط صمام PCV وجلدة مقياس الزيت.</string>
+
+    <string name="obd_c0035_title">دائرة حساس سرعة العجلة الأمامية اليسرى</string>
+    <string name="obd_c0035_symptoms">إضاءة لمبتي ABS + مانع الانزلاق</string>
+    <string name="obd_c0035_check">افحص ضفيرة قوس العجلة الأمامية اليسرى خلف هوب المكابح.</string>
+
+    <string name="obd_u0100_title">فقدان الاتصال مع ECM/PCM</string>
+    <string name="obd_u0100_symptoms">عدم التشغيل أو سلسلة تحذيرات بالعدادات</string>
+    <string name="obd_u0100_check">افحص أصابع البطارية والفيوزات الرئيسية بحجرة المحرك.</string>
+
+    <!-- Modals & Entry Sheets -->
+    <string name="sheet_fuel_title_new">تسجيل تعبئة</string>
+    <string name="sheet_fuel_title_edit">تعديل التعبئة</string>
+    <string name="sheet_fuel_btn_scan_pro">مسح العداد / شاشة المضخة</string>
+    <string name="sheet_fuel_btn_scan_free">مسح العداد / المضخة (Pro)</string>
+    <string name="sheet_fuel_btn_save">حفظ التعبئة</string>
+    <string name="sheet_fuel_btn_update">تحديث التعبئة</string>
+    <string name="sheet_fuel_full_tank_title">خزان ممتلئ / شحن كامل</string>
+    <string name="sheet_fuel_full_tank_sub">مطلوب لحساب استهلاك المقطع بدقة من الفل إلى الفل</string>
+    <string name="sheet_fuel_missed_title">تعبئة سابقة مفقودة</string>
+    <string name="sheet_fuel_missed_sub">يعيد ضبط خط الأساس حتى لا تشوّه الإيصالات الفائتة الحساب</string>
+    <string name="sheet_fuel_grade_label">درجة الوقود / الشاحن (اختياري)</string>
+    <string name="sheet_fuel_grade_placeholder">مثال: بنزين 95، ديزل، شاحن منزلي L2</string>
+    <string name="sheet_notes_optional">ملاحظات (اختياري)</string>
+    <string name="sheet_fuel_volume_label">الكمية (%1$s)</string>
+    <string name="sheet_fuel_total_label">الإجمالي (%1$s)</string>
+    <string name="sheet_fuel_trip_delta">+%1$d %2$s رحلة</string>
+    <string name="sheet_fuel_est_eco">تقدير %1$s %2$s</string>
+    <string name="sheet_service_title_new">تسجيل صيانة</string>
+    <string name="sheet_service_title_edit">تعديل الصيانة</string>
+    <string name="sheet_service_label_title">عنوان الصيانة</string>
+    <string name="sheet_service_label_notes">الورشة، القطع، عزم الشد، ملاحظات</string>
+    <string name="sheet_service_btn_save">حفظ سجل الصيانة</string>
+    <string name="sheet_service_btn_update">تحديث سجل الصيانة</string>
+    <string name="sheet_service_label_cost">التكلفة (%1$s)</string>
+    <string name="sheet_service_label_next_due">الموعد القادم (%1$s)</string>
+    <string name="err_invalid_odometer">أدخل قراءة عداد مسافات صالحة.</string>
+    <string name="err_invalid_volume">أدخل كمية أكبر من 0.</string>
+    <string name="err_invalid_service_title">أدخل عنوان الصيانة.</string>
+    <string name="err_next_due_must_be_greater">يجب أن يكون عداد الصيانة القادمة أكبر من العداد الحالي.</string>
+    <string name="err_invalid_cost">أدخل تكلفة صالحة غير سالبة.</string>
+    <string name="err_invalid_next_due_odo">أدخل عداد صيانة قادمة صالحًا.</string>
+    <string name="stepper_odometer_label">عداد المسافات (%1$s)</string>
+
+    <!-- Vehicle & Interval Sheets -->
+    <string name="vehicle_sheet_add">إضافة مركبة</string>
+    <string name="vehicle_sheet_edit">تعديل المركبة</string>
+    <string name="vehicle_sheet_sub">محفوظ محليًا دون إنترنت · مرآب غير محدود</string>
+    <string name="vehicle_label_name">اسم العرض *</string>
+    <string name="vehicle_placeholder_name">مثال: 2019 Outback 2.5i</string>
+    <string name="vehicle_btn_save">حفظ المركبة</string>
+    <string name="vehicle_btn_update">تحديث المركبة</string>
+    <string name="vehicle_label_current_odo">العداد الحالي (%1$s)</string>
+    <string name="vehicle_label_vin">VIN (17 خانة · على الجهاز فقط)</string>
+    <string name="vehicle_label_notes">ملاحظات (الفئة، مقاس الإطار، لزوجة الزيت)</string>
+    <string name="vehicle_label_class">فئة المركبة</string>
+    <string name="vehicle_label_powertrain">منظومة الدفع ووحدة المسافة</string>
+    <string name="vehicle_odometer_in_unit">العداد بـ %1$s</string>
+    <string name="vehicle_label_year">السنة</string>
+    <string name="vehicle_label_make">الشركة</string>
+    <string name="vehicle_label_model">الطراز</string>
+    <string name="err_vehicle_name_empty">أدخل اسم المركبة.</string>
+    <string name="err_vehicle_odo_invalid">أدخل قراءة عداد صالحة غير سالبة.</string>
+    <string name="interval_sheet_add">إضافة قاعدة فترة</string>
+    <string name="interval_sheet_edit">تعديل قاعدة الفترة</string>
+    <string name="interval_btn_save">حفظ قاعدة الفترة</string>
+    <string name="interval_label_rule">تسمية القاعدة</string>
+    <string name="interval_label_every_dist">كل (%1$s)</string>
+    <string name="interval_label_every_months">أو كل (أشهر)</string>
+    <string name="interval_active_tracking">تتبع نشط</string>
+    <string name="err_rule_title_empty">حدد عنوانًا للقاعدة.</string>
+    <string name="err_rule_dist_invalid">أدخل مسافة موجبة صالحة.</string>
+    <string name="err_rule_months_invalid">أدخل فترة أشهر موجبة صالحة.</string>
+    <string name="err_rule_both_empty">حدد مسافة أو فترة أشهر واحدة على الأقل.</string>
+
+    <!-- OCR Scanner & Pro Gate -->
+    <string name="ocr_err_load_image">تعذر تحميل الصورة المختارة (صيغة غير مدعومة أو تتجاوز 25 ميغابايت).</string>
+    <string name="ocr_title">قراءة العداد والمضخة OCR</string>
+    <string name="ocr_subtitle" formatted="false">استخراج أرقام العداد وشاشة الوقود 100% على الجهاز</string>
+    <string name="ocr_cd_close">إغلاق ماسح OCR</string>
+    <string name="ocr_cd_preview">صورة ملتقطة للعداد أو المضخة</string>
+    <string name="ocr_scanning_msg">جارٍ تحليل أرقام اللوحة والمضخة…</string>
+    <string name="ocr_bench_title">منصة اختبار العداد والمضخة التجريبية</string>
+    <string name="ocr_bench_badge">اختبار فوري</string>
+    <string name="ocr_engine_fallback">OCR على الجهاز</string>
+    <string name="ocr_confidence_format">ثقة %1$d%%</string>
+    <string name="ocr_detected_odo">العداد المكتشف: %1$d</string>
+    <string name="ocr_unit_fallback">وحدات</string>
+    <string name="ocr_detected_vol">الكمية المكتشفة: %1$s %2$s</string>
+    <string name="ocr_detected_total">الإجمالي المكتشف: %1$s</string>
+    <string name="ocr_no_clear_values">لم تُقرأ قيم واضحة للعداد أو المضخة. النص الخام: %1$s</string>
+    <string name="ocr_raw_none">(لا شيء)</string>
+    <string name="ocr_btn_apply">تطبيق الحقول المستخرجة</string>
+    <string name="ocr_err_capture_failed">فشل التقاط الكاميرا. جرّب اختيار صورة أو استخدام منصة الاختبار.</string>
+    <string name="ocr_err_camera_warming">الكاميرا لا تزال تستعد. انتظر لحظة وحاول مجددًا.</string>
+    <string name="ocr_camera_unavailable">الكاميرا المباشرة غير متاحة على هذا الجهاز. اختر صورة للعداد/المضخة أو استخدم المنصة أدناه.</string>
+    <string name="ocr_grant_camera">امنح إذن الكاميرا لالتقاط العداد أو مضخة الوقود مباشرة، أو استورد من المعرض.</string>
+    <string name="ocr_btn_enable_camera">تفعيل الكاميرا</string>
+    <string name="ocr_btn_pick_photo">اختيار صورة</string>
+    <string name="ocr_align_badge">وجّه أرقام العداد أو المضخة هنا</string>
+    <string name="ocr_btn_snap_parse">التقاط وقراءة</string>
+    <string name="ocr_cd_pick_gallery">اختر صورة من المعرض</string>
+    <string name="demo_ocr_subaru_title">عداد كهرماني مضيء</string>
+    <string name="demo_ocr_subaru_sub">66,745 mi · شاشة LCD خلفية الإضاءة</string>
+    <string name="demo_ocr_pump_title">شاشة مضخة بنزين (غالون أمريكي)</string>
+    <string name="demo_ocr_pump_sub">14.82 GAL · $53.94</string>
+    <string name="demo_ocr_ev_title">شاشة شاحن سريع EV</string>
+    <string name="demo_ocr_ev_sub">48.60 kWh · $19.44</string>
+    <string name="pro_sheet_title">مجموعة أدوات أكسل لوج Pro</string>
+    <string name="pro_sheet_intro">%1$s جزء من أكسل لوج Pro. جرّب جميع مزايا Pro مجانًا عبر المعاينة داخل التطبيق أو قارن الخطط.</string>
+    <string name="pro_bullet_ocr_title">قراءة العداد والمضخة OCR على الجهاز</string>
+    <string name="pro_bullet_ocr_sub">استخرج المسافة والكمية والتكلفة الإجمالية دون إنترنت عبر CameraX والتعرف المحلي.</string>
+    <string name="pro_bullet_pred_title">محرك التنبؤ بالصيانة وشذوذ الكفاءة</string>
+    <string name="pro_bullet_pred_sub" formatted="false">تنبّأ بمواعيد الصيانة من سرعة القيادة واكتشف انخفاض الكفاءة &gt;=15%.</string>
+    <string name="pro_bullet_pdf_title">ملف إعادة بيع PDF متعدد الصفحات بهوية مخصصة</string>
+    <string name="pro_bullet_pdf_sub">صدّر سجل عداد موثق وتاريخ صيانة كامل لمشتري السيارات.</string>
+    <string name="pro_sheet_btn_active">معاينة Pro مفعلة</string>
+    <string name="pro_sheet_btn_try">جرّب مزايا Pro مجانًا</string>
+    <string name="pro_sheet_btn_compare">قارن الخطط المجانية وPro</string>
+    <string name="pro_sheet_btn_keep_free">الاستمرار بالإصدار المجاني</string>
+
+    <!-- Subscription & Plans -->
+    <string name="plan_monthly_title">الاشتراك الشهري</string>
+    <string name="plan_monthly_cadence">شهريًا</string>
+    <string name="plan_yearly_title">المرآب السنوي</string>
+    <string name="plan_yearly_cadence">سنويًا</string>
+    <string name="plan_yearly_badge" formatted="false">وفّر 44%</string>
+    <string name="plan_lifetime_title">سائق مدى الحياة</string>
+    <string name="plan_lifetime_cadence">فتح لمرة واحدة</string>
+    <string name="plan_lifetime_badge">أفضل قيمة</string>
+    <string name="sub_screen_title">خطط أكسل لوج</string>
+    <string name="sub_cd_back">العودة إلى الإعدادات</string>
+    <string name="sub_btn_pro_active">مجموعة Pro مفعلة</string>
+    <string name="sub_btn_upgrade_live">الترقية إلى %1$s (%2$s)</string>
+    <string name="sub_btn_try_free">جرّب أكسل لوج Pro مجانًا</string>
+    <string name="sub_btn_restore">استعادة المشتريات</string>
+    <string name="sub_btn_manage">إدارة الخطة</string>
+    <string name="sub_manage_fallback_status">افتح متجر Google Play &gt; الدفعات والاشتراكات لإدارة الخطط.</string>
+    <string name="sub_badge_pro_active">AXLELOG PRO مفعل</string>
+    <string name="sub_badge_free_core">الخطة المجانية الأساسية</string>
+    <string name="sub_status_pro_title">حزمة التشخيص وOCR الكاملة مفتوحة</string>
+    <string name="sub_status_free_title">المرآب الكامل دون إنترنت مشمول</string>
+    <string name="sub_status_pro_desc">المسح الضوئي OCR على الجهاز، وتنبيهات الشذوذ التنبؤية، وملفات البيع PDF مفعلة.</string>
+    <string name="sub_status_free_desc">قم بالترقية في أي وقت لمسح OCR والتوقعات التنبؤية وملفات البيع PDF.</string>
+    <string name="sub_compare_heading">المجانية الأساسية مقابل أكسل لوج Pro</string>
+    <string name="sub_col_capability">الميزة</string>
+    <string name="sub_col_free">مجاني</string>
+    <string name="sub_col_pro">PRO</string>
+    <string name="sub_cd_included">مشمول</string>
+    <string name="sub_cd_not_included">غير مشمول</string>
+    <string name="sub_row_1">مرآب غير محدود متعدد المركبات</string>
+    <string name="sub_row_2">كفاءة الوقود والكهرباء + التكلفة/المسافة</string>
+    <string name="sub_row_3">مؤشرات الصيانة RPM والتنبيهات المحلية</string>
+    <string name="sub_row_4">فاكّ VIN ودليل OBD-II دون إنترنت</string>
+    <string name="sub_row_5">استيراد/تصدير CSV ونسخ JSON الاحتياطية</string>
+    <string name="sub_row_6">قراءة العداد والمضخة OCR على الجهاز</string>
+    <string name="sub_row_7">الصيانة التنبؤية ورادار الشذوذ</string>
+    <string name="sub_row_8">ملف إعادة بيع PDF متعدد الصفحات</string>
+    <string name="sub_pricing_heading">خيارات عضوية Pro</string>
+    <string name="sub_badge_google_play">GOOGLE PLAY</string>
+    <string name="sub_badge_preview">معاينة</string>
+    <string name="sub_note_foss">تتيح لك هذه النسخة مفتوحة المصدر استكشاف كل ميزة Pro محليًا دون أي مدفوعات.</string>
+    <string name="sub_note_play_preview">تُفتح الاشتراكات عند النشر على Google Play. يمكنك تقييم جميع مزايا Pro مجانًا اليوم.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_mode_sign_in">تسجيل الدخول</string>
+    <string name="auth_mode_create">إنشاء حساب</string>
+    <string name="auth_topbar_title">حساب النسخ السحابي</string>
+    <string name="auth_cd_back">العودة إلى أكسل لوج</string>
+    <string name="auth_btn_continue_offline">المتابعة دون إنترنت وبلا حساب</string>
+    <string name="auth_btn_google">المتابعة باستخدام Google</string>
+    <string name="auth_hero_title">انسخ سجل مرآبك احتياطيًا</string>
+    <string name="auth_hero_desc">زامن مركباتك وتعبئاتك وسجلات صيانتك بخصوصية بين أجهزتك. تبقى أرقام VIN الحساسة على جهازك فقط.</string>
+    <string name="auth_hero_badge">اختياري · بلا إعلانات · لا تُرفع أرقام VIN أبدًا</string>
+    <string name="auth_or_divider">أو استخدم البريد الإلكتروني</string>
+    <string name="auth_btn_sign_in_email">تسجيل الدخول بالبريد</string>
+    <string name="auth_btn_create_account">إنشاء حساب أكسل لوج</string>
+    <string name="auth_label_driver_name">اسم السائق (اختياري)</string>
+    <string name="auth_label_email">البريد الإلكتروني</string>
+    <string name="auth_label_password">كلمة المرور</string>
+    <string name="auth_password_min_hint">6 أحرف على الأقل</string>
+    <string name="auth_btn_forgot_password">هل نسيت كلمة المرور؟</string>
+    <string name="auth_reset_dialog_title">إعادة تعيين كلمة المرور</string>
+    <string name="auth_reset_dialog_desc">أدخل البريد الإلكتروني المرتبط بحساب أكسل لوج وسنرسل رابط إعادة التعيين.</string>
+    <string name="auth_err_invalid_email">أدخل عنوان بريد إلكتروني صالحًا.</string>
+    <string name="auth_btn_send_reset">إرسال رابط التعيين</string>
+    <string name="auth_val_invalid_email">يرجى إدخال عنوان بريد إلكتروني صالح.</string>
+    <string name="auth_val_empty_password">يرجى إدخال كلمة المرور.</string>
+    <string name="auth_val_short_password">اختر كلمة مرور من 6 أحرف على الأقل.</string>
+
+    <!-- Garage & Settings -->
+    <string name="settings_title">المرآب والإعدادات</string>
+    <string name="settings_foss_title">إصدار الخصوصية دون إنترنت</string>
+    <string name="settings_foss_badge">FOSS</string>
+    <string name="settings_foss_desc" formatted="false">بناء دون إنترنت 100%: بلا خدمات Play، بلا Firebase، وبلا أذونات شبكة. تبقى كل المركبات والسجلات وأرقام VIN على جهازك فقط.</string>
+    <string name="settings_btn_export_local_json">تصدير نسخة JSON محلية</string>
+    <string name="settings_account_title">الحساب والنسخ السحابي</string>
+    <string name="settings_badge_connected">متصل</string>
+    <string name="settings_badge_optional">اختياري</string>
+    <string name="settings_account_signed_out_desc" formatted="false">يعمل أكسل لوج 100% دون إنترنت. سجّل الدخول اختياريًا لنسخ مركباتك وسجلاتك بخصوصية. أرقام VIN تبقى دائمًا على الجهاز.</string>
+    <string name="settings_btn_sign_in_create">تسجيل الدخول / إنشاء حساب</string>
+    <string name="settings_syncing">جارٍ المزامنة…</string>
+    <string name="settings_btn_sync_now">مزامنة الآن</string>
+    <string name="settings_btn_log_out">تسجيل الخروج</string>
+    <string name="settings_btn_delete_account">حذف الحساب</string>
+    <string name="settings_last_synced">آخر مزامنة %1$s</string>
+    <string name="settings_sub_title">الاشتراك والخطة</string>
+    <string name="settings_sub_pro_desc">مجموعة أكسل لوج Pro مفعلة — قراءة OCR على الجهاز، رادار الشذوذ التنبؤي، وملفات البيع PDF.</string>
+    <string name="settings_sub_free_desc">تشمل المجانية الأساسية مركبات غير محدودة، قياس الوقود/EV، عدادات الصيانة، فك VIN وOBD-II.</string>
+    <string name="settings_btn_manage_plan">إدارة الخطة والمزايا</string>
+    <string name="settings_btn_view_plans">عرض الخطط ومقارنة المجاني وPro</string>
+    <string name="settings_fleet_title">أسطول المرآب</string>
+    <string name="settings_fleet_badge">%1$d مركبات</string>
+    <string name="settings_fleet_empty">لا توجد مركبات بعد.</string>
+    <string name="settings_cd_edit_vehicle">تعديل %1$s</string>
+    <string name="settings_cd_delete_vehicle">حذف %1$s</string>
+    <string name="settings_btn_add_vehicle">+ إضافة مركبة</string>
+    <string name="settings_prefs_title">تفضيلات التطبيق</string>
+    <string name="settings_theme_mode">وضع المظهر</string>
+    <string name="settings_dynamic_color_title">ألوان Material You الديناميكية</string>
+    <string name="settings_dynamic_color_sub">معطل افتراضيًا للحفاظ على لوحة الكهرمان والكربون</string>
+    <string name="settings_haptics_title">اهتزاز النقرة الميكانيكية</string>
+    <string name="settings_haptics_sub">استجابة لمسية عند ضبط عداد المسافات وحفظ السجلات</string>
+    <string name="settings_currency">العملة</string>
+    <string name="settings_eco_unit_override">تخصيص وحدة الكفاءة</string>
+    <string name="settings_reminders_title">تذكيرات فترات الصيانة</string>
+    <string name="settings_reminders_switch_title">تنبيهات الصيانة دون إنترنت</string>
+    <string name="settings_reminders_switch_sub">فحص محلي يومي عبر AlarmManager للفترات المستحقة أو المتأخرة</string>
+    <string name="settings_btn_check_reminders">فحص الفترات المستحقة الآن</string>
+    <string name="settings_data_privacy_title">البيانات والخصوصية</string>
+    <string name="settings_btn_import_csv">استيراد CSV من Fuelio / Car Report / LubeLogger</string>
+    <string name="settings_btn_fuel_csv">ملف الوقود CSV</string>
+    <string name="settings_btn_service_csv">ملف الصيانة CSV</string>
+    <string name="settings_btn_json_backup">نسخة JSON</string>
+    <string name="settings_btn_restore_json">استعادة JSON</string>
+    <string name="settings_btn_export_pdf_pro">تصدير ملف إعادة بيع المركبة (PDF)</string>
+    <string name="settings_btn_export_pdf_free">ملف إعادة البيع PDF (Pro)</string>
+    <string name="settings_btn_clear_cache">مسح الذاكرة المؤقتة</string>
+    <string name="settings_about_title">حول التطبيق والدعم</string>
+    <string name="settings_btn_rate_app">تقييم التطبيق</string>
+    <string name="settings_btn_send_feedback">إرسال ملاحظات</string>
+    <string name="settings_version_format">أكسل لوج v%1$s (%2$d)</string>
+    <string name="settings_dev_title">المطور ومعاينة الفئة</string>
+    <string name="settings_dev_sub">جرّب الأساسية المجانية أو مجموعة Pro محليًا</string>
+    <string name="settings_dev_cd_collapse">طي خيارات المعاينة</string>
+    <string name="settings_dev_cd_expand">توسيع خيارات المعاينة</string>
+    <string name="settings_dev_desc">بدّل فئة التشغيل في أي وقت لاختبار OCR Pro والرادار التنبؤي وتصدير PDF.</string>
+    <string name="settings_tier_free_core">المجانية الأساسية</string>
+    <string name="settings_tier_pro_preview">معاينة Pro</string>
+    <string name="settings_status_rate_fallback">زُر %1$s لتقييم أكسل لوج أو منحه نجمة.</string>
+    <string name="settings_share_text">تتبّع استهلاك الوقود وفترات الصيانة ورموز OBD-II دون إنترنت مع أكسل لوج: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_share_chooser">مشاركة أكسل لوج</string>
+    <string name="settings_share_fallback">شارك أكسل لوج: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_feedback_subject">ملاحظات أكسل لوج v%1$s</string>
+    <string name="settings_feedback_chooser">إرسال ملاحظات</string>
+    <string name="settings_feedback_fallback">أرسل ملاحظاتك عبر github.com/maansinghsidhu/axlelog/issues</string>
+    <string name="settings_export_saved">تم حفظ الملف المصدّر</string>
+    <string name="settings_export_failed">فشل التصدير: %1$s</string>
+    <string name="settings_export_write_err">تعذرت كتابة الملف</string>
+    <string name="settings_import_read_err">تعذرت قراءة %1$s: %2$s</string>
+    <string name="settings_import_io_err">خطأ إدخال/إخراج</string>
+    <string name="settings_import_csv_err">تعذرت قراءة CSV: %1$s</string>
+
+    <!-- Account & Legal Dialogs -->
+    <string name="legal_privacy">سياسة الخصوصية</string>
+    <string name="legal_terms">شروط الخدمة</string>
+    <string name="legal_licenses">تراخيص المصدر المفتوح</string>
+    <string name="dialog_logout_title">تسجيل الخروج من أكسل لوج؟</string>
+    <string name="dialog_logout_body">تبقى مركباتك وتعبئاتك وسجلات صيانتك وأرقام VIN محفوظة بأمان على هذا الجهاز. سيتوقف النسخ السحابي مؤقتًا حتى تسجّل الدخول مجددًا.</string>
+    <string name="dialog_delete_vehicle_title">حذف %1$s؟</string>
+    <string name="dialog_delete_vehicle_body">سيزيل هذا %1$s وجميع تعبئاته وسجلات صيانته وقواعد فتراته نهائيًا من هذا الجهاز.</string>
+    <string name="dialog_delete_vehicle_confirm">حذف المركبة</string>
+    <string name="dialog_clear_cache_title">مسح الذاكرة المؤقتة؟</string>
+    <string name="dialog_clear_cache_body">يمسح ملفات PDF المؤقتة وصور التقاط الكاميرا (%1$s). لن تُحذف مركباتك وسجلات الوقود وتاريخ الصيانة أبدًا.</string>
+    <string name="dialog_clear_cache_confirm">مسح المؤقتة</string>
+    <string name="dialog_delete_account_step1_title">حذف الحساب السحابي؟</string>
+    <string name="dialog_delete_account_step1_body">حذف حسابك يزيل تسجيل دخول أكسل لوج وجميع النسخ السحابية المتزامنة نهائيًا. يبقى سجلك المحلي على الجهاز سليمًا ما لم تحذف التطبيق.</string>
+    <string name="dialog_delete_account_step2_title">تأكيد الحذف النهائي</string>
+    <string name="dialog_delete_account_step2_body">لا يمكن التراجع عن هذا الإجراء. ستُمسح مركباتك السحابية وسجلات الوقود والصيانة وحساب المصادقة نهائيًا.</string>
+    <string name="dialog_delete_account_forever">حذف نهائي</string>
+    <string name="dialog_delete_account_keep">الإبقاء على الحساب</string>
+    <string name="dialog_reauth_title">تحقق من هويتك</string>
+    <string name="dialog_reauth_body">لحمايتك، يرجى إعادة التحقق من تسجيل الدخول قبل حذف بياناتك السحابية وحسابك نهائيًا.</string>
+    <string name="dialog_reauth_password_label">كلمة المرور الحالية</string>
+    <string name="dialog_reauth_verifying">جارٍ التحقق…</string>
+    <string name="dialog_reauth_verify_google">التحقق عبر Google</string>
+    <string name="dialog_reauth_deleting">جارٍ الحذف…</string>
+    <string name="dialog_reauth_verify_delete">تحقق واحذف</string>
+    <string name="legal_privacy_h1">تخزين دون إنترنت أولاً</string>
+    <string name="legal_privacy_b1">تُخزَّن مركباتك وتعبئاتك وسجلات صيانتك وأرقام VIN بخصوصية على جهازك داخل قاعدة بيانات Room/SQLite المحلية لأكسل لوج.</string>
+    <string name="legal_privacy_h2">نسخ سحابي اختياري</string>
+    <string name="legal_privacy_b2_foss">يزيل إصدار FOSS هذا جميع أذونات الشبكة وخدمات Play وFirebase. لا تغادر أي بيانات جهازك إلا إذا صدّرت ملف CSV أو JSON يدويًا.</string>
+    <string name="legal_privacy_b2_play">تسجيل الدخول اختياري. إذا سجّلت الدخول بـ Google أو البريد، ينسخ أكسل لوج مركباتك وسجلاتك إلى قاعدة بيانات معزولة خاصة بحسابك فقط. لا تُرفع أرقام VIN أبدًا.</string>
+    <string name="legal_privacy_h3">الكاميرا والملفات</string>
+    <string name="legal_privacy_b3">يُستخدم إذن الكاميرا على الجهاز فقط لمسح شاشات العداد أو المضخة. لا تُرفع الصور أبدًا. ويُستخدم الوصول للملفات فقط عند استيراد النسخ الاحتياطية أو تصديرها.</string>
+    <string name="legal_privacy_h4">بلا متعقبات وحذف الحساب</string>
+    <string name="legal_privacy_b4">يخلو أكسل لوج من أي حزم إعلانية أو تحليلات تتبع. يمكنك حذف حسابك السحابي ونسخك المتزامنة نهائيًا في أي وقت من الإعدادات.</string>
+    <string name="legal_terms_h1">رخصة المصدر المفتوح</string>
+    <string name="legal_terms_b1">أكسل لوج برنامج مفتوح المصدر مرخّص بموجب Apache License 2.0.</string>
+    <string name="legal_terms_h2">سلامة السائق والدقة</string>
+    <string name="legal_terms_b2">وصف أضواء التحذير ورموز OBD-II وفك VIN والعد التنازلي للصيانة أدوات إرشادية فقط. لا تستخدم أكسل لوج أبدًا أثناء القيادة. استشر دائمًا ميكانيكيًا معتمدًا لتشخيص الأعطال وإصلاحات السلامة.</string>
+    <string name="legal_terms_h3">خطط Pro والضمان</string>
+    <string name="legal_terms_b3">يمكن فتح مزايا Pro الاختيارية عبر Google Play أو معاينتها محليًا. يُقدَّم أكسل لوج \"كما هو\" دون أي ضمان من أي نوع.</string>
+    <string name="legal_licenses_h1">نواة أكسل لوج</string>
+    <string name="legal_licenses_b1">Apache License 2.0 — Kotlin, Jetpack Compose, Material 3, Room, DataStore, Glance.</string>
+    <string name="legal_licenses_h2">الخطوط</string>
+    <string name="legal_licenses_b2">Space Grotesk وIBM Plex Sans وJetBrains Mono (رخصة SIL Open Font License 1.1).</string>
+    <string name="legal_licenses_h3">الكاميرا والمسح الضوئي</string>
+    <string name="legal_licenses_b3_foss">AndroidX CameraX (Apache-2.0) + محلل أرقام 7-segment محلي بالتباين.</string>
+    <string name="legal_licenses_b3_play">AndroidX CameraX (Apache-2.0) وGoogle ML Kit للتعرف على النص (على الجهاز) وCredential Manager وFirebase Auth/Firestore.</string>
+</resources>

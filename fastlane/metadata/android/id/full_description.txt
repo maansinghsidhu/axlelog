@@ -1,0 +1,28 @@
+AxleLog adalah pelacak perawatan kendaraan offline yang presisi dan buku log konsumsi BBM bebas iklan — dirancang seperti kluster instrumen analog bagi pengemudi yang memegang kendali penuh atas datanya.
+Gunakan sebagai pelacak interval servis harian dan catatan odometer tanpa akun, tanpa pelacakan, dan langsung terbuka seketika.
+Kelola kendaraan bensin/diesel, hibrida, mobil listrik (EV), dan sepeda motor dalam satu buku log Android yang rapi.
+
+FITUR GRATIS GARASI & TELEMETRI
+• Garasi Multi-Kendaraan: Mobil, pikap, hibrida, EV, dan motor tanpa batas dengan satuan BBM dan energi yang dapat disesuaikan.
+• Mesin Efisiensi BBM & Pengisian Daya: Perhitungan penuh-ke-penuh dalam km/L, L/100km, MPG, Wh/km, dan kWh/100km, biaya per jarak, serta grafik tren interaktif.
+• Mesin Interval Servis: Pantau ganti oli, filter, ban, rem, inspeksi, dan aki berdasarkan jarak dan waktu dengan meteran bergaya RPM serta pengingat lokal.
+• Dekoder VIN Offline: Dekoder VIN 17 karakter ISO-3779 dengan pencarian pabrikan WMI, tahun model, pabrik perakitan, dan validasi digit cek — 100% offline.
+• Panduan Lampu Peringatan & OBD-II Offline: Panduan lampu indikator dasbor dan kode P OBD-II yang dapat dicari kapan saja bahkan di garasi tanpa sinyal.
+• Cadangan & Migrasi Terbuka: Impor dan ekspor CSV Fuelio, Car Report, dan LubeLogger serta cadangan JSON lengkap yang portabel.
+
+FITUR PRO (DAPAT DIUJI MELALUI PRATINJAU PRO LOKAL)
+• OCR Odometer & Pompa di Perangkat: Pindai odometer dasbor atau layar pompa bensin memakai kamera untuk mengisi otomatis jarak tempuh, volume, dan total biaya.
+• Servis Prediktif & Peringatan Anomali: Prediksi tanggal servis mendatang dari laju berkendara harian dan deteksi penurunan efisiensi BBM secara otomatis.
+• Berkas Jual Kembali Kendaraan PDF: Ekspor dokumen PDF multi-halaman rapi berisi riwayat odometer terverifikasi dan catatan servis untuk menjual kendaraan.
+
+KEUNGGULAN NATIVE ANDROID
+• Widget Layar Utama Jetpack Glance: Odometer langsung, hitungan mundur servis berikutnya, dan pintasan +BBM serta +Servis dalam 1 ketukan.
+• Ubin Pengaturan Cepat: Ketuk "Catat BBM" langsung dari panel notifikasi saat di SPBU.
+• Pintasan Peluncur Aplikasi: Tekan lama ikon AxleLog untuk akses instan ke Catat BBM, Catat Servis, atau Lampu Peringatan.
+• Desain Taktil Material 3: Tema gelap Karbon Kokpit, tema terang Kertas Manual Servis, angka tabular JetBrains Mono, umpan balik haptik mekanis, dan warna dinamis Material You opsional.
+
+JAMINAN PRIVASI & SUMBER TERBUKA
+• Tanpa iklan, tanpa SDK analitik, tanpa paksaan membuat akun.
+• Build FOSS menghapus izin INTERNET dan ACCESS_NETWORK_STATE di level manifes untuk menjamin operasi 100% offline.
+• Versi Google Play opsional menjaga sinkronisasi cloud tetap sukarela di Pengaturan dengan penyimpanan terisolasi.
+• Kode sumber terbuka Kotlin & Jetpack Compose berlisensi Apache-2.0.

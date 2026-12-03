@@ -2,6 +2,7 @@ package io.appfactory.axlelog.ui.screens.subscription
 
 import android.content.Intent
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,25 +46,31 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.platform.AppTier
 import io.appfactory.axlelog.ui.components.AxleLogBrandEmblem
 import io.appfactory.axlelog.ui.components.SectionHeaderTag
 import io.appfactory.axlelog.ui.theme.TelemetrySmallStyle
 
-private data class FeatureComparisonRow(val feature: String, val freeIncluded: Boolean, val proIncluded: Boolean)
+private data class FeatureComparisonRow(
+    @StringRes val featureRes: Int,
+    val freeIncluded: Boolean,
+    val proIncluded: Boolean,
+)
 
 private val COMPARISON_ROWS = listOf(
-    FeatureComparisonRow("Unlimited Multi-Vehicle Garage", freeIncluded = true, proIncluded = true),
-    FeatureComparisonRow("Fuel & EV Economy + Cost/Distance", freeIncluded = true, proIncluded = true),
-    FeatureComparisonRow("RPM Service Gauges & Local Alerts", freeIncluded = true, proIncluded = true),
-    FeatureComparisonRow("Offline VIN Decoder & OBD-II Guide", freeIncluded = true, proIncluded = true),
-    FeatureComparisonRow("CSV Import/Export & JSON Backups", freeIncluded = true, proIncluded = true),
-    FeatureComparisonRow("On-Device Odometer & Pump OCR", freeIncluded = false, proIncluded = true),
-    FeatureComparisonRow("Predictive Service & Anomaly Radar", freeIncluded = false, proIncluded = true),
-    FeatureComparisonRow("Branded Multi-Page PDF Resale Dossier", freeIncluded = false, proIncluded = true),
+    FeatureComparisonRow(R.string.sub_row_1, freeIncluded = true, proIncluded = true),
+    FeatureComparisonRow(R.string.sub_row_2, freeIncluded = true, proIncluded = true),
+    FeatureComparisonRow(R.string.sub_row_3, freeIncluded = true, proIncluded = true),
+    FeatureComparisonRow(R.string.sub_row_4, freeIncluded = true, proIncluded = true),
+    FeatureComparisonRow(R.string.sub_row_5, freeIncluded = true, proIncluded = true),
+    FeatureComparisonRow(R.string.sub_row_6, freeIncluded = false, proIncluded = true),
+    FeatureComparisonRow(R.string.sub_row_7, freeIncluded = false, proIncluded = true),
+    FeatureComparisonRow(R.string.sub_row_8, freeIncluded = false, proIncluded = true),
 )
 
 /**
@@ -88,10 +95,15 @@ fun SubscriptionScreen(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
-                title = { Text("AxleLog Plans", style = MaterialTheme.typography.titleLarge) },
+                title = {
+                    Text(stringResource(R.string.sub_screen_title), style = MaterialTheme.typography.titleLarge)
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back to Settings")
+                        Icon(
+                            Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = stringResource(R.string.sub_cd_back),
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -175,6 +187,7 @@ private fun SubscriptionActionsSection(
     onReportStatus: (String) -> Unit,
 ) {
     val context = LocalContext.current
+    val selectedTitle = stringResource(selectedPlan.titleRes)
     Button(
         onClick = { onUpgradeSelected(selectedPlan) },
         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
@@ -184,9 +197,9 @@ private fun SubscriptionActionsSection(
         Text(
             text =
             when {
-                currentTier == AppTier.PRO -> "Pro Toolkit Active"
-                isBillingLive -> "Upgrade to ${selectedPlan.title} (${selectedPlan.price})"
-                else -> "Try AxleLog Pro Free"
+                currentTier == AppTier.PRO -> stringResource(R.string.sub_btn_pro_active)
+                isBillingLive -> stringResource(R.string.sub_btn_upgrade_live, selectedTitle, selectedPlan.price)
+                else -> stringResource(R.string.sub_btn_try_free)
             },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -202,7 +215,7 @@ private fun SubscriptionActionsSection(
                 onClick = onRestorePurchases,
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) {
-                Text("Restore Purchases", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.sub_btn_restore), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             OutlinedButton(
                 onClick = {
@@ -213,12 +226,12 @@ private fun SubscriptionActionsSection(
                         )
                         context.startActivity(intent)
                     }.onFailure {
-                        onReportStatus("Open Google Play Store > Payments & subscriptions to manage plans.")
+                        onReportStatus(context.getString(R.string.sub_manage_fallback_status))
                     }
                 },
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) {
-                Text("Manage Plan", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.sub_btn_manage), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -228,9 +241,9 @@ private fun SubscriptionActionsSection(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextButton(onClick = onOpenTermsOfService) { Text("Terms of Service") }
+        TextButton(onClick = onOpenTermsOfService) { Text(stringResource(R.string.legal_terms)) }
         Text("·", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        TextButton(onClick = onOpenPrivacyPolicy) { Text("Privacy Policy") }
+        TextButton(onClick = onOpenPrivacyPolicy) { Text(stringResource(R.string.legal_privacy)) }
     }
 }
 
@@ -262,7 +275,9 @@ private fun CurrentPlanStatusCard(currentTier: AppTier) {
                     },
                 ) {
                     Text(
-                        text = if (isPro) "AXLELOG PRO ACTIVE" else "FREE CORE PLAN",
+                        text = stringResource(
+                            if (isPro) R.string.sub_badge_pro_active else R.string.sub_badge_free_core,
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isPro) {
                             MaterialTheme.colorScheme.onPrimaryContainer
@@ -273,16 +288,15 @@ private fun CurrentPlanStatusCard(currentTier: AppTier) {
                     )
                 }
                 Text(
-                    text = if (isPro) "Full Diagnostic & OCR Suite Unlocked" else "Complete Offline Garage Included",
+                    text = stringResource(
+                        if (isPro) R.string.sub_status_pro_title else R.string.sub_status_free_title,
+                    ),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
-                    text =
-                    if (isPro) {
-                        "On-device OCR scanning, predictive anomaly alerts, and PDF resale dossiers are active."
-                    } else {
-                        "Upgrade anytime for OCR scanning, predictive forecasts, and PDF resale dossiers."
-                    },
+                    text = stringResource(
+                        if (isPro) R.string.sub_status_pro_desc else R.string.sub_status_free_desc,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -300,22 +314,22 @@ private fun FeatureComparisonCard() {
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SectionHeaderTag(title = "Free Core vs AxleLog Pro")
+            SectionHeaderTag(title = stringResource(R.string.sub_compare_heading))
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "CAPABILITY",
+                    text = stringResource(R.string.sub_col_capability),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
                 Text(
-                    text = "FREE",
+                    text = stringResource(R.string.sub_col_free),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.width(48.dp),
                 )
                 Text(
-                    text = "PRO",
+                    text = stringResource(R.string.sub_col_pro),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.width(44.dp),
@@ -328,7 +342,7 @@ private fun FeatureComparisonCard() {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = row.feature,
+                        text = stringResource(row.featureRes),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f).padding(end = 8.dp),
                     )
@@ -354,7 +368,7 @@ private fun PlanCheckIcon(included: Boolean, accent: Boolean = false, modifier: 
         }
     Icon(
         imageVector = if (included) Icons.Outlined.CheckCircle else Icons.Outlined.Remove,
-        contentDescription = if (included) "Included" else "Not included",
+        contentDescription = stringResource(if (included) R.string.sub_cd_included else R.string.sub_cd_not_included),
         tint = tint,
         modifier = modifier.size(18.dp),
     )
@@ -369,8 +383,8 @@ private fun PricingPreviewSection(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionHeaderTag(
-            title = "Pro Membership Options",
-            badge = if (isBillingLive) "GOOGLE PLAY" else "PREVIEW",
+            title = stringResource(R.string.sub_pricing_heading),
+            badge = stringResource(if (isBillingLive) R.string.sub_badge_google_play else R.string.sub_badge_preview),
         )
         AxlePlanOption.entries.forEach { option ->
             PlanOptionCard(
@@ -381,12 +395,7 @@ private fun PricingPreviewSection(
         }
         if (!isBillingLive) {
             Text(
-                text =
-                if (isFossBuild) {
-                    "This open-source edition lets you explore every Pro feature locally with zero payments."
-                } else {
-                    "Subscriptions open when published on Google Play. You can evaluate all Pro features free today."
-                },
+                text = stringResource(if (isFossBuild) R.string.sub_note_foss else R.string.sub_note_play_preview),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -425,14 +434,14 @@ private fun PlanOptionCard(option: AxlePlanOption, selected: Boolean, onSelect: 
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(option.title, style = MaterialTheme.typography.titleSmall)
-                    option.badge?.let { b ->
+                    Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleSmall)
+                    option.badgeRes?.let { badgeRes ->
                         Surface(
                             shape = MaterialTheme.shapes.extraSmall,
                             color = MaterialTheme.colorScheme.primary,
                         ) {
                             Text(
-                                text = b,
+                                text = stringResource(badgeRes),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -441,7 +450,7 @@ private fun PlanOptionCard(option: AxlePlanOption, selected: Boolean, onSelect: 
                     }
                 }
                 Text(
-                    text = option.cadence,
+                    text = stringResource(option.cadenceRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">액슬로그</string>
+    <string name="widget_label">AxleLog 차고 클러스터</string>
+    <string name="widget_description">실시간 주행거리, 다음 정비 카운트다운 및 원탭 +주유 / +정비 바로가기를 제공합니다.</string>
+    <string name="tile_label">주유 기록</string>
+    <string name="shortcut_fuel_short">주유 기록</string>
+    <string name="shortcut_fuel_long">주유 또는 EV 충전 기록</string>
+    <string name="shortcut_service_short">정비 기록</string>
+    <string name="shortcut_service_long">차량 정비 내역 기록</string>
+    <string name="shortcut_lights_short">경고등 안내</string>
+    <string name="shortcut_lights_long">계기판 경고등 현장 가이드</string>
+
+    <!-- Navigation & App Root -->
+    <string name="nav_cluster">계기판</string>
+    <string name="nav_logbook">차계부</string>
+    <string name="nav_guide">가이드</string>
+    <string name="nav_garage">차고</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">무료</string>
+    <string name="share_resale_dossier_chooser">차량 매각 이력서 공유</string>
+    <string name="pdf_saved_fallback">PDF 저장됨: %1$s</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_cancel">취소</string>
+    <string name="action_close">닫기</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_continue">계속</string>
+    <string name="action_got_it">확인</string>
+    <string name="action_share">공유</string>
+    <string name="action_auto">자동</string>
+    <string name="action_all">전체</string>
+    <string name="cd_dismiss_dialog">창 닫기</string>
+    <string name="cd_hide_password">비밀번호 숨기기</string>
+    <string name="cd_show_password">비밀번호 표시</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_dialog_title">언어 선택</string>
+
+    <!-- Domain: Vehicle Types -->
+    <string name="vehicle_type_car">세단 / 쿠페</string>
+    <string name="vehicle_type_suv">SUV / 크로스오버</string>
+    <string name="vehicle_type_truck">픽업트럭</string>
+    <string name="vehicle_type_motorcycle">오토바이</string>
+    <string name="vehicle_type_van">밴 / 캠핑카</string>
+    <string name="vehicle_type_ev">전기차 (EV)</string>
+    <string name="vehicle_type_hybrid">하이브리드 / PHEV</string>
+    <string name="vehicle_type_other">기타</string>
+
+    <!-- Domain: Fuel Types -->
+    <string name="fuel_type_gasoline">가솔린</string>
+    <string name="fuel_type_diesel">디젤</string>
+    <string name="fuel_type_electric">전기 (EV)</string>
+    <string name="fuel_type_hybrid">하이브리드</string>
+    <string name="fuel_type_lpg">LPG</string>
+    <string name="fuel_type_cng">CNG</string>
+    <string name="fuel_type_other">기타</string>
+
+    <!-- Domain: Units -->
+    <string name="unit_odo_km">km</string>
+    <string name="unit_odo_mi">mi</string>
+    <string name="unit_vol_liters">L</string>
+    <string name="unit_vol_gal_us">gal</string>
+    <string name="unit_vol_gal_uk">UK gal</string>
+    <string name="unit_vol_kwh">kWh</string>
+    <string name="eco_mpg_us">MPG (US)</string>
+    <string name="eco_mpg_uk">MPG (UK)</string>
+    <string name="eco_l_per_100km">L/100km</string>
+    <string name="eco_km_per_l">km/L</string>
+    <string name="eco_mi_per_kwh">mi/kWh</string>
+    <string name="eco_kwh_per_100km">kWh/100km</string>
+    <string name="eco_wh_per_km">Wh/km</string>
+
+    <!-- Domain: Service Types & Badges -->
+    <string name="service_type_oil_change">엔진오일 &amp; 필터</string>
+    <string name="service_type_tires">타이어 &amp; 위치교환</string>
+    <string name="service_type_brakes">브레이크 &amp; 패드</string>
+    <string name="service_type_battery">12V / 고전압 배터리</string>
+    <string name="service_type_inspection">정기검사</string>
+    <string name="service_type_filters">에어 &amp; 캐빈 필터</string>
+    <string name="service_type_fluids">냉각수 / 미션오일</string>
+    <string name="service_type_repair">수리</string>
+    <string name="service_type_other">기타</string>
+    <string name="service_badge_oil">오일</string>
+    <string name="service_badge_tires">타이어</string>
+    <string name="service_badge_brakes">브레이크</string>
+    <string name="service_badge_battery">배터리</string>
+    <string name="service_badge_inspection">검사</string>
+    <string name="service_badge_filters">필터</string>
+    <string name="service_badge_fluids">유류</string>
+    <string name="service_badge_repair">수리</string>
+    <string name="service_badge_other">기타</string>
+
+    <!-- Domain: Theme & Forecast Confidence -->
+    <string name="theme_system">시스템</string>
+    <string name="theme_dark">카본 다크</string>
+    <string name="theme_light">매뉴얼 페이퍼</string>
+    <string name="confidence_low">낮음</string>
+    <string name="confidence_medium">보통</string>
+    <string name="confidence_high">높음</string>
+
+    <!-- Service Countdown Formats -->
+    <string name="countdown_overdue_dist">%1$s 초과 %2$d %3$s</string>
+    <string name="countdown_overdue_days">%1$s 초과 %2$d일</string>
+    <string name="countdown_due_dist">%1$s %2$d %3$s 남음</string>
+    <string name="countdown_due_days">%1$s %2$d일 남음</string>
+    <string name="countdown_ok">%1$s 정상</string>
+
+    <!-- Widget & Service Reminders -->
+    <string name="widget_no_vehicle_title">AXLELOG 차고</string>
+    <string name="widget_no_vehicle_odo">등록된 차량 없음</string>
+    <string name="widget_no_vehicle_headline">+주유를 눌러 차계부를 시작하세요</string>
+    <string name="widget_all_clear">모든 정비 주기 양호</string>
+    <string name="widget_status_due">정비 예정</string>
+    <string name="widget_status_ok">클러스터 정상</string>
+    <string name="widget_btn_fuel">+ 주유</string>
+    <string name="widget_btn_service">+ 정비</string>
+    <string name="reminder_channel_name">정비 주기 알림</string>
+    <string name="reminder_channel_desc">오일, 타이어, 브레이크, 검사 시기가 다가오면 오프라인으로 알립니다.</string>
+    <string name="reminder_add_vehicle_first">정비 주기를 확인하려면 먼저 차량을 추가하세요.</string>
+    <string name="reminder_all_healthy">%1$d대 차량의 모든 정비 주기가 양호합니다.</string>
+    <string name="reminder_notif_title">AxleLog 정비 알림 (%1$d)</string>
+
+    <!-- Cluster Screen & Canvas -->
+    <string name="cluster_empty_title">AxleLog 차고 클러스터</string>
+    <string name="cluster_empty_body" formatted="false">연비 기록, 정비 주기, VIN 해독, OBD-II 고장 코드 가이드를 광고나 가입 없이 100% 오프라인으로 관리하세요.</string>
+    <string name="cluster_btn_add_first_vehicle">첫 차량 추가하기</string>
+    <string name="cluster_btn_load_demo">데모 차고 불러오기 (Outback + EV)</string>
+    <string name="cluster_btn_add_vehicle_short">차량</string>
+    <string name="cluster_fuel_cost_per_unit">연료비 / %1$s</string>
+    <string name="cluster_btn_fill_up">+ 주유</string>
+    <string name="cluster_btn_service">+ 정비</string>
+    <string name="cluster_cd_scan_ocr">계기판 또는 주유기 스캔</string>
+    <string name="cluster_section_wear_gauges">정비 마모 게이지</string>
+    <string name="cluster_badge_tracked">%1$d개 추적</string>
+    <string name="cluster_predictive_feature_title">예측 정비 및 연비 이상 분석 엔진</string>
+    <string name="cluster_predictive_title">예측 텔레메트리 &amp; 이상 레이더</string>
+    <string name="cluster_badge_pro_active">PRO 활성</string>
+    <string name="cluster_predictive_locked_desc" formatted="false">설정에서 Pro 미리보기를 켜면 연비 기준선 차트, &gt;=15% 연비 하락 감지, 일일 주행량 기반 정비일 예측을 사용할 수 있습니다.</string>
+    <string name="cluster_btn_preview_predictive">예측 분석 미리보기</string>
+    <string name="cluster_driving_pace">주행 페이스: %1$s %2$s/일 (신뢰도 %3$s)</string>
+    <string name="cluster_next_forecast">다음 예측: %1$s (%2$s 무렵 예정)</string>
+    <string name="cluster_cd_anomaly">연비 이상</string>
+    <string name="cluster_anomaly_drop">연비 하락: 기준 대비 -%1$d%% (%2$s %3$s)</string>
+    <string name="cluster_anomaly_check">점검: %1$s</string>
+    <string name="cluster_recent_entries">최근 기록</string>
+    <string name="cluster_recent_empty">위 + 주유 또는 + 정비를 눌러 주행 기록을 시작하세요.</string>
+    <string name="cluster_badge_fuel">주유</string>
+    <string name="cluster_fuel_entry_title">%1$s @ %2$d %3$s</string>
+    <string name="gauge_due">도래</string>
+    <string name="gauge_ok">정상</string>
+    <string name="gauge_overdue">초과</string>
+    <string name="gauge_unit_left">%1$s 남음</string>
+    <string name="gauge_days_left">일 남음</string>
+    <string name="gauge_cd">%1$s: %2$s</string>
+    <string name="odometer_cd">적산거리 %1$s %2$s</string>
+    <string name="chart_need_more_fills">가득 주유를 3회 이상 기록하면 연비 추세와 이상이 표시됩니다.</string>
+    <string name="chart_cd">%1$d회 주유 연비 추세 차트 (이상 %2$d건).</string>
+    <string name="anomaly_ev_cause_1">외기 저온 / 냉난방 HVAC 부하</string>
+    <string name="anomaly_ev_cause_2">타이어 공기압 부족 (+구름 저항)</string>
+    <string name="anomaly_ev_cause_3">루프랙 장착 / 고속도로 고속 주행</string>
+    <string name="anomaly_ice_cause_1">타이어 공기압 저하 또는 브레이크 쏠림</string>
+    <string name="anomaly_ice_cause_2">에어클리너 막힘 또는 점화플러그 노후</string>
+    <string name="anomaly_ice_cause_3">O2 / MAF 센서 오차 또는 겨울철 연료</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_tab_fuel">주유·충전</string>
+    <string name="logbook_tab_services">정비 내역</string>
+    <string name="logbook_tab_intervals">정비 주기</string>
+    <string name="logbook_counts_summary">주유 %1$d건 · 정비 %2$d건</string>
+    <string name="logbook_btn_resale_pdf">매각용 PDF</string>
+    <string name="logbook_btn_pdf_pro">PDF (Pro)</string>
+    <string name="logbook_delete_fuel_title">주유 기록을 삭제할까요?</string>
+    <string name="logbook_delete_fuel_body">주유 기록을 삭제하고 차량 주행거리 및 연비를 다시 계산합니다.</string>
+    <string name="logbook_delete_service_title">정비 기록을 삭제할까요?</string>
+    <string name="logbook_delete_service_body">정비 내역을 삭제하고 남은 정비 주기 카운트를 업데이트합니다.</string>
+    <string name="logbook_empty_title">선택된 차량 없음</string>
+    <string name="logbook_empty_body">계기판 탭에서 차량을 추가하면 주유 및 정비 장부를 볼 수 있습니다.</string>
+    <string name="logbook_btn_log_fuel">주유·충전 기록</string>
+    <string name="logbook_fuel_empty">%1$s의 주유 기록이 없습니다. 연비 계산을 위해 가득 주유 2회 이상을 기록하세요.</string>
+    <string name="logbook_badge_partial">부분 주유</string>
+    <string name="logbook_cd_delete_fuel">주유 기록 삭제</string>
+    <string name="logbook_btn_log_service">정비 내역 기록</string>
+    <string name="logbook_service_empty">%1$s의 정비 기록이 없습니다. 오일, 타이어, 브레이크 작업을 기록하세요.</string>
+    <string name="logbook_next_due_at">다음 예정: %1$d %2$s</string>
+    <string name="logbook_cd_delete_service">정비 기록 삭제</string>
+    <string name="logbook_btn_add_interval">사용자 정의 주기 추가</string>
+    <string name="logbook_interval_every_dist">%1$d %2$s 마다</string>
+    <string name="logbook_interval_every_months">%1$d개월 마다</string>
+
+    <!-- Field Guide Screen & VIN Decoder -->
+    <string name="guide_title">오프라인 현장 가이드</string>
+    <string name="guide_subtitle">인터넷 불필요 · ISO-3779 VIN 검증, 경고등 &amp; OBD-II</string>
+    <string name="guide_tab_vin">VIN 해독</string>
+    <string name="guide_tab_lights">경고등</string>
+    <string name="guide_tab_obd">OBD-II 코드</string>
+    <string name="guide_vin_label">17자리 차대번호 (VIN)</string>
+    <string name="guide_vin_placeholder">예: 4S4BSANC1K3214567</string>
+    <string name="guide_vin_supporting">%1$d/17자 · ISO-3779 규정상 I, O, Q 사용 불가</string>
+    <string name="guide_vin_row_manufacturer">제조사 (WMI)</string>
+    <string name="guide_vin_row_origin">생산 지역</string>
+    <string name="guide_vin_row_year">연식</string>
+    <string name="guide_vin_row_vds">VDS / 차량 구분</string>
+    <string name="guide_vin_row_plant_serial">공장 / 일련번호</string>
+    <string name="guide_vin_save_to_vehicle">%1$s에 VIN 로컬 저장</string>
+    <string name="guide_vin_banner_empty">해독할 VIN을 입력하세요</string>
+    <string name="guide_vin_banner_valid">유효한 ISO-3779 검증 숫자</string>
+    <string name="guide_vin_banner_non_na">유효한 17자리 형식 (북미 외 WMI)</string>
+    <string name="guide_vin_banner_notice">검증 안내</string>
+    <string name="guide_sample_vin_outback">2019 Subaru Outback</string>
+    <string name="guide_sample_vin_ioniq">2023 Hyundai Ioniq 5</string>
+    <string name="guide_sample_vin_f150">2022 Ford F-150</string>
+    <string name="guide_lights_search_placeholder">경고등 검색 (오일, ABS, 배터리, EV)…</string>
+    <string name="guide_lights_empty">필터와 일치하는 경고등이 없습니다. 검색어를 지우거나 심각도를 변경하세요.</string>
+    <string name="guide_obd_search_placeholder">P코드 또는 증상 검색 (P0420, 실화, 희박)…</string>
+    <string name="guide_obd_empty">일치하는 OBD-II 코드가 없습니다. P0420, P0300, P0171 등을 검색해 보세요.</string>
+    <string name="guide_obd_symptoms">증상: %1$s</string>
+    <string name="guide_obd_quick_check">간편 점검: %1$s</string>
+    <string name="guide_sheet_roadside_action">도로 위 대처 방법</string>
+    <string name="guide_sheet_common_causes">주요 원인</string>
+
+    <!-- Diagnostic Guide Severities -->
+    <string name="severity_critical_stop">즉시 정차</string>
+    <string name="severity_critical_stop_summary">가능한 한 빨리 안전한 곳에 정차하고 시동을 끄세요.</string>
+    <string name="severity_caution_service">조속히 점검</string>
+    <string name="severity_caution_service_summary">조심해서 필수 주행은 가능하나 곧 점검을 받으세요.</string>
+    <string name="severity_info">안내</string>
+    <string name="severity_info_summary">시스템 작동 중 또는 경미한 알림입니다. 주행 가능합니다.</string>
+
+    <!-- Diagnostic Guide: Warning Lights -->
+    <string name="wl_oil_pressure_name">엔진오일 압력 부족</string>
+    <string name="wl_oil_pressure_meaning">엔진오일 순환 압력이 안전 윤활 기준치 아래로 떨어졌습니다.</string>
+    <string name="wl_oil_pressure_action">즉시 갓길에 정차하고 시동을 끈 뒤 3분 후 오일 게이지를 확인하세요.</string>
+    <string name="wl_oil_pressure_cause_1">심각한 엔진오일 부족</string>
+    <string name="wl_oil_pressure_cause_2">오일 펌프 고장</string>
+    <string name="wl_oil_pressure_cause_3">압력 센서 불량</string>
+
+    <string name="wl_coolant_temp_name">냉각수 과열 경고</string>
+    <string name="wl_coolant_temp_meaning">엔진 냉각수 과열(&gt;115°C); 실린더 헤드 변형 위험.</string>
+    <string name="wl_coolant_temp_action">에어컨 끄고 히터 최대, 안전 정차. 뜨거운 라디에이터 캡 절대 개방 금지.</string>
+    <string name="wl_coolant_temp_cause_1">냉각수 호스 파열</string>
+    <string name="wl_coolant_temp_cause_2">서모스탯 닫힘 고착</string>
+    <string name="wl_coolant_temp_cause_3">냉각팬 고장</string>
+
+    <string name="wl_brake_fluid_name">브레이크 계통 / 액 부족</string>
+    <string name="wl_brake_fluid_meaning">주차 브레이크 체결 또는 브레이크 액·유압이 위험 수준으로 낮음.</string>
+    <string name="wl_brake_fluid_action">사이드 브레이크 해제 확인. 계속 켜져 있으면 조심히 제동 후 정차.</string>
+    <string name="wl_brake_fluid_cause_1">브레이크 호스/캘리퍼 누유</string>
+    <string name="wl_brake_fluid_cause_2">패드 마모</string>
+    <string name="wl_brake_fluid_cause_3">ABS 모듈 이상</string>
+
+    <string name="wl_charging_alt_name">충전 / 12V 알터네이터 이상</string>
+    <string name="wl_charging_alt_meaning">알터네이터 또는 DC-DC가 12V를 충전하지 못해 시동이 꺼질 수 있음.</string>
+    <string name="wl_charging_alt_action">에어컨·열선 시트를 끄고 즉시 안전지대나 정비소로 이동하세요.</string>
+    <string name="wl_charging_alt_cause_1">알터네이터 고장</string>
+    <string name="wl_charging_alt_cause_2">구동 벨트 끊어짐</string>
+    <string name="wl_charging_alt_cause_3">단자 부식</string>
+
+    <string name="wl_ev_isolation_name">EV 고전압 / 출력 제한</string>
+    <string name="wl_ev_isolation_meaning">고전압 절연 이상 또는 인버터 온도 제한(\'거북이 모드\').</string>
+    <string name="wl_ev_isolation_action">고속도로에서 신속히 빠져나오세요. P단 변속 시 재시동이 안 될 수 있습니다.</string>
+    <string name="wl_ev_isolation_cause_1">고전압 냉각 루프 이상</string>
+    <string name="wl_ev_isolation_cause_2">컨택터/절연 누전</string>
+    <string name="wl_ev_isolation_cause_3">12V 보조배터리 전압 강하</string>
+
+    <string name="wl_mil_flashing_name">엔진 경고등 (깜빡임)</string>
+    <string name="wl_mil_flashing_meaning">심한 실화로 인해 연소되지 않은 연료가 촉매로 유입 중입니다.</string>
+    <string name="wl_mil_flashing_action">가속을 멈추고 정차하세요. 계속 주행하면 촉매가 손상됩니다.</string>
+    <string name="wl_mil_flashing_cause_1">점화 코일 불량</string>
+    <string name="wl_mil_flashing_cause_2">점화 플러그 오염</string>
+    <string name="wl_mil_flashing_cause_3">인젝터 고착</string>
+
+    <string name="wl_mil_steady_name">엔진 경고등 (지속 점등)</string>
+    <string name="wl_mil_steady_meaning">배출가스 또는 파워트레인 오류가 ECU에 저장됨(OBD-II DTC).</string>
+    <string name="wl_mil_steady_action">주유구 캡 확인. 주행이 매끄러우면 천천히 이동 후 스캐너로 점검.</string>
+    <string name="wl_mil_steady_cause_1">주유구 캡 느슨함 (P0455)</string>
+    <string name="wl_mil_steady_cause_2">산소센서 / 촉매 (P0420)</string>
+    <string name="wl_mil_steady_cause_3">MAF / EVAP 밸브</string>
+
+    <string name="wl_srs_airbag_name">SRS 에어백 이상</string>
+    <string name="wl_srs_airbag_meaning">충돌 시 에어백이나 프리텐셔너가 작동하지 않을 수 있습니다.</string>
+    <string name="wl_srs_airbag_action">정비소까지 주행 가능하나 점검 전까지 탑승자 보호 기능이 저하됩니다.</string>
+    <string name="wl_srs_airbag_cause_1">시트 하단 커넥터 헐거움</string>
+    <string name="wl_srs_airbag_cause_2">스티어링 클럭스프링</string>
+    <string name="wl_srs_airbag_cause_3">12V 저전압 이력</string>
+
+    <string name="wl_eps_steering_name">전동 파워 스티어링 이상</string>
+    <string name="wl_eps_steering_meaning">조향 보조가 꺼져 저속 주차 시 핸들이 매우 무겁습니다.</string>
+    <string name="wl_eps_steering_action">정차 후 30초 뒤 재시동하여 리셋을 확인하고 양손으로 핸들을 잡으세요.</string>
+    <string name="wl_eps_steering_cause_1">12V 배터리 약화</string>
+    <string name="wl_eps_steering_cause_2">조향각 센서 오차</string>
+    <string name="wl_eps_steering_cause_3">EPS 모터 과열</string>
+
+    <string name="wl_abs_fault_name">ABS 잠김 방지 브레이크</string>
+    <string name="wl_abs_fault_meaning">유압 브레이크는 작동하지만 급제동 시 휠 잠김 방지 기능이 꺼져 있습니다.</string>
+    <string name="wl_abs_fault_action">젖은 노면에서 제동 거리를 넉넉히 두고 휠 속도 센서를 점검하세요.</string>
+    <string name="wl_abs_fault_cause_1">휠 센서 배선 단선</string>
+    <string name="wl_abs_fault_cause_2">톤 링 손상</string>
+    <string name="wl_abs_fault_cause_3">배터리 전압 낮음</string>
+
+    <string name="wl_tpms_tire_name">타이어 공기압 부족 (TPMS)</string>
+    <string name="wl_tpms_tire_meaning" formatted="false">냉간 기준 공기압보다 25% 이상 낮거나 센서 배터리가 방전되었습니다.</string>
+    <string name="wl_tpms_tire_action">4바퀴+스페어 공기압 점검. 깜빡이다 켜지면 센서 배터리 수명 종료.</string>
+    <string name="wl_tpms_tire_cause_1">못 등으로 인한 미세 펑크</string>
+    <string name="wl_tpms_tire_cause_2">기온 하강으로 인한 압력 저하</string>
+    <string name="wl_tpms_tire_cause_3">노후된 TPMS 배터리</string>
+
+    <string name="wl_esc_traction_name">구동력 / 차체자세 제어장치</string>
+    <string name="wl_esc_traction_meaning">깜빡임 = 미끄럼 보정 중. 계속 점등 = ESC 꺼짐 또는 센서 이상.</string>
+    <string name="wl_esc_traction_action">미끄러운 노면에서 가속을 줄이고, 계속 켜져 있으면 급조향을 피하세요.</string>
+    <string name="wl_esc_traction_cause_1">빗길/자갈길 바퀴 헛돔</string>
+    <string name="wl_esc_traction_cause_2">조향 캘리브레이션</string>
+    <string name="wl_esc_traction_cause_3">ABS 센서</string>
+
+    <string name="wl_dpf_regen_name">디젤 DPF 매연 필터</string>
+    <string name="wl_dpf_regen_meaning">디젤 미립자 필터의 매연을 태우기 위한 고속 주행 재생이 필요합니다.</string>
+    <string name="wl_dpf_regen_action">70 km/h 이상으로 20~30분 정속 주행하고 장시간 공회전을 피하세요.</string>
+    <string name="wl_dpf_regen_cause_1">잦은 도심 단거리 주행</string>
+    <string name="wl_dpf_regen_cause_2">배기 압력 호스 손상</string>
+    <string name="wl_dpf_regen_cause_3">배기 온도 부족</string>
+
+    <string name="wl_low_fuel_name">연료 / 배터리 잔량 부족</string>
+    <string name="wl_low_fuel_meaning" formatted="false">연료 또는 고전압 배터리 잔량이 약 10~15% 남았습니다.</string>
+    <string name="wl_low_fuel_action">연료 펌프가 냉각되도록 너무 비우기 전에 주유하세요.</string>
+    <string name="wl_low_fuel_cause_1">예비 잔량 도달</string>
+
+    <string name="wl_washer_fluid_name">워셔액 부족</string>
+    <string name="wl_washer_fluid_meaning">앞유리 워셔액 탱크가 비어 가고 있습니다.</string>
+    <string name="wl_washer_fluid_action">규격 워셔액(겨울철은 결빙 방지용)을 보충하세요.</string>
+    <string name="wl_washer_fluid_cause_1">탱크 비어 있음</string>
+
+    <!-- Diagnostic Guide: OBD-II Systems -->
+    <string name="obd_sys_air_fuel">공기/연료</string>
+    <string name="obd_sys_cooling">냉각</string>
+    <string name="obd_sys_fuel_trim">연료 보정</string>
+    <string name="obd_sys_ignition">점화</string>
+    <string name="obd_sys_timing">타이밍</string>
+    <string name="obd_sys_emissions">배출가스</string>
+    <string name="obd_sys_evap">증발가스</string>
+    <string name="obd_sys_drivetrain">구동계</string>
+    <string name="obd_sys_idle">공회전</string>
+    <string name="obd_sys_electrical">전기계통</string>
+    <string name="obd_sys_transmission">변속기</string>
+    <string name="obd_sys_hybrid_ev">하이브리드/EV</string>
+    <string name="obd_sys_diesel">디젤</string>
+    <string name="obd_sys_throttle">스로틀</string>
+    <string name="obd_sys_chassis_abs">섀시/ABS</string>
+    <string name="obd_sys_network">CAN 통신</string>
+
+    <!-- Diagnostic Guide: OBD-II Codes -->
+    <string name="obd_p0101_title">공기유량센서 (MAF) 범위/성능</string>
+    <string name="obd_p0101_symptoms">가속 머뭇거림, 공회전 불안정, 연비 하락</string>
+    <string name="obd_p0101_check">흡기 클램프 체결 점검 및 MAF 전용 세정제로 세척.</string>
+
+    <string name="obd_p0113_title">흡기온도센서 (IAT) 높은 입력</string>
+    <string name="obd_p0113_symptoms">냉간 시동 불량, 농후 연료 보정</string>
+    <string name="obd_p0113_check">에어박스 센서 커넥터가 끝까지 결합됐는지 확인.</string>
+
+    <string name="obd_p0128_title">냉각수 서모스탯 조절 온도 미달</string>
+    <string name="obd_p0128_symptoms">실내 히터 지연, 고속도로 연비 저하</string>
+    <string name="obd_p0128_check">예열 중 상부 라디에이터 호스 점검 및 서모스탯 교체.</string>
+
+    <string name="obd_p0171_title">연료 계통 너무 희박 (뱅크 1)</string>
+    <string name="obd_p0171_symptoms">공회전 요동, 울컥거림, 연비 변동</string>
+    <string name="obd_p0171_check">흡기 매니폴드 주변 진공 호스 공기 누설음 확인.</string>
+
+    <string name="obd_p0172_title">연료 계통 너무 농후 (뱅크 1)</string>
+    <string name="obd_p0172_symptoms">연료 냄새, 연비 저하, 배기 그을음</string>
+    <string name="obd_p0172_check">단기/장기 연료 보정값과 오일 게이지 연료 냄새 확인.</string>
+
+    <string name="obd_p0174_title">연료 계통 너무 희박 (뱅크 2)</string>
+    <string name="obd_p0174_symptoms">V6/V8 엔진 공회전 부조</string>
+    <string name="obd_p0174_check">공용 흡기 덕트 점검 및 흡기 연무 누설 테스트.</string>
+
+    <string name="obd_p0300_title">무작위 / 다기통 실화</string>
+    <string name="obd_p0300_symptoms">공회전 진동, 경고등 점멸, 출력 저하</string>
+    <string name="obd_p0300_check">경고등 점멸 시 주행 중단; 코일 및 흡기 진공 점검.</string>
+
+    <string name="obd_p0301_title">1번 실린더 실화 감지</string>
+    <string name="obd_p0301_symptoms">부하 시 진동, 거친 공회전</string>
+    <string name="obd_p0301_check">1번과 2번 코일을 맞바꿔 P0302로 이동하는지 확인.</string>
+
+    <string name="obd_p0302_title">2번 실린더 실화 감지</string>
+    <string name="obd_p0302_symptoms">공회전 불량, 가속 둔화</string>
+    <string name="obd_p0302_check">2번 코일을 인접 실린더와 교체해 원인 분리.</string>
+
+    <string name="obd_p0303_title">3번 실린더 실화 감지</string>
+    <string name="obd_p0303_symptoms">공회전 떨림, 생연료 냄새</string>
+    <string name="obd_p0303_check">코일 부츠의 아크 흔적 또는 플러그 홀 오일 유입 확인.</string>
+
+    <string name="obd_p0304_title">4번 실린더 실화 감지</string>
+    <string name="obd_p0304_symptoms">엔진 부조, 연비 저하</string>
+    <string name="obd_p0304_check">코일 커넥터 잠금 탭 및 플러그 간극 확인.</string>
+
+    <string name="obd_p0325_title">노크 센서 1 회로 이상</string>
+    <string name="obd_p0325_symptoms">점화 지각, 출력 둔화, 연비 하락</string>
+    <string name="obd_p0325_check">노크 센서 저항 및 배선 단선 여부 점검.</string>
+
+    <string name="obd_p0335_title">크랭크축 위치 센서 A 회로</string>
+    <string name="obd_p0335_symptoms">크랭킹은 되나 시동 불가 또는 주행 중 시동 꺼짐</string>
+    <string name="obd_p0335_check">벨하우징/풀리 근처 크랭크 센서 커넥터 점검.</string>
+
+    <string name="obd_p0340_title">캠축 위치 센서 A 회로</string>
+    <string name="obd_p0340_symptoms">시동 지연, 림프 모드, 시동 꺼짐</string>
+    <string name="obd_p0340_check">즉시 엔진오일량 확인 및 캠 센서 커넥터 점검.</string>
+
+    <string name="obd_p0401_title">EGR 유량 부족 감지</string>
+    <string name="obd_p0401_symptoms">저부하 가속 시 노킹음</string>
+    <string name="obd_p0401_check">카본이 낀 EGR 통로 세척 및 밸브 작동 확인.</string>
+
+    <string name="obd_p0420_title">촉매 효율 기준치 미달 (B1)</string>
+    <string name="obd_p0420_symptoms">대개 증상 없음, 간헐적 유황 냄새</string>
+    <string name="obd_p0420_check">촉매 교체 전 배기 플렉시블 파이프 누기 먼저 점검.</string>
+
+    <string name="obd_p0430_title">촉매 효율 기준치 미달 (B2)</string>
+    <string name="obd_p0430_symptoms">경고등 점등, 배출가스 검사 불합격</string>
+    <string name="obd_p0430_check">상류/하류 O2 센서 파형 비교 점검.</string>
+
+    <string name="obd_p0440_title">증발가스 제어 (EVAP) 이상</string>
+    <string name="obd_p0440_symptoms">연료 증기 냄새, 경고등 점등</string>
+    <string name="obd_p0440_check">주유구 캡 밀폐 확인 후 코드 소거 및 재검사.</string>
+
+    <string name="obd_p0442_title">EVAP 시스템 미세 누출 감지</string>
+    <string name="obd_p0442_symptoms">주행상 이상 증상 없음</string>
+    <string name="obd_p0442_check">주유구 캡 가스켓 또는 캡 교체, 퍼지 밸브 점검.</string>
+
+    <string name="obd_p0455_title">EVAP 시스템 대량 누출 감지</string>
+    <string name="obd_p0455_symptoms">뒷바퀴 부근 연료 냄새, 경고등 점등</string>
+    <string name="obd_p0455_check">딸깍 소리가 날 때까지 캡을 닫고 주입구 점검.</string>
+
+    <string name="obd_p0456_title">EVAP 시스템 극미세 누출 (0.020 in)</string>
+    <string name="obd_p0456_symptoms">증상 없음, 경고등 반복 점등</string>
+    <string name="obd_p0456_check">주유구 테두리 및 캡 고무 실링 청소.</string>
+
+    <string name="obd_p0500_title">차속 센서 (VSS) 이상</string>
+    <string name="obd_p0500_symptoms">속도계 미작동, 변속 충격, ABS 점등</string>
+    <string name="obd_p0500_check">휠 허브 ABS 커넥터 및 변속기 출력 센서 점검.</string>
+
+    <string name="obd_p0505_title">공회전 공기 제어 계통 이상</string>
+    <string name="obd_p0505_symptoms">신호 대기 중 RPM 출렁임 또는 시동 꺼짐</string>
+    <string name="obd_p0505_check">전용 세정제로 스로틀 바디 카본 세척.</string>
+
+    <string name="obd_p0562_title">시스템 전압 낮음</string>
+    <string name="obd_p0562_symptoms">전조등 어두움, 계기판 오작동, 허위 코드</string>
+    <string name="obd_p0562_check">12V 배터리 부하 테스트 (정지 12.6V / 시동 13.8~14.4V).</string>
+
+    <string name="obd_p0700_title">변속기 제어 계통 이상</string>
+    <string name="obd_p0700_symptoms">비상 변속 고정, 변속 지연</string>
+    <string name="obd_p0700_check">TCM P07xx 세부 코드 확인 및 미션오일량 점검.</string>
+
+    <string name="obd_p0715_title">입력 / 터빈 속도 센서 회로</string>
+    <string name="obd_p0715_symptoms">변속 충격, 슬립, 2단/3단 고정</string>
+    <string name="obd_p0715_check">변속기 속도 센서 커넥터 및 미션오일 상태 점검.</string>
+
+    <string name="obd_p0740_title">토크 컨버터 클러치 (TCC) 회로</string>
+    <string name="obd_p0740_symptoms">고속도로 RPM 상승 및 연비 저하</string>
+    <string name="obd_p0740_check">ATF 색상/레벨 확인 및 TCC 록업 솔레노이드 점검.</string>
+
+    <string name="obd_p0a80_title">하이브리드 배터리 팩 교체 필요</string>
+    <string name="obd_p0a80_symptoms">엔진 상시 가동, 게이지 급감, 연비 저하</string>
+    <string name="obd_p0a80_check">먼저 막힌 하이브리드 배터리 냉각 흡기 필터를 청소하세요!</string>
+
+    <string name="obd_p2002_title">DPF 포집 효율 기준치 미달</string>
+    <string name="obd_p2002_symptoms">출력 제한, 잦은 재생, 매연</string>
+    <string name="obd_p2002_check">DPF 차압 센서 실리콘 호스 갈라짐 여부 점검.</string>
+
+    <string name="obd_p2135_title">스로틀/페달 위치 상관관계 이상</string>
+    <string name="obd_p2135_symptoms">갑작스러운 출력 저하 / 림프 모드</string>
+    <string name="obd_p2135_check">시동 껐다 켜서 복구 확인 및 스로틀 커넥터 세척.</string>
+
+    <string name="obd_p2187_title">공회전 시 혼합기 너무 희박 (뱅크 1)</string>
+    <string name="obd_p2187_symptoms">고속 주행 시 사라지는 공회전 부조</string>
+    <string name="obd_p2187_check">PCV 밸브 흡입 및 오일 게이지 O링 밀폐 확인.</string>
+
+    <string name="obd_c0035_title">좌측 전륜 속도 센서 회로</string>
+    <string name="obd_c0035_symptoms">ABS + 자세제어 경고등 동시 점등</string>
+    <string name="obd_c0035_check">브레이크 로터 뒤 좌측 앞 휠하우스 배선 점검.</string>
+
+    <string name="obd_u0100_title">ECM/PCM 통신 두절</string>
+    <string name="obd_u0100_symptoms">시동 불능 또는 경고등 동시다발 점등</string>
+    <string name="obd_u0100_check">배터리 단자 및 엔진룸 메인 퓨즈 점검.</string>
+
+    <!-- Modals & Entry Sheets -->
+    <string name="sheet_fuel_title_new">주유 기록</string>
+    <string name="sheet_fuel_title_edit">주유 편집</string>
+    <string name="sheet_fuel_btn_scan_pro">계기판 / 주유기 스캔</string>
+    <string name="sheet_fuel_btn_scan_free">계기판 / 주유기 스캔 (Pro)</string>
+    <string name="sheet_fuel_btn_save">주유 저장</string>
+    <string name="sheet_fuel_btn_update">주유 수정</string>
+    <string name="sheet_fuel_full_tank_title">가득 주유 / 완충</string>
+    <string name="sheet_fuel_full_tank_sub">정확한 풀투풀(Full-to-Full) 연비 계산에 필요합니다</string>
+    <string name="sheet_fuel_missed_title">이전 주유 누락</string>
+    <string name="sheet_fuel_missed_sub">누락된 영수증으로 연비가 왜곡되지 않도록 구간을 초기화합니다</string>
+    <string name="sheet_fuel_grade_label">유종 / 충전기 (선택)</string>
+    <string name="sheet_fuel_grade_placeholder">예: 고급유, 경유, 완속 11kW</string>
+    <string name="sheet_notes_optional">메모 (선택)</string>
+    <string name="sheet_fuel_volume_label">주유량 (%1$s)</string>
+    <string name="sheet_fuel_total_label">총액 (%1$s)</string>
+    <string name="sheet_fuel_trip_delta">+%1$d %2$s 주행</string>
+    <string name="sheet_fuel_est_eco">예상 %1$s %2$s</string>
+    <string name="sheet_service_title_new">정비 기록</string>
+    <string name="sheet_service_title_edit">정비 편집</string>
+    <string name="sheet_service_label_title">정비 제목</string>
+    <string name="sheet_service_label_notes">정비소, 부품, 토크 사양, 메모</string>
+    <string name="sheet_service_btn_save">정비 기록 저장</string>
+    <string name="sheet_service_btn_update">정비 기록 수정</string>
+    <string name="sheet_service_label_cost">비용 (%1$s)</string>
+    <string name="sheet_service_label_next_due">다음 예정 (%1$s)</string>
+    <string name="err_invalid_odometer">유효한 주행거리를 입력하세요.</string>
+    <string name="err_invalid_volume">0보다 큰 수량을 입력하세요.</string>
+    <string name="err_invalid_service_title">정비 제목을 입력하세요.</string>
+    <string name="err_next_due_must_be_greater">다음 예정 거리는 현재 주행거리보다 커야 합니다.</string>
+    <string name="err_invalid_cost">0 이상의 유효한 비용을 입력하세요.</string>
+    <string name="err_invalid_next_due_odo">유효한 다음 예정 거리를 입력하세요.</string>
+    <string name="stepper_odometer_label">주행거리 (%1$s)</string>
+
+    <!-- Vehicle & Interval Sheets -->
+    <string name="vehicle_sheet_add">차량 추가</string>
+    <string name="vehicle_sheet_edit">차량 편집</string>
+    <string name="vehicle_sheet_sub">기기 내 오프라인 저장 · 무제한 차고</string>
+    <string name="vehicle_label_name">표시 이름 *</string>
+    <string name="vehicle_placeholder_name">예: 2019 Outback 2.5i</string>
+    <string name="vehicle_btn_save">차량 저장</string>
+    <string name="vehicle_btn_update">차량 수정</string>
+    <string name="vehicle_label_current_odo">현재 주행거리 (%1$s)</string>
+    <string name="vehicle_label_vin">차대번호 VIN (17자 · 기기 내 전용)</string>
+    <string name="vehicle_label_notes">메모 (트림, 타이어 규격, 오일 점도)</string>
+    <string name="vehicle_label_class">차량 분류</string>
+    <string name="vehicle_label_powertrain">동력원 &amp; 거리 단위</string>
+    <string name="vehicle_odometer_in_unit">거리 단위: %1$s</string>
+    <string name="vehicle_label_year">연식</string>
+    <string name="vehicle_label_make">제조사</string>
+    <string name="vehicle_label_model">모델</string>
+    <string name="err_vehicle_name_empty">차량 이름을 입력하세요.</string>
+    <string name="err_vehicle_odo_invalid">0 이상의 유효한 주행거리를 입력하세요.</string>
+    <string name="interval_sheet_add">정비 주기 규칙 추가</string>
+    <string name="interval_sheet_edit">정비 주기 규칙 편집</string>
+    <string name="interval_btn_save">규칙 저장</string>
+    <string name="interval_label_rule">규칙 이름</string>
+    <string name="interval_label_every_dist">거리 기준 (%1$s)</string>
+    <string name="interval_label_every_months">또는 기간 (개월)</string>
+    <string name="interval_active_tracking">추적 활성화</string>
+    <string name="err_rule_title_empty">규칙 제목을 입력하세요.</string>
+    <string name="err_rule_dist_invalid">유효한 양수 거리를 입력하세요.</string>
+    <string name="err_rule_months_invalid">유효한 양수 개월 수를 입력하세요.</string>
+    <string name="err_rule_both_empty">거리 또는 개월 주기 중 하나 이상을 입력하세요.</string>
+
+    <!-- OCR Scanner & Pro Gate -->
+    <string name="ocr_err_load_image">선택한 이미지를 불러올 수 없습니다 (미지원 형식 또는 25MB 초과).</string>
+    <string name="ocr_title">계기판 &amp; 주유기 OCR</string>
+    <string name="ocr_subtitle" formatted="false">100% 기기 내 숫자 및 주유 정보 추출</string>
+    <string name="ocr_cd_close">OCR 스캐너 닫기</string>
+    <string name="ocr_cd_preview">촬영된 계기판 또는 주유기 이미지</string>
+    <string name="ocr_scanning_msg">계기판 및 주유기 숫자 분석 중…</string>
+    <string name="ocr_bench_title">데모 계기판 &amp; 주유기 벤치</string>
+    <string name="ocr_bench_badge">즉시 테스트</string>
+    <string name="ocr_engine_fallback">온디바이스 OCR</string>
+    <string name="ocr_confidence_format">신뢰도 %1$d%%</string>
+    <string name="ocr_detected_odo">인식된 주행거리: %1$d</string>
+    <string name="ocr_unit_fallback">단위</string>
+    <string name="ocr_detected_vol">인식된 수량: %1$s %2$s</string>
+    <string name="ocr_detected_total">인식된 합계: %1$s</string>
+    <string name="ocr_no_clear_values">선명한 주행거리·주유 수치를 찾지 못했습니다. 원문: %1$s</string>
+    <string name="ocr_raw_none">(없음)</string>
+    <string name="ocr_btn_apply">추출된 항목 적용</string>
+    <string name="ocr_err_capture_failed">촬영에 실패했습니다. 사진을 선택하거나 데모 벤치를 이용하세요.</string>
+    <string name="ocr_err_camera_warming">카메라 준비 중입니다. 잠시 후 다시 시도하세요.</string>
+    <string name="ocr_camera_unavailable">실시간 카메라를 사용할 수 없습니다. 사진을 선택하거나 아래 데모 벤치를 이용하세요.</string>
+    <string name="ocr_grant_camera">카메라 권한을 허용해 계기판이나 주유기를 찍거나 갤러리에서 불러오세요.</string>
+    <string name="ocr_btn_enable_camera">카메라 허용</string>
+    <string name="ocr_btn_pick_photo">사진 선택</string>
+    <string name="ocr_align_badge">숫자를 맞춰 주세요</string>
+    <string name="ocr_btn_snap_parse">촬영 및 분석</string>
+    <string name="ocr_cd_pick_gallery">갤러리에서 사진 선택</string>
+    <string name="demo_ocr_subaru_title">앰버 계기판 오도미터</string>
+    <string name="demo_ocr_subaru_sub">66,745 mi · 백라이트 클러스터 LCD</string>
+    <string name="demo_ocr_pump_title">주유기 LCD (US 갤런)</string>
+    <string name="demo_ocr_pump_sub">14.82 GAL · $53.94</string>
+    <string name="demo_ocr_ev_title">EV 급속충전기 화면</string>
+    <string name="demo_ocr_ev_sub">48.60 kWh · $19.44</string>
+    <string name="pro_sheet_title">AxleLog Pro 툴킷</string>
+    <string name="pro_sheet_intro">%1$s 기능은 AxleLog Pro에 포함됩니다. 앱 내 미리보기로 무료 체험하거나 플랜을 비교해 보세요.</string>
+    <string name="pro_bullet_ocr_title">온디바이스 계기판 &amp; 주유기 OCR</string>
+    <string name="pro_bullet_ocr_sub">CameraX와 로컬 인식으로 주행거리, 주유량, 금액을 오프라인 추출합니다.</string>
+    <string name="pro_bullet_pred_title">예측 정비 &amp; 연비 이상 엔진</string>
+    <string name="pro_bullet_pred_sub" formatted="false">주행 속도로 정비 예정일을 예측하고 15% 이상 연비 저하를 감지합니다.</string>
+    <string name="pro_bullet_pdf_title">다중 페이지 PDF 차량 매각 이력서</string>
+    <string name="pro_bullet_pdf_sub">중고차 구매자를 위해 검증된 주행거리와 정비 장부를 PDF로 내보냅니다.</string>
+    <string name="pro_sheet_btn_active">Pro 미리보기 활성</string>
+    <string name="pro_sheet_btn_try">Pro 기능 무료 체험</string>
+    <string name="pro_sheet_btn_compare">무료 vs Pro 플랜 비교</string>
+    <string name="pro_sheet_btn_keep_free">무료 코어 계속 사용</string>
+
+    <!-- Subscription & Plans -->
+    <string name="plan_monthly_title">월간 패스</string>
+    <string name="plan_monthly_cadence">월간</string>
+    <string name="plan_yearly_title">연간 차고</string>
+    <string name="plan_yearly_cadence">연간</string>
+    <string name="plan_yearly_badge" formatted="false">44% 할인</string>
+    <string name="plan_lifetime_title">평생 드라이버</string>
+    <string name="plan_lifetime_cadence">일회성 잠금 해제</string>
+    <string name="plan_lifetime_badge">최고 가치</string>
+    <string name="sub_screen_title">AxleLog 플랜</string>
+    <string name="sub_cd_back">설정으로 돌아가기</string>
+    <string name="sub_btn_pro_active">Pro 툴킷 활성</string>
+    <string name="sub_btn_upgrade_live">%1$s 업그레이드 (%2$s)</string>
+    <string name="sub_btn_try_free">AxleLog Pro 무료 체험</string>
+    <string name="sub_btn_restore">구매 복원</string>
+    <string name="sub_btn_manage">플랜 관리</string>
+    <string name="sub_manage_fallback_status">Google Play 스토어 &gt; 결제 및 정기 결제에서 플랜을 관리하세요.</string>
+    <string name="sub_badge_pro_active">AXLELOG PRO 활성</string>
+    <string name="sub_badge_free_core">무료 코어 플랜</string>
+    <string name="sub_status_pro_title">전체 진단 &amp; OCR 스위트 잠금 해제됨</string>
+    <string name="sub_status_free_title">완전한 오프라인 차고 포함</string>
+    <string name="sub_status_pro_desc">온디바이스 OCR 스캔, 예측 이상 알림, PDF 매각 이력서가 활성화되었습니다.</string>
+    <string name="sub_status_free_desc">OCR 스캔, 예측 분석, PDF 매각 이력서를 위해 언제든 업그레이드하세요.</string>
+    <string name="sub_compare_heading">무료 코어 vs AxleLog Pro</string>
+    <string name="sub_col_capability">기능</string>
+    <string name="sub_col_free">무료</string>
+    <string name="sub_col_pro">PRO</string>
+    <string name="sub_cd_included">포함됨</string>
+    <string name="sub_cd_not_included">미포함</string>
+    <string name="sub_row_1">무제한 다중 차량 차고</string>
+    <string name="sub_row_2">연료 &amp; EV 연비 + 거리당 비용</string>
+    <string name="sub_row_3">RPM 정비 게이지 &amp; 로컬 알림</string>
+    <string name="sub_row_4">오프라인 VIN 해독 &amp; OBD-II 가이드</string>
+    <string name="sub_row_5">CSV 가져오기/내보내기 &amp; JSON 백업</string>
+    <string name="sub_row_6">온디바이스 계기판 &amp; 주유기 OCR</string>
+    <string name="sub_row_7">예측 정비 &amp; 이상 레이더</string>
+    <string name="sub_row_8">브랜드 다중 페이지 PDF 매각 이력서</string>
+    <string name="sub_pricing_heading">Pro 멤버십 옵션</string>
+    <string name="sub_badge_google_play">GOOGLE PLAY</string>
+    <string name="sub_badge_preview">미리보기</string>
+    <string name="sub_note_foss">이 오픈소스 에디션에서는 결제 없이 모든 Pro 기능을 로컬로 체험할 수 있습니다.</string>
+    <string name="sub_note_play_preview">정기 결제는 Google Play 출시 후 열립니다. 오늘 모든 Pro 기능을 무료로 평가해 보세요.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_mode_sign_in">로그인</string>
+    <string name="auth_mode_create">계정 만들기</string>
+    <string name="auth_topbar_title">클라우드 백업 계정</string>
+    <string name="auth_cd_back">AxleLog로 돌아가기</string>
+    <string name="auth_btn_continue_offline">계정 없이 오프라인 계속</string>
+    <string name="auth_btn_google">Google로 계속하기</string>
+    <string name="auth_hero_title">차계부 안전 백업</string>
+    <string name="auth_hero_desc">차량, 주유, 정비 기록을 기기 간 비공개로 동기화하세요. 민감한 차대번호(VIN)는 기기에만 보관됩니다.</string>
+    <string name="auth_hero_badge">선택 사항 · 광고 없음 · VIN 업로드 안 함</string>
+    <string name="auth_or_divider">또는 이메일 사용</string>
+    <string name="auth_btn_sign_in_email">이메일로 로그인</string>
+    <string name="auth_btn_create_account">AxleLog 계정 만들기</string>
+    <string name="auth_label_driver_name">운전자 이름 (선택)</string>
+    <string name="auth_label_email">이메일 주소</string>
+    <string name="auth_label_password">비밀번호</string>
+    <string name="auth_password_min_hint">최소 6자</string>
+    <string name="auth_btn_forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="auth_reset_dialog_title">비밀번호 재설정</string>
+    <string name="auth_reset_dialog_desc">AxleLog 계정에 연결된 이메일을 입력하면 재설정 링크를 보내드립니다.</string>
+    <string name="auth_err_invalid_email">유효한 이메일 주소를 입력하세요.</string>
+    <string name="auth_btn_send_reset">재설정 링크 전송</string>
+    <string name="auth_val_invalid_email">유효한 이메일 주소를 입력해 주세요.</string>
+    <string name="auth_val_empty_password">비밀번호를 입력해 주세요.</string>
+    <string name="auth_val_short_password">최소 6자 이상의 비밀번호를 선택하세요.</string>
+
+    <!-- Garage & Settings -->
+    <string name="settings_title">차고 &amp; 설정</string>
+    <string name="settings_foss_title">오프라인 프라이버시 에디션</string>
+    <string name="settings_foss_badge">FOSS</string>
+    <string name="settings_foss_desc" formatted="false">100% 오프라인 빌드: Play 서비스, Firebase, 네트워크 권한이 전혀 없습니다. 모든 차량, 기록, VIN은 기기에만 남습니다.</string>
+    <string name="settings_btn_export_local_json">로컬 JSON 백업 내보내기</string>
+    <string name="settings_account_title">계정 &amp; 클라우드 백업</string>
+    <string name="settings_badge_connected">연결됨</string>
+    <string name="settings_badge_optional">선택</string>
+    <string name="settings_account_signed_out_desc" formatted="false">AxleLog는 100% 오프라인으로 작동합니다. 차량과 기록을 백업하려면 선택적으로 로그인하세요. VIN은 항상 기기에만 남습니다.</string>
+    <string name="settings_btn_sign_in_create">로그인 / 계정 만들기</string>
+    <string name="settings_syncing">동기화 중…</string>
+    <string name="settings_btn_sync_now">지금 동기화</string>
+    <string name="settings_btn_log_out">로그아웃</string>
+    <string name="settings_btn_delete_account">계정 삭제</string>
+    <string name="settings_last_synced">마지막 동기화 %1$s</string>
+    <string name="settings_sub_title">구독 &amp; 플랜</string>
+    <string name="settings_sub_pro_desc">AxleLog Pro 툴킷 활성 — 온디바이스 OCR, 예측 이상 레이더, PDF 매각 이력서 제공.</string>
+    <string name="settings_sub_free_desc">무료 코어는 무제한 차량, 연료/EV 텔레메트리, 정비 게이지, VIN 해독, OBD-II를 제공합니다.</string>
+    <string name="settings_btn_manage_plan">플랜 &amp; 혜택 관리</string>
+    <string name="settings_btn_view_plans">플랜 보기 &amp; 무료 vs Pro 비교</string>
+    <string name="settings_fleet_title">보유 차량 목록</string>
+    <string name="settings_fleet_badge">%1$d대</string>
+    <string name="settings_fleet_empty">아직 차량이 없습니다.</string>
+    <string name="settings_cd_edit_vehicle">%1$s 편집</string>
+    <string name="settings_cd_delete_vehicle">%1$s 삭제</string>
+    <string name="settings_btn_add_vehicle">+ 차량 추가</string>
+    <string name="settings_prefs_title">앱 환경설정</string>
+    <string name="settings_theme_mode">테마 모드</string>
+    <string name="settings_dynamic_color_title">Material You 동적 색상</string>
+    <string name="settings_dynamic_color_sub">AxleLog 앰버 &amp; 카본 팔레트 유지를 위해 기본 꺼짐</string>
+    <string name="settings_haptics_title">기계식 틱 햅틱</string>
+    <string name="settings_haptics_sub">주행거리 조절 및 저장 시 촉각 피드백</string>
+    <string name="settings_currency">통화</string>
+    <string name="settings_eco_unit_override">연비 표시 단위</string>
+    <string name="settings_reminders_title">정비 주기 알림</string>
+    <string name="settings_reminders_switch_title">오프라인 정비 알림</string>
+    <string name="settings_reminders_switch_sub">도래하거나 초과한 정비 주기를 매일 로컬 확인</string>
+    <string name="settings_btn_check_reminders">지금 예정 주기 확인</string>
+    <string name="settings_data_privacy_title">데이터 &amp; 개인정보</string>
+    <string name="settings_btn_import_csv">CSV 가져오기 (Fuelio / Car Report / LubeLogger)</string>
+    <string name="settings_btn_fuel_csv">주유 CSV</string>
+    <string name="settings_btn_service_csv">정비 CSV</string>
+    <string name="settings_btn_json_backup">JSON 백업</string>
+    <string name="settings_btn_restore_json">JSON 복원</string>
+    <string name="settings_btn_export_pdf_pro">차량 매각 이력서 내보내기 (PDF)</string>
+    <string name="settings_btn_export_pdf_free">매각 이력서 PDF (Pro)</string>
+    <string name="settings_btn_clear_cache">임시 캐시 삭제</string>
+    <string name="settings_about_title">정보 &amp; 참여</string>
+    <string name="settings_btn_rate_app">앱 평가</string>
+    <string name="settings_btn_send_feedback">의견 보내기</string>
+    <string name="settings_version_format">AxleLog v%1$s (%2$d)</string>
+    <string name="settings_dev_title">개발자 &amp; 등급 미리보기</string>
+    <string name="settings_dev_sub">로컬에서 무료 코어 또는 Pro 툴킷 평가</string>
+    <string name="settings_dev_cd_collapse">미리보기 옵션 접기</string>
+    <string name="settings_dev_cd_expand">미리보기 옵션 펼치기</string>
+    <string name="settings_dev_desc">런타임 등급을 전환해 Pro OCR, 예측 레이더, PDF 내보내기를 테스트하세요.</string>
+    <string name="settings_tier_free_core">무료 코어</string>
+    <string name="settings_tier_pro_preview">Pro 미리보기</string>
+    <string name="settings_status_rate_fallback">%1$s 에서 AxleLog를 평가해 주세요.</string>
+    <string name="settings_share_text">AxleLog로 연비, 정비 주기, OBD-II 코드를 오프라인으로 관리하세요: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_share_chooser">AxleLog 공유</string>
+    <string name="settings_share_fallback">AxleLog 공유: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_feedback_subject">AxleLog v%1$s 피드백</string>
+    <string name="settings_feedback_chooser">피드백 보내기</string>
+    <string name="settings_feedback_fallback">github.com/maansinghsidhu/axlelog/issues 에 의견을 남겨주세요</string>
+    <string name="settings_export_saved">내보내기 파일 저장됨</string>
+    <string name="settings_export_failed">내보내기 실패: %1$s</string>
+    <string name="settings_export_write_err">파일을 쓸 수 없음</string>
+    <string name="settings_import_read_err">%1$s 읽기 실패: %2$s</string>
+    <string name="settings_import_io_err">입출력 오류</string>
+    <string name="settings_import_csv_err">CSV 읽기 실패: %1$s</string>
+
+    <!-- Account & Legal Dialogs -->
+    <string name="legal_privacy">개인정보 처리방침</string>
+    <string name="legal_terms">이용약관</string>
+    <string name="legal_licenses">오픈소스 라이선스</string>
+    <string name="dialog_logout_title">AxleLog에서 로그아웃할까요?</string>
+    <string name="dialog_logout_body">차량, 주유, 정비 기록, VIN은 기기에 안전하게 남습니다. 다시 로그인할 때까지 클라우드 백업만 일시 중지됩니다.</string>
+    <string name="dialog_delete_vehicle_title">%1$s 삭제할까요?</string>
+    <string name="dialog_delete_vehicle_body">이 기기에서 %1$s 및 모든 주유·정비 기록·주기 규칙을 영구적으로 삭제합니다.</string>
+    <string name="dialog_delete_vehicle_confirm">차량 삭제</string>
+    <string name="dialog_clear_cache_title">임시 캐시를 삭제할까요?</string>
+    <string name="dialog_clear_cache_body">임시 PDF 내보내기 및 카메라 촬영 파일(%1$s)을 정리합니다. 차량과 기록은 절대 삭제되지 않습니다.</string>
+    <string name="dialog_clear_cache_confirm">캐시 삭제</string>
+    <string name="dialog_delete_account_step1_title">클라우드 계정을 삭제할까요?</string>
+    <string name="dialog_delete_account_step1_body">계정을 삭제하면 AxleLog 로그인과 동기화된 클라우드 백업이 영구 제거됩니다. 앱을 지우지 않는 한 로컬 기록은 유지됩니다.</string>
+    <string name="dialog_delete_account_step2_title">영구 삭제 확인</string>
+    <string name="dialog_delete_account_step2_body">되돌릴 수 없는 작업입니다. 동기화된 차량, 주유, 정비 기록 및 인증 계정이 영구 삭제됩니다.</string>
+    <string name="dialog_delete_account_forever">영구 삭제</string>
+    <string name="dialog_delete_account_keep">계정 유지</string>
+    <string name="dialog_reauth_title">본인 확인</string>
+    <string name="dialog_reauth_body">보안을 위해 클라우드 데이터와 계정을 영구 삭제하기 전에 로그인을 다시 확인해 주세요.</string>
+    <string name="dialog_reauth_password_label">현재 비밀번호</string>
+    <string name="dialog_reauth_verifying">확인 중…</string>
+    <string name="dialog_reauth_verify_google">Google로 확인</string>
+    <string name="dialog_reauth_deleting">삭제 중…</string>
+    <string name="dialog_reauth_verify_delete">확인 및 삭제</string>
+    <string name="legal_privacy_h1">오프라인 저장 우선</string>
+    <string name="legal_privacy_b1">차량, 주유, 정비 기록, VIN은 AxleLog의 로컬 Room/SQLite 데이터베이스에 기기 내 비공개로 저장됩니다.</string>
+    <string name="legal_privacy_h2">선택적 클라우드 백업</string>
+    <string name="legal_privacy_b2_foss">이 FOSS 빌드는 모든 네트워크 권한, Play 서비스, Firebase SDK를 제거합니다. 수동 CSV/JSON 내보내기 외에는 데이터가 외부로 나가지 않습니다.</string>
+    <string name="legal_privacy_b2_play">로그인은 선택 사항입니다. Google 또는 이메일 로그인 시 계정에 격리된 DB에 차량과 기록을 백업합니다. VIN은 절대 업로드되지 않습니다.</string>
+    <string name="legal_privacy_h3">카메라 및 파일</string>
+    <string name="legal_privacy_b3">카메라는 오직 기기 내 계기판/주유기 스캔에만 사용되며 이미지는 전송되지 않습니다. 파일 접근은 백업 가져오기/내보내기 시에만 실행됩니다.</string>
+    <string name="legal_privacy_h4">추적기 없음 &amp; 계정 삭제</string>
+    <string name="legal_privacy_b4">AxleLog는 광고 SDK나 분석 추적기를 포함하지 않습니다. 설정에서 언제든 클라우드 계정과 백업을 영구 삭제할 수 있습니다.</string>
+    <string name="legal_terms_h1">오픈소스 라이선스</string>
+    <string name="legal_terms_b1">AxleLog는 Apache License 2.0에 따라 배포되는 오픈소스 소프트웨어입니다.</string>
+    <string name="legal_terms_h2">안전 운전 및 정확성</string>
+    <string name="legal_terms_b2">경고등 설명, OBD-II 코드, VIN 해독, 정비 카운트다운은 참고용 정보입니다. 운전 중에는 절대 조작하지 마세요. 차량 진단과 안전 수리는 반드시 공인 정비사와 상담하세요.</string>
+    <string name="legal_terms_h3">Pro 플랜 및 보증</string>
+    <string name="legal_terms_b3">선택적 Pro 기능은 Google Play에서 해제하거나 로컬로 체험할 수 있습니다. AxleLog는 어떠한 보증 없이 \"있는 그대로\" 제공됩니다.</string>
+    <string name="legal_licenses_h1">AxleLog 코어</string>
+    <string name="legal_licenses_b1">Apache License 2.0 — Kotlin, Jetpack Compose, Material 3, Room, DataStore, Glance.</string>
+    <string name="legal_licenses_h2">서체</string>
+    <string name="legal_licenses_b2">Space Grotesk, IBM Plex Sans, JetBrains Mono (SIL Open Font License 1.1).</string>
+    <string name="legal_licenses_h3">카메라 및 스캔</string>
+    <string name="legal_licenses_b3_foss">AndroidX CameraX (Apache-2.0) + 로컬 대비 7세그먼트 숫자 인식기.</string>
+    <string name="legal_licenses_b3_play">AndroidX CameraX (Apache-2.0), Google ML Kit Text Recognition (온디바이스), Credential Manager, Firebase Auth/Firestore.</string>
+</resources>

@@ -1,9 +1,29 @@
 package io.appfactory.axlelog.domain.guide
 
+import androidx.annotation.StringRes
+import io.appfactory.axlelog.R
+
 enum class GuideSeverity(val label: String, val safeToDriveSummary: String) {
     CRITICAL_STOP("PULL OVER NOW", "Stop safely as soon as possible and shut off engine."),
     CAUTION_SERVICE("SERVICE SOON", "Safe to finish essential trip carefully; diagnose soon."),
     INFO("ADVISORY", "System active or minor reminder; safe to drive."),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() = when (this) {
+            CRITICAL_STOP -> R.string.severity_critical_stop
+            CAUTION_SERVICE -> R.string.severity_caution_service
+            INFO -> R.string.severity_info
+        }
+
+    @get:StringRes
+    val safeToDriveSummaryRes: Int
+        get() = when (this) {
+            CRITICAL_STOP -> R.string.severity_critical_stop_summary
+            CAUTION_SERVICE -> R.string.severity_caution_service_summary
+            INFO -> R.string.severity_info_summary
+        }
 }
 
 enum class WarningSymbolKind {
@@ -31,7 +51,22 @@ data class WarningLightEntry(
     val meaning: String,
     val roadsideAction: String,
     val commonCauses: List<String>,
-)
+) {
+    @get:StringRes
+    val nameRes: Int
+        get() = WARNING_LIGHT_RES_MAP.getValue(id).nameRes
+
+    @get:StringRes
+    val meaningRes: Int
+        get() = WARNING_LIGHT_RES_MAP.getValue(id).meaningRes
+
+    @get:StringRes
+    val roadsideActionRes: Int
+        get() = WARNING_LIGHT_RES_MAP.getValue(id).actionRes
+
+    val commonCausesRes: List<Int>
+        get() = WARNING_LIGHT_RES_MAP.getValue(id).causesRes
+}
 
 data class ObdCodeEntry(
     val code: String,
@@ -41,7 +76,239 @@ data class ObdCodeEntry(
     val symptoms: String,
     val commonCauses: List<String>,
     val quickCheck: String,
+) {
+    @get:StringRes
+    val systemRes: Int
+        get() = OBD_SYSTEM_RES_MAP.getValue(system)
+
+    @get:StringRes
+    val titleRes: Int
+        get() = OBD_CODE_RES_MAP.getValue(code).titleRes
+
+    @get:StringRes
+    val symptomsRes: Int
+        get() = OBD_CODE_RES_MAP.getValue(code).symptomsRes
+
+    @get:StringRes
+    val quickCheckRes: Int
+        get() = OBD_CODE_RES_MAP.getValue(code).checkRes
+}
+
+private data class WarningLightRes(
+    @StringRes val nameRes: Int,
+    @StringRes val meaningRes: Int,
+    @StringRes val actionRes: Int,
+    val causesRes: List<Int>,
 )
+
+private data class ObdCodeRes(
+    @StringRes val titleRes: Int,
+    @StringRes val symptomsRes: Int,
+    @StringRes val checkRes: Int,
+)
+
+private val WARNING_LIGHT_RES_MAP: Map<String, WarningLightRes> =
+    mapOf(
+        "oil_pressure" to WarningLightRes(
+            R.string.wl_oil_pressure_name,
+            R.string.wl_oil_pressure_meaning,
+            R.string.wl_oil_pressure_action,
+            listOf(
+                R.string.wl_oil_pressure_cause_1,
+                R.string.wl_oil_pressure_cause_2,
+                R.string.wl_oil_pressure_cause_3,
+            ),
+        ),
+        "coolant_temp" to WarningLightRes(
+            R.string.wl_coolant_temp_name,
+            R.string.wl_coolant_temp_meaning,
+            R.string.wl_coolant_temp_action,
+            listOf(
+                R.string.wl_coolant_temp_cause_1,
+                R.string.wl_coolant_temp_cause_2,
+                R.string.wl_coolant_temp_cause_3,
+            ),
+        ),
+        "brake_fluid" to WarningLightRes(
+            R.string.wl_brake_fluid_name,
+            R.string.wl_brake_fluid_meaning,
+            R.string.wl_brake_fluid_action,
+            listOf(
+                R.string.wl_brake_fluid_cause_1,
+                R.string.wl_brake_fluid_cause_2,
+                R.string.wl_brake_fluid_cause_3,
+            ),
+        ),
+        "charging_alt" to WarningLightRes(
+            R.string.wl_charging_alt_name,
+            R.string.wl_charging_alt_meaning,
+            R.string.wl_charging_alt_action,
+            listOf(
+                R.string.wl_charging_alt_cause_1,
+                R.string.wl_charging_alt_cause_2,
+                R.string.wl_charging_alt_cause_3,
+            ),
+        ),
+        "ev_isolation" to WarningLightRes(
+            R.string.wl_ev_isolation_name,
+            R.string.wl_ev_isolation_meaning,
+            R.string.wl_ev_isolation_action,
+            listOf(
+                R.string.wl_ev_isolation_cause_1,
+                R.string.wl_ev_isolation_cause_2,
+                R.string.wl_ev_isolation_cause_3,
+            ),
+        ),
+        "mil_flashing" to WarningLightRes(
+            R.string.wl_mil_flashing_name,
+            R.string.wl_mil_flashing_meaning,
+            R.string.wl_mil_flashing_action,
+            listOf(
+                R.string.wl_mil_flashing_cause_1,
+                R.string.wl_mil_flashing_cause_2,
+                R.string.wl_mil_flashing_cause_3,
+            ),
+        ),
+        "mil_steady" to WarningLightRes(
+            R.string.wl_mil_steady_name,
+            R.string.wl_mil_steady_meaning,
+            R.string.wl_mil_steady_action,
+            listOf(
+                R.string.wl_mil_steady_cause_1,
+                R.string.wl_mil_steady_cause_2,
+                R.string.wl_mil_steady_cause_3,
+            ),
+        ),
+        "srs_airbag" to WarningLightRes(
+            R.string.wl_srs_airbag_name,
+            R.string.wl_srs_airbag_meaning,
+            R.string.wl_srs_airbag_action,
+            listOf(
+                R.string.wl_srs_airbag_cause_1,
+                R.string.wl_srs_airbag_cause_2,
+                R.string.wl_srs_airbag_cause_3,
+            ),
+        ),
+        "eps_steering" to WarningLightRes(
+            R.string.wl_eps_steering_name,
+            R.string.wl_eps_steering_meaning,
+            R.string.wl_eps_steering_action,
+            listOf(
+                R.string.wl_eps_steering_cause_1,
+                R.string.wl_eps_steering_cause_2,
+                R.string.wl_eps_steering_cause_3,
+            ),
+        ),
+        "abs_fault" to WarningLightRes(
+            R.string.wl_abs_fault_name,
+            R.string.wl_abs_fault_meaning,
+            R.string.wl_abs_fault_action,
+            listOf(
+                R.string.wl_abs_fault_cause_1,
+                R.string.wl_abs_fault_cause_2,
+                R.string.wl_abs_fault_cause_3,
+            ),
+        ),
+        "tpms_tire" to WarningLightRes(
+            R.string.wl_tpms_tire_name,
+            R.string.wl_tpms_tire_meaning,
+            R.string.wl_tpms_tire_action,
+            listOf(
+                R.string.wl_tpms_tire_cause_1,
+                R.string.wl_tpms_tire_cause_2,
+                R.string.wl_tpms_tire_cause_3,
+            ),
+        ),
+        "esc_traction" to WarningLightRes(
+            R.string.wl_esc_traction_name,
+            R.string.wl_esc_traction_meaning,
+            R.string.wl_esc_traction_action,
+            listOf(
+                R.string.wl_esc_traction_cause_1,
+                R.string.wl_esc_traction_cause_2,
+                R.string.wl_esc_traction_cause_3,
+            ),
+        ),
+        "dpf_regen" to WarningLightRes(
+            R.string.wl_dpf_regen_name,
+            R.string.wl_dpf_regen_meaning,
+            R.string.wl_dpf_regen_action,
+            listOf(
+                R.string.wl_dpf_regen_cause_1,
+                R.string.wl_dpf_regen_cause_2,
+                R.string.wl_dpf_regen_cause_3,
+            ),
+        ),
+        "low_fuel" to WarningLightRes(
+            R.string.wl_low_fuel_name,
+            R.string.wl_low_fuel_meaning,
+            R.string.wl_low_fuel_action,
+            listOf(R.string.wl_low_fuel_cause_1),
+        ),
+        "washer_fluid" to WarningLightRes(
+            R.string.wl_washer_fluid_name,
+            R.string.wl_washer_fluid_meaning,
+            R.string.wl_washer_fluid_action,
+            listOf(R.string.wl_washer_fluid_cause_1),
+        ),
+    )
+
+private val OBD_SYSTEM_RES_MAP: Map<String, Int> =
+    mapOf(
+        "Air/Fuel" to R.string.obd_sys_air_fuel,
+        "Cooling" to R.string.obd_sys_cooling,
+        "Fuel Trim" to R.string.obd_sys_fuel_trim,
+        "Ignition" to R.string.obd_sys_ignition,
+        "Timing" to R.string.obd_sys_timing,
+        "Emissions" to R.string.obd_sys_emissions,
+        "EVAP" to R.string.obd_sys_evap,
+        "Drivetrain" to R.string.obd_sys_drivetrain,
+        "Idle" to R.string.obd_sys_idle,
+        "Electrical" to R.string.obd_sys_electrical,
+        "Transmission" to R.string.obd_sys_transmission,
+        "Hybrid/EV" to R.string.obd_sys_hybrid_ev,
+        "Diesel" to R.string.obd_sys_diesel,
+        "Throttle" to R.string.obd_sys_throttle,
+        "Chassis/ABS" to R.string.obd_sys_chassis_abs,
+        "Network" to R.string.obd_sys_network,
+    )
+
+private val OBD_CODE_RES_MAP: Map<String, ObdCodeRes> =
+    mapOf(
+        "P0101" to ObdCodeRes(R.string.obd_p0101_title, R.string.obd_p0101_symptoms, R.string.obd_p0101_check),
+        "P0113" to ObdCodeRes(R.string.obd_p0113_title, R.string.obd_p0113_symptoms, R.string.obd_p0113_check),
+        "P0128" to ObdCodeRes(R.string.obd_p0128_title, R.string.obd_p0128_symptoms, R.string.obd_p0128_check),
+        "P0171" to ObdCodeRes(R.string.obd_p0171_title, R.string.obd_p0171_symptoms, R.string.obd_p0171_check),
+        "P0172" to ObdCodeRes(R.string.obd_p0172_title, R.string.obd_p0172_symptoms, R.string.obd_p0172_check),
+        "P0174" to ObdCodeRes(R.string.obd_p0174_title, R.string.obd_p0174_symptoms, R.string.obd_p0174_check),
+        "P0300" to ObdCodeRes(R.string.obd_p0300_title, R.string.obd_p0300_symptoms, R.string.obd_p0300_check),
+        "P0301" to ObdCodeRes(R.string.obd_p0301_title, R.string.obd_p0301_symptoms, R.string.obd_p0301_check),
+        "P0302" to ObdCodeRes(R.string.obd_p0302_title, R.string.obd_p0302_symptoms, R.string.obd_p0302_check),
+        "P0303" to ObdCodeRes(R.string.obd_p0303_title, R.string.obd_p0303_symptoms, R.string.obd_p0303_check),
+        "P0304" to ObdCodeRes(R.string.obd_p0304_title, R.string.obd_p0304_symptoms, R.string.obd_p0304_check),
+        "P0325" to ObdCodeRes(R.string.obd_p0325_title, R.string.obd_p0325_symptoms, R.string.obd_p0325_check),
+        "P0335" to ObdCodeRes(R.string.obd_p0335_title, R.string.obd_p0335_symptoms, R.string.obd_p0335_check),
+        "P0340" to ObdCodeRes(R.string.obd_p0340_title, R.string.obd_p0340_symptoms, R.string.obd_p0340_check),
+        "P0401" to ObdCodeRes(R.string.obd_p0401_title, R.string.obd_p0401_symptoms, R.string.obd_p0401_check),
+        "P0420" to ObdCodeRes(R.string.obd_p0420_title, R.string.obd_p0420_symptoms, R.string.obd_p0420_check),
+        "P0430" to ObdCodeRes(R.string.obd_p0430_title, R.string.obd_p0430_symptoms, R.string.obd_p0430_check),
+        "P0440" to ObdCodeRes(R.string.obd_p0440_title, R.string.obd_p0440_symptoms, R.string.obd_p0440_check),
+        "P0442" to ObdCodeRes(R.string.obd_p0442_title, R.string.obd_p0442_symptoms, R.string.obd_p0442_check),
+        "P0455" to ObdCodeRes(R.string.obd_p0455_title, R.string.obd_p0455_symptoms, R.string.obd_p0455_check),
+        "P0456" to ObdCodeRes(R.string.obd_p0456_title, R.string.obd_p0456_symptoms, R.string.obd_p0456_check),
+        "P0500" to ObdCodeRes(R.string.obd_p0500_title, R.string.obd_p0500_symptoms, R.string.obd_p0500_check),
+        "P0505" to ObdCodeRes(R.string.obd_p0505_title, R.string.obd_p0505_symptoms, R.string.obd_p0505_check),
+        "P0562" to ObdCodeRes(R.string.obd_p0562_title, R.string.obd_p0562_symptoms, R.string.obd_p0562_check),
+        "P0700" to ObdCodeRes(R.string.obd_p0700_title, R.string.obd_p0700_symptoms, R.string.obd_p0700_check),
+        "P0715" to ObdCodeRes(R.string.obd_p0715_title, R.string.obd_p0715_symptoms, R.string.obd_p0715_check),
+        "P0740" to ObdCodeRes(R.string.obd_p0740_title, R.string.obd_p0740_symptoms, R.string.obd_p0740_check),
+        "P0A80" to ObdCodeRes(R.string.obd_p0a80_title, R.string.obd_p0a80_symptoms, R.string.obd_p0a80_check),
+        "P2002" to ObdCodeRes(R.string.obd_p2002_title, R.string.obd_p2002_symptoms, R.string.obd_p2002_check),
+        "P2135" to ObdCodeRes(R.string.obd_p2135_title, R.string.obd_p2135_symptoms, R.string.obd_p2135_check),
+        "P2187" to ObdCodeRes(R.string.obd_p2187_title, R.string.obd_p2187_symptoms, R.string.obd_p2187_check),
+        "C0035" to ObdCodeRes(R.string.obd_c0035_title, R.string.obd_c0035_symptoms, R.string.obd_c0035_check),
+        "U0100" to ObdCodeRes(R.string.obd_u0100_title, R.string.obd_u0100_symptoms, R.string.obd_u0100_check),
+    )
 
 /**
  * 100% offline Dashboard Warning Light & SAE J2012 Generic OBD-II P-Code Field Guide.

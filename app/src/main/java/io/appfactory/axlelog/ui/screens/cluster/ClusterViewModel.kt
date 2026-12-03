@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.data.preferences.UserPreferencesRepository
 import io.appfactory.axlelog.data.repository.AxleLogRepository
 import io.appfactory.axlelog.domain.engine.FuelEconomyEngine
@@ -197,7 +198,7 @@ class ClusterViewModel(
         if (uiState.value.tier != AppTier.PRO) {
             modalState.value =
                 modalState.value.copy(
-                    sheet = ClusterSheetState.ProUpgradePreview("On-Device Odometer & Pump OCR"),
+                    sheet = ClusterSheetState.ProUpgradePreview(featureTitleRes = R.string.pro_bullet_ocr_title),
                 )
             return
         }
@@ -319,7 +320,7 @@ class ClusterViewModel(
         if (state.tier != AppTier.PRO) {
             modalState.update {
                 it.copy(
-                    sheet = ClusterSheetState.ProUpgradePreview("Branded PDF Vehicle Resale Dossier"),
+                    sheet = ClusterSheetState.ProUpgradePreview(featureTitleRes = R.string.pro_bullet_pdf_title),
                 )
             }
             return

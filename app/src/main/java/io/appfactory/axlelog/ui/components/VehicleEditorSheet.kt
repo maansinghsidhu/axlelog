@@ -1,5 +1,6 @@
 package io.appfactory.axlelog.ui.components
 
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -36,10 +37,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.engine.ServiceIntervalEngine
 import io.appfactory.axlelog.domain.model.FuelType
 import io.appfactory.axlelog.domain.model.OdometerUnit
@@ -127,6 +131,7 @@ private val VehicleFormSaver =
 
 @Composable
 private fun VehicleEditorFormBody(existingVehicle: Vehicle?, onSave: (Vehicle) -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     val state = rememberSaveable(existingVehicle?.id, saver = VehicleFormSaver) { VehicleFormState(existingVehicle) }
     val haptics = LocalHapticFeedback.current
     Column(
@@ -141,8 +146,10 @@ private fun VehicleEditorFormBody(existingVehicle: Vehicle?, onSave: (Vehicle) -
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SheetHeaderRow(
-            title = if (existingVehicle == null) "Add Vehicle" else "Edit Vehicle",
-            subtitle = "Stored locally offline · unlimited garage",
+            title = stringResource(
+                if (existingVehicle == null) R.string.vehicle_sheet_add else R.string.vehicle_sheet_edit,
+            ),
+            subtitle = stringResource(R.string.vehicle_sheet_sub),
             onDismiss = onDismiss,
         )
         OutlinedTextField(
@@ -151,8 +158,8 @@ private fun VehicleEditorFormBody(existingVehicle: Vehicle?, onSave: (Vehicle) -
                 state.name = it
                 state.errorMsg = null
             },
-            label = { Text("Display Name *") },
-            placeholder = { Text("e.g. 2019 Outback 2.5i") },
+            label = { Text(stringResource(R.string.vehicle_label_name)) },
+            placeholder = { Text(stringResource(R.string.vehicle_placeholder_name)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -170,7 +177,7 @@ private fun VehicleEditorFormBody(existingVehicle: Vehicle?, onSave: (Vehicle) -
         }
         Button(
             onClick = {
-                buildValidatedVehicle(existingVehicle, state).fold(
+                buildValidatedVehicle(context, existingVehicle, state).fold(
                     onSuccess = {
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         onSave(it)
@@ -180,7 +187,11 @@ private fun VehicleEditorFormBody(existingVehicle: Vehicle?, onSave: (Vehicle) -
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
         ) {
-            Text(if (existingVehicle == null) "Save Vehicle" else "Update Vehicle")
+            Text(
+                stringResource(
+                    if (existingVehicle == null) R.string.vehicle_btn_save else R.string.vehicle_btn_update,
+                ),
+            )
         }
         Spacer(modifier = Modifier.height(10.dp))
     }
@@ -188,13 +199,14 @@ private fun VehicleEditorFormBody(existingVehicle: Vehicle?, onSave: (Vehicle) -
 
 @Composable
 private fun VehicleMetadataInputs(state: VehicleFormState) {
+    val unitLabel = stringResource(state.odometerUnit.shortLabelRes)
     OutlinedTextField(
         value = state.odometerText,
         onValueChange = {
             state.odometerText = it
             state.errorMsg = null
         },
-        label = { Text("Current Odometer (${state.odometerUnit.shortLabel})") },
+        label = { Text(stringResource(R.string.vehicle_label_current_odo, unitLabel)) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         modifier = Modifier.fillMaxWidth(),
@@ -210,14 +222,14 @@ private fun VehicleMetadataInputs(state: VehicleFormState) {
     OutlinedTextField(
         value = state.vinText,
         onValueChange = { state.vinText = it.uppercase().take(17) },
-        label = { Text("VIN (17-char · local device only)") },
+        label = { Text(stringResource(R.string.vehicle_label_vin)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
         value = state.notesText,
         onValueChange = { state.notesText = it },
-        label = { Text("Notes (trim, tire size, oil weight)") },
+        label = { Text(stringResource(R.string.vehicle_label_notes)) },
         maxLines = 2,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -233,24 +245,25 @@ private fun VehicleTypeAndFuelPickers(
     odometerUnit: OdometerUnit,
     onSelectUnit: (OdometerUnit) -> Unit,
 ) {
-    Text("Vehicle Class", style = MaterialTheme.typography.labelLarge)
+    val context = LocalContext.current
+    Text(stringResource(R.string.vehicle_label_class), style = MaterialTheme.typography.labelLarge)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         VehicleType.entries.forEach { vt ->
             FilterChip(
                 selected = vehicleType == vt,
                 onClick = { onSelectType(vt) },
-                label = { Text(vt.label) },
+                label = { Text(stringResource(vt.labelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
     }
-    Text("Powertrain & Distance Unit", style = MaterialTheme.typography.labelLarge)
+    Text(stringResource(R.string.vehicle_label_powertrain), style = MaterialTheme.typography.labelLarge)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FuelType.entries.forEach { ft ->
             FilterChip(
                 selected = fuelType == ft,
                 onClick = { onSelectFuel(ft) },
-                label = { Text(ft.label) },
+                label = { Text(stringResource(ft.labelRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -258,7 +271,9 @@ private fun VehicleTypeAndFuelPickers(
     SegmentedClusterSelector(
         items = OdometerUnit.entries,
         selected = odometerUnit,
-        labelProvider = { "Odometer in ${it.shortLabel}" },
+        labelProvider = { unit ->
+            context.getString(R.string.vehicle_odometer_in_unit, context.getString(unit.shortLabelRes))
+        },
         onSelect = onSelectUnit,
     )
 }
@@ -276,7 +291,7 @@ private fun VehicleSpecRow(
         OutlinedTextField(
             value = yearText,
             onValueChange = onYearChange,
-            label = { Text("Year") },
+            label = { Text(stringResource(R.string.vehicle_label_year)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.weight(0.7f),
@@ -284,26 +299,32 @@ private fun VehicleSpecRow(
         OutlinedTextField(
             value = make,
             onValueChange = onMakeChange,
-            label = { Text("Make") },
+            label = { Text(stringResource(R.string.vehicle_label_make)) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
         OutlinedTextField(
             value = model,
             onValueChange = onModelChange,
-            label = { Text("Model") },
+            label = { Text(stringResource(R.string.vehicle_label_model)) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
     }
 }
 
-private fun buildValidatedVehicle(existingVehicle: Vehicle?, state: VehicleFormState): Result<Vehicle> {
+private fun buildValidatedVehicle(
+    context: Context,
+    existingVehicle: Vehicle?,
+    state: VehicleFormState,
+): Result<Vehicle> {
     val cleanName = state.name.trim()
     val odo = state.odometerText.toFiniteDoubleOrNull()
     return when {
-        cleanName.isEmpty() -> Result.failure(IllegalArgumentException("Enter a vehicle name."))
-        odo == null || odo < 0.0 -> Result.failure(IllegalArgumentException("Enter a valid non-negative odometer."))
+        cleanName.isEmpty() ->
+            Result.failure(IllegalArgumentException(context.getString(R.string.err_vehicle_name_empty)))
+        odo == null || odo < 0.0 ->
+            Result.failure(IllegalArgumentException(context.getString(R.string.err_vehicle_odo_invalid)))
         else -> {
             val now = System.currentTimeMillis()
             Result.success(
@@ -358,9 +379,9 @@ private class IntervalFormState(
     initialMonths: String,
     initialEnabled: Boolean,
 ) {
-    constructor(existing: ServiceIntervalRule?) : this(
+    constructor(existing: ServiceIntervalRule?, defaultTitle: String) : this(
         initialServiceType = existing?.serviceType ?: ServiceType.OIL_CHANGE,
-        initialTitle = existing?.title ?: ServiceType.OIL_CHANGE.label,
+        initialTitle = existing?.title ?: defaultTitle,
         initialDistance = existing?.intervalDistance?.let { formatNum(it) } ?: "5000",
         initialMonths = existing?.intervalMonths?.toString() ?: "6",
         initialEnabled = existing?.enabled ?: true,
@@ -395,8 +416,12 @@ private fun IntervalRuleFormBody(
     onSave: (ServiceIntervalRule) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val defaultOilTitle = stringResource(ServiceType.OIL_CHANGE.labelRes)
     val state =
-        rememberSaveable(existingRule?.id, vehicle.id, saver = IntervalFormSaver) { IntervalFormState(existingRule) }
+        rememberSaveable(existingRule?.id, vehicle.id, saver = IntervalFormSaver) {
+            IntervalFormState(existingRule, defaultOilTitle)
+        }
     val haptics = LocalHapticFeedback.current
 
     Column(
@@ -411,7 +436,9 @@ private fun IntervalRuleFormBody(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SheetHeaderRow(
-            title = if (existingRule == null) "Add Interval Rule" else "Edit Interval Rule",
+            title = stringResource(
+                if (existingRule == null) R.string.interval_sheet_add else R.string.interval_sheet_edit,
+            ),
             subtitle = vehicle.name,
             onDismiss = onDismiss,
         )
@@ -421,7 +448,7 @@ private fun IntervalRuleFormBody(
         }
         Button(
             onClick = {
-                buildValidatedIntervalRule(vehicle, existingRule, state).fold(
+                buildValidatedIntervalRule(context, vehicle, existingRule, state).fold(
                     onSuccess = {
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         onSave(it)
@@ -431,7 +458,7 @@ private fun IntervalRuleFormBody(
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
         ) {
-            Text("Save Interval Rule")
+            Text(stringResource(R.string.interval_btn_save))
         }
         Spacer(modifier = Modifier.height(10.dp))
     }
@@ -440,15 +467,20 @@ private fun IntervalRuleFormBody(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun IntervalRuleFields(vehicle: Vehicle, state: IntervalFormState) {
+    val context = LocalContext.current
+    val odoUnit = stringResource(vehicle.odometerUnit.shortLabelRes)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         ServiceType.entries.forEach { st ->
             FilterChip(
                 selected = state.serviceType == st,
                 onClick = {
-                    if (state.title == state.serviceType.label || state.title.isBlank()) state.title = st.label
+                    val prevLabel = context.getString(state.serviceType.labelRes)
+                    if (state.title == prevLabel || state.title == state.serviceType.label || state.title.isBlank()) {
+                        state.title = context.getString(st.labelRes)
+                    }
                     state.serviceType = st
                 },
-                label = { Text(st.shortBadge) },
+                label = { Text(stringResource(st.shortBadgeRes)) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -459,7 +491,7 @@ private fun IntervalRuleFields(vehicle: Vehicle, state: IntervalFormState) {
             state.title = it
             state.errorMsg = null
         },
-        label = { Text("Rule Label") },
+        label = { Text(stringResource(R.string.interval_label_rule)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -467,7 +499,7 @@ private fun IntervalRuleFields(vehicle: Vehicle, state: IntervalFormState) {
         OutlinedTextField(
             value = state.distanceText,
             onValueChange = { state.distanceText = it },
-            label = { Text("Every (${vehicle.odometerUnit.shortLabel})") },
+            label = { Text(stringResource(R.string.interval_label_every_dist, odoUnit)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.weight(1f),
@@ -475,7 +507,7 @@ private fun IntervalRuleFields(vehicle: Vehicle, state: IntervalFormState) {
         OutlinedTextField(
             value = state.monthsText,
             onValueChange = { state.monthsText = it.filter { c -> c.isDigit() }.take(3) },
-            label = { Text("Or Every (months)") },
+            label = { Text(stringResource(R.string.interval_label_every_months)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.weight(1f),
@@ -491,12 +523,13 @@ private fun IntervalRuleFields(vehicle: Vehicle, state: IntervalFormState) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Active Tracking", style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.interval_active_tracking), style = MaterialTheme.typography.titleSmall)
         Switch(checked = state.enabled, onCheckedChange = null)
     }
 }
 
 private fun buildValidatedIntervalRule(
+    context: Context,
     vehicle: Vehicle,
     existingRule: ServiceIntervalRule?,
     state: IntervalFormState,
@@ -507,13 +540,14 @@ private fun buildValidatedIntervalRule(
     val rawMonths = state.monthsText.trim()
     val months = rawMonths.toIntOrNull()?.takeIf { it > 0 }
     return when {
-        cleanTitle.isEmpty() -> Result.failure(IllegalArgumentException("Specify a rule title."))
+        cleanTitle.isEmpty() ->
+            Result.failure(IllegalArgumentException(context.getString(R.string.err_rule_title_empty)))
         rawDist.isNotEmpty() && dist == null ->
-            Result.failure(IllegalArgumentException("Enter a valid positive distance."))
+            Result.failure(IllegalArgumentException(context.getString(R.string.err_rule_dist_invalid)))
         rawMonths.isNotEmpty() && months == null ->
-            Result.failure(IllegalArgumentException("Enter a valid positive month interval."))
+            Result.failure(IllegalArgumentException(context.getString(R.string.err_rule_months_invalid)))
         dist == null && months == null ->
-            Result.failure(IllegalArgumentException("Specify at least one distance or month interval."))
+            Result.failure(IllegalArgumentException(context.getString(R.string.err_rule_both_empty)))
         else ->
             Result.success(
                 ServiceIntervalRule(

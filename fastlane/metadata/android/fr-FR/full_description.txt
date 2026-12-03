@@ -1,0 +1,28 @@
+AxleLog est un carnet d'entretien auto hors ligne et journal de consommation sans publicité — conçu comme un combiné d'instruments analogique pour les conducteurs maîtres de leurs données.
+Utilisez-le au quotidien pour suivre vos intervalles de révision et votre kilométrage sans compte, sans pistage et avec un démarrage instantané.
+Gérez véhicules thermiques, hybrides, électriques (EV) et motos dans un seul carnet Android tactile.
+
+FONCTIONS GRATUITES DE GARAGE ET TÉLÉMÉTRIE
+• Garage Multi-Véhicules : Voitures, utilitaires, hybrides, VE et motos illimités avec unités de carburant et d'énergie personnalisées.
+• Moteur de Consommation et Charge : Calculs plein à plein en L/100km, MPG, km/L, Wh/km et kWh/100km, coût au kilomètre et graphiques interactifs.
+• Moteur d'Intervalles d'Entretien : Suivez vidanges, filtres, pneus, freins, contrôles techniques et batteries par distance et durée avec jauges style compte-tours et rappels locaux.
+• Décodeur VIN Hors Ligne : Décodeur ISO-3779 à 17 caractères avec constructeur WMI, année, usine et clé de contrôle 100 % hors ligne.
+• Guide des Voyants et Codes OBD-II : Répertoire consultable des voyants du tableau de bord et codes P OBD-II disponible même en parking souterrain.
+• Sauvegardes et Migration Ouvertes : Import/export CSV Fuelio, Car Report et LubeLogger plus sauvegardes JSON complètes.
+
+FONCTIONS PRO (TESTABLES VIA L'APERÇU PRO LOCAL)
+• OCR Compteur et Pompe sur l'Appareil : Scannez compteur kilométrique ou afficheur de pompe par caméra pour préremplir kilométrage, volume et total.
+• Maintenance Prédictive et Alertes d'Anomalie : Estimez les prochaines échéances selon votre rythme de conduite et détectez les chutes de rendement.
+• Dossier PDF de Revente : Exportez un dossier PDF multipage vérifié avec historique kilométrique et factures pour la revente du véhicule.
+
+ATOUTS NATIFS ANDROID
+• Widget Jetpack Glance : Compteur en direct, prochain entretien et raccourcis +Plein / +Entretien en un geste.
+• Tuile Réglages Rapides : Lancez « Enregistrer un plein » directement depuis le volet des notifications.
+• Raccourcis du Lanceur : Appui long sur l'icône AxleLog pour Plein, Entretien ou Voyants.
+• Finition Tactile Material 3 : Thème sombre Carbone, thème clair Papier Manuel, chiffres tabulaires JetBrains Mono, haptique mécanique et couleur dynamique Material You en option.
+
+GARANTIE VIE PRIVÉE ET OPEN SOURCE
+• Zéro pub, zéro SDK analytique, aucune inscription imposée.
+• Les builds FOSS suppriment les permissions INTERNET et ACCESS_NETWORK_STATE du manifeste pour un fonctionnement 100 % hors ligne.
+• L'édition Google Play garde la synchronisation cloud strictement facultative dans les Paramètres.
+• Code source ouvert Kotlin & Jetpack Compose sous licence Apache-2.0.

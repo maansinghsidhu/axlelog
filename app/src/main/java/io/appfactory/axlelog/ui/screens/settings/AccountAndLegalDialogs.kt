@@ -1,6 +1,7 @@
 package io.appfactory.axlelog.ui.screens.settings
 
 import android.app.Activity
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -34,17 +35,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.platform.AuthMethod
 
-enum class LegalSheetKind(val title: String) {
-    PRIVACY("Privacy Policy"),
-    TERMS("Terms of Service"),
-    LICENSES("Open-Source Licenses"),
+enum class LegalSheetKind(val title: String, @StringRes val titleRes: Int) {
+    PRIVACY("Privacy Policy", R.string.legal_privacy),
+    TERMS("Terms of Service", R.string.legal_terms),
+    LICENSES("Open-Source Licenses", R.string.legal_licenses),
 }
 
 sealed interface DeleteAccountStep {
@@ -61,20 +64,18 @@ sealed interface DeleteAccountStep {
 fun LogoutConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Log Out of AxleLog?") },
+        title = { Text(stringResource(R.string.dialog_logout_title)) },
         text = {
             Text(
-                text =
-                "Your vehicles, fill-ups, service records, and VINs stay safely stored on this device. " +
-                    "Cloud backup will pause until you sign in again.",
+                text = stringResource(R.string.dialog_logout_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
         confirmButton = {
-            Button(onClick = onConfirm) { Text("Log Out") }
+            Button(onClick = onConfirm) { Text(stringResource(R.string.settings_btn_log_out)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -83,12 +84,10 @@ fun LogoutConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
 fun DeleteVehicleConfirmDialog(vehicle: Vehicle, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Delete ${vehicle.name}?") },
+        title = { Text(stringResource(R.string.dialog_delete_vehicle_title, vehicle.name)) },
         text = {
             Text(
-                text =
-                "This permanently removes ${vehicle.name} and all its fill-ups, service records, and " +
-                    "interval rules from this device.",
+                text = stringResource(R.string.dialog_delete_vehicle_body, vehicle.name),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -100,11 +99,11 @@ fun DeleteVehicleConfirmDialog(vehicle: Vehicle, onConfirm: () -> Unit, onDismis
                     contentColor = MaterialTheme.colorScheme.onError,
                 ),
             ) {
-                Text("Delete Vehicle")
+                Text(stringResource(R.string.dialog_delete_vehicle_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -113,20 +112,18 @@ fun DeleteVehicleConfirmDialog(vehicle: Vehicle, onConfirm: () -> Unit, onDismis
 fun ClearCacheConfirmDialog(cacheSummary: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear Temporary Cache?") },
+        title = { Text(stringResource(R.string.dialog_clear_cache_title)) },
         text = {
             Text(
-                text =
-                "Clears temporary PDF exports and camera capture files ($cacheSummary). " +
-                    "Your vehicles, fuel logs, and service history are never deleted.",
+                text = stringResource(R.string.dialog_clear_cache_body, cacheSummary),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
         confirmButton = {
-            Button(onClick = onConfirm) { Text("Clear Cache") }
+            Button(onClick = onConfirm) { Text(stringResource(R.string.dialog_clear_cache_confirm)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -180,12 +177,10 @@ private fun DeleteStepOneDialog(isBusy: Boolean, onAdvanceToStepTwo: () -> Unit,
                 tint = MaterialTheme.colorScheme.error,
             )
         },
-        title = { Text("Delete Cloud Account?") },
+        title = { Text(stringResource(R.string.dialog_delete_account_step1_title)) },
         text = {
             Text(
-                text =
-                "Deleting your account permanently removes your AxleLog login and all synced cloud " +
-                    "backups. Your local on-device logbook stays intact unless you uninstall the app.",
+                text = stringResource(R.string.dialog_delete_account_step1_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -197,11 +192,11 @@ private fun DeleteStepOneDialog(isBusy: Boolean, onAdvanceToStepTwo: () -> Unit,
                     contentColor = MaterialTheme.colorScheme.onError,
                 ),
             ) {
-                Text("Continue")
+                Text(stringResource(R.string.action_continue))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -210,12 +205,10 @@ private fun DeleteStepOneDialog(isBusy: Boolean, onAdvanceToStepTwo: () -> Unit,
 private fun DeleteStepTwoDialog(isBusy: Boolean, onConfirmDelete: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
-        title = { Text("Confirm Permanent Deletion") },
+        title = { Text(stringResource(R.string.dialog_delete_account_step2_title)) },
         text = {
             Text(
-                text =
-                "This action cannot be undone. Your synced cloud vehicles, fuel logs, service " +
-                    "records, and authentication account will be erased permanently.",
+                text = stringResource(R.string.dialog_delete_account_step2_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
         },
@@ -236,11 +229,13 @@ private fun DeleteStepTwoDialog(isBusy: Boolean, onConfirmDelete: () -> Unit, on
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                 }
-                Text("Delete Forever")
+                Text(stringResource(R.string.dialog_delete_account_forever))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !isBusy) { Text("Keep Account") }
+            TextButton(onClick = onDismiss, enabled = !isBusy) {
+                Text(stringResource(R.string.dialog_delete_account_keep))
+            }
         },
     )
 }
@@ -259,20 +254,18 @@ private fun ReauthForDeletionDialog(
 
     AlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
-        title = { Text("Verify Your Identity") },
+        title = { Text(stringResource(R.string.dialog_reauth_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text =
-                    "For your security, please verify your sign-in again before permanently deleting " +
-                        "your cloud data and account.",
+                    text = stringResource(R.string.dialog_reauth_body),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 if (authMethod != AuthMethod.GOOGLE) {
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Current Password") },
+                        label = { Text(stringResource(R.string.dialog_reauth_password_label)) },
                         singleLine = true,
                         visualTransformation = if (passwordVisible) {
                             VisualTransformation.None
@@ -287,7 +280,9 @@ private fun ReauthForDeletionDialog(
                                     } else {
                                         Icons.Outlined.Visibility
                                     },
-                                    contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                                    contentDescription = stringResource(
+                                        if (passwordVisible) R.string.cd_hide_password else R.string.cd_show_password,
+                                    ),
                                 )
                             }
                         },
@@ -307,7 +302,11 @@ private fun ReauthForDeletionDialog(
                     enabled = !isBusy,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text(if (isBusy) "Verifying…" else "Verify with Google")
+                    Text(
+                        stringResource(
+                            if (isBusy) R.string.dialog_reauth_verifying else R.string.dialog_reauth_verify_google,
+                        ),
+                    )
                 }
             } else {
                 Button(
@@ -315,12 +314,16 @@ private fun ReauthForDeletionDialog(
                     enabled = !isBusy && password.isNotBlank(),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text(if (isBusy) "Deleting…" else "Verify & Delete")
+                    Text(
+                        stringResource(
+                            if (isBusy) R.string.dialog_reauth_deleting else R.string.dialog_reauth_verify_delete,
+                        ),
+                    )
                 }
             }
         },
         dismissButton = {
-            OutlinedButton(onClick = onDismiss, enabled = !isBusy) { Text("Cancel") }
+            OutlinedButton(onClick = onDismiss, enabled = !isBusy) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -329,18 +332,16 @@ private fun ReauthForDeletionDialog(
 fun LegalInfoDialog(kind: LegalSheetKind, isFossBuild: Boolean, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(kind.title) },
+        title = { Text(stringResource(kind.titleRes)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                legalParagraphs(kind, isFossBuild).forEach { (heading, body) ->
-                    if (heading.isNotEmpty()) {
-                        Text(heading, style = MaterialTheme.typography.titleSmall)
-                    }
+                legalParagraphs(kind, isFossBuild).forEach { (headingRes, bodyRes) ->
+                    Text(stringResource(headingRes), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = body,
+                        text = stringResource(bodyRes),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -349,51 +350,28 @@ fun LegalInfoDialog(kind: LegalSheetKind, isFossBuild: Boolean, onDismiss: () ->
             }
         },
         confirmButton = {
-            Button(onClick = onDismiss) { Text("Close") }
+            Button(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
         },
     )
 }
 
-private fun legalParagraphs(kind: LegalSheetKind, isFossBuild: Boolean): List<Pair<String, String>> = when (kind) {
+private fun legalParagraphs(kind: LegalSheetKind, isFossBuild: Boolean): List<Pair<Int, Int>> = when (kind) {
     LegalSheetKind.PRIVACY -> listOf(
-        "Offline-First Storage" to
-            "Your vehicles, fill-ups, service logs, and VINs are stored privately on your device inside " +
-            "AxleLog's local Room/SQLite database.",
-        "Optional Cloud Backup" to
-            if (isFossBuild) {
-                "This FOSS build removes all network permissions, Play Services, and Firebase SDKs. " +
-                    "No data ever leaves your device unless you manually export a CSV or JSON file."
-            } else {
-                "Sign-In is optional. If you sign in with Google or Email, AxleLog backs up vehicles and " +
-                    "logs to an isolated database scoped strictly to your account. VINs are never uploaded."
-            },
-        "Camera & Files" to
-            "Camera access is used only on-device to scan odometer or pump displays. Images are never " +
-            "uploaded. File access runs strictly when you import or export backups.",
-        "Zero Trackers & Account Deletion" to
-            "AxleLog includes zero advertising SDKs and zero analytics trackers. You can permanently " +
-            "delete your cloud account and synced backups anytime in Settings.",
+        R.string.legal_privacy_h1 to R.string.legal_privacy_b1,
+        R.string.legal_privacy_h2 to
+            if (isFossBuild) R.string.legal_privacy_b2_foss else R.string.legal_privacy_b2_play,
+        R.string.legal_privacy_h3 to R.string.legal_privacy_b3,
+        R.string.legal_privacy_h4 to R.string.legal_privacy_b4,
     )
     LegalSheetKind.TERMS -> listOf(
-        "Open-Source License" to
-            "AxleLog is open-source software licensed under the Apache License 2.0.",
-        "Driver Safety & Accuracy" to
-            "Warning light descriptions, OBD-II P-codes, VIN decoding, and maintenance countdowns are " +
-            "informational tools only. Never operate AxleLog while driving. Always consult a certified " +
-            "mechanic for vehicle diagnostics and safety repairs.",
-        "Pro Plans & Warranty" to
-            "Optional Pro features may be unlocked via Google Play or previewed locally. AxleLog is " +
-            "provided \"as is\" without warranty of any kind.",
+        R.string.legal_terms_h1 to R.string.legal_terms_b1,
+        R.string.legal_terms_h2 to R.string.legal_terms_b2,
+        R.string.legal_terms_h3 to R.string.legal_terms_b3,
     )
     LegalSheetKind.LICENSES -> listOf(
-        "AxleLog Core" to "Apache License 2.0 — Kotlin, Jetpack Compose, Material 3, Room, DataStore, Glance.",
-        "Typography" to "Space Grotesk, IBM Plex Sans, and JetBrains Mono (SIL Open Font License 1.1).",
-        "Camera & Scanning" to
-            if (isFossBuild) {
-                "AndroidX CameraX (Apache-2.0) + local contrast 7-segment digit parser."
-            } else {
-                "AndroidX CameraX (Apache-2.0), Google ML Kit Text Recognition (on-device), " +
-                    "Credential Manager, and Firebase Auth/Firestore."
-            },
+        R.string.legal_licenses_h1 to R.string.legal_licenses_b1,
+        R.string.legal_licenses_h2 to R.string.legal_licenses_b2,
+        R.string.legal_licenses_h3 to
+            if (isFossBuild) R.string.legal_licenses_b3_foss else R.string.legal_licenses_b3_play,
     )
 }

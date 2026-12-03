@@ -37,9 +37,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.backup.ImportExportCodec
 import io.appfactory.axlelog.domain.model.FuelEconomySegment
 import io.appfactory.axlelog.domain.model.FuelLog
@@ -71,6 +74,7 @@ fun LogbookScreen(
     onExportResalePdf: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val vehicle = uiState.activeVehicle
     if (vehicle == null) {
         EmptyVehicleLogbookState(modifier = modifier)
@@ -97,7 +101,7 @@ fun LogbookScreen(
         SegmentedClusterSelector(
             items = LogbookTab.entries,
             selected = uiState.selectedLogbookTab,
-            labelProvider = { it.label },
+            labelProvider = { context.getString(it.labelRes) },
             onSelect = onSelectTab,
         )
 
@@ -168,7 +172,7 @@ private fun LogbookHeaderRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                "$fuelCount fill-ups · $serviceCount services",
+                stringResource(R.string.logbook_counts_summary, fuelCount, serviceCount),
                 style = TelemetrySmallStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -180,7 +184,7 @@ private fun LogbookHeaderRow(
             Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = if (isPro) "Resale PDF" else "PDF (Pro)",
+                text = stringResource(if (isPro) R.string.logbook_btn_resale_pdf else R.string.logbook_btn_pdf_pro),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -200,8 +204,8 @@ private fun LogbookDeleteDialogs(
 ) {
     pendingDeleteFuelId?.let { id ->
         DeleteLogConfirmDialog(
-            title = "Delete Fill-Up Record?",
-            body = "This removes the fill-up entry and recalculates your vehicle odometer and fuel economy.",
+            title = stringResource(R.string.logbook_delete_fuel_title),
+            body = stringResource(R.string.logbook_delete_fuel_body),
             onConfirm = { onConfirmFuel(id) },
             onDismiss = onDismissFuel,
         )
@@ -209,8 +213,8 @@ private fun LogbookDeleteDialogs(
 
     pendingDeleteServiceId?.let { id ->
         DeleteLogConfirmDialog(
-            title = "Delete Service Record?",
-            body = "This removes the maintenance record and updates your remaining service interval countdowns.",
+            title = stringResource(R.string.logbook_delete_service_title),
+            body = stringResource(R.string.logbook_delete_service_body),
             onConfirm = { onConfirmService(id) },
             onDismiss = onDismissService,
         )
@@ -231,11 +235,11 @@ private fun DeleteLogConfirmDialog(title: String, body: String, onConfirm: () ->
                     contentColor = MaterialTheme.colorScheme.onError,
                 ),
             ) {
-                Text("Delete")
+                Text(stringResource(R.string.action_delete))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -247,9 +251,9 @@ private fun EmptyVehicleLogbookState(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("No vehicle selected", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.logbook_empty_title), style = MaterialTheme.typography.titleMedium)
         Text(
-            "Add a vehicle in the Cluster tab to view fuel & maintenance ledgers.",
+            stringResource(R.string.logbook_empty_body),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -276,13 +280,13 @@ private fun FuelLogList(
             Button(onClick = onAdd, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Log Fuel Fill-Up")
+                Text(stringResource(R.string.logbook_btn_log_fuel))
             }
         }
         if (logs.isEmpty()) {
             item {
                 Text(
-                    text = "No fill-ups recorded for ${vehicle.name} yet. Log 2+ full tanks for MPG/efficiency.",
+                    text = stringResource(R.string.logbook_fuel_empty, vehicle.name),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -313,6 +317,8 @@ private fun FuelLedgerCard(
     onClick: () -> Unit,
     onDelete: () -> Unit,
 ) {
+    val odoUnit = stringResource(vehicle.odometerUnit.shortLabelRes)
+    val volUnit = stringResource(log.volumeUnit.shortLabelRes)
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
@@ -331,7 +337,7 @@ private fun FuelLedgerCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "${log.odometer.toLong()} ${vehicle.odometerUnit.shortLabel}",
+                        text = "${log.odometer.toLong()} $odoUnit",
                         style = TelemetrySmallStyle.copy(fontWeight = FontWeight.Medium),
                     )
                     if (segment != null) {
@@ -342,7 +348,7 @@ private fun FuelLedgerCard(
                             Text(
                                 text =
                                 "${String.format(Locale.US, "%.1f", segment.economyValue)} " +
-                                    segment.economyUnit.label,
+                                    stringResource(segment.economyUnit.labelRes),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -350,7 +356,7 @@ private fun FuelLedgerCard(
                         }
                     } else if (!log.fullTank) {
                         Text(
-                            text = "PARTIAL",
+                            text = stringResource(R.string.logbook_badge_partial),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -363,7 +369,7 @@ private fun FuelLedgerCard(
                 Text(
                     text =
                     "${ImportExportCodec.formatIsoDate(log.loggedAtMs)} · " +
-                        "${String.format(Locale.US, "%.2f", log.volume)} ${log.volumeUnit.shortLabel}" +
+                        "${String.format(Locale.US, "%.2f", log.volume)} $volUnit" +
                         costSuffix,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -378,7 +384,10 @@ private fun FuelLedgerCard(
                 }
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete fill-up")
+                Icon(
+                    Icons.Outlined.DeleteOutline,
+                    contentDescription = stringResource(R.string.logbook_cd_delete_fuel),
+                )
             }
         }
     }
@@ -394,6 +403,7 @@ private fun ServiceLogList(
     onEdit: (ServiceLog) -> Unit,
     onDelete: (String) -> Unit,
 ) {
+    val odoUnit = stringResource(vehicle.odometerUnit.shortLabelRes)
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 18.dp),
@@ -403,13 +413,13 @@ private fun ServiceLogList(
             Button(onClick = onAdd, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Log Maintenance Service")
+                Text(stringResource(R.string.logbook_btn_log_service))
             }
         }
         if (logs.isEmpty()) {
             item {
                 Text(
-                    text = "No maintenance records for ${vehicle.name} yet. Log oil, tire, or brake work.",
+                    text = stringResource(R.string.logbook_service_empty, vehicle.name),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -430,7 +440,7 @@ private fun ServiceLogList(
                 ) {
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         Text(
-                            text = "${log.serviceType.shortBadge} · ${log.title}",
+                            text = "${stringResource(log.serviceType.shortBadgeRes)} · ${log.title}",
                             style = MaterialTheme.typography.titleSmall,
                         )
                         val costSuffix =
@@ -440,20 +450,23 @@ private fun ServiceLogList(
                         Text(
                             text =
                             "${ImportExportCodec.formatIsoDate(log.servicedAtMs)} · " +
-                                "${log.odometer.toLong()} ${vehicle.odometerUnit.shortLabel}$costSuffix",
+                                "${log.odometer.toLong()} $odoUnit$costSuffix",
                             style = TelemetrySmallStyle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         log.nextDueOdometer?.let { due ->
                             Text(
-                                text = "Next due at ${due.toLong()} ${vehicle.odometerUnit.shortLabel}",
+                                text = stringResource(R.string.logbook_next_due_at, due.toLong(), odoUnit),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.primary,
                             )
                         }
                     }
                     IconButton(onClick = { onDelete(log.id) }) {
-                        Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete service log")
+                        Icon(
+                            Icons.Outlined.DeleteOutline,
+                            contentDescription = stringResource(R.string.logbook_cd_delete_service),
+                        )
                     }
                 }
             }
@@ -468,7 +481,9 @@ private fun IntervalRuleList(
     onAddRule: () -> Unit,
     onEditRule: (ServiceIntervalRule) -> Unit,
 ) {
+    val context = LocalContext.current
     val clusterColors = LocalClusterColors.current
+    val odoUnit = stringResource(vehicle.odometerUnit.shortLabelRes)
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 18.dp),
@@ -478,7 +493,7 @@ private fun IntervalRuleList(
             OutlinedButton(onClick = onAddRule, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Add Custom Service Interval")
+                Text(stringResource(R.string.logbook_btn_add_interval))
             }
         }
         items(dueSummaries, key = { it.rule.id }) { summary ->
@@ -510,7 +525,7 @@ private fun IntervalRuleList(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = summary.formatCountdown(vehicle.odometerUnit),
+                            text = summary.formatCountdown(context, vehicle.odometerUnit),
                             style = TelemetrySmallStyle,
                             color = barColor,
                             maxLines = 1,
@@ -526,9 +541,11 @@ private fun IntervalRuleList(
                     val spanDesc =
                         listOfNotNull(
                             summary.rule.intervalDistance?.let {
-                                "Every ${it.toInt()} ${vehicle.odometerUnit.shortLabel}"
+                                stringResource(R.string.logbook_interval_every_dist, it.toInt(), odoUnit)
                             },
-                            summary.rule.intervalMonths?.let { "Every ${it}mo" },
+                            summary.rule.intervalMonths?.let {
+                                stringResource(R.string.logbook_interval_every_months, it)
+                            },
                         ).joinToString(" · ")
                     Text(
                         text = spanDesc,

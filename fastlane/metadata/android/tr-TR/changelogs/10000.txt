@@ -1,0 +1,7 @@
+AxleLog v1.0.0 — İlk Sürüm:
+• Tam depo L/100km, MPG ve kWh/100km hesaplamalı çoklu araç garajı (ICE/Hibrit/EV/Moto)
+• Süre + kilometre bakım aralığı göstergeleri, gecikme geri sayımı ve yerel hatırlatıcılar
+• Çevrimdışı ISO-3779 VIN çözücü, gösterge uyarı ışıkları ve OBD-II P-kodu rehberi
+• Fuelio, Car Report ve LubeLogger CSV içe/dışa aktarımı + JSON yedeği
+• Pro Önizleme: cihaz içi OCR, öngörülü uyarılar ve PDF satış dosyası
+• Glance widget, Hızlı Ayarlar kutucuğu ve uygulama kısayolları

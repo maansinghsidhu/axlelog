@@ -1,0 +1,28 @@
+AxleLog es un gestor de mantenimiento del coche sin conexión y diario de consumo sin anuncios, diseñado como un cuadro de instrumentos analógico para conductores dueños de sus datos.
+Úsalo como tu registro diario de intervalos de servicio y odómetro sin cuentas, sin rastreo y con arranque instantáneo.
+Gestiona vehículos de combustión, híbridos, eléctricos (EV) y motocicletas en un único diario Android táctil.
+
+FUNCIONES GRATUITAS DE GARAJE Y TELEMETRÍA
+• Garaje Multivehículo: Coches, camionetas, híbridos, EV y motos ilimitados con unidades de combustible y energía personalizadas.
+• Motor de Consumo y Carga: Cálculos de depósito lleno a lleno en MPG, L/100km, Wh/km y kWh/100km, coste por kilómetro y gráficos interactivos.
+• Motor de Intervalos de Servicio: Controla cambios de aceite, filtros, neumáticos, frenos, inspecciones y baterías por distancia y tiempo con arcos estilo RPM, cuentas atrás y avisos locales.
+• Decodificador VIN Sin Conexión: Decodificador ISO-3779 de 17 caracteres con fabricante WMI, año, planta y dígito de control 100% offline.
+• Guía de Testigos y Códigos OBD-II: Guía de indicadores del salpicadero y códigos P OBD-II lista en cualquier garaje sin cobertura.
+• Copias y Migración Abiertas: Importa y exporta CSV de Fuelio, Car Report y LubeLogger, además de respaldos JSON portables.
+
+FUNCIONES PRO (PROBADAS CON VISTA PREVIA PRO LOCAL)
+• OCR de Odómetro y Surtidor en el Dispositivo: Escanea cuentakilómetros o pantallas del surtidor con la cámara para autorrellenar kilometraje, volumen e importe.
+• Servicio Predictivo y Alertas de Anomalías: Estima fechas próximas de mantenimiento según tu ritmo diario y detecta caídas bruscas de eficiencia.
+• Dossier PDF de Reventa: Exporta un historial PDF multipágina con registro verificado de odómetro y servicios para la venta del vehículo.
+
+CAPACIDADES NATIVAS DE ANDROID
+• Widget Jetpack Glance: Odómetro en vivo, próximo servicio y accesos directos +Repostaje y +Servicio.
+• Ajuste Rápido (Tile): Pulsa "Registrar repostaje" directamente desde el panel de notificaciones.
+• Accesos Directos del Lanzador: Mantén pulsado el icono de AxleLog para abrir Repostaje, Servicio o Guía de Testigos.
+• Diseño Táctil Material 3: Tema oscuro Carbono, tema claro Papel de Manual, cifras tabulares JetBrains Mono, háptica mecánica y color dinámico Material You opcional.
+
+GARANTÍA DE PRIVACIDAD Y CÓDIGO ABIERTO
+• Cero anuncios, cero SDK de analítica, cero registro obligatorio.
+• Las compilaciones FOSS eliminan INTERNET y ACCESS_NETWORK_STATE en el manifiesto para un funcionamiento 100% sin conexión.
+• La edición opcional de Google Play mantiene la sincronización en la nube estrictamente opcional en Ajustes.
+• Código abierto en Kotlin y Jetpack Compose bajo licencia Apache-2.0.

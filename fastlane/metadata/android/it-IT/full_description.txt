@@ -1,0 +1,28 @@
+AxleLog è un tracker di manutenzione auto offline e registro consumi senza pubblicità — progettato come un quadro strumenti analogico per chi vuole possedere i propri dati.
+Usalo come diario quotidiano degli intervalli di tagliando e del contachilometri senza account, senza tracciamento e con avvio istantaneo.
+Gestisci auto termiche, ibride, elettriche (EV) e moto in un unico libretto Android tattile.
+
+FUNZIONI GRATUITE GARAGE E TELEMETRIA
+• Garage Multi-Veicolo: Auto, furgoni, ibride, EV e moto illimitati con unità di carburante ed energia personalizzate.
+• Motore Consumi e Ricarica: Calcoli pieno-a-pieno in L/100km, km/L, MPG, Wh/km e kWh/100km, costo per chilometro e grafici interattivi.
+• Motore Intervalli di Manutenzione: Tieni traccia di olio, filtri, pneumatici, freni, revisioni e batterie per distanza e tempo con archi stile contagiri e promemoria locali.
+• Decodificatore VIN Offline: Decodificatore ISO-3779 a 17 caratteri con costruttore WMI, anno, stabilimento e cifra di controllo — 100% offline.
+• Guida Spie Cruscotto e OBD-II: Guida consultabile alle spie di avviso e codici P OBD-II sempre pronta anche in garage senza segnale.
+• Backup e Migrazione Aperti: Importa ed esporta CSV di Fuelio, Car Report e LubeLogger oltre a backup completi in JSON.
+
+FUNZIONI PRO (PROVABILI CON ANTEPRIMA PRO LOCALE)
+• OCR Contachilometri e Pompa su Dispositivo: Scansiona il quadro strumenti o il display della pompa con la fotocamera per precompilare km, litri e importo.
+• Manutenzione Predittiva e Avvisi Anomalie: Stima le date dei prossimi interventi dalla percorrenza giornaliera e rileva cali improvvisi di efficienza.
+• Dossier PDF di Rivendita: Esporta un fascicolo PDF multipagina con cronologia chilometrica verificata e interventi per vendere l'auto privatamente.
+
+SUPERPOTERI NATIVI ANDROID
+• Widget Jetpack Glance: Chilometraggio live, prossimo tagliando e azioni rapide +Rifornimento e +Intervento in un tocco.
+• Riquadro Impostazioni Rapide: Avvia "Registra Rifornimento" direttamente dalla tendina delle notifiche.
+• Scorciatoie Icona: Tieni premuta l'icona AxleLog per aprire Rifornimento, Intervento o Spie Cruscotto.
+• Cura Tattile Material 3: Tema scuro Carbonio, tema chiaro Carta da Manuale, cifre tabulari JetBrains Mono, aptica meccanica e colore dinamico Material You opzionale.
+
+PRIVACY E OPEN SOURCE GARANTITI
+• Zero pubblicità, zero SDK di analisi, nessuna registrazione obbligatoria.
+• Le build FOSS rimuovono INTERNET e ACCESS_NETWORK_STATE dal manifest per garantire il funzionamento 100% offline.
+• La versione Google Play mantiene il backup cloud strettamente facoltativo nelle Impostazioni.
+• Codice open source Kotlin & Jetpack Compose con licenza Apache-2.0.

@@ -1,5 +1,7 @@
 package io.appfactory.axlelog.ui.screens.cluster
 
+import androidx.annotation.StringRes
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.model.FuelLog
 import io.appfactory.axlelog.domain.model.OcrParseResult
 import io.appfactory.axlelog.domain.model.ServiceIntervalRule
@@ -9,10 +11,10 @@ import io.appfactory.axlelog.domain.model.VehicleTelemetrySnapshot
 import io.appfactory.axlelog.platform.AppTier
 import java.io.File
 
-enum class LogbookTab(val label: String) {
-    FUEL("Fill-Ups"),
-    SERVICES("Services"),
-    INTERVALS("Intervals"),
+enum class LogbookTab(val label: String, @StringRes val labelRes: Int) {
+    FUEL("Fill-Ups", R.string.logbook_tab_fuel),
+    SERVICES("Services", R.string.logbook_tab_services),
+    INTERVALS("Intervals", R.string.logbook_tab_intervals),
 }
 
 sealed interface ClusterSheetState {
@@ -26,7 +28,8 @@ sealed interface ClusterSheetState {
 
     data class IntervalEditor(val existing: ServiceIntervalRule? = null) : ClusterSheetState
 
-    data class ProUpgradePreview(val featureTitle: String) : ClusterSheetState
+    data class ProUpgradePreview(val featureTitle: String = "", @StringRes val featureTitleRes: Int? = null) :
+        ClusterSheetState
 }
 
 data class ClusterUiState(

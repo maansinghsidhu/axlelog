@@ -40,10 +40,10 @@ object ServiceReminderScheduler {
             val channel =
                 NotificationChannel(
                     CHANNEL_ID,
-                    "Service Interval Countdowns",
+                    context.getString(R.string.reminder_channel_name),
                     NotificationManager.IMPORTANCE_DEFAULT,
                 ).apply {
-                    description = "Offline reminders when oil, tire, brake, or inspection intervals approach."
+                    description = context.getString(R.string.reminder_channel_desc)
                 }
             manager.createNotificationChannel(channel)
         }
@@ -83,12 +83,12 @@ object ServiceReminderScheduler {
             vehicles.flatMap { v ->
                 ServiceIntervalEngine.evaluateIntervals(v, rules, serviceLogs)
                     .filter { it.status != IntervalStatus.OK }
-                    .map { summary -> "${v.name}: ${summary.formatCountdown(v.odometerUnit)}" }
+                    .map { summary -> "${v.name}: ${summary.formatCountdown(context, v.odometerUnit)}" }
             }
 
         return when {
-            vehicles.isEmpty() -> "Add a vehicle first to evaluate service intervals."
-            alerts.isEmpty() -> "All ${vehicles.size} vehicle service intervals are healthy."
+            vehicles.isEmpty() -> context.getString(R.string.reminder_add_vehicle_first)
+            alerts.isEmpty() -> context.getString(R.string.reminder_all_healthy, vehicles.size)
             else -> {
                 postNotificationIfPermitted(context, alerts)
                 alerts.first()
@@ -119,7 +119,7 @@ object ServiceReminderScheduler {
         val notif =
             NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notif_axlelog)
-                .setContentTitle("AxleLog Maintenance Alert (${alerts.size})")
+                .setContentTitle(context.getString(R.string.reminder_notif_title, alerts.size))
                 .setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(alerts.joinToString("\n")))
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)

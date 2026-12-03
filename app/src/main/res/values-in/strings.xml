@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AxleLog</string>
+    <string name="widget_label">Kluster Garasi AxleLog</string>
+    <string name="widget_description">Odometer kendaraan langsung, hitungan mundur servis berikutnya, dan pintasan 1-ketuk +BBM / +Servis.</string>
+    <string name="tile_label">Catat BBM</string>
+    <string name="shortcut_fuel_short">Catat BBM</string>
+    <string name="shortcut_fuel_long">Catat pengisian BBM atau daya EV</string>
+    <string name="shortcut_service_short">Catat Servis</string>
+    <string name="shortcut_service_long">Catat layanan perawatan kendaraan</string>
+    <string name="shortcut_lights_short">Lampu Peringatan</string>
+    <string name="shortcut_lights_long">Panduan lapangan lampu peringatan dasbor</string>
+
+    <!-- Navigation & App Root -->
+    <string name="nav_cluster">Kluster</string>
+    <string name="nav_logbook">Buku Log</string>
+    <string name="nav_guide">Panduan</string>
+    <string name="nav_garage">Garasi</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="share_resale_dossier_chooser">Bagikan Berkas Jual Kembali Kendaraan</string>
+    <string name="pdf_saved_fallback">PDF disimpan ke %1$s</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="action_got_it">Mengerti</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_auto">Otomatis</string>
+    <string name="action_all">Semua</string>
+    <string name="cd_dismiss_dialog">Tutup dialog</string>
+    <string name="cd_hide_password">Sembunyikan kata sandi</string>
+    <string name="cd_show_password">Tampilkan kata sandi</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa</string>
+
+    <!-- Domain: Vehicle Types -->
+    <string name="vehicle_type_car">Sedan / Coupe</string>
+    <string name="vehicle_type_suv">SUV / Crossover</string>
+    <string name="vehicle_type_truck">Truk Pikap</string>
+    <string name="vehicle_type_motorcycle">Sepeda Motor</string>
+    <string name="vehicle_type_van">Van / Camper</string>
+    <string name="vehicle_type_ev">EV Baterai</string>
+    <string name="vehicle_type_hybrid">Hibrida / PHEV</string>
+    <string name="vehicle_type_other">Lainnya</string>
+
+    <!-- Domain: Fuel Types -->
+    <string name="fuel_type_gasoline">Bensin</string>
+    <string name="fuel_type_diesel">Diesel</string>
+    <string name="fuel_type_electric">Listrik (EV)</string>
+    <string name="fuel_type_hybrid">Hibrida</string>
+    <string name="fuel_type_lpg">LPG</string>
+    <string name="fuel_type_cng">CNG</string>
+    <string name="fuel_type_other">Lainnya</string>
+
+    <!-- Domain: Units -->
+    <string name="unit_odo_km">km</string>
+    <string name="unit_odo_mi">mi</string>
+    <string name="unit_vol_liters">L</string>
+    <string name="unit_vol_gal_us">gal</string>
+    <string name="unit_vol_gal_uk">UK gal</string>
+    <string name="unit_vol_kwh">kWh</string>
+    <string name="eco_mpg_us">MPG (US)</string>
+    <string name="eco_mpg_uk">MPG (UK)</string>
+    <string name="eco_l_per_100km">L/100km</string>
+    <string name="eco_km_per_l">km/L</string>
+    <string name="eco_mi_per_kwh">mi/kWh</string>
+    <string name="eco_kwh_per_100km">kWh/100km</string>
+    <string name="eco_wh_per_km">Wh/km</string>
+
+    <!-- Domain: Service Types & Badges -->
+    <string name="service_type_oil_change">Oli &amp; Filter</string>
+    <string name="service_type_tires">Ban &amp; Rotasi</string>
+    <string name="service_type_brakes">Rem &amp; Kampas</string>
+    <string name="service_type_battery">Aki 12V / Baterai HV</string>
+    <string name="service_type_inspection">Inspeksi</string>
+    <string name="service_type_filters">Filter Udara &amp; Kabin</string>
+    <string name="service_type_fluids">Coolant / Oli Transmisi</string>
+    <string name="service_type_repair">Perbaikan</string>
+    <string name="service_type_other">Lainnya</string>
+    <string name="service_badge_oil">OLI</string>
+    <string name="service_badge_tires">BAN</string>
+    <string name="service_badge_brakes">REM</string>
+    <string name="service_badge_battery">AKI</string>
+    <string name="service_badge_inspection">INSP</string>
+    <string name="service_badge_filters">FILT</string>
+    <string name="service_badge_fluids">CAIR</string>
+    <string name="service_badge_repair">PERB</string>
+    <string name="service_badge_other">LAIN</string>
+
+    <!-- Domain: Theme & Forecast Confidence -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_dark">Karbon Gelap</string>
+    <string name="theme_light">Kertas Manual</string>
+    <string name="confidence_low">RENDAH</string>
+    <string name="confidence_medium">SEDANG</string>
+    <string name="confidence_high">TINGGI</string>
+
+    <!-- Service Countdown Formats -->
+    <string name="countdown_overdue_dist">%1$s TERLAMBAT %2$d %3$s</string>
+    <string name="countdown_overdue_days">%1$s TERLAMBAT %2$dh</string>
+    <string name="countdown_due_dist">%1$s dlm %2$d %3$s</string>
+    <string name="countdown_due_days">%1$s dlm %2$dh</string>
+    <string name="countdown_ok">%1$s OK</string>
+
+    <!-- Widget & Service Reminders -->
+    <string name="widget_no_vehicle_title">GARASI AXLELOG</string>
+    <string name="widget_no_vehicle_odo">Belum Ada Kendaraan</string>
+    <string name="widget_no_vehicle_headline">Ketuk +BBM untuk mulai buku log</string>
+    <string name="widget_all_clear">Semua interval aman</string>
+    <string name="widget_status_due">JATUH TEMPO</string>
+    <string name="widget_status_ok">KLUSTER OK</string>
+    <string name="widget_btn_fuel">+ BBM</string>
+    <string name="widget_btn_service">+ Servis</string>
+    <string name="reminder_channel_name">Hitungan Mundur Interval Servis</string>
+    <string name="reminder_channel_desc">Pengingat offline saat interval oli, ban, rem, atau inspeksi mendekat.</string>
+    <string name="reminder_add_vehicle_first">Tambahkan kendaraan terlebih dahulu untuk memeriksa interval servis.</string>
+    <string name="reminder_all_healthy">Semua %1$d interval servis kendaraan dalam kondisi baik.</string>
+    <string name="reminder_notif_title">Peringatan Perawatan AxleLog (%1$d)</string>
+
+    <!-- Cluster Screen & Canvas -->
+    <string name="cluster_empty_title">Kluster Garasi AxleLog</string>
+    <string name="cluster_empty_body" formatted="false">Lacak efisiensi BBM, hitungan mundur servis, dekoder VIN, dan panduan kode OBD-II 100% offline tanpa iklan atau akun.</string>
+    <string name="cluster_btn_add_first_vehicle">Tambah Kendaraan Pertama</string>
+    <string name="cluster_btn_load_demo">Muat Garasi Demo (Outback + EV)</string>
+    <string name="cluster_btn_add_vehicle_short">Kendaraan</string>
+    <string name="cluster_fuel_cost_per_unit">Biaya BBM / %1$s</string>
+    <string name="cluster_btn_fill_up">+ Isi BBM</string>
+    <string name="cluster_btn_service">+ Servis</string>
+    <string name="cluster_cd_scan_ocr">Pindai odometer atau pompa</string>
+    <string name="cluster_section_wear_gauges">Meteran Keausan Servis</string>
+    <string name="cluster_badge_tracked">%1$d DILACAK</string>
+    <string name="cluster_predictive_feature_title">Mesin Prediktif Servis &amp; Anomali Efisiensi</string>
+    <string name="cluster_predictive_title">Telemetri Prediktif &amp; Radar Anomali</string>
+    <string name="cluster_badge_pro_active">PRO AKTIF</string>
+    <string name="cluster_predictive_locked_desc" formatted="false">Aktifkan Pratinjau Pro di Pengaturan untuk melihat grafik tren efisiensi, mendeteksi penurunan BBM &gt;=15%, dan memprediksi jadwal servis dari jarak tempuh harian.</string>
+    <string name="cluster_btn_preview_predictive">Pratinjau Analitik Prediktif</string>
+    <string name="cluster_driving_pace">Laju berkendara: %1$s %2$s/hari (keyakinan %3$s)</string>
+    <string name="cluster_next_forecast">Prediksi berikutnya: %1$s diperkirakan sekitar %2$s</string>
+    <string name="cluster_cd_anomaly">Anomali efisiensi bahan bakar</string>
+    <string name="cluster_anomaly_drop">Efisiensi Turun: -%1$d%% dr baseline (%2$s %3$s)</string>
+    <string name="cluster_anomaly_check">Periksa: %1$s</string>
+    <string name="cluster_recent_entries">Catatan Buku Log Terbaru</string>
+    <string name="cluster_recent_empty">Ketuk + Isi BBM atau + Servis di atas untuk memulai riwayat odometer terverifikasi.</string>
+    <string name="cluster_badge_fuel">BBM</string>
+    <string name="cluster_fuel_entry_title">%1$s @ %2$d %3$s</string>
+    <string name="gauge_due">SEGERA</string>
+    <string name="gauge_ok">OK</string>
+    <string name="gauge_overdue">LEWAT</string>
+    <string name="gauge_unit_left">Sisa %1$s</string>
+    <string name="gauge_days_left">hari lagi</string>
+    <string name="gauge_cd">%1$s: %2$s</string>
+    <string name="odometer_cd">Odometer %1$s %2$s</string>
+    <string name="chart_need_more_fills">Catat minimal 3 pengisian penuh untuk menampilkan tren efisiensi &amp; anomali.</string>
+    <string name="chart_cd">Grafik tren efisiensi BBM pada %1$d pengisian dengan %2$d anomali.</string>
+    <string name="anomaly_ev_cause_1">Suhu sekitar dingin / beban HVAC kabin</string>
+    <string name="anomaly_ev_cause_2">Tekanan ban kurang (+hambatan gulir)</string>
+    <string name="anomaly_ev_cause_3">Rak atap / kecepatan tinggi di tol</string>
+    <string name="anomaly_ice_cause_1">Tekanan ban rendah atau kaliper rem macet</string>
+    <string name="anomaly_ice_cause_2">Filter udara mesin kotor atau busi aus</string>
+    <string name="anomaly_ice_cause_3">Penyimpangan sensor O2 / MAF atau BBM musim dingin</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_tab_fuel">Isi BBM</string>
+    <string name="logbook_tab_services">Servis</string>
+    <string name="logbook_tab_intervals">Interval</string>
+    <string name="logbook_counts_summary">%1$d isi BBM · %2$d servis</string>
+    <string name="logbook_btn_resale_pdf">PDF Jual</string>
+    <string name="logbook_btn_pdf_pro">PDF (Pro)</string>
+    <string name="logbook_delete_fuel_title">Hapus Catatan Pengisian?</string>
+    <string name="logbook_delete_fuel_body">Ini menghapus entri pengisian dan menghitung ulang odometer serta efisiensi kendaraan.</string>
+    <string name="logbook_delete_service_title">Hapus Catatan Servis?</string>
+    <string name="logbook_delete_service_body">Ini menghapus catatan perawatan dan memperbarui hitungan mundur interval servis tersisa.</string>
+    <string name="logbook_empty_title">Belum ada kendaraan dipilih</string>
+    <string name="logbook_empty_body">Tambahkan kendaraan di tab Kluster untuk melihat catatan BBM &amp; perawatan.</string>
+    <string name="logbook_btn_log_fuel">Catat Pengisian BBM</string>
+    <string name="logbook_fuel_empty">Belum ada pengisian BBM untuk %1$s. Catat 2+ tangki penuh untuk MPG/efisiensi.</string>
+    <string name="logbook_badge_partial">PARSIAL</string>
+    <string name="logbook_cd_delete_fuel">Hapus pengisian</string>
+    <string name="logbook_btn_log_service">Catat Layanan Perawatan</string>
+    <string name="logbook_service_empty">Belum ada catatan perawatan untuk %1$s. Catat ganti oli, ban, atau rem.</string>
+    <string name="logbook_next_due_at">Berikutnya pada %1$d %2$s</string>
+    <string name="logbook_cd_delete_service">Hapus log servis</string>
+    <string name="logbook_btn_add_interval">Tambah Interval Servis Kustom</string>
+    <string name="logbook_interval_every_dist">Setiap %1$d %2$s</string>
+    <string name="logbook_interval_every_months">Setiap %1$d bln</string>
+
+    <!-- Field Guide Screen & VIN Decoder -->
+    <string name="guide_title">Panduan Lapangan Offline</string>
+    <string name="guide_subtitle">Tanpa internet · Matematika VIN ISO-3779, lampu dasbor &amp; OBD-II</string>
+    <string name="guide_tab_vin">Dekoder VIN</string>
+    <string name="guide_tab_lights">Lampu Dasbor</string>
+    <string name="guide_tab_obd">Kode OBD-II</string>
+    <string name="guide_vin_label">VIN 17 Karakter</string>
+    <string name="guide_vin_placeholder">mis. 4S4BSANC1K3214567</string>
+    <string name="guide_vin_supporting">%1$d/17 karakter · I, O, Q dilarang oleh ISO-3779</string>
+    <string name="guide_vin_row_manufacturer">Pabrikan (WMI)</string>
+    <string name="guide_vin_row_origin">Wilayah Asal</string>
+    <string name="guide_vin_row_year">Tahun Model</string>
+    <string name="guide_vin_row_vds">VDS / Deskriptor</string>
+    <string name="guide_vin_row_plant_serial">Pabrik / Serial</string>
+    <string name="guide_vin_save_to_vehicle">Simpan VIN Lokal ke %1$s</string>
+    <string name="guide_vin_banner_empty">MASUKKAN VIN UNTUK DEKODE</string>
+    <string name="guide_vin_banner_valid">DIGIT CEK ISO-3779 VALID</string>
+    <string name="guide_vin_banner_non_na">FORMAT 17 KARAKTER VALID (WMI NON-NA)</string>
+    <string name="guide_vin_banner_notice">PEMBERITAHUAN VALIDASI</string>
+    <string name="guide_sample_vin_outback">2019 Subaru Outback</string>
+    <string name="guide_sample_vin_ioniq">2023 Hyundai Ioniq 5</string>
+    <string name="guide_sample_vin_f150">2022 Ford F-150</string>
+    <string name="guide_lights_search_placeholder">Cari lampu peringatan (oli, ABS, aki, EV)…</string>
+    <string name="guide_lights_empty">Tidak ada lampu peringatan yang cocok. Hapus pencarian atau ubah tingkat keparahan.</string>
+    <string name="guide_obd_search_placeholder">Cari kode P atau gejala (P0420, misfire, lean)…</string>
+    <string name="guide_obd_empty">Tidak ada kode OBD-II yang cocok. Coba P0420, P0300, P0171, atau kode ABS/EV.</string>
+    <string name="guide_obd_symptoms">Gejala: %1$s</string>
+    <string name="guide_obd_quick_check">Cek Cepat: %1$s</string>
+    <string name="guide_sheet_roadside_action">Tindakan di Jalan</string>
+    <string name="guide_sheet_common_causes">Penyebab Umum</string>
+
+    <!-- Diagnostic Guide Severities -->
+    <string name="severity_critical_stop">SEGERA MENEPILAH</string>
+    <string name="severity_critical_stop_summary">Berhenti dengan aman secepat mungkin dan matikan mesin.</string>
+    <string name="severity_caution_service">SERVIS SEGERA</string>
+    <string name="severity_caution_service_summary">Aman menyelesaikan perjalanan penting dengan hati-hati; periksa segera.</string>
+    <string name="severity_info">PEMBERITAHUAN</string>
+    <string name="severity_info_summary">Sistem aktif atau pengingat ringan; aman dikendarai.</string>
+
+    <!-- Diagnostic Guide: Warning Lights -->
+    <string name="wl_oil_pressure_name">Tekanan Oli Mesin Rendah</string>
+    <string name="wl_oil_pressure_meaning">Tekanan sirkulasi oli turun di bawah ambang pelumasan aman.</string>
+    <string name="wl_oil_pressure_action">Segera menepi, matikan mesin, tunggu 3 menit, cek stik oli.</string>
+    <string name="wl_oil_pressure_cause_1">Oli sangat kurang</string>
+    <string name="wl_oil_pressure_cause_2">Pompa oli rusak</string>
+    <string name="wl_oil_pressure_cause_3">Sensor tekanan bermasalah</string>
+
+    <string name="wl_coolant_temp_name">Suhu Coolant Terlalu Tinggi</string>
+    <string name="wl_coolant_temp_meaning">Coolant mesin terlalu panas (&gt;115°C / 240°F); berisiko melengkungkan kepala silinder.</string>
+    <string name="wl_coolant_temp_action">Matikan AC, nyalakan pemanas maksimal, menepi aman; JANGAN buka tutup radiator panas.</string>
+    <string name="wl_coolant_temp_cause_1">Selang coolant pecah</string>
+    <string name="wl_coolant_temp_cause_2">Termostat macet tertutup</string>
+    <string name="wl_coolant_temp_cause_3">Kipas pendingin rusak</string>
+
+    <string name="wl_brake_fluid_name">Sistem Rem / Minyak Rem Rendah</string>
+    <string name="wl_brake_fluid_meaning">Rem parkir aktif ATAU minyak/tekanan rem hidrolik sangat rendah.</string>
+    <string name="wl_brake_fluid_action">Pastikan rem tangan dilepas; jika tetap menyala, uji pedal hati-hati dan berhenti.</string>
+    <string name="wl_brake_fluid_cause_1">Kebocoran selang/kaliper rem</string>
+    <string name="wl_brake_fluid_cause_2">Kampas rem aus</string>
+    <string name="wl_brake_fluid_cause_3">Gangguan modulator ABS</string>
+
+    <string name="wl_charging_alt_name">Gangguan Pengisian / Alternator 12V</string>
+    <string name="wl_charging_alt_meaning">Alternator atau konverter DC-DC tidak mengisi 12V; mesin akan mati.</string>
+    <string name="wl_charging_alt_action">Matikan AC/pemanas kursi dan langsung menuju tempat aman atau bengkel.</string>
+    <string name="wl_charging_alt_cause_1">Alternator rusak</string>
+    <string name="wl_charging_alt_cause_2">Sabuk serpentine putus</string>
+    <string name="wl_charging_alt_cause_3">Terminal berkarat</string>
+
+    <string name="wl_ev_isolation_name">Tegangan Tinggi EV / Batas Daya</string>
+    <string name="wl_ev_isolation_meaning">Gangguan isolasi HV atau batas termal inverter (\'Mode Kura-kura\').</string>
+    <string name="wl_ev_isolation_action">Segera keluar dari tol; mobil mungkin menolak menyala lagi setelah masuk Park.</string>
+    <string name="wl_ev_isolation_cause_1">Gangguan sirkuit coolant HV</string>
+    <string name="wl_ev_isolation_cause_2">Kebocoran kontaktor/isolasi</string>
+    <string name="wl_ev_isolation_cause_3">Tegangan aki 12V lemah</string>
+
+    <string name="wl_mil_flashing_name">Check Engine (Berkedip)</string>
+    <string name="wl_mil_flashing_meaning">Misfire aktif membuang bahan bakar mentah ke catalytic converter.</string>
+    <string name="wl_mil_flashing_action">Kurangi gas dan menepi; terus berkendara merusak katalis.</string>
+    <string name="wl_mil_flashing_cause_1">Koil pengapian mati</string>
+    <string name="wl_mil_flashing_cause_2">Busi kotor</string>
+    <string name="wl_mil_flashing_cause_3">Injektor bahan bakar macet</string>
+
+    <string name="wl_mil_steady_name">Check Engine (Menyala Tetap)</string>
+    <string name="wl_mil_steady_meaning">Gangguan emisi atau powertrain tersimpan di ECU (DTC OBD-II aktif).</string>
+    <string name="wl_mil_steady_action">Periksa tutup tangki; aman dikendarai tenang jika halus; pindai OBD-II.</string>
+    <string name="wl_mil_steady_cause_1">Tutup tangki longgar (P0455)</string>
+    <string name="wl_mil_steady_cause_2">Sensor O2 / katalis (P0420)</string>
+    <string name="wl_mil_steady_cause_3">Katup MAF / EVAP</string>
+
+    <string name="wl_srs_airbag_name">Gangguan Airbag SRS</string>
+    <string name="wl_srs_airbag_meaning">Airbag atau pretensioner sabuk mungkin tidak mengembang saat tabrakan.</string>
+    <string name="wl_srs_airbag_action">Dapat dikendarai ke bengkel; perlindungan sabuk/airbag berkurang hingga dipindai.</string>
+    <string name="wl_srs_airbag_cause_1">Soket bawah kursi longgar</string>
+    <string name="wl_srs_airbag_cause_2">Clock-spring setir</string>
+    <string name="wl_srs_airbag_cause_3">Riwayat tegangan 12V rendah</string>
+
+    <string name="wl_eps_steering_name">Gangguan Power Steering Elektrik</string>
+    <string name="wl_eps_steering_meaning">Bantuan kemudi mati; setir terasa berat pada kecepatan parkir.</string>
+    <string name="wl_eps_steering_action">Menepi, nyalakan ulang setelah 30 detik untuk reset EPS; pegang setir dengan dua tangan.</string>
+    <string name="wl_eps_steering_cause_1">Aki 12V lemah</string>
+    <string name="wl_eps_steering_cause_2">Kalibrasi sudut setir bergeser</string>
+    <string name="wl_eps_steering_cause_3">Motor EPS terlalu panas</string>
+
+    <string name="wl_abs_fault_name">Rem Anti-Kunci ABS</string>
+    <string name="wl_abs_fault_meaning">Rem hidrolik tetap bekerja, tetapi fungsi anti-kunci tidak aktif.</string>
+    <string name="wl_abs_fault_action">Beri jarak pengereman ekstra di jalan basah; periksa sensor kecepatan roda.</string>
+    <string name="wl_abs_fault_cause_1">Kabel sensor roda terkelupas</string>
+    <string name="wl_abs_fault_cause_2">Ring tone rusak</string>
+    <string name="wl_abs_fault_cause_3">Tegangan aki rendah</string>
+
+    <string name="wl_tpms_tire_name">Tekanan Ban Rendah (TPMS)</string>
+    <string name="wl_tpms_tire_meaning" formatted="false">Tekanan ban &gt;=25% di bawah spesifikasi dingin, atau baterai sensor habis.</string>
+    <string name="wl_tpms_tire_action">Periksa 4 ban + cadangan dengan pengukur; berkedip lalu menyala = sensor mati.</string>
+    <string name="wl_tpms_tire_cause_1">Bocoran halus paku</string>
+    <string name="wl_tpms_tire_cause_2">Penurunan akibat cuaca dingin</string>
+    <string name="wl_tpms_tire_cause_3">Baterai TPMS menua</string>
+
+    <string name="wl_esc_traction_name">Kontrol Traksi / Stabilitas</string>
+    <string name="wl_esc_traction_meaning">Berkedip = aktif koreksi selip. Tetap = ESC mati atau gangguan sensor.</string>
+    <string name="wl_esc_traction_action">Kurangi gas di permukaan licin; hindari manuver tajam jika menyala tetap.</string>
+    <string name="wl_esc_traction_cause_1">Roda selip di jalan basah/kerikil</string>
+    <string name="wl_esc_traction_cause_2">Kalibrasi kemudi</string>
+    <string name="wl_esc_traction_cause_3">Sensor ABS</string>
+
+    <string name="wl_dpf_regen_name">Filter Jelaga Diesel DPF</string>
+    <string name="wl_dpf_regen_meaning">Filter partikulat diesel perlu regenerasi pembakaran di jalan bebas hambatan.</string>
+    <string name="wl_dpf_regen_action">Kendarai 20–30 menit stabil &gt;45 mph / 70 km/h; hindari idle terlalu lama.</string>
+    <string name="wl_dpf_regen_cause_1">Sering perjalanan pendek dalam kota</string>
+    <string name="wl_dpf_regen_cause_2">Selang tekanan knalpot</string>
+    <string name="wl_dpf_regen_cause_3">Suhu gas buang rendah</string>
+
+    <string name="wl_low_fuel_name">BBM Rendah / Cadangan SOC Rendah</string>
+    <string name="wl_low_fuel_meaning" formatted="false">Sekitar 10–15% sisa bahan bakar atau cadangan baterai HV tersisa.</string>
+    <string name="wl_low_fuel_action">Segera isi BBM agar pompa di dalam tangki tetap terendam dan dingin.</string>
+    <string name="wl_low_fuel_cause_1">Mencapai cadangan tangki</string>
+
+    <string name="wl_washer_fluid_name">Cairan Wiper Rendah</string>
+    <string name="wl_washer_fluid_meaning">Tabung cairan pembersih kaca depan hampir habis.</string>
+    <string name="wl_washer_fluid_action">Isi ulang dengan cairan wiper standar (anti-beku di iklim dingin).</string>
+    <string name="wl_washer_fluid_cause_1">Tabung kosong</string>
+
+    <!-- Diagnostic Guide: OBD-II Systems -->
+    <string name="obd_sys_air_fuel">Udara/BBM</string>
+    <string name="obd_sys_cooling">Pendinginan</string>
+    <string name="obd_sys_fuel_trim">Trim BBM</string>
+    <string name="obd_sys_ignition">Pengapian</string>
+    <string name="obd_sys_timing">Timing</string>
+    <string name="obd_sys_emissions">Emisi</string>
+    <string name="obd_sys_evap">EVAP</string>
+    <string name="obd_sys_drivetrain">Drivetrain</string>
+    <string name="obd_sys_idle">Idle</string>
+    <string name="obd_sys_electrical">Kelistrikan</string>
+    <string name="obd_sys_transmission">Transmisi</string>
+    <string name="obd_sys_hybrid_ev">Hibrida/EV</string>
+    <string name="obd_sys_diesel">Diesel</string>
+    <string name="obd_sys_throttle">Throttle</string>
+    <string name="obd_sys_chassis_abs">Sasis/ABS</string>
+    <string name="obd_sys_network">Jaringan</string>
+
+    <!-- Diagnostic Guide: OBD-II Codes -->
+    <string name="obd_p0101_title">Rentang/Kinerja Mass Air Flow (MAF)</string>
+    <string name="obd_p0101_symptoms">Tersendat, idle kasar, MPG turun</string>
+    <string name="obd_p0101_check">Periksa klem intake &amp; bersihkan MAF dengan cairan khusus MAF.</string>
+
+    <string name="obd_p0113_title">Input Tinggi Sensor Suhu Udara Masuk (IAT)</string>
+    <string name="obd_p0113_symptoms">Sulit start dingin, campuran BBM kaya</string>
+    <string name="obd_p0113_check">Pastikan soket sensor kotak udara terpasang klik sempurna.</string>
+
+    <string name="obd_p0128_title">Termostat Coolant di Bawah Suhu Regulasi</string>
+    <string name="obd_p0128_symptoms">Pemanasan kabin lambat, MPG tol lebih rendah</string>
+    <string name="obd_p0128_check">Periksa selang radiator atas saat pemanasan; ganti termostat.</string>
+
+    <string name="obd_p0171_title">Sistem Terlalu Kurus (Bank 1)</string>
+    <string name="obd_p0171_symptoms">Idle naik-turun, tersendat, perubahan MPG</string>
+    <string name="obd_p0171_check">Dengarkan desisan selang vakum di sekitar intake manifold.</string>
+
+    <string name="obd_p0172_title">Sistem Terlalu Kaya (Bank 1)</string>
+    <string name="obd_p0172_symptoms">Bau bensin, MPG boros, jelaga knalpot gelap</string>
+    <string name="obd_p0172_check">Cek trim BBM jangka pendek/panjang dan bau bensin pada stik oli.</string>
+
+    <string name="obd_p0174_title">Sistem Terlalu Kurus (Bank 2)</string>
+    <string name="obd_p0174_symptoms">Idle kasar pada mesin V6/V8</string>
+    <string name="obd_p0174_check">Periksa saluran udara bersama &amp; lakukan uji asap intake.</string>
+
+    <string name="obd_p0300_title">Misfire Acak / Banyak Silinder</string>
+    <string name="obd_p0300_symptoms">Idle bergetar, CEL berkedip, tenaga hilang</string>
+    <string name="obd_p0300_check">Berhenti berkendara jika CEL berkedip; periksa koil &amp; vakum intake.</string>
+
+    <string name="obd_p0301_title">Misfire Silinder 1 Terdeteksi</string>
+    <string name="obd_p0301_symptoms">Getaran saat berbeban, idle kasar</string>
+    <string name="obd_p0301_check">Tukar koil #1 dengan #2 untuk melihat apakah misfire pindah ke P0302.</string>
+
+    <string name="obd_p0302_title">Misfire Silinder 2 Terdeteksi</string>
+    <string name="obd_p0302_symptoms">Idle kasar, akselerasi lamban</string>
+    <string name="obd_p0302_check">Tukar koil #2 dengan silinder sebelah untuk mengisolasi masalah.</string>
+
+    <string name="obd_p0303_title">Misfire Silinder 3 Terdeteksi</string>
+    <string name="obd_p0303_symptoms">Getaran saat idle, bau bensin</string>
+    <string name="obd_p0303_check">Periksa boot koil dari jejak karbon atau oli di lubang busi.</string>
+
+    <string name="obd_p0304_title">Misfire Silinder 4 Terdeteksi</string>
+    <string name="obd_p0304_symptoms">Mesin tersendat, MPG menurun</string>
+    <string name="obd_p0304_check">Periksa tab pengunci konektor koil &amp; celah busi.</string>
+
+    <string name="obd_p0325_title">Malfungsi Sirkuit Sensor Ketukan 1</string>
+    <string name="obd_p0325_symptoms">Timing dimundurkan, tenaga lemah, MPG turun</string>
+    <string name="obd_p0325_check">Periksa resistansi dan kabel soket sensor ketukan.</string>
+
+    <string name="obd_p0335_title">Sirkuit A Sensor Posisi Poros Engkol</string>
+    <string name="obd_p0335_symptoms">Mesin berputar tanpa hidup atau mati mendadak</string>
+    <string name="obd_p0335_check">Periksa konektor sensor crank di dekat bellhousing/puli.</string>
+
+    <string name="obd_p0340_title">Sirkuit A Sensor Posisi Noken As</string>
+    <string name="obd_p0340_symptoms">Starter panjang, mode limp, mesin mati</string>
+    <string name="obd_p0340_check">Segera cek ketinggian oli mesin; periksa soket sensor cam.</string>
+
+    <string name="obd_p0401_title">Aliran EGR Tidak Mencukupi Terdeteksi</string>
+    <string name="obd_p0401_symptoms">Suara ketukan mesin saat gas ringan</string>
+    <string name="obd_p0401_check">Bersihkan saluran EGR dan periksa gerakan katup.</string>
+
+    <string name="obd_p0420_title">Efisiensi Katalis di Bawah Ambang (B1)</string>
+    <string name="obd_p0420_symptoms">Biasanya tanpa gejala; sesekali bau belerang</string>
+    <string name="obd_p0420_check">Periksa kebocoran pipa fleksibel knalpot sebelum mengganti katalis.</string>
+
+    <string name="obd_p0430_title">Efisiensi Katalis di Bawah Ambang (B2)</string>
+    <string name="obd_p0430_symptoms">CEL menyala tetap, gagal uji emisi</string>
+    <string name="obd_p0430_check">Bandingkan gelombang sensor O2 hulu dan hilir.</string>
+
+    <string name="obd_p0440_title">Gangguan Kontrol Emisi Evaporatif</string>
+    <string name="obd_p0440_symptoms">Bau uap BBM, CEL menyala tetap</string>
+    <string name="obd_p0440_check">Kencangkan segel tutup tangki; hapus kode dan uji ulang.</string>
+
+    <string name="obd_p0442_title">Kebocoran Kecil Sistem EVAP Terdeteksi</string>
+    <string name="obd_p0442_symptoms">Tidak ada gejala berkendara</string>
+    <string name="obd_p0442_check">Ganti O-ring tutup tangki atau tutupnya; periksa katup purge.</string>
+
+    <string name="obd_p0455_title">Kebocoran Besar Sistem EVAP Terdeteksi</string>
+    <string name="obd_p0455_symptoms">Bau bensin dekat roda belakang, CEL menyala tetap</string>
+    <string name="obd_p0455_check">Pasang ulang tutup tangki hingga berbunyi klik; cek leher pengisian.</string>
+
+    <string name="obd_p0456_title">Kebocoran Sangat Kecil Sistem EVAP (0,020 in)</string>
+    <string name="obd_p0456_symptoms">Tanpa gejala; CEL muncul berulang</string>
+    <string name="obd_p0456_check">Bersihkan bibir pengisian BBM &amp; segel karet tutup tangki.</string>
+
+    <string name="obd_p0500_title">Malfungsi Sensor Kecepatan Kendaraan (VSS)</string>
+    <string name="obd_p0500_symptoms">Speedometer mati, perpindahan gigi kasar, lampu ABS</string>
+    <string name="obd_p0500_check">Periksa konektor ABS hub roda dan sensor transmisi.</string>
+
+    <string name="obd_p0505_title">Malfungsi Sistem Kontrol Udara Idle</string>
+    <string name="obd_p0505_symptoms">Idle naik-turun atau mati di lampu merah</string>
+    <string name="obd_p0505_check">Bersihkan lubang throttle body dengan pembersih khusus throttle.</string>
+
+    <string name="obd_p0562_title">Tegangan Sistem Rendah</string>
+    <string name="obd_p0562_symptoms">Lampu redup, meteran tidak stabil, kode palsu</string>
+    <string name="obd_p0562_check">Uji beban aki 12V (12,6V diam / 13,8–14,4V menyala).</string>
+
+    <string name="obd_p0700_title">Gangguan Sistem Kontrol Transmisi</string>
+    <string name="obd_p0700_symptoms">Gigi terkunci mode limp, perpindahan gigi terlambat</string>
+    <string name="obd_p0700_check">Baca sub-kode P07xx khusus TCM &amp; cek level ATF.</string>
+
+    <string name="obd_p0715_title">Sirkuit Sensor Kecepatan Input / Turbin</string>
+    <string name="obd_p0715_symptoms">Perpindahan kasar, selip, macet di gigi 2/3</string>
+    <string name="obd_p0715_check">Periksa soket sensor kecepatan transmisi dan kondisi cairan.</string>
+
+    <string name="obd_p0740_title">Sirkuit Kopling Torque Converter (TCC)</string>
+    <string name="obd_p0740_symptoms">RPM tol lebih tinggi &amp; MPG lebih rendah</string>
+    <string name="obd_p0740_check">Periksa warna/level ATF; uji solenoid pengunci TCC.</string>
+
+    <string name="obd_p0a80_title">Ganti Paket Baterai Hibrida</string>
+    <string name="obd_p0a80_symptoms">Mesin menyala terus, bar turun cepat, MPG buruk</string>
+    <string name="obd_p0a80_check">Bersihkan filter udara pendingin baterai hibrida yang tersumbat dulu!</string>
+
+    <string name="obd_p2002_title">Efisiensi Perangkap Partikulat di Bawah Ambang</string>
+    <string name="obd_p2002_symptoms">Mode limp, sering regenerasi, jelaga</string>
+    <string name="obd_p2002_check">Periksa selang silikon sensor tekanan DPF apakah retak.</string>
+
+    <string name="obd_p2135_title">Korelasi Posisi Throttle / Pedal</string>
+    <string name="obd_p2135_symptoms">Tenaga mesin tiba-tiba berkurang / mode limp</string>
+    <string name="obd_p2135_check">Matikan-nyalakan kunci kontak untuk uji pemulihan; bersihkan soket throttle.</string>
+
+    <string name="obd_p2187_title">Sistem Terlalu Kurus saat Idle (Bank 1)</string>
+    <string name="obd_p2187_symptoms">Idle kasar yang membaik pada kecepatan tol</string>
+    <string name="obd_p2187_check">Periksa hisapan katup PCV &amp; segel O-ring stik oli.</string>
+
+    <string name="obd_c0035_title">Sirkuit Sensor Kecepatan Roda Depan Kiri</string>
+    <string name="obd_c0035_symptoms">Lampu ABS + Traksi menyala</string>
+    <string name="obd_c0035_check">Periksa kabel di ruang roda depan kiri di balik cakram rem.</string>
+
+    <string name="obd_u0100_title">Komunikasi dengan ECM/PCM Terputus</string>
+    <string name="obd_u0100_symptoms">Gagal starter atau banyak lampu peringatan menyala</string>
+    <string name="obd_u0100_check">Periksa terminal aki &amp; sekring utama di ruang mesin.</string>
+
+    <!-- Modals & Entry Sheets -->
+    <string name="sheet_fuel_title_new">Catat Pengisian BBM</string>
+    <string name="sheet_fuel_title_edit">Edit Pengisian BBM</string>
+    <string name="sheet_fuel_btn_scan_pro">Pindai Odometer / Layar Pompa</string>
+    <string name="sheet_fuel_btn_scan_free">Pindai Odometer / Pompa (Pro)</string>
+    <string name="sheet_fuel_btn_save">Simpan Pengisian</string>
+    <string name="sheet_fuel_btn_update">Perbarui Pengisian</string>
+    <string name="sheet_fuel_full_tank_title">Tangki Penuh / Daya Penuh</string>
+    <string name="sheet_fuel_full_tank_sub">Wajib untuk perhitungan segmen penuh-ke-penuh yang akurat</string>
+    <string name="sheet_fuel_missed_title">Pengisian Sebelumnya Terlewat</string>
+    <string name="sheet_fuel_missed_sub">Mereset garis dasar segmen agar struk yang terlewat tidak merusak MPG</string>
+    <string name="sheet_fuel_grade_label">Jenis BBM / Pengisi Daya (opsional)</string>
+    <string name="sheet_fuel_grade_placeholder">mis. Pertamax 92, Diesel, L2 Rumah</string>
+    <string name="sheet_notes_optional">Catatan (opsional)</string>
+    <string name="sheet_fuel_volume_label">Volume (%1$s)</string>
+    <string name="sheet_fuel_total_label">Total (%1$s)</string>
+    <string name="sheet_fuel_trip_delta">+%1$d %2$s trip</string>
+    <string name="sheet_fuel_est_eco">Est. %1$s %2$s</string>
+    <string name="sheet_service_title_new">Catat Servis</string>
+    <string name="sheet_service_title_edit">Edit Servis</string>
+    <string name="sheet_service_label_title">Judul Servis</string>
+    <string name="sheet_service_label_notes">Bengkel, Suku Cadang, Spesifikasi Torsi, Catatan</string>
+    <string name="sheet_service_btn_save">Simpan Catatan Servis</string>
+    <string name="sheet_service_btn_update">Perbarui Catatan Servis</string>
+    <string name="sheet_service_label_cost">Biaya (%1$s)</string>
+    <string name="sheet_service_label_next_due">Servis Berikutnya (%1$s)</string>
+    <string name="err_invalid_odometer">Masukkan angka odometer yang valid.</string>
+    <string name="err_invalid_volume">Masukkan volume lebih dari 0.</string>
+    <string name="err_invalid_service_title">Masukkan judul servis.</string>
+    <string name="err_next_due_must_be_greater">Odometer servis berikutnya harus lebih besar dari odometer saat ini.</string>
+    <string name="err_invalid_cost">Masukkan biaya valid non-negatif.</string>
+    <string name="err_invalid_next_due_odo">Masukkan odometer servis berikutnya yang valid.</string>
+    <string name="stepper_odometer_label">Odometer (%1$s)</string>
+
+    <!-- Vehicle & Interval Sheets -->
+    <string name="vehicle_sheet_add">Tambah Kendaraan</string>
+    <string name="vehicle_sheet_edit">Edit Kendaraan</string>
+    <string name="vehicle_sheet_sub">Tersimpan lokal offline · garasi tanpa batas</string>
+    <string name="vehicle_label_name">Nama Tampilan *</string>
+    <string name="vehicle_placeholder_name">mis. 2019 Outback 2.5i</string>
+    <string name="vehicle_btn_save">Simpan Kendaraan</string>
+    <string name="vehicle_btn_update">Perbarui Kendaraan</string>
+    <string name="vehicle_label_current_odo">Odometer Saat Ini (%1$s)</string>
+    <string name="vehicle_label_vin">VIN (17-karakter · hanya di perangkat)</string>
+    <string name="vehicle_label_notes">Catatan (varian, ukuran ban, kekentalan oli)</string>
+    <string name="vehicle_label_class">Kelas Kendaraan</string>
+    <string name="vehicle_label_powertrain">Penggerak &amp; Satuan Jarak</string>
+    <string name="vehicle_odometer_in_unit">Odometer dalam %1$s</string>
+    <string name="vehicle_label_year">Tahun</string>
+    <string name="vehicle_label_make">Merek</string>
+    <string name="vehicle_label_model">Model</string>
+    <string name="err_vehicle_name_empty">Masukkan nama kendaraan.</string>
+    <string name="err_vehicle_odo_invalid">Masukkan odometer valid non-negatif.</string>
+    <string name="interval_sheet_add">Tambah Aturan Interval</string>
+    <string name="interval_sheet_edit">Edit Aturan Interval</string>
+    <string name="interval_btn_save">Simpan Aturan Interval</string>
+    <string name="interval_label_rule">Label Aturan</string>
+    <string name="interval_label_every_dist">Setiap (%1$s)</string>
+    <string name="interval_label_every_months">Atau Setiap (bulan)</string>
+    <string name="interval_active_tracking">Pelacakan Aktif</string>
+    <string name="err_rule_title_empty">Tentukan judul aturan.</string>
+    <string name="err_rule_dist_invalid">Masukkan jarak positif yang valid.</string>
+    <string name="err_rule_months_invalid">Masukkan interval bulan positif yang valid.</string>
+    <string name="err_rule_both_empty">Tentukan setidaknya satu interval jarak atau bulan.</string>
+
+    <!-- OCR Scanner & Pro Gate -->
+    <string name="ocr_err_load_image">Tidak dapat memuat gambar terpilih (format tidak didukung atau melebihi 25 MB).</string>
+    <string name="ocr_title">OCR Odometer &amp; Pompa</string>
+    <string name="ocr_subtitle" formatted="false">Ekstraksi angka &amp; layar pompa 100% di perangkat</string>
+    <string name="ocr_cd_close">Tutup pemindai OCR</string>
+    <string name="ocr_cd_preview">Gambar odometer atau pompa yang diambil</string>
+    <string name="ocr_scanning_msg">Membaca angka kluster &amp; pompa…</string>
+    <string name="ocr_bench_title">Meja Uji Kluster &amp; Pompa Demo</string>
+    <string name="ocr_bench_badge">UJI INSTAN</string>
+    <string name="ocr_engine_fallback">OCR Di Perangkat</string>
+    <string name="ocr_confidence_format">yakin %1$d%%</string>
+    <string name="ocr_detected_odo">Odometer Terdeteksi: %1$d</string>
+    <string name="ocr_unit_fallback">unit</string>
+    <string name="ocr_detected_vol">Volume Terdeteksi: %1$s %2$s</string>
+    <string name="ocr_detected_total">Total Terdeteksi: %1$s</string>
+    <string name="ocr_no_clear_values">Tidak ada nilai odometer atau pompa yang jelas. Mentah: %1$s</string>
+    <string name="ocr_raw_none">(tidak ada)</string>
+    <string name="ocr_btn_apply">Terapkan Hasil Ekstraksi</string>
+    <string name="ocr_err_capture_failed">Pengambilan kamera gagal. Coba pilih foto atau gunakan Meja Demo.</string>
+    <string name="ocr_err_camera_warming">Kamera masih bersiap. Tunggu sebentar dan coba lagi.</string>
+    <string name="ocr_camera_unavailable">Kamera langsung tidak tersedia di perangkat ini. Pilih foto dasbor/pompa atau gunakan Meja Demo di bawah.</string>
+    <string name="ocr_grant_camera">Berikan akses kamera untuk memotret odometer atau pompa langsung, atau impor dari galeri.</string>
+    <string name="ocr_btn_enable_camera">Aktifkan Kamera</string>
+    <string name="ocr_btn_pick_photo">Pilih Foto</string>
+    <string name="ocr_align_badge">SEJAJARKAN ANGKA ODO ATAU POMPA</string>
+    <string name="ocr_btn_snap_parse">Jepret &amp; Baca</string>
+    <string name="ocr_cd_pick_gallery">Pilih foto dari galeri</string>
+    <string name="demo_ocr_subaru_title">Odometer Instrumen Amber</string>
+    <string name="demo_ocr_subaru_sub">66.745 mi · LCD kluster bercahaya</string>
+    <string name="demo_ocr_pump_title">LCD Pompa Bensin (US Gal)</string>
+    <string name="demo_ocr_pump_sub">14,82 GAL · $53,94</string>
+    <string name="demo_ocr_ev_title">Layar Pengisi Daya Cepat EV</string>
+    <string name="demo_ocr_ev_sub">48,60 kWh · $19,44</string>
+    <string name="pro_sheet_title">Perangkat AxleLog Pro</string>
+    <string name="pro_sheet_intro">%1$s adalah bagian dari AxleLog Pro. Coba setiap fitur Pro gratis dengan pratinjau dalam aplikasi atau bandingkan paket.</string>
+    <string name="pro_bullet_ocr_title">OCR Odometer &amp; Pompa BBM di Perangkat</string>
+    <string name="pro_bullet_ocr_sub">Baca jarak tempuh dasbor, volume, dan total biaya secara offline lewat CameraX dan pengenalan lokal.</string>
+    <string name="pro_bullet_pred_title">Mesin Prediktif Servis &amp; Anomali MPG</string>
+    <string name="pro_bullet_pred_sub" formatted="false">Prediksi tanggal jatuh tempo servis dari laju berkendara dan tangkap penurunan efisiensi &gt;=15%.</string>
+    <string name="pro_bullet_pdf_title">Berkas Jual Kembali PDF Multi-Halaman Bermerek</string>
+    <string name="pro_bullet_pdf_sub">Ekspor riwayat odometer terverifikasi dan buku perawatan lengkap untuk pembeli kendaraan pribadi.</string>
+    <string name="pro_sheet_btn_active">Pratinjau Pro Aktif</string>
+    <string name="pro_sheet_btn_try">Coba Fitur Pro Gratis</string>
+    <string name="pro_sheet_btn_compare">Bandingkan Paket Gratis vs Pro</string>
+    <string name="pro_sheet_btn_keep_free">Tetap Gunakan Inti Gratis</string>
+
+    <!-- Subscription & Plans -->
+    <string name="plan_monthly_title">Paket Bulanan</string>
+    <string name="plan_monthly_cadence">per bulan</string>
+    <string name="plan_yearly_title">Garasi Tahunan</string>
+    <string name="plan_yearly_cadence">per tahun</string>
+    <string name="plan_yearly_badge" formatted="false">HEMAT 44%</string>
+    <string name="plan_lifetime_title">Pengemudi Seumur Hidup</string>
+    <string name="plan_lifetime_cadence">buka sekali bayar</string>
+    <string name="plan_lifetime_badge">NILAI TERBAIK</string>
+    <string name="sub_screen_title">Paket AxleLog</string>
+    <string name="sub_cd_back">Kembali ke Pengaturan</string>
+    <string name="sub_btn_pro_active">Perangkat Pro Aktif</string>
+    <string name="sub_btn_upgrade_live">Tingkatkan ke %1$s (%2$s)</string>
+    <string name="sub_btn_try_free">Coba AxleLog Pro Gratis</string>
+    <string name="sub_btn_restore">Pulihkan Pembelian</string>
+    <string name="sub_btn_manage">Kelola Paket</string>
+    <string name="sub_manage_fallback_status">Buka Google Play Store &gt; Pembayaran &amp; langganan untuk mengelola paket.</string>
+    <string name="sub_badge_pro_active">AXLELOG PRO AKTIF</string>
+    <string name="sub_badge_free_core">PAKET INTI GRATIS</string>
+    <string name="sub_status_pro_title">Suite Diagnostik &amp; OCR Lengkap Terbuka</string>
+    <string name="sub_status_free_title">Garasi Offline Lengkap Termasuk</string>
+    <string name="sub_status_pro_desc">Pemindaian OCR di perangkat, peringatan anomali prediktif, dan berkas jual kembali PDF aktif.</string>
+    <string name="sub_status_free_desc">Tingkatkan kapan saja untuk pemindaian OCR, prediksi servis, dan berkas jual kembali PDF.</string>
+    <string name="sub_compare_heading">Inti Gratis vs AxleLog Pro</string>
+    <string name="sub_col_capability">KEMAMPUAN</string>
+    <string name="sub_col_free">GRATIS</string>
+    <string name="sub_col_pro">PRO</string>
+    <string name="sub_cd_included">Termasuk</string>
+    <string name="sub_cd_not_included">Tidak termasuk</string>
+    <string name="sub_row_1">Garasi Multi-Kendaraan Tanpa Batas</string>
+    <string name="sub_row_2">Efisiensi BBM &amp; EV + Biaya/Jarak</string>
+    <string name="sub_row_3">Meteran Servis RPM &amp; Peringatan Lokal</string>
+    <string name="sub_row_4">Dekoder VIN Offline &amp; Panduan OBD-II</string>
+    <string name="sub_row_5">Impor/Ekspor CSV &amp; Cadangan JSON</string>
+    <string name="sub_row_6">OCR Odometer &amp; Pompa Di Perangkat</string>
+    <string name="sub_row_7">Servis Prediktif &amp; Radar Anomali</string>
+    <string name="sub_row_8">Berkas Jual Kembali PDF Multi-Halaman Bermerek</string>
+    <string name="sub_pricing_heading">Opsi Keanggotaan Pro</string>
+    <string name="sub_badge_google_play">GOOGLE PLAY</string>
+    <string name="sub_badge_preview">PRATINJAU</string>
+    <string name="sub_note_foss">Edisi sumber terbuka ini memungkinkan Anda mencoba setiap fitur Pro secara lokal tanpa pembayaran.</string>
+    <string name="sub_note_play_preview">Langganan dibuka saat dirilis di Google Play. Anda dapat mencoba semua fitur Pro gratis hari ini.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_mode_sign_in">Masuk</string>
+    <string name="auth_mode_create">Buat Akun</string>
+    <string name="auth_topbar_title">Akun Cadangan Cloud</string>
+    <string name="auth_cd_back">Kembali ke AxleLog</string>
+    <string name="auth_btn_continue_offline">Lanjutkan Offline Tanpa Akun</string>
+    <string name="auth_btn_google">Lanjutkan dengan Google</string>
+    <string name="auth_hero_title">Cadangkan Buku Log Garasi Anda</string>
+    <string name="auth_hero_desc">Sinkronkan kendaraan, pengisian BBM, dan catatan perawatan secara pribadi antarperangkat. Nomor VIN sensitif tetap di perangkat Anda.</string>
+    <string name="auth_hero_badge">Opsional · Tanpa Iklan · VIN Tidak Pernah Diunggah</string>
+    <string name="auth_or_divider">ATAU GUNAKAN EMAIL</string>
+    <string name="auth_btn_sign_in_email">Masuk dengan Email</string>
+    <string name="auth_btn_create_account">Buat Akun AxleLog</string>
+    <string name="auth_label_driver_name">Nama Pengemudi (opsional)</string>
+    <string name="auth_label_email">Alamat Email</string>
+    <string name="auth_label_password">Kata Sandi</string>
+    <string name="auth_password_min_hint">Minimal 6 karakter</string>
+    <string name="auth_btn_forgot_password">Lupa Kata Sandi?</string>
+    <string name="auth_reset_dialog_title">Atur Ulang Kata Sandi</string>
+    <string name="auth_reset_dialog_desc">Masukkan email yang terhubung ke akun AxleLog Anda dan kami akan mengirimkan tautan atur ulang kata sandi.</string>
+    <string name="auth_err_invalid_email">Masukkan alamat email yang valid.</string>
+    <string name="auth_btn_send_reset">Kirim Tautan Reset</string>
+    <string name="auth_val_invalid_email">Harap masukkan alamat email yang valid.</string>
+    <string name="auth_val_empty_password">Harap masukkan kata sandi Anda.</string>
+    <string name="auth_val_short_password">Pilih kata sandi dengan minimal 6 karakter.</string>
+
+    <!-- Garage & Settings -->
+    <string name="settings_title">Garasi &amp; Pengaturan</string>
+    <string name="settings_foss_title">Edisi Privasi Offline</string>
+    <string name="settings_foss_badge">FOSS</string>
+    <string name="settings_foss_desc" formatted="false">Build 100% Offline: Tanpa Play Services, tanpa Firebase, dan tanpa izin jaringan. Semua kendaraan, log, dan VIN tetap sepenuhnya di perangkat Anda.</string>
+    <string name="settings_btn_export_local_json">Ekspor Cadangan JSON Lokal</string>
+    <string name="settings_account_title">Akun &amp; Cadangan Cloud</string>
+    <string name="settings_badge_connected">TERHUBUNG</string>
+    <string name="settings_badge_optional">OPSIONAL</string>
+    <string name="settings_account_signed_out_desc" formatted="false">AxleLog bekerja 100% offline. Masuk secara opsional untuk mencadangkan kendaraan, BBM, dan log servis secara pribadi. Nomor VIN selalu tetap di perangkat.</string>
+    <string name="settings_btn_sign_in_create">Masuk / Buat Akun</string>
+    <string name="settings_syncing">Menyinkronkan…</string>
+    <string name="settings_btn_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_btn_log_out">Keluar</string>
+    <string name="settings_btn_delete_account">Hapus Akun</string>
+    <string name="settings_last_synced">Terakhir disinkron %1$s</string>
+    <string name="settings_sub_title">Langganan &amp; Paket</string>
+    <string name="settings_sub_pro_desc">Perangkat AxleLog Pro aktif — OCR Di Perangkat, Radar Anomali Prediktif, dan Berkas Jual Kembali PDF.</string>
+    <string name="settings_sub_free_desc">Inti Gratis mencakup kendaraan tanpa batas, telemetri BBM/EV, meteran servis, dekode VIN, dan OBD-II.</string>
+    <string name="settings_btn_manage_plan">Kelola Paket &amp; Manfaat</string>
+    <string name="settings_btn_view_plans">Lihat Paket &amp; Bandingkan Gratis vs Pro</string>
+    <string name="settings_fleet_title">Armada Garasi</string>
+    <string name="settings_fleet_badge">%1$d KENDARAAN</string>
+    <string name="settings_fleet_empty">Belum ada kendaraan.</string>
+    <string name="settings_cd_edit_vehicle">Edit %1$s</string>
+    <string name="settings_cd_delete_vehicle">Hapus %1$s</string>
+    <string name="settings_btn_add_vehicle">+ Tambah Kendaraan</string>
+    <string name="settings_prefs_title">Preferensi Aplikasi</string>
+    <string name="settings_theme_mode">Mode Tema</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_sub">Default mati agar palet Amber &amp; Kluster Karbon AxleLog terjaga</string>
+    <string name="settings_haptics_title">Haptik Klik Mekanis</string>
+    <string name="settings_haptics_sub">Umpan balik sentuh pada pemilih odometer dan penyimpanan log</string>
+    <string name="settings_currency">Mata Uang</string>
+    <string name="settings_eco_unit_override">Penggantian Satuan Efisiensi</string>
+    <string name="settings_reminders_title">Pengingat Interval Servis</string>
+    <string name="settings_reminders_switch_title">Peringatan Perawatan Offline</string>
+    <string name="settings_reminders_switch_sub">Pemeriksaan AlarmManager lokal harian untuk interval jatuh tempo atau terlambat</string>
+    <string name="settings_btn_check_reminders">Periksa Interval Jatuh Tempo Sekarang</string>
+    <string name="settings_data_privacy_title">Data &amp; Privasi</string>
+    <string name="settings_btn_import_csv">Impor CSV Fuelio / Car Report / LubeLogger</string>
+    <string name="settings_btn_fuel_csv">CSV BBM</string>
+    <string name="settings_btn_service_csv">CSV Servis</string>
+    <string name="settings_btn_json_backup">Cadangan JSON</string>
+    <string name="settings_btn_restore_json">Pulihkan JSON</string>
+    <string name="settings_btn_export_pdf_pro">Ekspor Berkas Jual Kembali Kendaraan (PDF)</string>
+    <string name="settings_btn_export_pdf_free">Berkas Jual Kembali PDF (Pro)</string>
+    <string name="settings_btn_clear_cache">Bersihkan Cache Sementara</string>
+    <string name="settings_about_title">Tentang &amp; Dukungan</string>
+    <string name="settings_btn_rate_app">Beri Nilai Aplikasi</string>
+    <string name="settings_btn_send_feedback">Kirim Masukan</string>
+    <string name="settings_version_format">AxleLog v%1$s (%2$d)</string>
+    <string name="settings_dev_title">Pengembang &amp; Pratinjau Tingkat</string>
+    <string name="settings_dev_sub">Evaluasi Inti Gratis atau Perangkat Pro secara lokal</string>
+    <string name="settings_dev_cd_collapse">Ciutkan opsi pratinjau</string>
+    <string name="settings_dev_cd_expand">Luaskan opsi pratinjau</string>
+    <string name="settings_dev_desc">Ganti tingkat fitur runtime kapan saja untuk menguji OCR Pro, Radar Prediktif, dan Ekspor PDF.</string>
+    <string name="settings_tier_free_core">Inti Gratis</string>
+    <string name="settings_tier_pro_preview">Pratinjau Pro</string>
+    <string name="settings_status_rate_fallback">Kunjungi %1$s untuk menilai atau memberi bintang AxleLog.</string>
+    <string name="settings_share_text">Lacak konsumsi BBM, interval servis, dan kode OBD-II secara offline dengan AxleLog: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_share_chooser">Bagikan AxleLog</string>
+    <string name="settings_share_fallback">Bagikan AxleLog: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_feedback_subject">Masukan AxleLog v%1$s</string>
+    <string name="settings_feedback_chooser">Kirim Masukan</string>
+    <string name="settings_feedback_fallback">Kirim masukan di github.com/maansinghsidhu/axlelog/issues</string>
+    <string name="settings_export_saved">File ekspor disimpan</string>
+    <string name="settings_export_failed">Ekspor gagal: %1$s</string>
+    <string name="settings_export_write_err">Tidak dapat menulis file</string>
+    <string name="settings_import_read_err">Tidak dapat membaca %1$s: %2$s</string>
+    <string name="settings_import_io_err">Kesalahan I/O</string>
+    <string name="settings_import_csv_err">Tidak dapat membaca CSV: %1$s</string>
+
+    <!-- Account & Legal Dialogs -->
+    <string name="legal_privacy">Kebijakan Privasi</string>
+    <string name="legal_terms">Ketentuan Layanan</string>
+    <string name="legal_licenses">Lisensi Sumber Terbuka</string>
+    <string name="dialog_logout_title">Keluar dari AxleLog?</string>
+    <string name="dialog_logout_body">Kendaraan, pengisian BBM, catatan servis, dan VIN Anda tetap tersimpan aman di perangkat ini. Cadangan cloud akan dijeda hingga Anda masuk kembali.</string>
+    <string name="dialog_delete_vehicle_title">Hapus %1$s?</string>
+    <string name="dialog_delete_vehicle_body">Ini menghapus permanen %1$s beserta semua pengisian BBM, catatan servis, dan aturan intervalnya dari perangkat ini.</string>
+    <string name="dialog_delete_vehicle_confirm">Hapus Kendaraan</string>
+    <string name="dialog_clear_cache_title">Bersihkan Cache Sementara?</string>
+    <string name="dialog_clear_cache_body">Membersihkan ekspor PDF sementara dan file tangkapan kamera (%1$s). Kendaraan, log BBM, dan riwayat servis Anda tidak pernah dihapus.</string>
+    <string name="dialog_clear_cache_confirm">Bersihkan Cache</string>
+    <string name="dialog_delete_account_step1_title">Hapus Akun Cloud?</string>
+    <string name="dialog_delete_account_step1_body">Menghapus akun akan menghapus permanen login AxleLog Anda dan semua cadangan cloud yang disinkronkan. Buku log lokal di perangkat tetap utuh kecuali Anda mencopot pemasangan aplikasi.</string>
+    <string name="dialog_delete_account_step2_title">Konfirmasi Penghapusan Permanen</string>
+    <string name="dialog_delete_account_step2_body">Tindakan ini tidak dapat dibatalkan. Kendaraan cloud yang disinkronkan, log BBM, catatan servis, dan akun autentikasi Anda akan dihapus permanen.</string>
+    <string name="dialog_delete_account_forever">Hapus Selamanya</string>
+    <string name="dialog_delete_account_keep">Pertahankan Akun</string>
+    <string name="dialog_reauth_title">Verifikasi Identitas Anda</string>
+    <string name="dialog_reauth_body">Demi keamanan Anda, harap verifikasi ulang login sebelum menghapus data cloud dan akun secara permanen.</string>
+    <string name="dialog_reauth_password_label">Kata Sandi Saat Ini</string>
+    <string name="dialog_reauth_verifying">Memverifikasi…</string>
+    <string name="dialog_reauth_verify_google">Verifikasi dengan Google</string>
+    <string name="dialog_reauth_deleting">Menghapus…</string>
+    <string name="dialog_reauth_verify_delete">Verifikasi &amp; Hapus</string>
+    <string name="legal_privacy_h1">Penyimpanan Offline-Pertama</string>
+    <string name="legal_privacy_b1">Kendaraan, pengisian BBM, log servis, dan VIN Anda disimpan secara pribadi di perangkat Anda dalam database Room/SQLite lokal AxleLog.</string>
+    <string name="legal_privacy_h2">Cadangan Cloud Opsional</string>
+    <string name="legal_privacy_b2_foss">Build FOSS ini menghapus semua izin jaringan, Play Services, dan SDK Firebase. Tidak ada data yang keluar dari perangkat kecuali Anda mengekspor file CSV atau JSON secara manual.</string>
+    <string name="legal_privacy_b2_play">Login bersifat opsional. Jika Anda masuk dengan Google atau Email, AxleLog mencadangkan kendaraan dan log ke database terisolasi khusus akun Anda. VIN tidak pernah diunggah.</string>
+    <string name="legal_privacy_h3">Kamera &amp; File</string>
+    <string name="legal_privacy_b3">Akses kamera hanya digunakan di perangkat untuk memindai odometer atau layar pompa. Gambar tidak pernah diunggah. Akses file hanya berjalan saat Anda mengimpor atau mengekspor cadangan.</string>
+    <string name="legal_privacy_h4">Tanpa Pelacak &amp; Penghapusan Akun</string>
+    <string name="legal_privacy_b4">AxleLog bebas SDK iklan dan pelacak analitik. Anda dapat menghapus akun cloud dan cadangan tersinkron secara permanen kapan saja di Pengaturan.</string>
+    <string name="legal_terms_h1">Lisensi Sumber Terbuka</string>
+    <string name="legal_terms_b1">AxleLog adalah perangkat lunak sumber terbuka berlisensi Apache License 2.0.</string>
+    <string name="legal_terms_h2">Keselamatan Pengemudi &amp; Akurasi</string>
+    <string name="legal_terms_b2">Deskripsi lampu peringatan, kode P OBD-II, dekode VIN, dan hitungan mundur perawatan hanya bersifat informasional. Jangan pernah mengoperasikan AxleLog saat mengemudi. Selalu konsultasikan dengan mekanik bersertifikat untuk diagnostik dan perbaikan keselamatan.</string>
+    <string name="legal_terms_h3">Paket Pro &amp; Garansi</string>
+    <string name="legal_terms_b3">Fitur Pro opsional dapat dibuka melalui Google Play atau dipratinjau secara lokal. AxleLog disediakan \"apa adanya\" tanpa jaminan apa pun.</string>
+    <string name="legal_licenses_h1">Inti AxleLog</string>
+    <string name="legal_licenses_b1">Apache License 2.0 — Kotlin, Jetpack Compose, Material 3, Room, DataStore, Glance.</string>
+    <string name="legal_licenses_h2">Tipografi</string>
+    <string name="legal_licenses_b2">Space Grotesk, IBM Plex Sans, dan JetBrains Mono (SIL Open Font License 1.1).</string>
+    <string name="legal_licenses_h3">Kamera &amp; Pemindaian</string>
+    <string name="legal_licenses_b3_foss">AndroidX CameraX (Apache-2.0) + pengurai angka 7-segmen kontras lokal.</string>
+    <string name="legal_licenses_b3_play">AndroidX CameraX (Apache-2.0), Google ML Kit Text Recognition (di perangkat), Credential Manager, dan Firebase Auth/Firestore.</string>
+</resources>

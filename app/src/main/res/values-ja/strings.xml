@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">アクスルログ</string>
+    <string name="widget_label">AxleLog ガレージメーター</string>
+    <string name="widget_description">現在の走行距離、次回点検カウントダウン、+給油 / +整備のワンタップ起動を表示します。</string>
+    <string name="tile_label">給油を記録</string>
+    <string name="shortcut_fuel_short">給油を記録</string>
+    <string name="shortcut_fuel_long">給油またはEV充電を記録</string>
+    <string name="shortcut_service_short">整備を記録</string>
+    <string name="shortcut_service_long">車両の点検・整備を記録</string>
+    <string name="shortcut_lights_short">警告灯ガイド</string>
+    <string name="shortcut_lights_long">メーター警告灯フィールドガイド</string>
+
+    <!-- Navigation & App Root -->
+    <string name="nav_cluster">メーター</string>
+    <string name="nav_logbook">記録帳</string>
+    <string name="nav_guide">ガイド</string>
+    <string name="nav_garage">ガレージ</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">無料</string>
+    <string name="share_resale_dossier_chooser">車両売却用レポートを共有</string>
+    <string name="pdf_saved_fallback">PDFを保存しました: %1$s</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_delete">削除</string>
+    <string name="action_continue">続行</string>
+    <string name="action_got_it">了解</string>
+    <string name="action_share">共有</string>
+    <string name="action_auto">自動</string>
+    <string name="action_all">すべて</string>
+    <string name="cd_dismiss_dialog">ダイアログを閉じる</string>
+    <string name="cd_hide_password">パスワードを非表示</string>
+    <string name="cd_show_password">パスワードを表示</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">システム標準</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Domain: Vehicle Types -->
+    <string name="vehicle_type_car">セダン / クーペ</string>
+    <string name="vehicle_type_suv">SUV / クロスオーバー</string>
+    <string name="vehicle_type_truck">ピックアップトラック</string>
+    <string name="vehicle_type_motorcycle">バイク</string>
+    <string name="vehicle_type_van">バン / キャンパー</string>
+    <string name="vehicle_type_ev">電気自動車 (EV)</string>
+    <string name="vehicle_type_hybrid">ハイブリッド / PHEV</string>
+    <string name="vehicle_type_other">その他</string>
+
+    <!-- Domain: Fuel Types -->
+    <string name="fuel_type_gasoline">ガソリン</string>
+    <string name="fuel_type_diesel">ディーゼル</string>
+    <string name="fuel_type_electric">電気 (EV)</string>
+    <string name="fuel_type_hybrid">ハイブリッド</string>
+    <string name="fuel_type_lpg">LPG</string>
+    <string name="fuel_type_cng">CNG</string>
+    <string name="fuel_type_other">その他</string>
+
+    <!-- Domain: Units -->
+    <string name="unit_odo_km">km</string>
+    <string name="unit_odo_mi">mi</string>
+    <string name="unit_vol_liters">L</string>
+    <string name="unit_vol_gal_us">gal</string>
+    <string name="unit_vol_gal_uk">UK gal</string>
+    <string name="unit_vol_kwh">kWh</string>
+    <string name="eco_mpg_us">MPG (US)</string>
+    <string name="eco_mpg_uk">MPG (UK)</string>
+    <string name="eco_l_per_100km">L/100km</string>
+    <string name="eco_km_per_l">km/L</string>
+    <string name="eco_mi_per_kwh">mi/kWh</string>
+    <string name="eco_kwh_per_100km">kWh/100km</string>
+    <string name="eco_wh_per_km">Wh/km</string>
+
+    <!-- Domain: Service Types & Badges -->
+    <string name="service_type_oil_change">オイル・フィルター</string>
+    <string name="service_type_tires">タイヤ・ローテーション</string>
+    <string name="service_type_brakes">ブレーキ・パッド</string>
+    <string name="service_type_battery">12V / 駆動バッテリー</string>
+    <string name="service_type_inspection">車検・点検</string>
+    <string name="service_type_filters">エア・エアコンフィルター</string>
+    <string name="service_type_fluids">冷却水・フルード</string>
+    <string name="service_type_repair">修理</string>
+    <string name="service_type_other">その他</string>
+    <string name="service_badge_oil">オイル</string>
+    <string name="service_badge_tires">タイヤ</string>
+    <string name="service_badge_brakes">ブレーキ</string>
+    <string name="service_badge_battery">電池</string>
+    <string name="service_badge_inspection">点検</string>
+    <string name="service_badge_filters">フィルタ</string>
+    <string name="service_badge_fluids">液類</string>
+    <string name="service_badge_repair">修理</string>
+    <string name="service_badge_other">その他</string>
+
+    <!-- Domain: Theme & Forecast Confidence -->
+    <string name="theme_system">システム</string>
+    <string name="theme_dark">カーボンダーク</string>
+    <string name="theme_light">マニュアルペーパー</string>
+    <string name="confidence_low">低</string>
+    <string name="confidence_medium">中</string>
+    <string name="confidence_high">高</string>
+
+    <!-- Service Countdown Formats -->
+    <string name="countdown_overdue_dist">%1$s 超過 %2$d %3$s</string>
+    <string name="countdown_overdue_days">%1$s 超過 %2$d日</string>
+    <string name="countdown_due_dist">%1$s あと %2$d %3$s</string>
+    <string name="countdown_due_days">%1$s あと %2$d日</string>
+    <string name="countdown_ok">%1$s 良好</string>
+
+    <!-- Widget & Service Reminders -->
+    <string name="widget_no_vehicle_title">AXLELOG ガレージ</string>
+    <string name="widget_no_vehicle_odo">車両未登録</string>
+    <string name="widget_no_vehicle_headline">+給油をタップして記録を開始</string>
+    <string name="widget_all_clear">すべての周期が正常です</string>
+    <string name="widget_status_due">点検時期</string>
+    <string name="widget_status_ok">状態良好</string>
+    <string name="widget_btn_fuel">+ 給油</string>
+    <string name="widget_btn_service">+ 整備</string>
+    <string name="reminder_channel_name">整備周期カウントダウン</string>
+    <string name="reminder_channel_desc">オイル・タイヤ・ブレーキ・車検の時期が近づくとオフラインで通知します。</string>
+    <string name="reminder_add_vehicle_first">整備周期を確認するには先に車両を追加してください。</string>
+    <string name="reminder_all_healthy">%1$d台の車両の整備周期はすべて正常です。</string>
+    <string name="reminder_notif_title">AxleLog メンテナンス通知 (%1$d)</string>
+
+    <!-- Cluster Screen & Canvas -->
+    <string name="cluster_empty_title">AxleLog ガレージメーター</string>
+    <string name="cluster_empty_body" formatted="false">燃費管理、整備周期、VIN解読、OBD-II故障コードガイドを広告・登録なしで100%オフライン利用できます。</string>
+    <string name="cluster_btn_add_first_vehicle">最初の車両を追加</string>
+    <string name="cluster_btn_load_demo">デモガレージを読み込む (Outback + EV)</string>
+    <string name="cluster_btn_add_vehicle_short">車両</string>
+    <string name="cluster_fuel_cost_per_unit">燃料費 / %1$s</string>
+    <string name="cluster_btn_fill_up">+ 給油</string>
+    <string name="cluster_btn_service">+ 整備</string>
+    <string name="cluster_cd_scan_ocr">オドメーターまたは給油機をスキャン</string>
+    <string name="cluster_section_wear_gauges">消耗・点検ゲージ</string>
+    <string name="cluster_badge_tracked">%1$d 件追跡中</string>
+    <string name="cluster_predictive_feature_title">予測整備・燃費異常検知エンジン</string>
+    <string name="cluster_predictive_title">予測テレメトリ &amp; 異常レーダー</string>
+    <string name="cluster_badge_pro_active">PRO 有効</string>
+    <string name="cluster_predictive_locked_desc" formatted="false">設定でProプレビューを有効にすると、燃費推移グラフ、&gt;=15%の燃費低下検知、走行ペースからの点検日予測が使えます。</string>
+    <string name="cluster_btn_preview_predictive">予測分析をプレビュー</string>
+    <string name="cluster_driving_pace">走行ペース: %1$s %2$s/日 (信頼度: %3$s)</string>
+    <string name="cluster_next_forecast">次回予測: %1$s (%2$s 頃)</string>
+    <string name="cluster_cd_anomaly">燃費異常</string>
+    <string name="cluster_anomaly_drop">燃費低下: 基準比 -%1$d%% (%2$s %3$s)</string>
+    <string name="cluster_anomaly_check">確認項目: %1$s</string>
+    <string name="cluster_recent_entries">最近の記録</string>
+    <string name="cluster_recent_empty">上の + 給油 または + 整備 をタップして走行履歴を始めましょう。</string>
+    <string name="cluster_badge_fuel">給油</string>
+    <string name="cluster_fuel_entry_title">%1$s @ %2$d %3$s</string>
+    <string name="gauge_due">時期</string>
+    <string name="gauge_ok">良好</string>
+    <string name="gauge_overdue">超過</string>
+    <string name="gauge_unit_left">残 %1$s</string>
+    <string name="gauge_days_left">残日数</string>
+    <string name="gauge_cd">%1$s: %2$s</string>
+    <string name="odometer_cd">走行距離 %1$s %2$s</string>
+    <string name="chart_need_more_fills">満タン給油を3回以上記録すると燃費トレンドと異常が表示されます。</string>
+    <string name="chart_cd">%1$d回の給油における燃費推移グラフ（異常 %2$d件）。</string>
+    <string name="anomaly_ev_cause_1">外気温低下 / 空調HVAC負荷増</string>
+    <string name="anomaly_ev_cause_2">タイヤ空気圧不足（転がり抵抗増）</string>
+    <string name="anomaly_ev_cause_3">ルーフ積載 / 高速道路での高車速</string>
+    <string name="anomaly_ice_cause_1">タイヤ空気圧低下またはブレーキ引きずり</string>
+    <string name="anomaly_ice_cause_2">エアフィルター詰まり・点火プラグ劣化</string>
+    <string name="anomaly_ice_cause_3">O2 / MAFセンサーずれ・冬用燃料</string>
+
+    <!-- Logbook Screen -->
+    <string name="logbook_tab_fuel">給油・充電</string>
+    <string name="logbook_tab_services">整備履歴</string>
+    <string name="logbook_tab_intervals">周期ルール</string>
+    <string name="logbook_counts_summary">給油 %1$d件 · 整備 %2$d件</string>
+    <string name="logbook_btn_resale_pdf">売却用PDF</string>
+    <string name="logbook_btn_pdf_pro">PDF (Pro)</string>
+    <string name="logbook_delete_fuel_title">給油記録を削除しますか？</string>
+    <string name="logbook_delete_fuel_body">この給油記録を削除し、車両の走行距離と燃費を再計算します。</string>
+    <string name="logbook_delete_service_title">整備記録を削除しますか？</string>
+    <string name="logbook_delete_service_body">この整備記録を削除し、次回点検の残りカウントを更新します。</string>
+    <string name="logbook_empty_title">車両が未選択です</string>
+    <string name="logbook_empty_body">メータータブで車両を追加すると給油・整備台帳が表示されます。</string>
+    <string name="logbook_btn_log_fuel">給油・充電を記録</string>
+    <string name="logbook_fuel_empty">%1$s の給油記録はまだありません。満タンを2回以上記録すると燃費が算出されます。</string>
+    <string name="logbook_badge_partial">一部給油</string>
+    <string name="logbook_cd_delete_fuel">給油記録を削除</string>
+    <string name="logbook_btn_log_service">整備記録を追加</string>
+    <string name="logbook_service_empty">%1$s の整備記録はまだありません。オイルやタイヤ交換を記録しましょう。</string>
+    <string name="logbook_next_due_at">次回予定: %1$d %2$s</string>
+    <string name="logbook_cd_delete_service">整備記録を削除</string>
+    <string name="logbook_btn_add_interval">カスタム周期を追加</string>
+    <string name="logbook_interval_every_dist">%1$d %2$s ごと</string>
+    <string name="logbook_interval_every_months">%1$dヶ月ごと</string>
+
+    <!-- Field Guide Screen & VIN Decoder -->
+    <string name="guide_title">オフライン整備ガイド</string>
+    <string name="guide_subtitle">通信不要 · ISO-3779 VIN計算・警告灯・OBD-II</string>
+    <string name="guide_tab_vin">VIN解読</string>
+    <string name="guide_tab_lights">警告灯</string>
+    <string name="guide_tab_obd">OBD-IIコード</string>
+    <string name="guide_vin_label">17桁 VIN（車台番号）</string>
+    <string name="guide_vin_placeholder">例: 4S4BSANC1K3214567</string>
+    <string name="guide_vin_supporting">%1$d/17文字 · ISO-3779により I, O, Q は使用不可</string>
+    <string name="guide_vin_row_manufacturer">メーカー (WMI)</string>
+    <string name="guide_vin_row_origin">生産地域</string>
+    <string name="guide_vin_row_year">モデル年</string>
+    <string name="guide_vin_row_vds">VDS / 車両記述</string>
+    <string name="guide_vin_row_plant_serial">工場 / シリアル</string>
+    <string name="guide_vin_save_to_vehicle">%1$s にVINをローカル保存</string>
+    <string name="guide_vin_banner_empty">解読するVINを入力してください</string>
+    <string name="guide_vin_banner_valid">ISO-3779 チェックディジット有効</string>
+    <string name="guide_vin_banner_non_na">有効な17桁形式 (北米外WMI)</string>
+    <string name="guide_vin_banner_notice">検証メモ</string>
+    <string name="guide_sample_vin_outback">2019 Subaru Outback</string>
+    <string name="guide_sample_vin_ioniq">2023 Hyundai Ioniq 5</string>
+    <string name="guide_sample_vin_f150">2022 Ford F-150</string>
+    <string name="guide_lights_search_placeholder">警告灯を検索 (オイル, ABS, バッテリー, EV)…</string>
+    <string name="guide_lights_empty">一致する警告灯がありません。検索をクリアするか重要度を変更してください。</string>
+    <string name="guide_obd_search_placeholder">Pコードや症状を検索 (P0420, 失火, リーン)…</string>
+    <string name="guide_obd_empty">一致するOBD-IIコードがありません。P0420、P0300、P0171等をお試しください。</string>
+    <string name="guide_obd_symptoms">症状: %1$s</string>
+    <string name="guide_obd_quick_check">簡易点検: %1$s</string>
+    <string name="guide_sheet_roadside_action">路上での対処</string>
+    <string name="guide_sheet_common_causes">主な原因</string>
+
+    <!-- Diagnostic Guide Severities -->
+    <string name="severity_critical_stop">直ちに停車</string>
+    <string name="severity_critical_stop_summary">速やかに安全な場所へ停車し、エンジンを停止してください。</string>
+    <string name="severity_caution_service">早めに点検</string>
+    <string name="severity_caution_service_summary">注意して目的地まで走行可。早めに点検を受けてください。</string>
+    <string name="severity_info">お知らせ</string>
+    <string name="severity_info_summary">システム作動中または軽微な通知。走行に支障ありません。</string>
+
+    <!-- Diagnostic Guide: Warning Lights -->
+    <string name="wl_oil_pressure_name">エンジン油圧低下警告</string>
+    <string name="wl_oil_pressure_meaning">エンジンオイルの循環圧力が安全な潤滑下限を下回っています。</string>
+    <string name="wl_oil_pressure_action">直ちに停車してエンジンを止め、3分待ってレベルゲージを確認。</string>
+    <string name="wl_oil_pressure_cause_1">オイル量の極端な不足</string>
+    <string name="wl_oil_pressure_cause_2">オイルポンプ故障</string>
+    <string name="wl_oil_pressure_cause_3">油圧センサー不良</string>
+
+    <string name="wl_coolant_temp_name">冷却水オーバーヒート警告</string>
+    <string name="wl_coolant_temp_meaning">冷却水が過熱（115℃超）。シリンダーヘッド歪みの恐れあり。</string>
+    <string name="wl_coolant_temp_action">エアコンOFF・暖房最大で安全停車。熱いキャップは絶対に開けないこと。</string>
+    <string name="wl_coolant_temp_cause_1">冷却ホース破裂</string>
+    <string name="wl_coolant_temp_cause_2">サーモスタット閉固着</string>
+    <string name="wl_coolant_temp_cause_3">電動ファン故障</string>
+
+    <string name="wl_brake_fluid_name">ブレーキ系統 / フルード不足</string>
+    <string name="wl_brake_fluid_meaning">パーキングブレーキ作動中、またはブレーキ液・油圧の重大な低下。</string>
+    <string name="wl_brake_fluid_action">サイドブレーキ解除を確認。消えない場合は慎重に制動し停車。</string>
+    <string name="wl_brake_fluid_cause_1">配管・キャリパー漏れ</string>
+    <string name="wl_brake_fluid_cause_2">パッド摩耗</string>
+    <string name="wl_brake_fluid_cause_3">ABSモジュレーター異常</string>
+
+    <string name="wl_charging_alt_name">充電系統 / 12Vオルタネーター異常</string>
+    <string name="wl_charging_alt_meaning">オルタネーターやDC-DCが12Vを充電できず、走行停止のおそれ。</string>
+    <string name="wl_charging_alt_action">エアコン・シートヒーター等を切り、安全な場所や整備工場へ直行。</string>
+    <string name="wl_charging_alt_cause_1">オルタネーター故障</string>
+    <string name="wl_charging_alt_cause_2">補機ベルト切れ</string>
+    <string name="wl_charging_alt_cause_3">バッテリー端子の腐食</string>
+
+    <string name="wl_ev_isolation_name">EV高電圧異常 / 出力制限</string>
+    <string name="wl_ev_isolation_meaning">高電圧絶縁異常またはインバータ温度制限（カメマーク出力制限）。</string>
+    <string name="wl_ev_isolation_action">速やかに高速を降りること。Pレンジに入れると再始動不能になる場合あり。</string>
+    <string name="wl_ev_isolation_cause_1">HV冷却ループ異常</string>
+    <string name="wl_ev_isolation_cause_2">コンタクタ・絶縁漏れ</string>
+    <string name="wl_ev_isolation_cause_3">12V補機バッテリー低下</string>
+
+    <string name="wl_mil_flashing_name">エンジン警告灯（点滅）</string>
+    <string name="wl_mil_flashing_meaning">激しい失火により未燃燃料が触媒に流れ込んでいます。</string>
+    <string name="wl_mil_flashing_action">アクセルを緩め停車。走行を続けると触媒が破損します。</string>
+    <string name="wl_mil_flashing_cause_1">イグニッションコイル故障</string>
+    <string name="wl_mil_flashing_cause_2">スパークプラグ劣化</string>
+    <string name="wl_mil_flashing_cause_3">インジェクター固着</string>
+
+    <string name="wl_mil_steady_name">エンジン警告灯（点灯）</string>
+    <string name="wl_mil_steady_meaning">排気・パワートレインの故障がECUに記録（OBD-II DTC検出）。</string>
+    <string name="wl_mil_steady_action">給油キャップを確認。振動がなければ穏やかに走行し診断機で読取。</string>
+    <string name="wl_mil_steady_cause_1">給油キャップ緩み (P0455)</string>
+    <string name="wl_mil_steady_cause_2">O2センサー・触媒 (P0420)</string>
+    <string name="wl_mil_steady_cause_3">MAF / EVAPバルブ</string>
+
+    <string name="wl_srs_airbag_name">SRSエアバッグ異常</string>
+    <string name="wl_srs_airbag_meaning">衝突時にエアバッグやプリテンショナーが作動しないおそれがあります。</string>
+    <string name="wl_srs_airbag_action">工場まで走行可能ですが、点検まで乗員保護機能が低下します。</string>
+    <string name="wl_srs_airbag_cause_1">シート下カプラー緩み</string>
+    <string name="wl_srs_airbag_cause_2">ステアリングスパイラルケーブル</string>
+    <string name="wl_srs_airbag_cause_3">12V電圧低下履歴</string>
+
+    <string name="wl_eps_steering_name">電動パワーステアリング異常</string>
+    <string name="wl_eps_steering_meaning">操舵アシストが停止し、低速でハンドルが非常に重くなります。</string>
+    <string name="wl_eps_steering_action">停車し30秒後に再始動でリセット確認。ハンドルは両手でしっかり握ること。</string>
+    <string name="wl_eps_steering_cause_1">12Vバッテリー弱り</string>
+    <string name="wl_eps_steering_cause_2">舵角センサーずれ</string>
+    <string name="wl_eps_steering_cause_3">EPSモーター過熱</string>
+
+    <string name="wl_abs_fault_name">ABS（アンチロックブレーキ）異常</string>
+    <string name="wl_abs_fault_meaning">通常ブレーキは効きますが、急制動時のロック防止機能が停止しています。</string>
+    <string name="wl_abs_fault_action">濡れた路面では車間距離を十分に取り、車輪速センサーを点検。</string>
+    <string name="wl_abs_fault_cause_1">車輪速センサー断線</string>
+    <string name="wl_abs_fault_cause_2">ローター歯欠け</string>
+    <string name="wl_abs_fault_cause_3">バッテリー電圧低下</string>
+
+    <string name="wl_tpms_tire_name">タイヤ空気圧低下 (TPMS)</string>
+    <string name="wl_tpms_tire_meaning" formatted="false">冷間基準圧より25%以上低下、またはセンサー電池切れ。</string>
+    <string name="wl_tpms_tire_action">4輪＋スペアの空気圧を測定。点滅後点灯はセンサー電池寿命。</string>
+    <string name="wl_tpms_tire_cause_1">釘などによるスローパンク</string>
+    <string name="wl_tpms_tire_cause_2">外気温低下による内圧減</string>
+    <string name="wl_tpms_tire_cause_3">TPMS電池の劣化</string>
+
+    <string name="wl_esc_traction_name">トラクション / 横滑り防止装置</string>
+    <string name="wl_esc_traction_meaning">点滅＝滑り制御中。点灯＝OFF状態またはセンサー異常。</string>
+    <string name="wl_esc_traction_action">滑りやすい路面ではアクセルを控え、点灯時は急操作を避ける。</string>
+    <string name="wl_esc_traction_cause_1">雨・砂利での空転</string>
+    <string name="wl_esc_traction_cause_2">舵角キャリブレーション</string>
+    <string name="wl_esc_traction_cause_3">ABSセンサー</string>
+
+    <string name="wl_dpf_regen_name">ディーゼル DPF 煤詰まり</string>
+    <string name="wl_dpf_regen_meaning">DPFフィルターの煤を燃焼させる再生走行が必要です。</string>
+    <string name="wl_dpf_regen_action">70 km/h以上で20〜30分定速走行し、長時間のアイドリングを避ける。</string>
+    <string name="wl_dpf_regen_cause_1">短距離の街乗り中心</string>
+    <string name="wl_dpf_regen_cause_2">排圧センサーホース亀裂</string>
+    <string name="wl_dpf_regen_cause_3">排気温度不足</string>
+
+    <string name="wl_low_fuel_name">燃料残量 / 充電残量警告</string>
+    <string name="wl_low_fuel_meaning" formatted="false">燃料または駆動バッテリー残量が約10〜15%です。</string>
+    <string name="wl_low_fuel_action">燃料ポンプの冷却・保護のため早めに給油してください。</string>
+    <string name="wl_low_fuel_cause_1">リザーブ量到達</string>
+
+    <string name="wl_washer_fluid_name">ウォッシャー液不足</string>
+    <string name="wl_washer_fluid_meaning">ウィンドウウォッシャータンクの残量が少なくなっています。</string>
+    <string name="wl_washer_fluid_action">適合ウォッシャー液（寒冷地は不凍液）を補充してください。</string>
+    <string name="wl_washer_fluid_cause_1">タンク空</string>
+
+    <!-- Diagnostic Guide: OBD-II Systems -->
+    <string name="obd_sys_air_fuel">吸気/燃料</string>
+    <string name="obd_sys_cooling">冷却</string>
+    <string name="obd_sys_fuel_trim">燃調</string>
+    <string name="obd_sys_ignition">点火</string>
+    <string name="obd_sys_timing">タイミング</string>
+    <string name="obd_sys_emissions">排ガス</string>
+    <string name="obd_sys_evap">蒸発ガス</string>
+    <string name="obd_sys_drivetrain">駆動系</string>
+    <string name="obd_sys_idle">アイドル</string>
+    <string name="obd_sys_electrical">電装</string>
+    <string name="obd_sys_transmission">変速機</string>
+    <string name="obd_sys_hybrid_ev">ハイブリッド/EV</string>
+    <string name="obd_sys_diesel">ディーゼル</string>
+    <string name="obd_sys_throttle">スロットル</string>
+    <string name="obd_sys_chassis_abs">足回り/ABS</string>
+    <string name="obd_sys_network">通信網</string>
+
+    <!-- Diagnostic Guide: OBD-II Codes -->
+    <string name="obd_p0101_title">エアフローセンサー (MAF) 範囲/性能異常</string>
+    <string name="obd_p0101_symptoms">息つき、アイドリング不調、燃費悪化</string>
+    <string name="obd_p0101_check">インテークバンドを点検し、専用クリーナーでMAFを清掃。</string>
+
+    <string name="obd_p0113_title">吸気温センサー (IAT) 高入力</string>
+    <string name="obd_p0113_symptoms">冷間始動不良、濃すぎる燃調</string>
+    <string name="obd_p0113_check">エアクリーナーボックスのコネクターが確実に刺さっているか確認。</string>
+
+    <string name="obd_p0128_title">冷却水サーモスタット調整温度未満</string>
+    <string name="obd_p0128_symptoms">暖房の効きが遅い、高速燃費低下</string>
+    <string name="obd_p0128_check">暖気中にアッパーホースの温度を確認し、サーモスタット交換。</string>
+
+    <string name="obd_p0171_title">燃料系統リーン異常 (バンク1)</string>
+    <string name="obd_p0171_symptoms">アイドリング波打ち、息つき、燃費変化</string>
+    <string name="obd_p0171_check">インマニ周辺の負圧ホースからエア吸い音がないか確認。</string>
+
+    <string name="obd_p0172_title">燃料系統リッチ異常 (バンク1)</string>
+    <string name="obd_p0172_symptoms">ガソリン臭、燃費悪化、黒煙・煤</string>
+    <string name="obd_p0172_check">燃調補正値とオイルレベルゲージのガソリン臭を確認。</string>
+
+    <string name="obd_p0174_title">燃料系統リーン異常 (バンク2)</string>
+    <string name="obd_p0174_symptoms">V6/V8エンジンでのアイドリング振動</string>
+    <string name="obd_p0174_check">共通吸気ダクトを点検し、スモークテストで漏れ確認。</string>
+
+    <string name="obd_p0300_title">ランダム / 複数気筒失火</string>
+    <string name="obd_p0300_symptoms">激しい振動、警告灯点滅、出力低下</string>
+    <string name="obd_p0300_check">警告灯が点滅したら停車し、コイルと負圧漏れを点検。</string>
+
+    <string name="obd_p0301_title">第1気筒 失火検出</string>
+    <string name="obd_p0301_symptoms">負荷時の振動、アイドリング不調</string>
+    <string name="obd_p0301_check">1番と2番コイルを入れ替えてP0302へ移るか切り分け。</string>
+
+    <string name="obd_p0302_title">第2気筒 失火検出</string>
+    <string name="obd_p0302_symptoms">アイドリング不安定、加速不良</string>
+    <string name="obd_p0302_check">2番コイルを隣接気筒と入れ替えて原因を特定。</string>
+
+    <string name="obd_p0303_title">第3気筒 失火検出</string>
+    <string name="obd_p0303_symptoms">アイドリング振動、燃料臭</string>
+    <string name="obd_p0303_check">コイルブーツのリーク痕やプラグホールのオイル漏れを点検。</string>
+
+    <string name="obd_p0304_title">第4気筒 失火検出</string>
+    <string name="obd_p0304_symptoms">エンジン息つき、燃費低下</string>
+    <string name="obd_p0304_check">コイルコネクターのロック爪とプラグギャップを確認。</string>
+
+    <string name="obd_p0325_title">ノックセンサー1 回路異常</string>
+    <string name="obd_p0325_symptoms">点火遅角、加速鈍化、燃費悪化</string>
+    <string name="obd_p0325_check">ノックセンサーの抵抗値と配線の断線・噛み跡を点検。</string>
+
+    <string name="obd_p0335_title">クランク角センサーA 回路異常</string>
+    <string name="obd_p0335_symptoms">クランキングするが不始動、またはエンスト</string>
+    <string name="obd_p0335_check">クランクプーリー・ベルハウジング付近のセンサー端子を点検。</string>
+
+    <string name="obd_p0340_title">カム角センサーA 回路異常</string>
+    <string name="obd_p0340_symptoms">始動長い、フェイルセーフ、エンスト</string>
+    <string name="obd_p0340_check">直ちにエンジンオイル量を確認し、カムセンサー端子を点検。</string>
+
+    <string name="obd_p0401_title">EGR流量不足検出</string>
+    <string name="obd_p0401_symptoms">軽負荷時のノッキング</string>
+    <string name="obd_p0401_check">EGR通路のカーボン詰まりを清掃しバルブ作動を確認。</string>
+
+    <string name="obd_p0420_title">触媒効率低下 (バンク1)</string>
+    <string name="obd_p0420_symptoms">通常症状なし、まれに硫黄臭</string>
+    <string name="obd_p0420_check">触媒交換前に排気フレキシブルパイプの漏れを点検。</string>
+
+    <string name="obd_p0430_title">触媒効率低下 (バンク2)</string>
+    <string name="obd_p0430_symptoms">警告灯点灯、排ガス検査不合格</string>
+    <string name="obd_p0430_check">触媒前後O2センサーの波形を比較点検。</string>
+
+    <string name="obd_p0440_title">蒸発ガス制御 (EVAP) 異常</string>
+    <string name="obd_p0440_symptoms">ガソリン蒸気臭、警告灯点灯</string>
+    <string name="obd_p0440_check">給油キャップを締め直し、コード消去後に再確認。</string>
+
+    <string name="obd_p0442_title">EVAPシステム 微小漏れ検出</string>
+    <string name="obd_p0442_symptoms">運転上の症状なし</string>
+    <string name="obd_p0442_check">給油キャップOリングまたはキャップ交換、パージバルブ点検。</string>
+
+    <string name="obd_p0455_title">EVAPシステム 大規模漏れ検出</string>
+    <string name="obd_p0455_symptoms">後輪付近の燃料臭、警告灯点灯</string>
+    <string name="obd_p0455_check">給油キャップをカチッと音がするまで締め、給油口を点検。</string>
+
+    <string name="obd_p0456_title">EVAPシステム 極微小漏れ (0.020 in)</string>
+    <string name="obd_p0456_symptoms">症状なし、警告灯が再発</string>
+    <string name="obd_p0456_check">給油口の縁とキャップのゴムシールを清掃。</string>
+
+    <string name="obd_p0500_title">車速センサー (VSS) 異常</string>
+    <string name="obd_p0500_symptoms">速度計不動、変速ショック、ABS点灯</string>
+    <string name="obd_p0500_check">ハブのABS配線とミッション出力センサーを点検。</string>
+
+    <string name="obd_p0505_title">アイドル空気制御 (ISC) 異常</string>
+    <string name="obd_p0505_symptoms">信号待ちでの回転上下・エンスト</string>
+    <string name="obd_p0505_check">専用クリーナーでスロットルボディのカーボンを清掃。</string>
+
+    <string name="obd_p0562_title">システム電圧低下</string>
+    <string name="obd_p0562_symptoms">ライト暗い、メーター誤動作、誤コード多発</string>
+    <string name="obd_p0562_check">12Vバッテリーを負荷試験（停止時12.6V / 走行時13.8–14.4V）。</string>
+
+    <string name="obd_p0700_title">トランスミッション制御系異常</string>
+    <string name="obd_p0700_symptoms">固定ギア(フェイルセーフ)、変速遅延</string>
+    <string name="obd_p0700_check">TCMのP07xxサブコードを読み取りATF油量を確認。</string>
+
+    <string name="obd_p0715_title">入力 / タービン回転センサー回路</string>
+    <string name="obd_p0715_symptoms">変速ショック、滑り、2速/3速固定</string>
+    <string name="obd_p0715_check">ミッション回転センサー端子とATFの状態を点検。</string>
+
+    <string name="obd_p0740_title">トルクコンバーターロックアップ (TCC) 異常</string>
+    <string name="obd_p0740_symptoms">高速巡航時の回転上昇・燃費悪化</string>
+    <string name="obd_p0740_check">ATFの色・量を点検しロックアップソレノイドをテスト。</string>
+
+    <string name="obd_p0a80_title">ハイブリッド駆動バッテリー交換</string>
+    <string name="obd_p0a80_symptoms">エンジン常時稼働、残量急減、燃費低下</string>
+    <string name="obd_p0a80_check">まずHVバッテリー冷却吸気フィルターの詰まりを清掃！</string>
+
+    <string name="obd_p2002_title">DPF捕集効率しきい値未満</string>
+    <string name="obd_p2002_symptoms">出力制限、頻繁な再生、黒煙</string>
+    <string name="obd_p2002_check">DPF差圧センサーのシリコンホース亀裂を点検。</string>
+
+    <string name="obd_p2135_title">スロットル/アクセル開度相関異常</string>
+    <string name="obd_p2135_symptoms">急な出力低下 / セーフモード</string>
+    <string name="obd_p2135_check">イグニッションON/OFFで復帰確認しスロットル端子を清掃。</string>
+
+    <string name="obd_p2187_title">アイドル時混合気リーン (バンク1)</string>
+    <string name="obd_p2187_symptoms">アイドル不調（高速走行時は安定）</string>
+    <string name="obd_p2187_check">PCVバルブの負圧漏れとレベルゲージOリングを点検。</string>
+
+    <string name="obd_c0035_title">左前輪車速センサー回路異常</string>
+    <string name="obd_c0035_symptoms">ABS・トラクション警告灯が同時点灯</string>
+    <string name="obd_c0035_check">左前ブレーキローター裏のハーネスを点検。</string>
+
+    <string name="obd_u0100_title">ECM/PCMとの通信途絶</string>
+    <string name="obd_u0100_symptoms">始動不能または警告灯の連鎖点灯</string>
+    <string name="obd_u0100_check">バッテリー端子とエンジンルーム内のメインヒューズを確認。</string>
+
+    <!-- Modals & Entry Sheets -->
+    <string name="sheet_fuel_title_new">給油・充電を記録</string>
+    <string name="sheet_fuel_title_edit">給油記録を編集</string>
+    <string name="sheet_fuel_btn_scan_pro">メーター / 給油機をスキャン</string>
+    <string name="sheet_fuel_btn_scan_free">メーター / 給油機スキャン (Pro)</string>
+    <string name="sheet_fuel_btn_save">給油を保存</string>
+    <string name="sheet_fuel_btn_update">記録を更新</string>
+    <string name="sheet_fuel_full_tank_title">満タン / 満充電</string>
+    <string name="sheet_fuel_full_tank_sub">正確な満タン法燃費の計算に必要です</string>
+    <string name="sheet_fuel_missed_title">前回の記録をスキップ</string>
+    <string name="sheet_fuel_missed_sub">未記録による燃費計算のズレを防ぐため区間をリセットします</string>
+    <string name="sheet_fuel_grade_label">油種 / 充電器 (任意)</string>
+    <string name="sheet_fuel_grade_placeholder">例: レギュラー, ハイオク, 軽油, 急速充電</string>
+    <string name="sheet_notes_optional">メモ (任意)</string>
+    <string name="sheet_fuel_volume_label">給油量 (%1$s)</string>
+    <string name="sheet_fuel_total_label">合計金額 (%1$s)</string>
+    <string name="sheet_fuel_trip_delta">+%1$d %2$s 走行</string>
+    <string name="sheet_fuel_est_eco">推定 %1$s %2$s</string>
+    <string name="sheet_service_title_new">整備を記録</string>
+    <string name="sheet_service_title_edit">整備記録を編集</string>
+    <string name="sheet_service_label_title">整備内容タイトル</string>
+    <string name="sheet_service_label_notes">工場、部品、締付トルク、メモ</string>
+    <string name="sheet_service_btn_save">整備記録を保存</string>
+    <string name="sheet_service_btn_update">整備記録を更新</string>
+    <string name="sheet_service_label_cost">費用 (%1$s)</string>
+    <string name="sheet_service_label_next_due">次回予定 (%1$s)</string>
+    <string name="err_invalid_odometer">有効な走行距離を入力してください。</string>
+    <string name="err_invalid_volume">0より大きい数量を入力してください。</string>
+    <string name="err_invalid_service_title">整備タイトルを入力してください。</string>
+    <string name="err_next_due_must_be_greater">次回予定距離は現在の距離より大きくしてください。</string>
+    <string name="err_invalid_cost">0以上の有効な金額を入力してください。</string>
+    <string name="err_invalid_next_due_odo">有効な次回予定距離を入力してください。</string>
+    <string name="stepper_odometer_label">走行距離 (%1$s)</string>
+
+    <!-- Vehicle & Interval Sheets -->
+    <string name="vehicle_sheet_add">車両を追加</string>
+    <string name="vehicle_sheet_edit">車両を編集</string>
+    <string name="vehicle_sheet_sub">端末内にオフライン保存 · 登録台数無制限</string>
+    <string name="vehicle_label_name">表示名 *</string>
+    <string name="vehicle_placeholder_name">例: 2019 Outback 2.5i</string>
+    <string name="vehicle_btn_save">車両を保存</string>
+    <string name="vehicle_btn_update">車両を更新</string>
+    <string name="vehicle_label_current_odo">現在の走行距離 (%1$s)</string>
+    <string name="vehicle_label_vin">VIN / 車台番号 (17桁 · 端末内のみ)</string>
+    <string name="vehicle_label_notes">メモ (グレード、タイヤサイズ、オイル粘度)</string>
+    <string name="vehicle_label_class">車両タイプ</string>
+    <string name="vehicle_label_powertrain">パワートレイン &amp; 距離単位</string>
+    <string name="vehicle_odometer_in_unit">単位: %1$s</string>
+    <string name="vehicle_label_year">年式</string>
+    <string name="vehicle_label_make">メーカー</string>
+    <string name="vehicle_label_model">車種</string>
+    <string name="err_vehicle_name_empty">車両名を入力してください。</string>
+    <string name="err_vehicle_odo_invalid">0以上の有効な走行距離を入力してください。</string>
+    <string name="interval_sheet_add">周期ルールを追加</string>
+    <string name="interval_sheet_edit">周期ルールを編集</string>
+    <string name="interval_btn_save">ルールを保存</string>
+    <string name="interval_label_rule">ルール名</string>
+    <string name="interval_label_every_dist">距離間隔 (%1$s)</string>
+    <string name="interval_label_every_months">または期間 (ヶ月)</string>
+    <string name="interval_active_tracking">追跡を有効にする</string>
+    <string name="err_rule_title_empty">ルール名を指定してください。</string>
+    <string name="err_rule_dist_invalid">正の有効な距離を入力してください。</string>
+    <string name="err_rule_months_invalid">正の有効な月数を入力してください。</string>
+    <string name="err_rule_both_empty">距離または月数のいずれかを指定してください。</string>
+
+    <!-- OCR Scanner & Pro Gate -->
+    <string name="ocr_err_load_image">画像を読み込めませんでした（非対応形式または25MB超）。</string>
+    <string name="ocr_title">オドメーター &amp; 給油機 OCR</string>
+    <string name="ocr_subtitle" formatted="false">100%端末内で数字と金額を読み取り</string>
+    <string name="ocr_cd_close">OCRスキャナーを閉じる</string>
+    <string name="ocr_cd_preview">撮影したメーターまたは給油機の画像</string>
+    <string name="ocr_scanning_msg">メーター・給油機の数字を解析中…</string>
+    <string name="ocr_bench_title">デモ用メーター &amp; ポンプベンチ</string>
+    <string name="ocr_bench_badge">即テスト</string>
+    <string name="ocr_engine_fallback">端末内OCR</string>
+    <string name="ocr_confidence_format">信頼度 %1$d%%</string>
+    <string name="ocr_detected_odo">検出された走行距離: %1$d</string>
+    <string name="ocr_unit_fallback">単位</string>
+    <string name="ocr_detected_vol">検出された数量: %1$s %2$s</string>
+    <string name="ocr_detected_total">検出された合計: %1$s</string>
+    <string name="ocr_no_clear_values">数値を明確に読み取れませんでした。生テキスト: %1$s</string>
+    <string name="ocr_raw_none">(なし)</string>
+    <string name="ocr_btn_apply">抽出結果を反映</string>
+    <string name="ocr_err_capture_failed">撮影に失敗しました。写真を選ぶかデモベンチをお試しください。</string>
+    <string name="ocr_err_camera_warming">カメラ起動中です。少し待って再試行してください。</string>
+    <string name="ocr_camera_unavailable">ライブカメラを利用できません。写真を選ぶか下のデモベンチをご利用ください。</string>
+    <string name="ocr_grant_camera">カメラを許可してメーターや給油機を撮影するか、ギャラリーから選択してください。</string>
+    <string name="ocr_btn_enable_camera">カメラを有効化</string>
+    <string name="ocr_btn_pick_photo">写真を選択</string>
+    <string name="ocr_align_badge">数字を枠内に合わせてください</string>
+    <string name="ocr_btn_snap_parse">撮影して解析</string>
+    <string name="ocr_cd_pick_gallery">ギャラリーから写真を選択</string>
+    <string name="demo_ocr_subaru_title">アンバー液晶オドメーター</string>
+    <string name="demo_ocr_subaru_sub">66,745 mi · バックライト液晶</string>
+    <string name="demo_ocr_pump_title">給油機LCD (USガロン)</string>
+    <string name="demo_ocr_pump_sub">14.82 GAL · $53.94</string>
+    <string name="demo_ocr_ev_title">EV急速充電器画面</string>
+    <string name="demo_ocr_ev_sub">48.60 kWh · $19.44</string>
+    <string name="pro_sheet_title">AxleLog Pro ツールキット</string>
+    <string name="pro_sheet_intro">%1$s は AxleLog Pro の機能です。アプリ内プレビューで無料体験するかプランを比較できます。</string>
+    <string name="pro_bullet_ocr_title">端末内オドメーター &amp; 給油機 OCR</string>
+    <string name="pro_bullet_ocr_sub">CameraXとローカル認識で走行距離・数量・金額をオフライン抽出。</string>
+    <string name="pro_bullet_pred_title">予測整備 &amp; 燃費異常検知エンジン</string>
+    <string name="pro_bullet_pred_sub" formatted="false">走行ペースから点検日を予測し、15%以上の燃費低下を自動警告。</string>
+    <string name="pro_bullet_pdf_title">複数ページPDF車両売却レポート</string>
+    <string name="pro_bullet_pdf_sub">売却時の買い手向けに走行履歴と整備記録のPDFを出力します。</string>
+    <string name="pro_sheet_btn_active">Pro プレビュー有効</string>
+    <string name="pro_sheet_btn_try">Pro機能を無料で試す</string>
+    <string name="pro_sheet_btn_compare">無料版 vs Proプラン比較</string>
+    <string name="pro_sheet_btn_keep_free">無料版のまま使う</string>
+
+    <!-- Subscription & Plans -->
+    <string name="plan_monthly_title">月額パス</string>
+    <string name="plan_monthly_cadence">月額</string>
+    <string name="plan_yearly_title">年間ガレージ</string>
+    <string name="plan_yearly_cadence">年額</string>
+    <string name="plan_yearly_badge" formatted="false">44% お得</string>
+    <string name="plan_lifetime_title">買い切り版</string>
+    <string name="plan_lifetime_cadence">1回払い永久利用</string>
+    <string name="plan_lifetime_badge">最もお得</string>
+    <string name="sub_screen_title">AxleLog プラン</string>
+    <string name="sub_cd_back">設定に戻る</string>
+    <string name="sub_btn_pro_active">Pro ツールキット有効</string>
+    <string name="sub_btn_upgrade_live">%1$s にアップグレード (%2$s)</string>
+    <string name="sub_btn_try_free">AxleLog Pro を無料で試す</string>
+    <string name="sub_btn_restore">購入を復元</string>
+    <string name="sub_btn_manage">プラン管理</string>
+    <string name="sub_manage_fallback_status">Google Play ストア &gt; お支払いと定期購入 から管理できます。</string>
+    <string name="sub_badge_pro_active">AXLELOG PRO 有効</string>
+    <string name="sub_badge_free_core">無料コアプラン</string>
+    <string name="sub_status_pro_title">診断＆OCRフル機能解除済み</string>
+    <string name="sub_status_free_title">完全オフラインガレージ利用可能</string>
+    <string name="sub_status_pro_desc">端末内OCR、予測異常アラート、PDF売却レポートが有効です。</string>
+    <string name="sub_status_free_desc">OCR読み取り、予測分析、PDF売却レポートが必要な場合はいつでもアップグレードできます。</string>
+    <string name="sub_compare_heading">無料コア vs AxleLog Pro</string>
+    <string name="sub_col_capability">機能</string>
+    <string name="sub_col_free">無料</string>
+    <string name="sub_col_pro">PRO</string>
+    <string name="sub_cd_included">含む</string>
+    <string name="sub_cd_not_included">対象外</string>
+    <string name="sub_row_1">複数車両の無制限登録</string>
+    <string name="sub_row_2">燃費・電費 ＋ 距離あたりコスト</string>
+    <string name="sub_row_3">回転計風ウェアゲージ＆ローカル通知</string>
+    <string name="sub_row_4">オフラインVIN解読＆OBD-IIガイド</string>
+    <string name="sub_row_5">CSV入出力＆JSONバックアップ</string>
+    <string name="sub_row_6">端末内オドメーター＆給油機OCR</string>
+    <string name="sub_row_7">予測整備＆燃費異常レーダー</string>
+    <string name="sub_row_8">PDF車両売却用レポート出力</string>
+    <string name="sub_pricing_heading">Proメンバーシップ</string>
+    <string name="sub_badge_google_play">GOOGLE PLAY</string>
+    <string name="sub_badge_preview">プレビュー</string>
+    <string name="sub_note_foss">このオープンソース版では、お支払いなしで全Pro機能をローカル体験できます。</string>
+    <string name="sub_note_play_preview">定期購入はGoogle Play公開時に開始されます。現在は全Pro機能を無料でお試しいただけます。</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_mode_sign_in">ログイン</string>
+    <string name="auth_mode_create">アカウント作成</string>
+    <string name="auth_topbar_title">クラウドバックアップアカウント</string>
+    <string name="auth_cd_back">AxleLogに戻る</string>
+    <string name="auth_btn_continue_offline">アカウントなしでオフライン続行</string>
+    <string name="auth_btn_google">Googleで続行</string>
+    <string name="auth_hero_title">ガレージ記録帳をバックアップ</string>
+    <string name="auth_hero_desc">車両、給油、整備履歴を端末間でプライベートに同期します。車台番号(VIN)は常に端末内のみに保存されます。</string>
+    <string name="auth_hero_badge">任意 · 広告ゼロ · VIN送信なし</string>
+    <string name="auth_or_divider">またはメールで</string>
+    <string name="auth_btn_sign_in_email">メールでログイン</string>
+    <string name="auth_btn_create_account">AxleLogアカウント作成</string>
+    <string name="auth_label_driver_name">ドライバー名 (任意)</string>
+    <string name="auth_label_email">メールアドレス</string>
+    <string name="auth_label_password">パスワード</string>
+    <string name="auth_password_min_hint">6文字以上</string>
+    <string name="auth_btn_forgot_password">パスワードをお忘れですか？</string>
+    <string name="auth_reset_dialog_title">パスワードをリセット</string>
+    <string name="auth_reset_dialog_desc">AxleLogアカウントのメールアドレスを入力するとリセット用リンクを送信します。</string>
+    <string name="auth_err_invalid_email">有効なメールアドレスを入力してください。</string>
+    <string name="auth_btn_send_reset">リンクを送信</string>
+    <string name="auth_val_invalid_email">有効なメールアドレスを入力してください。</string>
+    <string name="auth_val_empty_password">パスワードを入力してください。</string>
+    <string name="auth_val_short_password">6文字以上のパスワードを設定してください。</string>
+
+    <!-- Garage & Settings -->
+    <string name="settings_title">ガレージ＆設定</string>
+    <string name="settings_foss_title">オフライン・プライバシー版</string>
+    <string name="settings_foss_badge">FOSS</string>
+    <string name="settings_foss_desc" formatted="false">100%オフラインビルド: Playサービス・Firebase・通信権限を一切含みません。すべての車両・記録・VINは端末内にのみ保存されます。</string>
+    <string name="settings_btn_export_local_json">ローカルJSONバックアップ出力</string>
+    <string name="settings_account_title">アカウント＆クラウドバックアップ</string>
+    <string name="settings_badge_connected">接続済み</string>
+    <string name="settings_badge_optional">任意</string>
+    <string name="settings_account_signed_out_desc" formatted="false">AxleLogは100%オフラインで動作します。車両や記録を同期したい場合のみログインしてください。VINは送信されません。</string>
+    <string name="settings_btn_sign_in_create">ログイン / アカウント作成</string>
+    <string name="settings_syncing">同期中…</string>
+    <string name="settings_btn_sync_now">今すぐ同期</string>
+    <string name="settings_btn_log_out">ログアウト</string>
+    <string name="settings_btn_delete_account">アカウント削除</string>
+    <string name="settings_last_synced">最終同期: %1$s</string>
+    <string name="settings_sub_title">サブスクリプション＆プラン</string>
+    <string name="settings_sub_pro_desc">AxleLog Pro ツールキット有効 — 端末内OCR、異常レーダー、PDF売却レポートが使えます。</string>
+    <string name="settings_sub_free_desc">無料コア版では車両無制限、燃費分析、点検ゲージ、VIN解読、OBD-IIが使えます。</string>
+    <string name="settings_btn_manage_plan">プラン＆特典を管理</string>
+    <string name="settings_btn_view_plans">プラン一覧・無料版とProを比較</string>
+    <string name="settings_fleet_title">保有車両</string>
+    <string name="settings_fleet_badge">%1$d 台</string>
+    <string name="settings_fleet_empty">車両がまだありません。</string>
+    <string name="settings_cd_edit_vehicle">%1$s を編集</string>
+    <string name="settings_cd_delete_vehicle">%1$s を削除</string>
+    <string name="settings_btn_add_vehicle">+ 車両を追加</string>
+    <string name="settings_prefs_title">アプリ設定</string>
+    <string name="settings_theme_mode">テーマモード</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_sub">標準OFF（AxleLogのアンバー＆カーボン配色を維持）</string>
+    <string name="settings_haptics_title">メカニカル触覚フィードバック</string>
+    <string name="settings_haptics_sub">距離ステッパー操作や保存時のクリック振動</string>
+    <string name="settings_currency">通貨</string>
+    <string name="settings_eco_unit_override">燃費表示単位</string>
+    <string name="settings_reminders_title">整備リマインダー</string>
+    <string name="settings_reminders_switch_title">オフライン整備通知</string>
+    <string name="settings_reminders_switch_sub">期限接近や超過した整備項目を毎日ローカルチェック</string>
+    <string name="settings_btn_check_reminders">今すぐ期限をチェック</string>
+    <string name="settings_data_privacy_title">データ＆プライバシー</string>
+    <string name="settings_btn_import_csv">CSV読込 (Fuelio / Car Report / LubeLogger)</string>
+    <string name="settings_btn_fuel_csv">給油 CSV</string>
+    <string name="settings_btn_service_csv">整備 CSV</string>
+    <string name="settings_btn_json_backup">JSON 保存</string>
+    <string name="settings_btn_restore_json">JSON 復元</string>
+    <string name="settings_btn_export_pdf_pro">車両売却レポート出力 (PDF)</string>
+    <string name="settings_btn_export_pdf_free">車両売却レポート PDF (Pro)</string>
+    <string name="settings_btn_clear_cache">一時キャッシュを消去</string>
+    <string name="settings_about_title">アプリ情報</string>
+    <string name="settings_btn_rate_app">評価する</string>
+    <string name="settings_btn_send_feedback">フィードバック送信</string>
+    <string name="settings_version_format">AxleLog v%1$s (%2$d)</string>
+    <string name="settings_dev_title">開発者＆ティアプレビュー</string>
+    <string name="settings_dev_sub">無料コアまたはProツールキットをローカル評価</string>
+    <string name="settings_dev_cd_collapse">プレビュー設定を閉じる</string>
+    <string name="settings_dev_cd_expand">プレビュー設定を開く</string>
+    <string name="settings_dev_desc">実行時ティアを切り替えてPro OCR・予測レーダー・PDF出力をテストできます。</string>
+    <string name="settings_tier_free_core">無料コア</string>
+    <string name="settings_tier_pro_preview">Proプレビュー</string>
+    <string name="settings_status_rate_fallback">評価やスターは %1$s から行えます。</string>
+    <string name="settings_share_text">AxleLogで燃費・整備周期・OBD-IIコードをオフライン管理: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_share_chooser">AxleLogを共有</string>
+    <string name="settings_share_fallback">AxleLogを共有: https://github.com/maansinghsidhu/axlelog</string>
+    <string name="settings_feedback_subject">AxleLog v%1$s フィードバック</string>
+    <string name="settings_feedback_chooser">フィードバック送信</string>
+    <string name="settings_feedback_fallback">フィードバックは github.com/maansinghsidhu/axlelog/issues まで</string>
+    <string name="settings_export_saved">エクスポートファイルを保存しました</string>
+    <string name="settings_export_failed">エクスポート失敗: %1$s</string>
+    <string name="settings_export_write_err">ファイルに書き込めません</string>
+    <string name="settings_import_read_err">%1$s を読み込めませんでした: %2$s</string>
+    <string name="settings_import_io_err">I/Oエラー</string>
+    <string name="settings_import_csv_err">CSVを読み込めませんでした: %1$s</string>
+
+    <!-- Account & Legal Dialogs -->
+    <string name="legal_privacy">プライバシーポリシー</string>
+    <string name="legal_terms">利用規約</string>
+    <string name="legal_licenses">オープンソースライセンス</string>
+    <string name="dialog_logout_title">AxleLogからログアウトしますか？</string>
+    <string name="dialog_logout_body">車両、給油、整備記録、VINはこの端末に安全に保持されます。再ログインまでクラウド同期のみ停止します。</string>
+    <string name="dialog_delete_vehicle_title">%1$s を削除しますか？</string>
+    <string name="dialog_delete_vehicle_body">%1$s と関連するすべての給油・整備記録・周期ルールがこの端末から完全に削除されます。</string>
+    <string name="dialog_delete_vehicle_confirm">車両を削除</string>
+    <string name="dialog_clear_cache_title">一時キャッシュを消去しますか？</string>
+    <string name="dialog_clear_cache_body">一時PDF出力とカメラ撮影キャッシュ (%1$s) を削除します。車両や記録は削除されません。</string>
+    <string name="dialog_clear_cache_confirm">キャッシュ消去</string>
+    <string name="dialog_delete_account_step1_title">クラウドアカウントを削除しますか？</string>
+    <string name="dialog_delete_account_step1_body">アカウントを削除するとAxleLogのログイン情報とクラウドバックアップが完全に消去されます。端末内の記録はアプリ削除まで残ります。</string>
+    <string name="dialog_delete_account_step2_title">完全削除の確認</string>
+    <string name="dialog_delete_account_step2_body">この操作は取り消せません。同期された車両・給油・整備記録および認証アカウントは永久に消去されます。</string>
+    <string name="dialog_delete_account_forever">完全に削除</string>
+    <string name="dialog_delete_account_keep">アカウントを残す</string>
+    <string name="dialog_reauth_title">本人確認</string>
+    <string name="dialog_reauth_body">安全のため、アカウントとクラウドデータを完全削除する前に再認証してください。</string>
+    <string name="dialog_reauth_password_label">現在のパスワード</string>
+    <string name="dialog_reauth_verifying">確認中…</string>
+    <string name="dialog_reauth_verify_google">Googleで確認</string>
+    <string name="dialog_reauth_deleting">削除中…</string>
+    <string name="dialog_reauth_verify_delete">確認して削除</string>
+    <string name="legal_privacy_h1">オフライン保存優先</string>
+    <string name="legal_privacy_b1">車両、給油、整備記録、VINはAxleLogの端末内Room/SQLiteデータベースに安全に保存されます。</string>
+    <string name="legal_privacy_h2">任意のクラウドバックアップ</string>
+    <string name="legal_privacy_b2_foss">FOSS版は通信権限、Playサービス、Firebase SDKをすべて除去しています。手動でCSV/JSON出力しない限りデータが外部へ出ることはありません。</string>
+    <string name="legal_privacy_b2_play">ログインは任意です。Googleまたはメールでログインした場合のみ、車両と記録を専用DBに保存します。VINは送信されません。</string>
+    <string name="legal_privacy_h3">カメラとファイル</string>
+    <string name="legal_privacy_b3">カメラは端末内でメーターや給油機を読み取るためだけに使用し、画像は送信しません。ファイルアクセスはバックアップ入出力時のみです。</string>
+    <string name="legal_privacy_h4">トラッカーゼロ＆アカウント削除</string>
+    <string name="legal_privacy_b4">AxleLogは広告SDK・解析トラッカーを含みません。設定からいつでもクラウドアカウントとバックアップを完全削除できます。</string>
+    <string name="legal_terms_h1">オープンソースライセンス</string>
+    <string name="legal_terms_b1">AxleLogはApache License 2.0の下で公開されているオープンソースソフトウェアです。</string>
+    <string name="legal_terms_h2">安全運転と精度について</string>
+    <string name="legal_terms_b2">警告灯解説、OBD-IIコード、VIN解読、点検予測は参考情報です。運転中に操作しないでください。診断や安全整備は必ず整備士にご相談ください。</string>
+    <string name="legal_terms_h3">Proプランと保証</string>
+    <string name="legal_terms_b3">任意のPro機能はGoogle Playで解除またはローカル試用できます。AxleLogは現状有姿で提供され、いかなる保証も行いません。</string>
+    <string name="legal_licenses_h1">AxleLog コア</string>
+    <string name="legal_licenses_b1">Apache License 2.0 — Kotlin, Jetpack Compose, Material 3, Room, DataStore, Glance.</string>
+    <string name="legal_licenses_h2">タイポグラフィ</string>
+    <string name="legal_licenses_b2">Space Grotesk, IBM Plex Sans, JetBrains Mono (SIL Open Font License 1.1).</string>
+    <string name="legal_licenses_h3">カメラ＆文字認識</string>
+    <string name="legal_licenses_b3_foss">AndroidX CameraX (Apache-2.0) + ローカル7セグメント数字認識。</string>
+    <string name="legal_licenses_b3_play">AndroidX CameraX (Apache-2.0), Google ML Kit Text Recognition (端末内), Credential Manager, Firebase Auth/Firestore.</string>
+</resources>
