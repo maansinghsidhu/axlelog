@@ -216,20 +216,19 @@ object PredictiveAnalyticsEngine {
         return ratio.takeIf { it.isFinite() }
     }
 
-    private fun suspectedAnomalyCauses(isElectric: Boolean): List<String> =
-        if (isElectric) {
-            listOf(
-                "Cold ambient temp / cabin HVAC load",
-                "Under-inflated tires (+rolling resistance)",
-                "Roof rack / highway speed spike",
-            )
-        } else {
-            listOf(
-                "Low tire pressure or dragging brake caliper",
-                "Clogged engine air filter or fouled spark plugs",
-                "O2 / MAF sensor drift or winter fuel blend",
-            )
-        }
+    private fun suspectedAnomalyCauses(isElectric: Boolean): List<String> = if (isElectric) {
+        listOf(
+            "Cold ambient temp / cabin HVAC load",
+            "Under-inflated tires (+rolling resistance)",
+            "Roof rack / highway speed spike",
+        )
+    } else {
+        listOf(
+            "Low tire pressure or dragging brake caliper",
+            "Clogged engine air filter or fouled spark plugs",
+            "O2 / MAF sensor drift or winter fuel blend",
+        )
+    }
 
     private fun median(sorted: List<Double>): Double {
         if (sorted.isEmpty()) return 0.0

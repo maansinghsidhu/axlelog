@@ -477,12 +477,11 @@ class ClusterViewModel(
         items: List<T>,
         crossinline idOf: (T) -> String,
         crossinline buildSheet: (T?) -> ClusterSheetState,
-    ): ClusterSheetState =
-        if (entityId == null) {
-            buildSheet(null)
-        } else {
-            items.firstOrNull { idOf(it) == entityId }?.let(buildSheet) ?: ClusterSheetState.None
-        }
+    ): ClusterSheetState = if (entityId == null) {
+        buildSheet(null)
+    } else {
+        items.firstOrNull { idOf(it) == entityId }?.let(buildSheet) ?: ClusterSheetState.None
+    }
 
     private fun ClusterSheetState.toSpec(): SheetSpec = when (this) {
         ClusterSheetState.None -> SheetSpec()

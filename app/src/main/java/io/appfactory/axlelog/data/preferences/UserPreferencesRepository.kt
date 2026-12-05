@@ -59,24 +59,24 @@ class UserPreferencesRepository(private val context: Context) {
                 }
             }
             .map { prefs ->
-            UserPreferencesSnapshot(
-                activeVehicleId = prefs[Keys.activeVehicleId],
-                preferredEconomyUnit =
-                prefs[Keys.economyUnit]?.let { raw ->
-                    runCatching { EconomyDisplayUnit.valueOf(raw) }.getOrNull()
-                },
-                currencyCode = prefs[Keys.currencyCode] ?: "USD",
-                dynamicColor = prefs[Keys.dynamicColor] ?: false,
-                themePreference =
-                prefs[Keys.themePreference]?.let { raw ->
-                    runCatching { ThemePreference.valueOf(raw) }.getOrDefault(ThemePreference.SYSTEM)
-                } ?: ThemePreference.SYSTEM,
-                serviceRemindersEnabled = prefs[Keys.serviceReminders] ?: false,
-                hapticsEnabled = prefs[Keys.hapticsEnabled] ?: true,
-                lastCloudSyncAtMs = prefs[Keys.lastCloudSyncAtMs] ?: 0L,
-                lastCloudSyncSummary = prefs[Keys.lastCloudSyncSummary] ?: "",
-            )
-        }
+                UserPreferencesSnapshot(
+                    activeVehicleId = prefs[Keys.activeVehicleId],
+                    preferredEconomyUnit =
+                    prefs[Keys.economyUnit]?.let { raw ->
+                        runCatching { EconomyDisplayUnit.valueOf(raw) }.getOrNull()
+                    },
+                    currencyCode = prefs[Keys.currencyCode] ?: "USD",
+                    dynamicColor = prefs[Keys.dynamicColor] ?: false,
+                    themePreference =
+                    prefs[Keys.themePreference]?.let { raw ->
+                        runCatching { ThemePreference.valueOf(raw) }.getOrDefault(ThemePreference.SYSTEM)
+                    } ?: ThemePreference.SYSTEM,
+                    serviceRemindersEnabled = prefs[Keys.serviceReminders] ?: false,
+                    hapticsEnabled = prefs[Keys.hapticsEnabled] ?: true,
+                    lastCloudSyncAtMs = prefs[Keys.lastCloudSyncAtMs] ?: 0L,
+                    lastCloudSyncSummary = prefs[Keys.lastCloudSyncSummary] ?: "",
+                )
+            }
 
     suspend fun getSnapshot(): UserPreferencesSnapshot = preferences.first()
 
