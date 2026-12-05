@@ -1,6 +1,7 @@
 package io.appfactory.axlelog
 
 import android.content.Context
+import android.graphics.Bitmap
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.axlelog.data.local.AxleLogDatabase
@@ -261,7 +262,7 @@ class P0ValidationAndRecoveryTest {
 
             val handle = SavedStateHandle()
             val fakeEnt = FakeEntitlementRepository()
-            val fakeOcr = OcrEngine { _, _ -> OcrParseResult() }
+            val fakeOcr = FakeOcrEngine()
             val vm1 = ClusterViewModel(repo, prefs, fakeEnt, fakeOcr, handle)
             val firstState = vm1.uiState.first { !it.isLoading }
             assertEquals(sampleVehicle.id, firstState.activeVehicle?.id)
@@ -288,5 +289,14 @@ class P0ValidationAndRecoveryTest {
         override suspend fun setPreviewTier(tier: AppTier) = Unit
 
         override suspend fun refreshEntitlements() = Unit
+    }
+
+    private class FakeOcrEngine : OcrEngine {
+        override val engineLabel: String = "FakeOCR"
+
+        override suspend fun recognizeOdometerAndPump(
+            bitmap: Bitmap,
+            currentVehicleOdometer: Double?,
+        ): OcrParseResult = OcrParseResult()
     }
 }
