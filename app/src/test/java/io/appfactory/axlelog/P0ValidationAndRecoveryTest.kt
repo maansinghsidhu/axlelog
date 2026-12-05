@@ -28,19 +28,39 @@ import io.appfactory.axlelog.platform.EntitlementSource
 import io.appfactory.axlelog.platform.ocr.OcrEngine
 import io.appfactory.axlelog.ui.screens.cluster.ClusterSheetState
 import io.appfactory.axlelog.ui.screens.cluster.ClusterViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 class P0ValidationAndRecoveryTest {
+    private val testDispatcher = UnconfinedTestDispatcher()
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(testDispatcher)
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
     private val sampleVehicle =
         Vehicle(
             id = "v-p0",
@@ -264,7 +284,7 @@ class P0ValidationAndRecoveryTest {
             val fakeEnt = FakeEntitlementRepository()
             val fakeOcr = FakeOcrEngine()
             val vm1 = ClusterViewModel(repo, prefs, fakeEnt, fakeOcr, handle)
-            val firstState = vm1.uiState.first { !it.isLoading }
+            val firstState = withTimeout(10_000L) { vm1.uiState.first { !it.isLoading } }
             assertEquals(sampleVehicle.id, firstState.activeVehicle?.id)
 
             vm1.openSheet(ClusterSheetState.VehicleEditor(sampleVehicle))
@@ -272,7 +292,7 @@ class P0ValidationAndRecoveryTest {
 
             // Recreate ViewModel from the same SavedStateHandle (simulating process death restore)
             val vm2 = ClusterViewModel(repo, prefs, fakeEnt, fakeOcr, handle)
-            val restored = vm2.uiState.first { !it.isLoading }
+            val restored = withTimeout(10_000L) { vm2.uiState.first { !it.isLoading } }
             assertTrue(restored.activeSheet is ClusterSheetState.FuelEditor)
             assertEquals(15_300.0, restored.pendingOcrPrefill?.odometerReading ?: 0.0, 0.01)
         } finally {
