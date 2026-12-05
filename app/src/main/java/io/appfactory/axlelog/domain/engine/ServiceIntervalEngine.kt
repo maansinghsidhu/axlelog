@@ -107,12 +107,15 @@ object ServiceIntervalEngine {
                 .filter { it.vehicleId == vehicle.id && it.serviceType == rule.serviceType }
                 .maxWithOrNull(compareBy<ServiceLog> { it.odometer }.thenBy { it.servicedAtMs })
 
-        val baseOdo = lastLog?.odometer ?: vehicle.initialOdometer
-        val baseTimeMs = lastLog?.servicedAtMs ?: vehicle.createdAtMs.takeIf { it > 0L } ?: nowMs
+        val baseOdo = (lastLog?.odometer ?: vehicle.initialOdometer).takeIf { it.isFinite() } ?: 0.0
+        val baseTimeMs =
+            (lastLog?.servicedAtMs?.takeIf { it >= 0L })
+                ?: vehicle.createdAtMs.takeIf { it > 0L }
+                ?: nowMs.coerceAtLeast(0L)
         val targetOdo = lastLog?.nextDueOdometer ?: rule.intervalDistance?.let { baseOdo + it }
         val targetDateMs =
-            parseYmdToUtcEndMs(lastLog?.nextDueDateYmd)
-                ?: rule.intervalMonths?.let { addMonthsEpochMs(baseTimeMs, it) }
+            parseYmdToUtcEndMs(lastLog?.nextDueDateYmd)?.takeIf { it >= 0L }
+                ?: rule.intervalMonths?.takeIf { it > 0 }?.let { addMonthsEpochMs(baseTimeMs, it) }
 
         val remainingDist = targetOdo?.let { it - vehicle.currentOdometer }
         val remainingDays = targetDateMs?.let { (it - nowMs) / MILLIS_PER_DAY }
@@ -145,10 +148,14 @@ object ServiceIntervalEngine {
         }.getOrNull()
     }
 
-    fun addMonthsEpochMs(baseMs: Long, months: Int): Long = runCatching {
-        val date = Instant.ofEpochMilli(baseMs).atZone(ZoneOffset.UTC).toLocalDate()
-        date.plusMonths(months.toLong()).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
-    }.getOrDefault(baseMs + months.toLong() * 30L * MILLIS_PER_DAY)
+    fun addMonthsEpochMs(baseMs: Long, months: Int): Long {
+        val safeBaseMs = baseMs.coerceAtLeast(0L)
+        val safeMonths = months.coerceIn(1, 600)
+        return runCatching {
+            val date = Instant.ofEpochMilli(safeBaseMs).atZone(ZoneOffset.UTC).toLocalDate()
+            date.plusMonths(safeMonths.toLong()).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+        }.getOrDefault(safeBaseMs + safeMonths.toLong() * 30L * MILLIS_PER_DAY)
+    }
 
     fun formatEpochToYmd(epochMs: Long): String = Instant.ofEpochMilli(epochMs)
         .atZone(ZoneOffset.UTC)

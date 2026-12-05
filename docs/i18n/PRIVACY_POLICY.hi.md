@@ -16,6 +16,8 @@ AxleLog में **कोई विज्ञापन SDK नहीं**, **क
 ## 4. वैकल्पिक क्लाउड बैकअप (`play` फ़्लेवर)
 खाता साइन-इन पूरी तरह वैकल्पिक है। यदि आप Google Play संस्करण में Google या ईमेल से साइन इन करना चुनते हैं, तो केवल आपके वाहन सारांश, ईंधन लॉग और सेवा लॉग आपके पृथक AxleLog क्लाउड कार्यक्षेत्र (Auth टेनेंट `axlelog-ywrox`, Firestore डेटाबेस `axlelog`) में सिंक होते हैं। **VIN नंबर कभी अपलोड नहीं होते।** आप **गैराज और सेटिंग्स** से कभी भी एक टैप में लॉग आउट कर सकते हैं या अपना क्लाउड खाता व सिंक किए गए बैकअप स्थायी रूप से हटा सकते हैं।
 
+आप [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog) की समीक्षा भी कर सकते हैं या [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog) के माध्यम से ऑनलाइन खाता और क्लाउड डेटा हटाने का अनुरोध कर सकते हैं।
+
 ## 5. स्थानीय संग्रहण नियंत्रण और डेटा पोर्टेबिलिटी
 आप हर समय अपने डेटा के पूर्ण स्वामी रहते हैं:
 - **गैराज और सेटिंग्स** से सीधे Fuelio, Car Report और LubeLogger CSV या पूर्ण JSON बैकअप निर्यात व आयात करें।

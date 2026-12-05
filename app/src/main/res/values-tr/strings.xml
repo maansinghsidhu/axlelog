@@ -737,6 +737,8 @@
 
     <!-- Account & Legal Dialogs -->
     <string name="legal_privacy">Gizlilik Politikası</string>
+    <string name="legal_privacy_portal">Çevrimiçi Gizlilik Politikasını Aç</string>
+    <string name="legal_delete_account_portal">Hesap Silme Portalı</string>
     <string name="legal_terms">Kullanım Koşulları</string>
     <string name="legal_licenses">Açık Kaynak Lisansları</string>
     <string name="dialog_logout_title">AxleLog\'dan Çıkış Yapılsın mı?</string>

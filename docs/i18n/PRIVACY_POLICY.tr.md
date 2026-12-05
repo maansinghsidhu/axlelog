@@ -16,6 +16,8 @@ Açık kaynaklı `foss` derlemesi (F-Droid, IzzyOnDroid ve GitHub Releases üzer
 ## 4. İsteğe Bağlı Bulut Yedeği (`play` Derlemesi)
 Hesaba giriş yapmak tamamen isteğe bağlıdır. Google Play sürümünde Google veya E-posta ile giriş yapmayı seçerseniz, yalnızca araç özetleriniz, yakıt kayıtlarınız ve bakım kayıtlarınız yalıtılmış AxleLog bulut çalışma alanınıza (Auth kiracısı `axlelog-ywrox`, Firestore veritabanı `axlelog`) eşitlenir. **VIN numaraları asla yüklenmez.** **Garaj ve Ayarlar** bölümünden dilediğiniz zaman tek dokunuşla çıkış yapabilir veya bulut hesabınızı ve eşitlenmiş yedeklerinizi kalıcı olarak silebilirsiniz.
 
+Ayrıca [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog) belgesini inceleyebilir veya [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog) üzerinden çevrimiçi olarak hesap ve bulut verisi silme talebinde bulunabilirsiniz.
+
 ## 5. Yerel Depolama Kontrolü ve Veri Taşınabilirliği
 Verilerinizin tam mülkiyetini her zaman elinizde tutarsınız:
 - Doğrudan **Garaj ve Ayarlar** üzerinden Fuelio, Car Report ve LubeLogger CSV'lerini veya tam JSON yedeklerini içe ve dışa aktarın.

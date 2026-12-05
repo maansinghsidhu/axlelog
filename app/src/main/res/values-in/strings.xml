@@ -737,6 +737,8 @@
 
     <!-- Account & Legal Dialogs -->
     <string name="legal_privacy">Kebijakan Privasi</string>
+    <string name="legal_privacy_portal">Buka Kebijakan Privasi Online</string>
+    <string name="legal_delete_account_portal">Portal Penghapusan Akun</string>
     <string name="legal_terms">Ketentuan Layanan</string>
     <string name="legal_licenses">Lisensi Sumber Terbuka</string>
     <string name="dialog_logout_title">Keluar dari AxleLog?</string>

@@ -9,6 +9,7 @@ import android.graphics.Matrix
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -55,6 +56,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -103,27 +105,47 @@ fun OcrScannerSheet(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var previewBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    var previewPath by rememberSaveable { mutableStateOf<String?>(null) }
     var captureError by rememberSaveable { mutableStateOf<String?>(null) }
 
-    val galleryLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-            if (uri != null) {
-                scope.launch {
-                    val bmp = loadSubsampledUriBitmap(context, uri)
-                    if (bmp != null) {
-                        captureError = null
-                        previewBitmap = bmp
-                        onAnalyzeBitmap(bmp)
-                    } else {
-                        captureError = context.getString(R.string.ocr_err_load_image)
-                    }
-                }
-            }
+    LaunchedEffect(previewPath) {
+        val path = previewPath
+        if (previewBitmap == null && path != null) {
+            previewBitmap = loadOcrPreviewBitmap(path)
         }
+    }
+
+    val handleBitmapReady: (Bitmap) -> Unit = { bmp ->
+        captureError = null
+        previewBitmap = bmp
+        onAnalyzeBitmap(bmp)
+        scope.launch {
+            previewPath = saveOcrPreviewBitmap(context, bmp)
+        }
+    }
+
+    val galleryLauncher =
+        rememberOcrGalleryLauncher(
+            context = context,
+            onBitmapReady = handleBitmapReady,
+            onError = { captureError = it },
+        )
+
+    val dismissWithCleanup: () -> Unit = {
+        deleteOcrPreviewFile(previewPath)
+        previewPath = null
+        onDismiss()
+    }
+
+    val applyWithCleanup: (OcrParseResult) -> Unit = { result ->
+        deleteOcrPreviewFile(previewPath)
+        previewPath = null
+        onApplyResult(result)
+    }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
+        onDismissRequest = dismissWithCleanup,
         sheetState = sheetState,
         contentWindowInsets = { WindowInsets(0) },
     ) {
@@ -133,24 +155,39 @@ fun OcrScannerSheet(
             lastResult = lastResult,
             captureError = captureError,
             currencyCode = currencyCode,
-            onCapturedBitmap = { bmp ->
-                captureError = null
-                previewBitmap = bmp
-                onAnalyzeBitmap(bmp)
-            },
+            onCapturedBitmap = handleBitmapReady,
             onCaptureFailed = { msg -> captureError = msg },
             onPickFromGallery = { galleryLauncher.launch("image/*") },
             onAnalyzeDemo = { sample ->
                 scope.launch {
-                    captureError = null
                     val bmp = withContext(Dispatchers.Default) { DemoOcrBitmapFactory.renderSampleBitmap(sample) }
-                    previewBitmap = bmp
-                    onAnalyzeBitmap(bmp)
+                    handleBitmapReady(bmp)
                 }
             },
-            onApplyResult = onApplyResult,
-            onDismiss = onDismiss,
+            onApplyResult = applyWithCleanup,
+            onDismiss = dismissWithCleanup,
         )
+    }
+}
+
+@Composable
+private fun rememberOcrGalleryLauncher(
+    context: Context,
+    onBitmapReady: (Bitmap) -> Unit,
+    onError: (String) -> Unit,
+): ManagedActivityResultLauncher<String, Uri?> {
+    val scope = rememberCoroutineScope()
+    return rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val bmp = loadSubsampledUriBitmap(context, uri)
+                if (bmp != null) {
+                    onBitmapReady(bmp)
+                } else {
+                    onError(context.getString(R.string.ocr_err_load_image))
+                }
+            }
+        }
     }
 }
 
@@ -592,4 +629,28 @@ private suspend fun loadSubsampledUriBitmap(context: Context, uri: Uri): Bitmap?
             temp.delete()
         }
     }.getOrNull()
+}
+
+private suspend fun saveOcrPreviewBitmap(context: Context, bitmap: Bitmap): String? = withContext(Dispatchers.IO) {
+    runCatching {
+        val dir = File(context.cacheDir, "camera_captures").apply { mkdirs() }
+        val file = File(dir, "ocr_preview.jpg")
+        file.outputStream().use { out ->
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)
+        }
+        file.absolutePath
+    }.getOrNull()
+}
+
+private suspend fun loadOcrPreviewBitmap(path: String): Bitmap? = withContext(Dispatchers.IO) {
+    runCatching {
+        val file = File(path)
+        if (file.exists()) decodeFileWithRotation(file, maxDim = 1400) else null
+    }.getOrNull()
+}
+
+private fun deleteOcrPreviewFile(path: String?) {
+    if (path != null) {
+        runCatching { File(path).delete() }
+    }
 }

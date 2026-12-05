@@ -1,20 +1,28 @@
 package io.appfactory.axlelog.platform
 
 import android.content.Context
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.appfactory.axlelog.BuildConfig
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.io.IOException
 
-private val Context.entitlementDataStore by preferencesDataStore(name = "entitlements")
+private val Context.entitlementDataStore by preferencesDataStore(
+    name = "entitlements",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 /**
  * Local DataStore-backed EntitlementRepository for pre-Play-Console builds and FOSS builds.
@@ -22,7 +30,10 @@ private val Context.entitlementDataStore by preferencesDataStore(name = "entitle
  */
 class LocalPreviewEntitlementRepository(
     private val context: Context,
-    scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    scope: CoroutineScope =
+        CoroutineScope(
+            SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, _ -> },
+        ),
 ) : EntitlementRepository {
     private val tierKey = stringPreferencesKey("preview_tier")
     private val _tier = MutableStateFlow(AppTier.FREE)
@@ -32,9 +43,18 @@ class LocalPreviewEntitlementRepository(
     override val source: StateFlow<EntitlementSource> = _source.asStateFlow()
     override val isBillingLive: Boolean = BuildConfig.BILLING_ENABLED
 
+    private val dataFlow =
+        context.entitlementDataStore.data.catch { err ->
+            if (err is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw err
+            }
+        }
+
     init {
         scope.launch {
-            context.entitlementDataStore.data.collect { prefs ->
+            dataFlow.collect { prefs ->
                 val saved = prefs[tierKey]
                 val parsed = runCatching { AppTier.valueOf(saved ?: AppTier.FREE.name) }.getOrDefault(AppTier.FREE)
                 applyTier(parsed)
@@ -50,7 +70,7 @@ class LocalPreviewEntitlementRepository(
     }
 
     override suspend fun refreshEntitlements() {
-        val saved = context.entitlementDataStore.data.first()[tierKey]
+        val saved = dataFlow.first()[tierKey]
         val parsed = runCatching { AppTier.valueOf(saved ?: AppTier.FREE.name) }.getOrDefault(AppTier.FREE)
         applyTier(parsed)
     }

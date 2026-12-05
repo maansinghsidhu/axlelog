@@ -16,6 +16,8 @@ AxleLogには **広告SDK**、**行動分析ツール**、**サードパーテ�
 ## 4. 任意のクラウドバックアップ（`play`版）
 アカウントへのログインは完全に任意です。Google Play版でGoogleまたはメールによるサインインを選択した場合に限り、車両概要・給油ログ・整備ログのみが専用の分離されたAxleLogクラウドワークスペース（Authテナント `axlelog-ywrox`、Firestoreデータベース `axlelog`）に同期されます。**VIN番号は決してアップロードされません。** **ガレージと設定** からいつでもワンタップでログアウトしたり、クラウドアカウントと同期データを完全に削除したりできます。
 
+また、[Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog) を確認したり、[Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog) からオンラインでアカウントおよびクラウドデータの削除を申請したりできます。
+
 ## 5. ローカルストレージ管理＆データポータビリティ
 データの所有権は常にユーザーにあります：
 - **ガレージと設定** から直接、Fuelio / Car Report / LubeLogger形式のCSVインポート・エクスポートや完全なJSONバックアップを実行可能。

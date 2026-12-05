@@ -19,8 +19,10 @@ import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.domain.sample.SampleGarageFactory
 import io.appfactory.axlelog.platform.AxleLogGlanceWidget
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import kotlin.math.max
 
 /**
@@ -153,16 +155,42 @@ class AxleLogRepository(
         return first
     }
 
+    suspend fun resolveTargetVehicle(preferredId: String?): Vehicle? {
+        val visible = db.vehicleDao().getAllSnapshot().map { it.toDomain() }.filterNot { it.archived }
+        val activeId = prefs.getSnapshot().activeVehicleId
+        return preferredId?.let { id -> visible.firstOrNull { it.id == id } }
+            ?: activeId?.let { id -> visible.firstOrNull { it.id == id } }
+            ?: visible.firstOrNull()
+    }
+
+    suspend fun exportFuelLogsCsv(vehicleId: String?): String {
+        val target = checkNotNull(resolveTargetVehicle(vehicleId)) { "No vehicle available for CSV export." }
+        val logs = db.fuelLogDao().getAllSnapshot().map { it.toDomain() }
+        return withContext(Dispatchers.Default) {
+            ImportExportCodec.exportFuelLogsCsv(target, logs)
+        }
+    }
+
+    suspend fun exportServiceLogsCsv(vehicleId: String?): String {
+        val target = checkNotNull(resolveTargetVehicle(vehicleId)) { "No vehicle available for CSV export." }
+        val logs = db.serviceLogDao().getAllSnapshot().map { it.toDomain() }
+        return withContext(Dispatchers.Default) {
+            ImportExportCodec.exportServiceLogsCsv(target, logs)
+        }
+    }
+
     suspend fun exportFullBackupJson(): String {
         val vehicles = db.vehicleDao().getAllSnapshot().map { it.toDomain() }
         val fuelLogs = db.fuelLogDao().getAllSnapshot().map { it.toDomain() }
         val serviceLogs = db.serviceLogDao().getAllSnapshot().map { it.toDomain() }
         val rules = db.serviceIntervalDao().getAllSnapshot().map { it.toDomain() }
-        return ImportExportCodec.encodeBackupJson(vehicles, fuelLogs, serviceLogs, rules)
+        return withContext(Dispatchers.Default) {
+            ImportExportCodec.encodeBackupJson(vehicles, fuelLogs, serviceLogs, rules)
+        }
     }
 
     suspend fun restoreFullBackupJson(rawJson: String): Result<AxleLogBackupV1> {
-        val decoded = ImportExportCodec.decodeBackupJson(rawJson)
+        val decoded = withContext(Dispatchers.Default) { ImportExportCodec.decodeBackupJson(rawJson) }
         val backup = decoded.getOrElse { return Result.failure(it) }
         return runCatching {
             db.withTransaction {
@@ -189,12 +217,27 @@ class AxleLogRepository(
         }
     }
 
+    suspend fun importCsvIntoVehicleId(
+        rawCsv: String,
+        preferredVehicleId: String?,
+        currencyCode: String? = null,
+    ): Result<CsvImportResult> {
+        val targetVehicle =
+            resolveTargetVehicle(preferredVehicleId)
+                ?: return Result.failure(IllegalStateException("No vehicle available for CSV import."))
+        val resolvedCurrency = currencyCode ?: prefs.getSnapshot().currencyCode
+        return importCsvIntoVehicle(rawCsv, targetVehicle, resolvedCurrency)
+    }
+
     suspend fun importCsvIntoVehicle(
         rawCsv: String,
         targetVehicle: Vehicle,
         currencyCode: String,
     ): Result<CsvImportResult> {
-        val result = ImportExportCodec.importCsv(rawCsv, targetVehicle, currencyCode)
+        val result =
+            withContext(Dispatchers.Default) {
+                ImportExportCodec.importCsv(rawCsv, targetVehicle, currencyCode)
+            }
         val parsed = result.getOrElse { return Result.failure(it) }
         val maxOdo =
             (parsed.fuelLogs.map { it.odometer } + parsed.serviceLogs.map { it.odometer })

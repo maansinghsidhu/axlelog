@@ -1,5 +1,6 @@
 package io.appfactory.axlelog.domain.backup
 
+import io.appfactory.axlelog.domain.model.AxleLogBounds
 import io.appfactory.axlelog.domain.model.FuelLog
 import io.appfactory.axlelog.domain.model.ServiceIntervalRule
 import io.appfactory.axlelog.domain.model.ServiceLog
@@ -56,10 +57,14 @@ object ImportExportCodec {
         ),
     )
 
+    private const val MAX_BACKUP_JSON_CHARS = 10 * 1024 * 1024
+
     fun decodeBackupJson(rawJson: String): Result<AxleLogBackupV1> = runCatching {
         val clean = rawJson.removePrefix("\uFEFF").trim()
+        require(clean.length <= MAX_BACKUP_JSON_CHARS) { "Backup file exceeds maximum allowed size." }
         val parsed = json.decodeFromString<AxleLogBackupV1>(clean)
         require(parsed.schemaVersion in 1..10) { "Unsupported backup schema version: ${parsed.schemaVersion}" }
+        require(parsed.exportedAtMs >= 0L) { "Invalid backup timestamp." }
         BackupIntegrityValidator.validate(parsed)
         parsed
     }
@@ -142,10 +147,10 @@ object ImportExportCodec {
         .toLocalDate()
         .toString()
 
-    private fun formatNumber(value: Double): String = if (value % 1.0 == 0.0) {
-        value.toLong().toString()
-    } else {
-        String.format(Locale.US, "%.2f", value)
+    private fun formatNumber(value: Double): String = when {
+        !value.isFinite() -> "0"
+        value in -9e15..9e15 && value % 1.0 == 0.0 -> value.toLong().toString()
+        else -> String.format(Locale.US, "%.2f", value)
     }
 
     private fun escapeCsv(field: String): String =
@@ -171,12 +176,34 @@ private object BackupIntegrityValidator {
     private fun validateVehicles(vehicles: List<Vehicle>): Set<String> {
         val ids = HashSet<String>(vehicles.size)
         vehicles.forEach { v ->
-            require(v.id.isNotBlank() && v.name.isNotBlank()) { "Invalid blank vehicle entry in backup." }
-            require(v.initialOdometer.isFinite() && v.initialOdometer >= 0.0) { "Invalid initial odometer." }
-            require(v.currentOdometer.isFinite() && v.currentOdometer >= 0.0) { "Invalid current odometer." }
-            require(v.tankCapacity == null || (v.tankCapacity.isFinite() && v.tankCapacity > 0.0)) {
+            require(v.id.isNotBlank() && v.id.length <= AxleLogBounds.MAX_ID_CHARS) {
+                "Invalid vehicle id in backup."
+            }
+            require(v.name.isNotBlank() && v.name.length <= AxleLogBounds.MAX_NAME_CHARS) {
+                "Invalid vehicle name in backup."
+            }
+            require(v.make.length <= AxleLogBounds.MAX_MAKE_MODEL_CHARS) { "Vehicle make exceeds max length." }
+            require(v.model.length <= AxleLogBounds.MAX_MAKE_MODEL_CHARS) { "Vehicle model exceeds max length." }
+            require(v.modelYear == null || v.modelYear in 1900..2100) { "Invalid vehicle model year." }
+            require(v.vin.length <= AxleLogBounds.MAX_VIN_CHARS) { "Vehicle VIN exceeds max length." }
+            require(v.notes.length <= AxleLogBounds.MAX_NOTES_CHARS) { "Vehicle notes exceed max length." }
+            require(v.initialOdometer.isFinite() && v.initialOdometer in 0.0..AxleLogBounds.MAX_ODOMETER) {
+                "Invalid initial odometer."
+            }
+            require(v.currentOdometer.isFinite() && v.currentOdometer in 0.0..AxleLogBounds.MAX_ODOMETER) {
+                "Invalid current odometer."
+            }
+            require(
+                v.tankCapacity == null ||
+                    (
+                        v.tankCapacity.isFinite() &&
+                            v.tankCapacity > 0.0 &&
+                            v.tankCapacity <= AxleLogBounds.MAX_FUEL_VOLUME
+                        ),
+            ) {
                 "Invalid tank capacity."
             }
+            require(v.createdAtMs >= 0L && v.updatedAtMs >= 0L) { "Invalid vehicle timestamp." }
             ids.add(v.id)
         }
         return ids
@@ -184,37 +211,98 @@ private object BackupIntegrityValidator {
 
     private fun validateFuelLogs(logs: List<FuelLog>, vehicleIds: Set<String>) {
         logs.forEach { log ->
-            require(log.id.isNotBlank() && log.vehicleId in vehicleIds) {
-                "Fuel log ${log.id} references unknown vehicle ${log.vehicleId}."
+            require(
+                log.id.isNotBlank() &&
+                    log.id.length <= AxleLogBounds.MAX_ID_CHARS &&
+                    log.vehicleId in vehicleIds,
+            ) {
+                "Fuel log ${log.id} references unknown or invalid vehicle ${log.vehicleId}."
             }
-            require(log.odometer.isFinite() && log.odometer >= 0.0) { "Invalid fuel log odometer." }
-            require(log.volume.isFinite() && log.volume > 0.0) { "Invalid fuel log volume." }
+            require(log.loggedAtMs >= 0L && log.createdAtMs >= 0L && log.updatedAtMs >= 0L) {
+                "Invalid fuel log timestamp."
+            }
+            require(log.odometer.isFinite() && log.odometer in 0.0..AxleLogBounds.MAX_ODOMETER) {
+                "Invalid fuel log odometer."
+            }
+            require(
+                log.volume.isFinite() &&
+                    log.volume in AxleLogBounds.MIN_FUEL_VOLUME..AxleLogBounds.MAX_FUEL_VOLUME,
+            ) {
+                "Invalid fuel log volume."
+            }
             require(log.totalCostCents == null || log.totalCostCents >= 0) { "Invalid fuel log cost." }
+            require(log.currencyCode.isNotBlank() && log.currencyCode.length <= AxleLogBounds.MAX_CURRENCY_CHARS) {
+                "Invalid fuel log currency code."
+            }
+            require(log.fuelGrade.length <= AxleLogBounds.MAX_FUEL_GRADE_CHARS) { "Fuel grade exceeds max length." }
+            require(log.notes.length <= AxleLogBounds.MAX_NOTES_CHARS) { "Fuel log notes exceed max length." }
         }
     }
 
     private fun validateServiceLogs(logs: List<ServiceLog>, vehicleIds: Set<String>) {
         logs.forEach { log ->
-            require(log.id.isNotBlank() && log.vehicleId in vehicleIds) {
-                "Service log ${log.id} references unknown vehicle ${log.vehicleId}."
+            require(
+                log.id.isNotBlank() &&
+                    log.id.length <= AxleLogBounds.MAX_ID_CHARS &&
+                    log.vehicleId in vehicleIds,
+            ) {
+                "Service log ${log.id} references unknown or invalid vehicle ${log.vehicleId}."
             }
-            require(log.odometer.isFinite() && log.odometer >= 0.0) { "Invalid service log odometer." }
+            require(log.title.isNotBlank() && log.title.length <= AxleLogBounds.MAX_TITLE_CHARS) {
+                "Invalid service log title."
+            }
+            require(log.servicedAtMs >= 0L && log.createdAtMs >= 0L && log.updatedAtMs >= 0L) {
+                "Invalid service log timestamp."
+            }
+            require(log.odometer.isFinite() && log.odometer in 0.0..AxleLogBounds.MAX_ODOMETER) {
+                "Invalid service log odometer."
+            }
             require(log.costCents == null || log.costCents >= 0) { "Invalid service log cost." }
-            require(log.nextDueOdometer == null || (log.nextDueOdometer.isFinite() && log.nextDueOdometer >= 0.0)) {
+            require(log.currencyCode.isNotBlank() && log.currencyCode.length <= AxleLogBounds.MAX_CURRENCY_CHARS) {
+                "Invalid service log currency code."
+            }
+            require(
+                log.nextDueOdometer == null ||
+                    (log.nextDueOdometer.isFinite() && log.nextDueOdometer in 0.0..AxleLogBounds.MAX_ODOMETER),
+            ) {
                 "Invalid next due odometer."
             }
+            require(log.nextDueDateYmd == null || log.nextDueDateYmd.length <= 16) {
+                "Invalid next due date."
+            }
+            require(log.notes.length <= AxleLogBounds.MAX_NOTES_CHARS) { "Service log notes exceed max length." }
         }
     }
 
     private fun validateIntervalRules(rules: List<ServiceIntervalRule>, vehicleIds: Set<String>) {
         rules.forEach { rule ->
-            require(rule.id.isNotBlank() && rule.vehicleId in vehicleIds) {
-                "Interval rule ${rule.id} references unknown vehicle ${rule.vehicleId}."
+            require(
+                rule.id.isNotBlank() &&
+                    rule.id.length <= AxleLogBounds.MAX_ID_CHARS &&
+                    rule.vehicleId in vehicleIds,
+            ) {
+                "Interval rule ${rule.id} references unknown or invalid vehicle ${rule.vehicleId}."
+            }
+            require(rule.title.isNotBlank() && rule.title.length <= AxleLogBounds.MAX_TITLE_CHARS) {
+                "Invalid interval rule title."
+            }
+            require(rule.intervalDistance != null || rule.intervalMonths != null) {
+                "Interval rule must specify distance or months."
             }
             require(
-                rule.intervalDistance == null || (rule.intervalDistance.isFinite() && rule.intervalDistance > 0.0),
+                rule.intervalDistance == null ||
+                    (
+                        rule.intervalDistance.isFinite() &&
+                            rule.intervalDistance > 0.0 &&
+                            rule.intervalDistance <= AxleLogBounds.MAX_INTERVAL_DISTANCE
+                        ),
             ) {
                 "Invalid interval rule distance."
+            }
+            require(
+                rule.intervalMonths == null || rule.intervalMonths in 1..AxleLogBounds.MAX_INTERVAL_MONTHS,
+            ) {
+                "Invalid interval rule months."
             }
         }
     }

@@ -1,6 +1,9 @@
 package io.appfactory.axlelog.ui.screens.settings
 
 import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -43,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.platform.AuthMethod
+import io.appfactory.axlelog.platform.DistributionInfo
 
 enum class LegalSheetKind(val title: String, @StringRes val titleRes: Int) {
     PRIVACY("Privacy Policy", R.string.legal_privacy),
@@ -168,6 +172,7 @@ fun DeleteAccountDialogs(
 
 @Composable
 private fun DeleteStepOneDialog(isBusy: Boolean, onAdvanceToStepTwo: () -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
         icon = {
@@ -179,10 +184,19 @@ private fun DeleteStepOneDialog(isBusy: Boolean, onAdvanceToStepTwo: () -> Unit,
         },
         title = { Text(stringResource(R.string.dialog_delete_account_step1_title)) },
         text = {
-            Text(
-                text = stringResource(R.string.dialog_delete_account_step1_body),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.dialog_delete_account_step1_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                if (!DistributionInfo.IS_FOSS) {
+                    TextButton(
+                        onClick = { openExternalUrl(context, context.getString(R.string.url_account_deletion)) },
+                    ) {
+                        Text(stringResource(R.string.legal_delete_account_portal))
+                    }
+                }
+            }
         },
         confirmButton = {
             Button(
@@ -203,14 +217,25 @@ private fun DeleteStepOneDialog(isBusy: Boolean, onAdvanceToStepTwo: () -> Unit,
 
 @Composable
 private fun DeleteStepTwoDialog(isBusy: Boolean, onConfirmDelete: () -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
         title = { Text(stringResource(R.string.dialog_delete_account_step2_title)) },
         text = {
-            Text(
-                text = stringResource(R.string.dialog_delete_account_step2_body),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.dialog_delete_account_step2_body),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                if (!DistributionInfo.IS_FOSS) {
+                    TextButton(
+                        onClick = { openExternalUrl(context, context.getString(R.string.url_account_deletion)) },
+                        enabled = !isBusy,
+                    ) {
+                        Text(stringResource(R.string.legal_delete_account_portal))
+                    }
+                }
+            }
         },
         confirmButton = {
             Button(
@@ -330,6 +355,7 @@ private fun ReauthForDeletionDialog(
 
 @Composable
 fun LegalInfoDialog(kind: LegalSheetKind, isFossBuild: Boolean, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(kind.titleRes)) },
@@ -346,6 +372,22 @@ fun LegalInfoDialog(kind: LegalSheetKind, isFossBuild: Boolean, onDismiss: () ->
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                if (kind == LegalSheetKind.PRIVACY) {
+                    OutlinedButton(
+                        onClick = { openExternalUrl(context, context.getString(R.string.url_privacy_policy)) },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.legal_privacy_portal))
+                    }
+                    if (!isFossBuild && !DistributionInfo.IS_FOSS) {
+                        OutlinedButton(
+                            onClick = { openExternalUrl(context, context.getString(R.string.url_account_deletion)) },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        ) {
+                            Text(stringResource(R.string.legal_delete_account_portal))
+                        }
+                    }
+                }
                 Spacer(modifier = Modifier.height(4.dp))
             }
         },
@@ -353,6 +395,16 @@ fun LegalInfoDialog(kind: LegalSheetKind, isFossBuild: Boolean, onDismiss: () ->
             Button(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
         },
     )
+}
+
+internal fun openExternalUrl(context: Context, url: String) {
+    runCatching {
+        val intent =
+            Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                if (context !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        context.startActivity(intent)
+    }
 }
 
 private fun legalParagraphs(kind: LegalSheetKind, isFossBuild: Boolean): List<Pair<Int, Int>> = when (kind) {

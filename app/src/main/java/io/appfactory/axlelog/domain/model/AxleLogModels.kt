@@ -409,6 +409,7 @@ data class VehicleTelemetrySnapshot(
         get() = dueSummaries.maxByOrNull { it.wearRatio }
 }
 
+@Serializable
 data class OcrParseResult(
     val odometerReading: Double? = null,
     val fuelVolume: Double? = null,
@@ -419,6 +420,22 @@ data class OcrParseResult(
     val rawText: String = "",
     val engineName: String = "",
 )
+
+object AxleLogBounds {
+    const val MAX_ID_CHARS: Int = 128
+    const val MAX_NAME_CHARS: Int = 80
+    const val MAX_MAKE_MODEL_CHARS: Int = 60
+    const val MAX_VIN_CHARS: Int = 32
+    const val MAX_TITLE_CHARS: Int = 120
+    const val MAX_FUEL_GRADE_CHARS: Int = 64
+    const val MAX_CURRENCY_CHARS: Int = 8
+    const val MAX_NOTES_CHARS: Int = 2_000
+    const val MAX_ODOMETER: Double = 10_000_000.0
+    const val MIN_FUEL_VOLUME: Double = 0.001
+    const val MAX_FUEL_VOLUME: Double = 100_000.0
+    const val MAX_INTERVAL_DISTANCE: Double = 1_000_000.0
+    const val MAX_INTERVAL_MONTHS: Int = 600
+}
 
 data class AppStatsSummary(
     val totalVehicles: Int,

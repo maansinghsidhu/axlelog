@@ -737,6 +737,8 @@
 
     <!-- Account & Legal Dialogs -->
     <string name="legal_privacy">개인정보 처리방침</string>
+    <string name="legal_privacy_portal">온라인 개인정보 처리방침 열기</string>
+    <string name="legal_delete_account_portal">계정 삭제 포털</string>
     <string name="legal_terms">이용약관</string>
     <string name="legal_licenses">오픈소스 라이선스</string>
     <string name="dialog_logout_title">AxleLog에서 로그아웃할까요?</string>

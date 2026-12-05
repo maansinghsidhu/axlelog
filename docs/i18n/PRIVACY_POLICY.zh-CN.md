@@ -16,6 +16,8 @@ AxleLog 不包含 **任何广告 SDK**、**任何行为分析工具** 或 **任�
 ## 4. 可选云端备份（`play` 变体）
 登录账号完全自愿。如果您选择在 Google Play 版本中使用 Google 或邮箱登录，仅车辆摘要、加油日志与保养日志会同步至您隔离的 AxleLog 云端工作区（Auth 租户 `axlelog-ywrox`，Firestore 数据库 `axlelog`）。**VIN 车架号绝不会被上传。** 您可以随时在 **车库与设置** 中一键退出登录，或永久删除云端账号与所有已同步备份。
 
+您也可以在线查看 [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog)，或通过 [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog) 在线申请删除账号与云端数据。
+
 ## 5. 本地存储控制与数据可迁移性
 您始终对个人数据拥有完整控制权：
 - 直接在 **车库与设置** 中导入或导出 Fuelio、Car Report、LubeLogger 格式 CSV 或完整 JSON 备份。

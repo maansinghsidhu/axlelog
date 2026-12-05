@@ -66,6 +66,7 @@ import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.platform.AccountState
 import io.appfactory.axlelog.platform.AppLocaleManager
 import io.appfactory.axlelog.platform.AppTier
+import io.appfactory.axlelog.platform.DistributionInfo
 import io.appfactory.axlelog.ui.components.SectionHeaderTag
 import io.appfactory.axlelog.ui.components.SegmentedClusterSelector
 import io.appfactory.axlelog.ui.theme.TelemetrySmallStyle
@@ -133,6 +134,24 @@ internal fun AccountAndSyncCard(
                     onRequestLogout = onRequestLogout,
                     onRequestDeleteAccount = onRequestDeleteAccount,
                 )
+            }
+        }
+        if (!DistributionInfo.IS_FOSS) {
+            val context = LocalContext.current
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                TextButton(
+                    onClick = { openExternalUrl(context, context.getString(R.string.url_privacy_policy)) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.legal_privacy_portal))
+                }
+                TextButton(
+                    onClick = { openExternalUrl(context, context.getString(R.string.url_account_deletion)) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.legal_delete_account_portal))
+                }
             }
         }
     }

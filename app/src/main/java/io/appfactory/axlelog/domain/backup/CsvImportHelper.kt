@@ -1,5 +1,6 @@
 package io.appfactory.axlelog.domain.backup
 
+import io.appfactory.axlelog.domain.model.AxleLogBounds
 import io.appfactory.axlelog.domain.model.FuelLog
 import io.appfactory.axlelog.domain.model.OdometerUnit
 import io.appfactory.axlelog.domain.model.ServiceLog
@@ -46,33 +47,72 @@ internal object CsvImportHelper {
         )
     }
 
+    private const val MAX_CSV_RECORDS = 50_000
+    private const val MAX_RECORD_CHARS = 8_192
+    private const val MAX_QUOTED_NEWLINES = 20
+
     private fun splitCsvRecords(raw: String): List<String> {
         val records = mutableListOf<String>()
         val current = StringBuilder()
         var inQuotes = false
+        var quotedNewlines = 0
+        var recoveryStreamIdx = -1
+        var recoveryBufLen = 0
         var i = 0
-        while (i < raw.length) {
+        while (i < raw.length && records.size < MAX_CSV_RECORDS) {
             val ch = raw[i]
             val next = raw.getOrNull(i + 1)
             when {
                 ch == '"' -> {
-                    current.append(ch)
+                    if (current.length < MAX_RECORD_CHARS) current.append(ch)
                     if (inQuotes && next == '"') {
-                        current.append('"')
+                        if (current.length < MAX_RECORD_CHARS) current.append('"')
                         i++
                     } else {
                         inQuotes = !inQuotes
+                        if (!inQuotes) {
+                            quotedNewlines = 0
+                            recoveryStreamIdx = -1
+                        }
                     }
                 }
                 !inQuotes && (ch == '\n' || ch == '\r') -> {
                     flushRecord(current, records)
                     if (ch == '\r' && next == '\n') i++
                 }
-                else -> current.append(ch)
+                inQuotes && (ch == '\n' || ch == '\r') -> {
+                    val afterNewline = if (ch == '\r' && next == '\n') i + 2 else i + 1
+                    if (quotedNewlines == 0) {
+                        recoveryStreamIdx = afterNewline
+                        recoveryBufLen = current.length
+                    }
+                    quotedNewlines++
+                    if (quotedNewlines > MAX_QUOTED_NEWLINES || current.length >= MAX_RECORD_CHARS) {
+                        current.setLength(recoveryBufLen.coerceAtMost(current.length))
+                        flushRecord(current, records)
+                        inQuotes = false
+                        quotedNewlines = 0
+                        i = recoveryStreamIdx
+                        recoveryStreamIdx = -1
+                        continue
+                    }
+                    if (ch == '\r' && next == '\n') i++
+                    if (current.length < MAX_RECORD_CHARS) current.append('\n')
+                }
+                else -> if (current.length < MAX_RECORD_CHARS) current.append(ch)
             }
             i++
         }
-        flushRecord(current, records)
+        if (inQuotes && recoveryStreamIdx >= 0 && records.size < MAX_CSV_RECORDS) {
+            current.setLength(recoveryBufLen.coerceAtMost(current.length))
+            flushRecord(current, records)
+            for (rec in splitCsvRecords(raw.substring(recoveryStreamIdx))) {
+                if (records.size >= MAX_CSV_RECORDS) break
+                records += rec
+            }
+        } else {
+            flushRecord(current, records)
+        }
         return records
     }
 
@@ -199,20 +239,33 @@ private fun classifyCsvHeader(cols: List<String>, current: String): String {
     }
 }
 
+private val EXCLUDED_FUEL_VOLUME_COLS = setOf("fuelgrade", "fuel grade", "fueltype", "fuel type")
+
 private fun parseFuelRow(row: Map<String, String>, vehicle: Vehicle, defaultCurrency: String): FuelLog? {
-    val odo = parseDoubleFlexible(findByPrefix(row, "odo", "mileage"))?.takeIf { it >= 0.0 }
+    val odo =
+        parseDoubleFlexible(findByPrefix(row, "odo", "mileage"))
+            ?.takeIf { it in 0.0..AxleLogBounds.MAX_ODOMETER }
     val vol =
-        parseDoubleFlexible(findByPrefix(row, "volume", "fuelconsumed", "fuel", "quantity", "litres", "gallons"))
-            ?.takeIf { it > 0.0 }
+        parseDoubleFlexible(
+            findByPrefix(
+                row,
+                "volume",
+                "fuelconsumed",
+                "fuel",
+                "quantity",
+                "litres",
+                "gallons",
+                excludedKeys = EXCLUDED_FUEL_VOLUME_COLS,
+            ),
+        )?.takeIf { it in AxleLogBounds.MIN_FUEL_VOLUME..AxleLogBounds.MAX_FUEL_VOLUME }
     return if (odo == null || vol == null) {
         null
     } else {
         val loggedAt =
             CsvImportHelper.parseFlexibleDateMs(findByPrefix(row, "date", "data", "time"))
+                ?.takeIf { it >= 0L }
                 ?: System.currentTimeMillis()
-        val costCents =
-            parseDoubleFlexible(findByPrefix(row, "totalcost", "cost", "price"))
-                ?.let { (it * 100.0).roundToInt().coerceAtLeast(0) }
+        val costCents = parseCostCents(findByPrefix(row, "totalcost", "cost", "price"))
         val currency = row["currency"]?.takeIf { it.length == 3 }?.uppercase() ?: defaultCurrency
         FuelLog(
             id = "fuel-${UUID.randomUUID()}",
@@ -251,23 +304,27 @@ private fun resolveFullTankFlag(row: Map<String, String>): Boolean {
 }
 
 private fun parseServiceRow(row: Map<String, String>, vehicle: Vehicle, defaultCurrency: String): ServiceLog? {
-    val odo = parseDoubleFlexible(findByPrefix(row, "odo", "mileage")) ?: vehicle.currentOdometer
+    val odo =
+        (parseDoubleFlexible(findByPrefix(row, "odo", "mileage")) ?: vehicle.currentOdometer)
+            .takeIf { it in 0.0..AxleLogBounds.MAX_ODOMETER } ?: return null
     val title =
         findByPrefix(row, "title", "costtitle", "description", "notes")?.ifBlank { null } ?: "Service Entry"
-    val dateMs = CsvImportHelper.parseFlexibleDateMs(findByPrefix(row, "date", "data")) ?: System.currentTimeMillis()
-    val costCents =
-        parseDoubleFlexible(findByPrefix(row, "cost", "price"))?.let { (it * 100.0).roundToInt().coerceAtLeast(0) }
+    val dateMs =
+        CsvImportHelper.parseFlexibleDateMs(findByPrefix(row, "date", "data"))
+            ?.takeIf { it >= 0L }
+            ?: System.currentTimeMillis()
+    val costCents = parseCostCents(findByPrefix(row, "cost", "price"))
     val serviceType = row["servicetype"]?.let { ServiceType.fromString(it) } ?: ServiceType.OTHER
-    val nextOdo = parseDoubleFlexible(row["nextdueodometer"])
+    val nextOdo = parseDoubleFlexible(row["nextdueodometer"])?.takeIf { it in 0.0..AxleLogBounds.MAX_ODOMETER }
     val nextDate = row["nextduedate"]?.takeIf { Regex("""\d{4}-\d{2}-\d{2}""").matches(it) }
-    val notes = findByPrefix(row, "notes", "comment").orEmpty().take(2000)
+    val notes = findByPrefix(row, "notes", "comment").orEmpty().take(AxleLogBounds.MAX_NOTES_CHARS)
     return ServiceLog(
         id = "svc-${UUID.randomUUID()}",
         vehicleId = vehicle.id,
         serviceType = serviceType,
-        title = title.take(120),
+        title = title.take(AxleLogBounds.MAX_TITLE_CHARS),
         servicedAtMs = dateMs,
-        odometer = odo.coerceAtLeast(0.0),
+        odometer = odo,
         costCents = costCents,
         currencyCode = row["currency"]?.takeIf { it.length == 3 }?.uppercase() ?: defaultCurrency,
         nextDueOdometer = nextOdo,
@@ -276,23 +333,55 @@ private fun parseServiceRow(row: Map<String, String>, vehicle: Vehicle, defaultC
     )
 }
 
-private fun findByPrefix(row: Map<String, String>, vararg keys: String): String? = keys.firstNotNullOfOrNull { k ->
-    row[k] ?: row.entries.firstOrNull { it.key.startsWith(k) }?.value
+private fun parseCostCents(raw: String?): Int? {
+    val value = parseDoubleFlexible(raw) ?: return null
+    if (value < 0.0 || value * 100.0 > Int.MAX_VALUE) return null
+    return (value * 100.0).roundToInt().coerceAtLeast(0)
+}
+
+private fun findByPrefix(
+    row: Map<String, String>,
+    vararg keys: String,
+    excludedKeys: Set<String> = emptySet(),
+): String? {
+    val filtered = if (excludedKeys.isEmpty()) row else row.filterKeys { it !in excludedKeys }
+    return keys.firstNotNullOfOrNull { k -> filtered[k] }
+        ?: keys.firstNotNullOfOrNull { k ->
+            filtered.entries.firstOrNull { it.key.startsWith(k) }?.value
+        }
 }
 
 private fun parseDoubleFlexible(raw: String?): Double? {
     val cleaned = raw?.replace(Regex("[^0-9.,-]"), "").orEmpty()
-    return if (cleaned.isEmpty()) {
-        null
-    } else {
-        val normalized =
-            if (cleaned.contains(',') && !cleaned.contains('.')) {
-                cleaned.replace(',', '.')
-            } else {
-                cleaned.replace(",", "")
+    if (cleaned.isEmpty()) return null
+    val hasComma = cleaned.contains(',')
+    val hasDot = cleaned.contains('.')
+    val normalized =
+        when {
+            hasComma && hasDot -> {
+                if (cleaned.lastIndexOf(',') > cleaned.lastIndexOf('.')) {
+                    cleaned.replace(".", "").replace(',', '.')
+                } else {
+                    cleaned.replace(",", "")
+                }
             }
-        normalized.toDoubleOrNull()?.takeIf { it.isFinite() }
-    }
+            hasComma -> {
+                if (cleaned.count { it == ',' } > 1) {
+                    cleaned.replace(",", "")
+                } else {
+                    cleaned.replace(',', '.')
+                }
+            }
+            hasDot -> {
+                if (cleaned.count { it == '.' } > 1) {
+                    cleaned.replace(".", "")
+                } else {
+                    cleaned
+                }
+            }
+            else -> cleaned
+        }
+    return normalized.toDoubleOrNull()?.takeIf { it.isFinite() }
 }
 
 private fun parseBoolFlag(raw: String?, defaultVal: Boolean): Boolean = when (raw?.trim()?.lowercase(Locale.US)) {

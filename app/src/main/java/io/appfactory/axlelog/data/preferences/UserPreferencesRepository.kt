@@ -1,18 +1,25 @@
 package io.appfactory.axlelog.data.preferences
 
 import android.content.Context
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.appfactory.axlelog.domain.model.EconomyDisplayUnit
 import io.appfactory.axlelog.domain.model.ThemePreference
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 
-private val Context.axleLogPrefsStore by preferencesDataStore(name = "axlelog_prefs")
+private val Context.axleLogPrefsStore by preferencesDataStore(
+    name = "axlelog_prefs",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 data class UserPreferencesSnapshot(
     val activeVehicleId: String? = null,
@@ -43,7 +50,15 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     val preferences: Flow<UserPreferencesSnapshot> =
-        context.axleLogPrefsStore.data.map { prefs ->
+        context.axleLogPrefsStore.data
+            .catch { err ->
+                if (err is IOException) {
+                    emit(emptyPreferences())
+                } else {
+                    throw err
+                }
+            }
+            .map { prefs ->
             UserPreferencesSnapshot(
                 activeVehicleId = prefs[Keys.activeVehicleId],
                 preferredEconomyUnit =

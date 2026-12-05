@@ -737,6 +737,8 @@
 
     <!-- Account & Legal Dialogs -->
     <string name="legal_privacy">गोपनीयता नीति</string>
+    <string name="legal_privacy_portal">ऑनलाइन गोपनीयता नीति खोलें</string>
+    <string name="legal_delete_account_portal">खाता हटाने का पोर्टल</string>
     <string name="legal_terms">सेवा की शर्तें</string>
     <string name="legal_licenses">ओपन-सोर्स लाइसेंस</string>
     <string name="dialog_logout_title">एक्सललॉग से लॉग आउट करें?</string>

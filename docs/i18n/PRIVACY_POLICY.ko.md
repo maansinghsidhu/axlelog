@@ -16,6 +16,8 @@ AxleLog에는 **광고 SDK**, **행동 분석 도구**, **제3자 추적 라이�
 ## 4. 선택적 클라우드 백업 (`play` 플레이버)
 계정 로그인은 전적으로 선택 사항입니다. Google Play 버전에서 Google 또는 이메일로 로그인하기로 선택한 경우에만 차량 요약, 주유 로그 및 정비 로그가 격리된 AxleLog 클라우드 작업 공간(Auth 테넌트 `axlelog-ywrox`, Firestore 데이터베이스 `axlelog`)에 동기화됩니다. **VIN 번호는 절대 업로드되지 않습니다.** **차고 및 설정**에서 언제든지 원터치로 로그아웃하거나 클라우드 계정 및 동기화된 백업을 영구 삭제할 수 있습니다.
 
+또한 [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog)를 확인하거나 [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog)을 통해 온라인으로 계정 및 클라우드 데이터 삭제를 요청할 수 있습니다.
+
 ## 5. 로컬 저장소 제어 및 데이터 이동성
 귀하는 언제나 자신의 데이터에 대한 완전한 소유권을 가집니다:
 - **차고 및 설정**에서 직접 Fuelio, Car Report, LubeLogger CSV 또는 전체 JSON 백업을 내보내고 가져올 수 있습니다.

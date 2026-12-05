@@ -16,6 +16,8 @@ The open-source `foss` build (distributed on F-Droid, IzzyOnDroid, and GitHub Re
 ## 4. Optional Cloud Backup (`play` Flavor)
 Account sign-in is strictly optional. If you choose to sign in with Google or Email in the Google Play build, only your vehicle summaries, fuel logs, and service logs are synced to your isolated AxleLog cloud workspace (Auth tenant `axlelog-ywrox`, Firestore database `axlelog`). **VIN numbers are never uploaded.** You can log out with one tap or permanently delete your cloud account and synced backups anytime from **Garage & Settings**.
 
+You can also review the [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog) or request account and cloud data deletion online via the [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog).
+
 ## 5. Local Storage Control & Data Portability
 You retain full ownership of your data at all times:
 - Export and import Fuelio, Car Report, and LubeLogger CSVs or full JSON backups directly from **Garage & Settings**.

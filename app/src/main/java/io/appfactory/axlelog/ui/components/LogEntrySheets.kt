@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.engine.FuelEconomyEngine
 import io.appfactory.axlelog.domain.engine.ServiceIntervalEngine
+import io.appfactory.axlelog.domain.model.AxleLogBounds
 import io.appfactory.axlelog.domain.model.EconomyDisplayUnit
 import io.appfactory.axlelog.domain.model.FuelLog
 import io.appfactory.axlelog.domain.model.OcrParseResult
@@ -435,10 +436,13 @@ private fun FuelLiveDeltaCard(
     fullTank: Boolean,
     economyUnit: EconomyDisplayUnit,
 ) {
-    val odo = odometerText.toFiniteDoubleOrNull()
-    val vol = volumeText.toFiniteDoubleOrNull()
-    val delta = if (odo != null) odo - lastOdometer else null
-    val canComputeEco = delta != null && delta > 0.5 && vol != null && vol > 0.0 && fullTank
+    val odo = odometerText.toFiniteDoubleOrNull()?.takeIf { it in 0.0..AxleLogBounds.MAX_ODOMETER }
+    val vol =
+        volumeText.toFiniteDoubleOrNull()?.takeIf {
+            it in AxleLogBounds.MIN_FUEL_VOLUME..AxleLogBounds.MAX_FUEL_VOLUME
+        }
+    val delta = if (odo != null && lastOdometer.isFinite()) odo - lastOdometer else null
+    val canComputeEco = delta != null && delta > 0.5 && delta <= AxleLogBounds.MAX_ODOMETER && vol != null && fullTank
     val estEco =
         if (canComputeEco) {
             FuelEconomyEngine.calculateEconomyValue(
@@ -447,11 +451,11 @@ private fun FuelLiveDeltaCard(
                 liters = FuelEconomyEngine.toLiters(vol!!, volumeUnit),
                 kwh = FuelEconomyEngine.toKwh(vol, volumeUnit),
                 targetUnit = economyUnit,
-            )
+            )?.takeIf { it.isFinite() }
         } else {
             null
         }
-    if (delta != null && delta > 0.0) {
+    if (delta != null && delta.isFinite() && delta > 0.0 && delta <= AxleLogBounds.MAX_ODOMETER) {
         val odoUnit = stringResource(vehicle.odometerUnit.shortLabelRes)
         val ecoLabel = stringResource(economyUnit.labelRes)
         Surface(
@@ -752,9 +756,9 @@ private object LogFormValidator {
         val vol = input.volumeText.toFiniteDoubleOrNull()
         val parsedCost = parseOptionalCostCents(context, input.totalCostText)
         return when {
-            odo == null || odo < 0.0 ->
+            odo == null || odo !in 0.0..AxleLogBounds.MAX_ODOMETER ->
                 Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_odometer)))
-            vol == null || vol <= 0.0 ->
+            vol == null || vol !in AxleLogBounds.MIN_FUEL_VOLUME..AxleLogBounds.MAX_FUEL_VOLUME ->
                 Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_volume)))
             parsedCost.isFailure -> Result.failure(parsedCost.exceptionOrNull()!!)
             else -> {
@@ -790,7 +794,7 @@ private object LogFormValidator {
         return when {
             cleanTitle.isEmpty() ->
                 Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_service_title)))
-            odo == null || odo < 0.0 ->
+            odo == null || odo !in 0.0..AxleLogBounds.MAX_ODOMETER ->
                 Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_odometer)))
             parsedCost.isFailure -> Result.failure(parsedCost.exceptionOrNull()!!)
             parsedNextOdo.isFailure -> Result.failure(parsedNextOdo.exceptionOrNull()!!)
@@ -801,22 +805,23 @@ private object LogFormValidator {
                 val matchingRule = input.intervalRules.firstOrNull { it.serviceType == input.serviceType }
                 val now = System.currentTimeMillis()
                 val nextDateYmd =
-                    input.existingLog?.nextDueDateYmd ?: matchingRule?.intervalMonths?.let { months ->
-                        ServiceIntervalEngine.formatEpochToYmd(ServiceIntervalEngine.addMonthsEpochMs(now, months))
-                    }
+                    input.existingLog?.nextDueDateYmd
+                        ?: matchingRule?.intervalMonths?.takeIf { it > 0 }?.let { months ->
+                            ServiceIntervalEngine.formatEpochToYmd(ServiceIntervalEngine.addMonthsEpochMs(now, months))
+                        }
                 Result.success(
                     ServiceLog(
                         id = input.existingLog?.id ?: "svc-${UUID.randomUUID()}",
                         vehicleId = input.vehicle.id,
                         serviceType = input.serviceType,
-                        title = cleanTitle.take(120),
+                        title = cleanTitle.take(AxleLogBounds.MAX_TITLE_CHARS),
                         servicedAtMs = input.existingLog?.servicedAtMs ?: now,
                         odometer = odo,
                         costCents = parsedCost.getOrNull(),
                         currencyCode = input.currencyCode,
                         nextDueOdometer = nextOdo,
                         nextDueDateYmd = nextDateYmd,
-                        notes = input.notesText.trim().take(2000),
+                        notes = input.notesText.trim().take(AxleLogBounds.MAX_NOTES_CHARS),
                         createdAtMs = input.existingLog?.createdAtMs ?: now,
                         updatedAtMs = now,
                     ),
@@ -841,7 +846,7 @@ private object LogFormValidator {
         val value = trimmed.toFiniteDoubleOrNull()
         return when {
             trimmed.isEmpty() -> Result.success(null)
-            value == null || value < 0.0 ->
+            value == null || value !in 0.0..AxleLogBounds.MAX_ODOMETER ->
                 Result.failure(IllegalArgumentException(context.getString(R.string.err_invalid_next_due_odo)))
             else -> Result.success(value)
         }
@@ -873,5 +878,8 @@ internal fun SheetHeaderRow(title: String, subtitle: String, onDismiss: () -> Un
     }
 }
 
-internal fun formatNum(value: Double): String =
-    if (value % 1.0 == 0.0) value.toLong().toString() else String.format(Locale.US, "%.1f", value)
+internal fun formatNum(value: Double): String = when {
+    !value.isFinite() -> "0"
+    value in -9e15..9e15 && value % 1.0 == 0.0 -> value.toLong().toString()
+    else -> String.format(Locale.US, "%.1f", value)
+}

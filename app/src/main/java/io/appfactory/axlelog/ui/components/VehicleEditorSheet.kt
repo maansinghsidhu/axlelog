@@ -45,6 +45,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.engine.ServiceIntervalEngine
+import io.appfactory.axlelog.domain.model.AxleLogBounds
 import io.appfactory.axlelog.domain.model.FuelType
 import io.appfactory.axlelog.domain.model.OdometerUnit
 import io.appfactory.axlelog.domain.model.ServiceIntervalRule
@@ -323,17 +324,17 @@ private fun buildValidatedVehicle(
     return when {
         cleanName.isEmpty() ->
             Result.failure(IllegalArgumentException(context.getString(R.string.err_vehicle_name_empty)))
-        odo == null || odo < 0.0 ->
+        odo == null || odo !in 0.0..AxleLogBounds.MAX_ODOMETER ->
             Result.failure(IllegalArgumentException(context.getString(R.string.err_vehicle_odo_invalid)))
         else -> {
             val now = System.currentTimeMillis()
             Result.success(
                 Vehicle(
                     id = existingVehicle?.id ?: "veh-${UUID.randomUUID()}",
-                    name = cleanName.take(80),
+                    name = cleanName.take(AxleLogBounds.MAX_NAME_CHARS),
                     vehicleType = state.vehicleType,
-                    make = state.make.trim().take(60),
-                    model = state.model.trim().take(60),
+                    make = state.make.trim().take(AxleLogBounds.MAX_MAKE_MODEL_CHARS),
+                    model = state.model.trim().take(AxleLogBounds.MAX_MAKE_MODEL_CHARS),
                     modelYear = state.yearText.toIntOrNull()?.takeIf { it in 1900..2100 },
                     fuelType = state.fuelType,
                     odometerUnit = state.odometerUnit,
@@ -536,9 +537,9 @@ private fun buildValidatedIntervalRule(
 ): Result<ServiceIntervalRule> {
     val cleanTitle = state.title.trim()
     val rawDist = state.distanceText.trim()
-    val dist = rawDist.toFiniteDoubleOrNull()?.takeIf { it > 0.0 }
+    val dist = rawDist.toFiniteDoubleOrNull()?.takeIf { it > 0.0 && it <= AxleLogBounds.MAX_INTERVAL_DISTANCE }
     val rawMonths = state.monthsText.trim()
-    val months = rawMonths.toIntOrNull()?.takeIf { it > 0 }
+    val months = rawMonths.toIntOrNull()?.takeIf { it in 1..AxleLogBounds.MAX_INTERVAL_MONTHS }
     return when {
         cleanTitle.isEmpty() ->
             Result.failure(IllegalArgumentException(context.getString(R.string.err_rule_title_empty)))
@@ -554,7 +555,7 @@ private fun buildValidatedIntervalRule(
                     id = existingRule?.id ?: ServiceIntervalEngine.newRuleId(),
                     vehicleId = vehicle.id,
                     serviceType = state.serviceType,
-                    title = cleanTitle.take(80),
+                    title = cleanTitle.take(AxleLogBounds.MAX_NAME_CHARS),
                     intervalDistance = dist,
                     intervalMonths = months,
                     enabled = state.enabled,

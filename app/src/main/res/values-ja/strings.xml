@@ -737,6 +737,8 @@
 
     <!-- Account & Legal Dialogs -->
     <string name="legal_privacy">プライバシーポリシー</string>
+    <string name="legal_privacy_portal">オンラインプライバシーポリシーを開く</string>
+    <string name="legal_delete_account_portal">アカウント削除ポータル</string>
     <string name="legal_terms">利用規約</string>
     <string name="legal_licenses">オープンソースライセンス</string>
     <string name="dialog_logout_title">AxleLogからログアウトしますか？</string>

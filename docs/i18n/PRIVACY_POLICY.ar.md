@@ -16,6 +16,8 @@
 ## 4. النسخ الاحتياطي السحابي الاختياري (نكهة `play`)
 تسجيل الدخول إلى حساب أمر اختياري تمامًا. إذا اخترت تسجيل الدخول باستخدام Google أو البريد الإلكتروني في إصدار Google Play، تتم مزامنة ملخصات المركبات وسجلات الوقود وسجلات الصيانة فقط مع مساحة العمل السحابية المعزولة الخاصة بك في AxleLog (مستأجر المصادقة `axlelog-ywrox`، وقاعدة بيانات Firestore `axlelog`). **لا يتم رفع أرقام VIN أبدًا.** يمكنك تسجيل الخروج بنقرة واحدة أو حذف حسابك السحابي ونسخك الاحتياطية المتزامنة نهائيًا في أي وقت من **المرآب والإعدادات**.
 
+يمكنك أيضًا مراجعة [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog) أو طلب حذف الحساب والبيانات السحابية عبر الإنترنت من خلال [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog).
+
 ## 5. التحكم في التخزين المحلي وإمكانية نقل البيانات
 تحتفظ بملكية بياناتك بالكامل في جميع الأوقات:
 - صدّر واستورد ملفات CSV لـ Fuelio وCar Report وLubeLogger أو نسخًا احتياطية كاملة بصيغة JSON مباشرة من **المرآب والإعدادات**.

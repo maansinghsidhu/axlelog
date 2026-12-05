@@ -737,6 +737,8 @@
 
     <!-- Account & Legal Dialogs -->
     <string name="legal_privacy">Informativa sulla Privacy</string>
+    <string name="legal_privacy_portal">Apri Informativa sulla Privacy online</string>
+    <string name="legal_delete_account_portal">Portale Eliminazione Account</string>
     <string name="legal_terms">Termini di Servizio</string>
     <string name="legal_licenses">Licenze Open Source</string>
     <string name="dialog_logout_title">Uscire da AxleLog?</string>

@@ -16,6 +16,8 @@ Der Open-Source-Build `foss` (über F-Droid, IzzyOnDroid und GitHub Releases) de
 ## 4. Optionales Cloud-Backup (`play`-Variante)
 Die Anmeldung ist strikt freiwillig. Wenn du dich in der Google-Play-Version mit Google oder E-Mail anmeldest, werden ausschließlich Fahrzeugzusammenfassungen, Kraftstoff- und Service-Logs in deinem isolierten AxleLog-Cloudbereich (Auth-Tenant `axlelog-ywrox`, Firestore-Datenbank `axlelog`) gesichert. **VIN-Nummern werden niemals hochgeladen.** Du kannst dich jederzeit mit einem Tipp abmelden oder dein Cloud-Konto samt Backups dauerhaft unter **Garage & Einstellungen** löschen.
 
+Du kannst außerdem die [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog) einsehen oder die Löschung deines Kontos und der Cloud-Daten online über das [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog) beantragen.
+
 ## 5. Lokale Kontrolle & Datenportabilität
 Du behältst jederzeit die volle Kontrolle über deine Daten:
 - Exportiere und importiere Fuelio-, Car-Report- und LubeLogger-CSVs oder vollständige JSON-Backups direkt in **Garage & Einstellungen**.

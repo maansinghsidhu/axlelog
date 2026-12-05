@@ -81,9 +81,9 @@ data class GarageSettingsActions(
     val onCheckRemindersNow: () -> Unit,
     val onBuildBackupJson: suspend () -> String,
     val onRestoreBackupJson: (String) -> Unit,
-    val onBuildFuelCsv: suspend (Vehicle) -> String,
-    val onBuildServiceCsv: suspend (Vehicle) -> String,
-    val onImportCsv: (String, Vehicle) -> Unit,
+    val onBuildFuelCsv: suspend (String?) -> String,
+    val onBuildServiceCsv: suspend (String?) -> String,
+    val onImportCsv: (String, String?) -> Unit,
     val onExportResalePdf: () -> Unit,
     val onSyncCloud: (String) -> Unit,
     val onSignOut: () -> Unit,
@@ -152,19 +152,20 @@ private fun GarageSettingsContentHost(
 ) {
     var pendingExportKindName by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingExportVehicleId by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingCsvImportVehicleId by rememberSaveable { mutableStateOf<String?>(null) }
     var devPreviewExpanded by rememberSaveable { mutableStateOf(false) }
 
     val launchers =
         rememberSettingsLaunchers(
             context = context,
-            vehicles = uiState.vehicles,
-            activeVehicle = activeVehicle,
             getPendingKind = { pendingExportKindName },
             getPendingVehicleId = { pendingExportVehicleId },
-            clearPending = {
+            clearPendingExport = {
                 pendingExportKindName = null
                 pendingExportVehicleId = null
             },
+            getPendingCsvVehicleId = { pendingCsvImportVehicleId },
+            clearPendingCsv = { pendingCsvImportVehicleId = null },
             actions = actions,
         )
 
@@ -180,6 +181,10 @@ private fun GarageSettingsContentHost(
             pendingExportKindName = kind.name
             pendingExportVehicleId = vehId
             launchers.export(filename)
+        },
+        onQueueCsvImport = { vehId ->
+            pendingCsvImportVehicleId = vehId
+            launchers.importCsv.launch("*/*")
         },
         onRequestDeleteVehicle = onRequestDeleteVehicle,
         onRequestLogout = onRequestLogout,
@@ -200,24 +205,23 @@ private class SettingsLaunchers(
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun rememberSettingsLaunchers(
     context: Context,
-    vehicles: List<Vehicle>,
-    activeVehicle: Vehicle?,
     getPendingKind: () -> String?,
     getPendingVehicleId: () -> String?,
-    clearPending: () -> Unit,
+    clearPendingExport: () -> Unit,
+    getPendingCsvVehicleId: () -> String?,
+    clearPendingCsv: () -> Unit,
     actions: GarageSettingsActions,
 ): SettingsLaunchers {
     val export =
         rememberExportLauncher(
             context = context,
-            vehicles = vehicles,
-            activeVehicle = activeVehicle,
             getPendingKind = getPendingKind,
             getPendingVehicleId = getPendingVehicleId,
-            clearPending = clearPending,
+            clearPending = clearPendingExport,
             onBuildFuelCsv = actions.onBuildFuelCsv,
             onBuildServiceCsv = actions.onBuildServiceCsv,
             onBuildBackupJson = actions.onBuildBackupJson,
@@ -232,7 +236,8 @@ private fun rememberSettingsLaunchers(
     val importCsv =
         rememberCsvImportLauncher(
             context = context,
-            targetVehicle = activeVehicle ?: vehicles.firstOrNull(),
+            getPendingVehicleId = getPendingCsvVehicleId,
+            clearPending = clearPendingCsv,
             onImportCsv = actions.onImportCsv,
             onReportStatus = actions.onReportStatus,
         )
@@ -373,6 +378,7 @@ private fun SettingsListBody(
     devPreviewExpanded: Boolean,
     onToggleDevPreview: () -> Unit,
     onQueueExport: (PendingExportKind, String?, String) -> Unit,
+    onQueueCsvImport: (String?) -> Unit,
     onRequestDeleteVehicle: (Vehicle) -> Unit,
     onRequestLogout: () -> Unit,
     onRequestClearCache: () -> Unit,
@@ -439,6 +445,7 @@ private fun SettingsListBody(
                 actions = actions,
                 launchers = launchers,
                 onQueueExport = onQueueExport,
+                onQueueCsvImport = onQueueCsvImport,
                 onRequestClearCache = onRequestClearCache,
             )
         }
@@ -487,12 +494,13 @@ private fun DataAndPrivacyCardHost(
     actions: GarageSettingsActions,
     launchers: SettingsLaunchers,
     onQueueExport: (PendingExportKind, String?, String) -> Unit,
+    onQueueCsvImport: (String?) -> Unit,
     onRequestClearCache: () -> Unit,
 ) {
     DataAndPrivacyCard(
         activeVehicle = activeVehicle,
         isPro = isPro,
-        onImportCsv = { launchers.importCsv.launch("*/*") },
+        onImportCsv = { onQueueCsvImport(activeVehicle?.id) },
         onExportFuelCsv = { veh ->
             onQueueExport(
                 PendingExportKind.FUEL_CSV,
@@ -602,13 +610,11 @@ private fun launchFeedback(context: Context, onReportStatus: (String) -> Unit) {
 @Composable
 private fun rememberExportLauncher(
     context: Context,
-    vehicles: List<Vehicle>,
-    activeVehicle: Vehicle?,
     getPendingKind: () -> String?,
     getPendingVehicleId: () -> String?,
     clearPending: () -> Unit,
-    onBuildFuelCsv: suspend (Vehicle) -> String,
-    onBuildServiceCsv: suspend (Vehicle) -> String,
+    onBuildFuelCsv: suspend (String?) -> String,
+    onBuildServiceCsv: suspend (String?) -> String,
     onBuildBackupJson: suspend () -> String,
     onReportStatus: (String) -> Unit,
 ): (String) -> Unit {
@@ -620,12 +626,11 @@ private fun rememberExportLauncher(
             clearPending()
             if (uri != null && kindName != null) {
                 scope.launch {
-                    val target = vehicles.firstOrNull { it.id == vehicleId } ?: activeVehicle ?: vehicles.firstOrNull()
                     writeExportToUri(
                         context = context,
                         uri = uri,
                         kind = runCatching { PendingExportKind.valueOf(kindName) }.getOrNull(),
-                        targetVehicle = target,
+                        targetVehicleId = vehicleId,
                         onBuildFuelCsv = onBuildFuelCsv,
                         onBuildServiceCsv = onBuildServiceCsv,
                         onBuildBackupJson = onBuildBackupJson,
@@ -666,16 +671,19 @@ private fun rememberTextImportLauncher(
 @Composable
 private fun rememberCsvImportLauncher(
     context: Context,
-    targetVehicle: Vehicle?,
-    onImportCsv: (String, Vehicle) -> Unit,
+    getPendingVehicleId: () -> String?,
+    clearPending: () -> Unit,
+    onImportCsv: (String, String?) -> Unit,
     onReportStatus: (String) -> Unit,
 ): ManagedActivityResultLauncher<String, Uri?> {
     val scope = rememberCoroutineScope()
     return rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null && targetVehicle != null) {
+        val vehicleId = getPendingVehicleId()
+        clearPending()
+        if (uri != null) {
             scope.launch {
                 readUriText(context, uri)
-                    .onSuccess { text -> onImportCsv(text, targetVehicle) }
+                    .onSuccess { text -> onImportCsv(text, vehicleId) }
                     .onFailure { err ->
                         val reason = err.message ?: context.getString(R.string.settings_import_io_err)
                         onReportStatus(context.getString(R.string.settings_import_csv_err, reason))
@@ -690,17 +698,15 @@ private suspend fun writeExportToUri(
     context: Context,
     uri: Uri,
     kind: PendingExportKind?,
-    targetVehicle: Vehicle?,
-    onBuildFuelCsv: suspend (Vehicle) -> String,
-    onBuildServiceCsv: suspend (Vehicle) -> String,
+    targetVehicleId: String?,
+    onBuildFuelCsv: suspend (String?) -> String,
+    onBuildServiceCsv: suspend (String?) -> String,
     onBuildBackupJson: suspend () -> String,
 ): Result<Unit> = runCatching {
     val content =
         when (kind) {
-            PendingExportKind.FUEL_CSV ->
-                onBuildFuelCsv(requireNotNull(targetVehicle) { "No vehicle available for CSV export." })
-            PendingExportKind.SERVICE_CSV ->
-                onBuildServiceCsv(requireNotNull(targetVehicle) { "No vehicle available for CSV export." })
+            PendingExportKind.FUEL_CSV -> onBuildFuelCsv(targetVehicleId)
+            PendingExportKind.SERVICE_CSV -> onBuildServiceCsv(targetVehicleId)
             PendingExportKind.JSON_BACKUP -> onBuildBackupJson()
             null -> error("Export state lost.")
         }

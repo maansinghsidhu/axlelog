@@ -16,6 +16,8 @@ La compilación de código abierto `foss` (distribuida en F-Droid, IzzyOnDroid y
 ## 4. Copia de Seguridad en la Nube Opcional (Variante `play`)
 El inicio de sesión es estrictamente opcional. Si eliges iniciar sesión con Google o Correo electrónico en la versión de Google Play, solo se sincronizan los resúmenes de tus vehículos, registros de combustible y registros de servicio en tu espacio aislado en la nube de AxleLog (inquilino Auth `axlelog-ywrox`, base Firestore `axlelog`). **Los números VIN nunca se suben.** Puedes cerrar sesión con un toque o eliminar permanentemente tu cuenta en la nube y tus copias sincronizadas en cualquier momento desde **Garaje y Ajustes**.
 
+También puedes consultar la [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog) o solicitar en línea la eliminación de tu cuenta y datos en la nube mediante el [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog).
+
 ## 5. Control de Almacenamiento Local y Portabilidad de Datos
 Mantienes la propiedad total de tus datos en todo momento:
 - Exporta e importa archivos CSV de Fuelio, Car Report y LubeLogger o copias de seguridad JSON completas directamente desde **Garaje y Ajustes**.

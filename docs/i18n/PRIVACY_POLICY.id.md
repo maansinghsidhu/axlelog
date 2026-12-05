@@ -16,6 +16,8 @@ Build sumber terbuka `foss` (didistribusikan di F-Droid, IzzyOnDroid, dan GitHub
 ## 4. Cadangan Cloud Opsional (Varian `play`)
 Masuk ke akun bersifat sepenuhnya opsional. Jika Anda memilih masuk dengan Google atau Email pada build Google Play, hanya ringkasan kendaraan, log BBM, dan log servis Anda yang disinkronkan ke ruang kerja cloud AxleLog Anda yang terisolasi (tenant Auth `axlelog-ywrox`, database Firestore `axlelog`). **Nomor VIN tidak pernah diunggah.** Anda dapat keluar dengan satu ketukan atau menghapus akun cloud dan cadangan tersinkron secara permanen kapan saja dari **Garasi & Pengaturan**.
 
+Anda juga dapat meninjau [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#axlelog) atau mengajukan penghapusan akun dan data cloud secara daring melalui [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#axlelog).
+
 ## 5. Kontrol Penyimpanan Lokal & Portabilitas Data
 Anda tetap memiliki kepemilikan penuh atas data Anda setiap saat:
 - Ekspor dan impor CSV Fuelio, Car Report, dan LubeLogger atau cadangan JSON lengkap langsung dari **Garasi & Pengaturan**.

@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import io.appfactory.axlelog.data.preferences.UserPreferencesRepository
 import io.appfactory.axlelog.data.preferences.UserPreferencesSnapshot
 import io.appfactory.axlelog.data.repository.AxleLogRepository
-import io.appfactory.axlelog.domain.backup.ImportExportCodec
 import io.appfactory.axlelog.domain.model.EconomyDisplayUnit
 import io.appfactory.axlelog.domain.model.FuelLog
 import io.appfactory.axlelog.domain.model.ServiceLog
@@ -224,21 +223,21 @@ class GarageSettingsViewModel(
         }
     }
 
-    suspend fun buildFuelCsv(vehicle: Vehicle): String = withContext(Dispatchers.Default) {
-        ImportExportCodec.exportFuelLogsCsv(vehicle, uiState.value.fuelLogs)
+    suspend fun buildFuelCsv(vehicleId: String?): String = withContext(Dispatchers.Default) {
+        repository.exportFuelLogsCsv(vehicleId)
     }
 
-    suspend fun buildServiceCsv(vehicle: Vehicle): String = withContext(Dispatchers.Default) {
-        ImportExportCodec.exportServiceLogsCsv(vehicle, uiState.value.serviceLogs)
+    suspend fun buildServiceCsv(vehicleId: String?): String = withContext(Dispatchers.Default) {
+        repository.exportServiceLogsCsv(vehicleId)
     }
 
     fun reportStatus(message: String) {
         postMessage(message)
     }
 
-    fun importCsv(rawCsv: String, vehicle: Vehicle) {
+    fun importCsv(rawCsv: String, vehicleId: String?) {
         launchSafe("CSV import error") {
-            repository.importCsvIntoVehicle(rawCsv, vehicle, uiState.value.prefs.currencyCode)
+            repository.importCsvIntoVehicleId(rawCsv, vehicleId)
                 .onSuccess { res ->
                     postMessage(
                         "Imported ${res.fuelLogs.size} fill-ups & ${res.serviceLogs.size} " +
