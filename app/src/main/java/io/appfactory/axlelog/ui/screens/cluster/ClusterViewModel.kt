@@ -450,42 +450,38 @@ class ClusterViewModel(
         when (spec.kind) {
             PersistedSheetKind.NONE -> ClusterSheetState.None
             PersistedSheetKind.FUEL ->
-                if (spec.entityId == null) {
-                    ClusterSheetState.FuelEditor(null)
-                } else {
-                    computed.activeFuelLogs.firstOrNull { it.id == spec.entityId }
-                        ?.let { ClusterSheetState.FuelEditor(it) }
-                        ?: ClusterSheetState.None
+                resolveEntitySheet(spec.entityId, computed.activeFuelLogs, { it.id }) {
+                    ClusterSheetState.FuelEditor(it)
                 }
             PersistedSheetKind.SERVICE ->
-                if (spec.entityId == null) {
-                    ClusterSheetState.ServiceEditor(null)
-                } else {
-                    computed.activeServiceLogs.firstOrNull { it.id == spec.entityId }
-                        ?.let { ClusterSheetState.ServiceEditor(it) }
-                        ?: ClusterSheetState.None
+                resolveEntitySheet(spec.entityId, computed.activeServiceLogs, { it.id }) {
+                    ClusterSheetState.ServiceEditor(it)
                 }
             PersistedSheetKind.VEHICLE ->
-                if (spec.entityId == null) {
-                    ClusterSheetState.VehicleEditor(null)
-                } else {
-                    computed.visibleVehicles.firstOrNull { it.id == spec.entityId }
-                        ?.let { ClusterSheetState.VehicleEditor(it) }
-                        ?: ClusterSheetState.None
+                resolveEntitySheet(spec.entityId, computed.visibleVehicles, { it.id }) {
+                    ClusterSheetState.VehicleEditor(it)
                 }
             PersistedSheetKind.INTERVAL ->
-                if (spec.entityId == null) {
-                    ClusterSheetState.IntervalEditor(null)
-                } else {
-                    computed.activeIntervalRules.firstOrNull { it.id == spec.entityId }
-                        ?.let { ClusterSheetState.IntervalEditor(it) }
-                        ?: ClusterSheetState.None
+                resolveEntitySheet(spec.entityId, computed.activeIntervalRules, { it.id }) {
+                    ClusterSheetState.IntervalEditor(it)
                 }
             PersistedSheetKind.PRO_PREVIEW ->
                 ClusterSheetState.ProUpgradePreview(
                     featureTitle = spec.proTitle,
                     featureTitleRes = spec.proTitleRes,
                 )
+        }
+
+    private inline fun <T> resolveEntitySheet(
+        entityId: String?,
+        items: List<T>,
+        crossinline idOf: (T) -> String,
+        crossinline buildSheet: (T?) -> ClusterSheetState,
+    ): ClusterSheetState =
+        if (entityId == null) {
+            buildSheet(null)
+        } else {
+            items.firstOrNull { idOf(it) == entityId }?.let(buildSheet) ?: ClusterSheetState.None
         }
 
     private fun ClusterSheetState.toSpec(): SheetSpec = when (this) {

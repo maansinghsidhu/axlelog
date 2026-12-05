@@ -442,11 +442,13 @@ private fun FuelLiveDeltaCard(
             it in AxleLogBounds.MIN_FUEL_VOLUME..AxleLogBounds.MAX_FUEL_VOLUME
         }
     val delta = if (odo != null && lastOdometer.isFinite()) odo - lastOdometer else null
-    val canComputeEco = delta != null && delta > 0.5 && delta <= AxleLogBounds.MAX_ODOMETER && vol != null && fullTank
+    val validDelta = delta?.takeIf { it.isFinite() && it > 0.0 && it <= AxleLogBounds.MAX_ODOMETER }
+    val ecoDeltaReady = validDelta != null && validDelta > 0.5
+    val canComputeEco = ecoDeltaReady && vol != null && fullTank
     val estEco =
         if (canComputeEco) {
             FuelEconomyEngine.calculateEconomyValue(
-                distance = delta!!,
+                distance = validDelta!!,
                 odometerUnit = vehicle.odometerUnit,
                 liters = FuelEconomyEngine.toLiters(vol!!, volumeUnit),
                 kwh = FuelEconomyEngine.toKwh(vol, volumeUnit),
@@ -455,7 +457,7 @@ private fun FuelLiveDeltaCard(
         } else {
             null
         }
-    if (delta != null && delta.isFinite() && delta > 0.0 && delta <= AxleLogBounds.MAX_ODOMETER) {
+    if (validDelta != null) {
         val odoUnit = stringResource(vehicle.odometerUnit.shortLabelRes)
         val ecoLabel = stringResource(economyUnit.labelRes)
         Surface(
@@ -468,7 +470,7 @@ private fun FuelLiveDeltaCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = stringResource(R.string.sheet_fuel_trip_delta, delta.toInt(), odoUnit),
+                    text = stringResource(R.string.sheet_fuel_trip_delta, validDelta.toInt(), odoUnit),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )

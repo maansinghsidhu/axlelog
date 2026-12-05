@@ -34,45 +34,9 @@ object PredictiveAnalyticsEngine {
         fuelLogs: List<FuelLog>,
         serviceLogs: List<ServiceLog>,
     ): DrivingVelocityEstimate {
-        val points =
-            (
-                fuelLogs
-                    .filter {
-                        it.vehicleId == vehicle.id &&
-                            it.loggedAtMs >= 0L &&
-                            it.odometer.isFinite() &&
-                            it.odometer in 0.0..AxleLogBounds.MAX_ODOMETER
-                    }
-                    .map { it.loggedAtMs to it.odometer } +
-                    serviceLogs
-                        .filter {
-                            it.vehicleId == vehicle.id &&
-                                it.servicedAtMs >= 0L &&
-                                it.odometer.isFinite() &&
-                                it.odometer in 0.0..AxleLogBounds.MAX_ODOMETER
-                        }
-                        .map { it.servicedAtMs to it.odometer }
-                ).sortedBy { it.first }
-
-        if (points.size >= 2) {
-            val recent = if (points.size > 8) points.takeLast(8) else points
-            val spanDays = (recent.last().first - recent.first().first) / MILLIS_PER_DAY
-            val distDelta = recent.last().second - recent.first().second
-            if (spanDays.isFinite() && spanDays >= 3.0 && distDelta.isFinite() && distDelta > 0.0) {
-                val velocity = (distDelta / spanDays).coerceIn(1.0, 2_000.0)
-                val confidence =
-                    when {
-                        recent.size >= 5 && spanDays >= 30.0 -> ForecastConfidence.HIGH
-                        recent.size >= 3 && spanDays >= 10.0 -> ForecastConfidence.MEDIUM
-                        else -> ForecastConfidence.LOW
-                    }
-                return DrivingVelocityEstimate(
-                    distancePerDay = velocity,
-                    sampleSpanDays = spanDays,
-                    confidence = confidence,
-                )
-            }
-        }
+        val points = collectOdometerPoints(vehicle.id, fuelLogs, serviceLogs)
+        val estimate = computeVelocityFromPoints(points)
+        if (estimate != null) return estimate
 
         val fallback =
             if (vehicle.odometerUnit == OdometerUnit.MI) DEFAULT_MI_PER_DAY else DEFAULT_KM_PER_DAY
@@ -80,6 +44,48 @@ object PredictiveAnalyticsEngine {
             distancePerDay = fallback,
             sampleSpanDays = 0.0,
             confidence = ForecastConfidence.LOW,
+        )
+    }
+
+    private fun collectOdometerPoints(
+        vehicleId: String,
+        fuelLogs: List<FuelLog>,
+        serviceLogs: List<ServiceLog>,
+    ): List<Pair<Long, Double>> {
+        val fuelPoints =
+            fuelLogs
+                .filter { it.vehicleId == vehicleId && isValidPoint(it.loggedAtMs, it.odometer) }
+                .map { it.loggedAtMs to it.odometer }
+        val servicePoints =
+            serviceLogs
+                .filter { it.vehicleId == vehicleId && isValidPoint(it.servicedAtMs, it.odometer) }
+                .map { it.servicedAtMs to it.odometer }
+        return (fuelPoints + servicePoints).sortedBy { it.first }
+    }
+
+    private fun isValidPoint(timestampMs: Long, odometer: Double): Boolean =
+        timestampMs >= 0L && odometer.isFinite() && odometer in 0.0..AxleLogBounds.MAX_ODOMETER
+
+    private fun computeVelocityFromPoints(points: List<Pair<Long, Double>>): DrivingVelocityEstimate? {
+        if (points.size < 2) return null
+        val recent = if (points.size > 8) points.takeLast(8) else points
+        val spanDays = (recent.last().first - recent.first().first) / MILLIS_PER_DAY
+        val distDelta = recent.last().second - recent.first().second
+        val validSpan = spanDays.isFinite() && spanDays >= 3.0
+        val validDelta = distDelta.isFinite() && distDelta > 0.0
+        if (!validSpan || !validDelta) return null
+
+        val velocity = (distDelta / spanDays).coerceIn(1.0, 2_000.0)
+        val confidence =
+            when {
+                recent.size >= 5 && spanDays >= 30.0 -> ForecastConfidence.HIGH
+                recent.size >= 3 && spanDays >= 10.0 -> ForecastConfidence.MEDIUM
+                else -> ForecastConfidence.LOW
+            }
+        return DrivingVelocityEstimate(
+            distancePerDay = velocity,
+            sampleSpanDays = spanDays,
+            confidence = confidence,
         )
     }
 
@@ -143,63 +149,84 @@ object PredictiveAnalyticsEngine {
     ): List<EconomyAnomaly> {
         val segments = fuelSummary.segments
         if (segments.size < 3) return emptyList()
+        return (2 until segments.size)
+            .mapNotNull { index ->
+                evaluateSegmentAnomaly(fuelSummary, index, moderateDropRatio, severeDropRatio)
+            }
+            .reversed()
+    }
 
-        val anomalies = mutableListOf<EconomyAnomaly>()
-        val higherIsBetter = fuelSummary.economyUnit.higherIsBetter
+    private fun evaluateSegmentAnomaly(
+        fuelSummary: FuelSummary,
+        index: Int,
+        moderateDropRatio: Double,
+        severeDropRatio: Double,
+    ): EconomyAnomaly? {
+        val segments = fuelSummary.segments
+        val current = segments[index]
+        val currentValid = current.economyValue.isFinite() && current.economyValue > 0.0
+        val baseline =
+            if (currentValid) {
+                median(
+                    segments
+                        .subList(maxOf(0, index - 5), index)
+                        .map { it.economyValue }
+                        .filter { it.isFinite() && it > 0.0 }
+                        .sorted(),
+                )
+            } else {
+                0.0
+            }
+        val dropRatio = computeDropRatio(current.economyValue, baseline, fuelSummary.economyUnit.higherIsBetter)
+        return if (dropRatio != null && dropRatio >= moderateDropRatio) {
+            val severity =
+                if (dropRatio >= severeDropRatio) {
+                    AnomalySeverity.SEVERE_DROP
+                } else {
+                    AnomalySeverity.MODERATE_DROP
+                }
+            EconomyAnomaly(
+                segment = current,
+                baselineEconomy = baseline,
+                percentDrop = dropRatio * 100.0,
+                severity = severity,
+                suspectedCauses = suspectedAnomalyCauses(fuelSummary.economyUnit.isElectric),
+            )
+        } else {
+            null
+        }
+    }
 
-        for (index in 2 until segments.size) {
-            val current = segments[index]
-            if (!current.economyValue.isFinite() || current.economyValue <= 0.0) continue
-            val window =
-                segments
-                    .subList(maxOf(0, index - 5), index)
-                    .map { it.economyValue }
-                    .filter { it.isFinite() && it > 0.0 }
-                    .sorted()
-            val baseline = median(window)
-            if (!baseline.isFinite() || baseline <= 0.0) continue
-
-            val dropRatio =
+    private fun computeDropRatio(currentVal: Double, baseline: Double, higherIsBetter: Boolean): Double? {
+        val validBaseline = baseline.isFinite() && baseline > 0.0
+        val ratio =
+            if (validBaseline) {
                 if (higherIsBetter) {
-                    (baseline - current.economyValue) / baseline
+                    (baseline - currentVal) / baseline
                 } else {
                     // For L/100km or kWh/100km, higher consumption means worse efficiency.
-                    (current.economyValue - baseline) / baseline
+                    (currentVal - baseline) / baseline
                 }
-
-            if (dropRatio.isFinite() && dropRatio >= moderateDropRatio) {
-                val severity =
-                    if (dropRatio >= severeDropRatio) {
-                        AnomalySeverity.SEVERE_DROP
-                    } else {
-                        AnomalySeverity.MODERATE_DROP
-                    }
-                val causes =
-                    if (fuelSummary.economyUnit.isElectric) {
-                        listOf(
-                            "Cold ambient temp / cabin HVAC load",
-                            "Under-inflated tires (+rolling resistance)",
-                            "Roof rack / highway speed spike",
-                        )
-                    } else {
-                        listOf(
-                            "Low tire pressure or dragging brake caliper",
-                            "Clogged engine air filter or fouled spark plugs",
-                            "O2 / MAF sensor drift or winter fuel blend",
-                        )
-                    }
-                anomalies +=
-                    EconomyAnomaly(
-                        segment = current,
-                        baselineEconomy = baseline,
-                        percentDrop = dropRatio * 100.0,
-                        severity = severity,
-                        suspectedCauses = causes,
-                    )
+            } else {
+                Double.NaN
             }
-        }
-        return anomalies.reversed()
+        return ratio.takeIf { it.isFinite() }
     }
+
+    private fun suspectedAnomalyCauses(isElectric: Boolean): List<String> =
+        if (isElectric) {
+            listOf(
+                "Cold ambient temp / cabin HVAC load",
+                "Under-inflated tires (+rolling resistance)",
+                "Roof rack / highway speed spike",
+            )
+        } else {
+            listOf(
+                "Low tire pressure or dragging brake caliper",
+                "Clogged engine air filter or fouled spark plugs",
+                "O2 / MAF sensor drift or winter fuel blend",
+            )
+        }
 
     private fun median(sorted: List<Double>): Double {
         if (sorted.isEmpty()) return 0.0

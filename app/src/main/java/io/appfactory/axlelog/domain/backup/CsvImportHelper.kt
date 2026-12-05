@@ -29,7 +29,7 @@ internal object CsvImportHelper {
 
     fun importCsv(rawCsv: String, targetVehicle: Vehicle, defaultCurrency: String): CsvImportResult {
         val cleanCsv = rawCsv.removePrefix("\uFEFF")
-        val records = splitCsvRecords(cleanCsv)
+        val records = CsvRecordSplitter.split(cleanCsv)
         require(records.isNotEmpty()) { "CSV input is empty." }
 
         val state = ImportState()
@@ -45,81 +45,6 @@ internal object CsvImportHelper {
             serviceLogs = state.serviceLogs,
             skippedRows = state.skipped,
         )
-    }
-
-    private const val MAX_CSV_RECORDS = 50_000
-    private const val MAX_RECORD_CHARS = 8_192
-    private const val MAX_QUOTED_NEWLINES = 20
-
-    private fun splitCsvRecords(raw: String): List<String> {
-        val records = mutableListOf<String>()
-        val current = StringBuilder()
-        var inQuotes = false
-        var quotedNewlines = 0
-        var recoveryStreamIdx = -1
-        var recoveryBufLen = 0
-        var i = 0
-        while (i < raw.length && records.size < MAX_CSV_RECORDS) {
-            val ch = raw[i]
-            val next = raw.getOrNull(i + 1)
-            when {
-                ch == '"' -> {
-                    if (current.length < MAX_RECORD_CHARS) current.append(ch)
-                    if (inQuotes && next == '"') {
-                        if (current.length < MAX_RECORD_CHARS) current.append('"')
-                        i++
-                    } else {
-                        inQuotes = !inQuotes
-                        if (!inQuotes) {
-                            quotedNewlines = 0
-                            recoveryStreamIdx = -1
-                        }
-                    }
-                }
-                !inQuotes && (ch == '\n' || ch == '\r') -> {
-                    flushRecord(current, records)
-                    if (ch == '\r' && next == '\n') i++
-                }
-                inQuotes && (ch == '\n' || ch == '\r') -> {
-                    val afterNewline = if (ch == '\r' && next == '\n') i + 2 else i + 1
-                    if (quotedNewlines == 0) {
-                        recoveryStreamIdx = afterNewline
-                        recoveryBufLen = current.length
-                    }
-                    quotedNewlines++
-                    if (quotedNewlines > MAX_QUOTED_NEWLINES || current.length >= MAX_RECORD_CHARS) {
-                        current.setLength(recoveryBufLen.coerceAtMost(current.length))
-                        flushRecord(current, records)
-                        inQuotes = false
-                        quotedNewlines = 0
-                        i = recoveryStreamIdx
-                        recoveryStreamIdx = -1
-                        continue
-                    }
-                    if (ch == '\r' && next == '\n') i++
-                    if (current.length < MAX_RECORD_CHARS) current.append('\n')
-                }
-                else -> if (current.length < MAX_RECORD_CHARS) current.append(ch)
-            }
-            i++
-        }
-        if (inQuotes && recoveryStreamIdx >= 0 && records.size < MAX_CSV_RECORDS) {
-            current.setLength(recoveryBufLen.coerceAtMost(current.length))
-            flushRecord(current, records)
-            for (rec in splitCsvRecords(raw.substring(recoveryStreamIdx))) {
-                if (records.size >= MAX_CSV_RECORDS) break
-                records += rec
-            }
-        } else {
-            flushRecord(current, records)
-        }
-        return records
-    }
-
-    private fun flushRecord(current: StringBuilder, records: MutableList<String>) {
-        val trimmed = current.toString().trim()
-        if (trimmed.isNotEmpty()) records += trimmed
-        current.clear()
     }
 
     private fun processLine(line: String, state: ImportState, vehicle: Vehicle, defaultCurrency: String) {
@@ -333,11 +258,9 @@ private fun parseServiceRow(row: Map<String, String>, vehicle: Vehicle, defaultC
     )
 }
 
-private fun parseCostCents(raw: String?): Int? {
-    val value = parseDoubleFlexible(raw) ?: return null
-    if (value < 0.0 || value * 100.0 > Int.MAX_VALUE) return null
-    return (value * 100.0).roundToInt().coerceAtLeast(0)
-}
+private fun parseCostCents(raw: String?): Int? = parseDoubleFlexible(raw)
+    ?.takeIf { it >= 0.0 && it * 100.0 <= Int.MAX_VALUE }
+    ?.let { (it * 100.0).roundToInt().coerceAtLeast(0) }
 
 private fun findByPrefix(
     row: Map<String, String>,

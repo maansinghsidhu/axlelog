@@ -104,36 +104,10 @@ class P0ValidationAndRecoveryTest {
     }
 
     @Test
-    fun decodeBackupJson_rejectsOversizedStringsInvalidIntervalsAndExtremeNumbers() {
-        val baseFuel =
-            FuelLog(
-                id = "fl-1",
-                vehicleId = sampleVehicle.id,
-                loggedAtMs = 1_740_000_000_000L,
-                odometer = 15_100.0,
-                volume = 12.0,
-                volumeUnit = VolumeUnit.GAL_US,
-            )
-        val baseService =
-            ServiceLog(
-                id = "sl-1",
-                vehicleId = sampleVehicle.id,
-                serviceType = ServiceType.OIL_CHANGE,
-                title = "Oil",
-                servicedAtMs = 1_740_000_000_000L,
-                odometer = 15_000.0,
-            )
-        val baseRule =
-            ServiceIntervalRule(
-                id = "r-1",
-                vehicleId = sampleVehicle.id,
-                serviceType = ServiceType.OIL_CHANGE,
-                title = "Oil",
-                intervalDistance = 5_000.0,
-                intervalMonths = 6,
-            )
+    fun decodeBackupJson_rejectsOversizedStringsAndNegativeTimestamps() {
+        val baseFuel = sampleFuelLog()
+        val baseService = sampleServiceLog()
 
-        // Oversized notes (> 2000 chars)
         val hugeNotesJson =
             ImportExportCodec.encodeBackupJson(
                 vehicles = listOf(sampleVehicle.copy(notes = "a".repeat(2_001))),
@@ -143,7 +117,6 @@ class P0ValidationAndRecoveryTest {
             )
         assertTrue(ImportExportCodec.decodeBackupJson(hugeNotesJson).isFailure)
 
-        // Oversized service title (> 120 chars)
         val hugeTitleJson =
             ImportExportCodec.encodeBackupJson(
                 vehicles = listOf(sampleVehicle),
@@ -153,7 +126,21 @@ class P0ValidationAndRecoveryTest {
             )
         assertTrue(ImportExportCodec.decodeBackupJson(hugeTitleJson).isFailure)
 
-        // Invalid intervals: 0 months, > 600 months, both null
+        val negativeTsJson =
+            ImportExportCodec.encodeBackupJson(
+                vehicles = listOf(sampleVehicle),
+                fuelLogs = listOf(baseFuel.copy(loggedAtMs = -1L)),
+                serviceLogs = emptyList(),
+                intervalRules = emptyList(),
+            )
+        assertTrue(ImportExportCodec.decodeBackupJson(negativeTsJson).isFailure)
+    }
+
+    @Test
+    fun decodeBackupJson_rejectsInvalidIntervalsAndExtremeNumbers() {
+        val baseFuel = sampleFuelLog()
+        val baseRule = sampleIntervalRule()
+
         listOf(
             baseRule.copy(intervalMonths = 0),
             baseRule.copy(intervalMonths = -3),
@@ -171,17 +158,6 @@ class P0ValidationAndRecoveryTest {
             assertTrue(ImportExportCodec.decodeBackupJson(badRuleJson).isFailure)
         }
 
-        // Negative timestamps
-        val negativeTsJson =
-            ImportExportCodec.encodeBackupJson(
-                vehicles = listOf(sampleVehicle),
-                fuelLogs = listOf(baseFuel.copy(loggedAtMs = -1L)),
-                serviceLogs = emptyList(),
-                intervalRules = emptyList(),
-            )
-        assertTrue(ImportExportCodec.decodeBackupJson(negativeTsJson).isFailure)
-
-        // Huge / tiny numbers (1e300 / 1e-300)
         listOf(
             baseFuel.copy(odometer = 1e300),
             baseFuel.copy(volume = 1e300),
@@ -197,6 +173,33 @@ class P0ValidationAndRecoveryTest {
             assertTrue(ImportExportCodec.decodeBackupJson(badFuelJson).isFailure)
         }
     }
+
+    private fun sampleFuelLog() = FuelLog(
+        id = "fl-1",
+        vehicleId = sampleVehicle.id,
+        loggedAtMs = 1_740_000_000_000L,
+        odometer = 15_100.0,
+        volume = 12.0,
+        volumeUnit = VolumeUnit.GAL_US,
+    )
+
+    private fun sampleServiceLog() = ServiceLog(
+        id = "sl-1",
+        vehicleId = sampleVehicle.id,
+        serviceType = ServiceType.OIL_CHANGE,
+        title = "Oil",
+        servicedAtMs = 1_740_000_000_000L,
+        odometer = 15_000.0,
+    )
+
+    private fun sampleIntervalRule() = ServiceIntervalRule(
+        id = "r-1",
+        vehicleId = sampleVehicle.id,
+        serviceType = ServiceType.OIL_CHANGE,
+        title = "Oil",
+        intervalDistance = 5_000.0,
+        intervalMonths = 6,
+    )
 
     @Test
     fun predictiveAnalytics_boundsHugeAndNegativeRemainingDistancesWithoutOverflow() {
