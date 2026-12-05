@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.BuildConfig
 import io.appfactory.axlelog.R
 
 /**
@@ -113,16 +114,18 @@ private fun ProPreviewSheetContent(
             subtitle = stringResource(R.string.pro_bullet_pdf_sub),
         )
         Spacer(modifier = Modifier.height(4.dp))
-        Button(
-            onClick = {
-                onEnableProPreview()
-                onDismiss()
-            },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
-        ) {
-            Text(
-                stringResource(if (isProActive) R.string.pro_sheet_btn_active else R.string.pro_sheet_btn_try),
-            )
+        if (BuildConfig.DEBUG) {
+            Button(
+                onClick = {
+                    onEnableProPreview()
+                    onDismiss()
+                },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+            ) {
+                Text(
+                    stringResource(if (isProActive) R.string.pro_sheet_btn_active else R.string.pro_sheet_btn_try),
+                )
+            }
         }
         OutlinedButton(
             onClick = {

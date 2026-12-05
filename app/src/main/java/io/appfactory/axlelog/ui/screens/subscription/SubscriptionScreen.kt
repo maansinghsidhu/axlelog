@@ -50,6 +50,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.axlelog.BuildConfig
 import io.appfactory.axlelog.R
 import io.appfactory.axlelog.platform.AppTier
 import io.appfactory.axlelog.ui.components.AxleLogBrandEmblem
@@ -188,22 +189,24 @@ private fun SubscriptionActionsSection(
 ) {
     val context = LocalContext.current
     val selectedTitle = stringResource(selectedPlan.titleRes)
-    Button(
-        onClick = { onUpgradeSelected(selectedPlan) },
-        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-    ) {
-        Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text =
-            when {
-                currentTier == AppTier.PRO -> stringResource(R.string.sub_btn_pro_active)
-                isBillingLive -> stringResource(R.string.sub_btn_upgrade_live, selectedTitle, selectedPlan.price)
-                else -> stringResource(R.string.sub_btn_try_free)
-            },
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+    if (isBillingLive || BuildConfig.DEBUG) {
+        Button(
+            onClick = { onUpgradeSelected(selectedPlan) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+        ) {
+            Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text =
+                when {
+                    currentTier == AppTier.PRO -> stringResource(R.string.sub_btn_pro_active)
+                    isBillingLive -> stringResource(R.string.sub_btn_upgrade_live, selectedTitle, selectedPlan.price)
+                    else -> stringResource(R.string.sub_btn_try_free)
+                },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 
     if (!isFossBuild) {
