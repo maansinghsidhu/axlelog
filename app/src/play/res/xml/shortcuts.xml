@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="log_fill_up"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_axlelog"
+        android:shortcutShortLabel="@string/shortcut_fuel_short"
+        android:shortcutLongLabel="@string/shortcut_fuel_long">
+        <intent
+            android:action="io.appfactory.axlelog.action.LOG_FUEL"
+            android:targetClass="io.appfactory.axlelog.MainActivity"
+            android:targetPackage="com.axlelog" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="log_service"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_axlelog"
+        android:shortcutShortLabel="@string/shortcut_service_short"
+        android:shortcutLongLabel="@string/shortcut_service_long">
+        <intent
+            android:action="io.appfactory.axlelog.action.LOG_SERVICE"
+            android:targetClass="io.appfactory.axlelog.MainActivity"
+            android:targetPackage="com.axlelog" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="warning_lights"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_axlelog"
+        android:shortcutShortLabel="@string/shortcut_lights_short"
+        android:shortcutLongLabel="@string/shortcut_lights_long">
+        <intent
+            android:action="io.appfactory.axlelog.action.WARNING_LIGHTS"
+            android:targetClass="io.appfactory.axlelog.MainActivity"
+            android:targetPackage="com.axlelog" />
+    </shortcut>
+</shortcuts>
