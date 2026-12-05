@@ -67,26 +67,29 @@ object PredictiveAnalyticsEngine {
         timestampMs >= 0L && odometer.isFinite() && odometer in 0.0..AxleLogBounds.MAX_ODOMETER
 
     private fun computeVelocityFromPoints(points: List<Pair<Long, Double>>): DrivingVelocityEstimate? {
-        if (points.size < 2) return null
-        val recent = if (points.size > 8) points.takeLast(8) else points
-        val spanDays = (recent.last().first - recent.first().first) / MILLIS_PER_DAY
-        val distDelta = recent.last().second - recent.first().second
-        val validSpan = spanDays.isFinite() && spanDays >= 3.0
-        val validDelta = distDelta.isFinite() && distDelta > 0.0
-        if (!validSpan || !validDelta) return null
-
-        val velocity = (distDelta / spanDays).coerceIn(1.0, 2_000.0)
-        val confidence =
-            when {
-                recent.size >= 5 && spanDays >= 30.0 -> ForecastConfidence.HIGH
-                recent.size >= 3 && spanDays >= 10.0 -> ForecastConfidence.MEDIUM
-                else -> ForecastConfidence.LOW
+        var result: DrivingVelocityEstimate? = null
+        if (points.size >= 2) {
+            val recent = if (points.size > 8) points.takeLast(8) else points
+            val spanDays = (recent.last().first - recent.first().first) / MILLIS_PER_DAY
+            val distDelta = recent.last().second - recent.first().second
+            val validSpan = spanDays.isFinite() && spanDays >= 3.0
+            val validDelta = distDelta.isFinite() && distDelta > 0.0
+            if (validSpan && validDelta) {
+                val velocity = (distDelta / spanDays).coerceIn(1.0, 2_000.0)
+                val confidence =
+                    when {
+                        recent.size >= 5 && spanDays >= 30.0 -> ForecastConfidence.HIGH
+                        recent.size >= 3 && spanDays >= 10.0 -> ForecastConfidence.MEDIUM
+                        else -> ForecastConfidence.LOW
+                    }
+                result = DrivingVelocityEstimate(
+                    distancePerDay = velocity,
+                    sampleSpanDays = spanDays,
+                    confidence = confidence,
+                )
             }
-        return DrivingVelocityEstimate(
-            distancePerDay = velocity,
-            sampleSpanDays = spanDays,
-            confidence = confidence,
-        )
+        }
+        return result
     }
 
     fun forecastServiceDates(
