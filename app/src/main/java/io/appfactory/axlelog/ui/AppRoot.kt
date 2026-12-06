@@ -297,19 +297,19 @@ private fun AppRootSideEffects(
     }
     LaunchedEffect(clusterState.statusMessage) {
         clusterState.statusMessage?.let {
-            snackbarHostState.showSnackbar(it)
+            snackbarHostState.showSnackbar(it.resolve(context))
             clusterVm.clearStatusMessage()
         }
     }
     LaunchedEffect(guideState.feedbackMessage) {
         guideState.feedbackMessage?.let {
-            snackbarHostState.showSnackbar(it)
+            snackbarHostState.showSnackbar(it.resolve(context))
             guideVm.clearFeedback()
         }
     }
     LaunchedEffect(settingsState.statusMessage) {
         settingsState.statusMessage?.let {
-            snackbarHostState.showSnackbar(it)
+            snackbarHostState.showSnackbar(it.resolve(context))
             settingsVm.clearStatusMessage()
         }
     }

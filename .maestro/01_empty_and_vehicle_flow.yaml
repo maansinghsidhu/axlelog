@@ -1,0 +1,71 @@
+appId: io.appfactory.axlelog
+---
+- launchApp:
+    clearState: true
+- assertVisible: "AxleLog"
+- assertVisible: "Add Your First Vehicle"
+- assertVisible: "Load Demo Garage (Outback + EV)"
+- takeScreenshot: 01_cluster_empty_landing
+
+# 1. Create custom vehicle from empty landing
+- tapOn: "Add Your First Vehicle"
+- assertVisible: "Add Vehicle"
+- takeScreenshot: 02_vehicle_editor_sheet
+- tapOn: "Display Name *"
+- inputText: "2021 Mazda CX-5"
+- hideKeyboard
+- tapOn: "SUV / Crossover"
+- scrollUntilVisible:
+    element:
+      text: "Save Vehicle"
+    direction: DOWN
+- tapOn: "Save Vehicle"
+- assertVisible: "2021 Mazda CX-5"
+- takeScreenshot: 03_cluster_custom_vehicle_saved
+
+# 2. Add a second vehicle via "+ Vehicle" button on Cluster
+- tapOn: "Vehicle"
+- assertVisible: "Add Vehicle"
+- tapOn: "Display Name *"
+- inputText: "2024 Model 3"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      text: "Battery EV"
+    direction: DOWN
+- tapOn: "Battery EV"
+- scrollUntilVisible:
+    element:
+      text: "Save Vehicle"
+    direction: DOWN
+- tapOn: "Save Vehicle"
+- assertVisible: "2024 Model 3"
+- takeScreenshot: 04_cluster_second_vehicle_added
+
+# 3. Edit & delete custom vehicles in Garage Fleet
+- tapOn: "Garage"
+- assertVisible: "2 VEHICLES"
+- takeScreenshot: 05_garage_fleet_two_vehicles
+- scrollUntilVisible:
+    element:
+      text: "2021 Mazda CX-5"
+    direction: DOWN
+- tapOn: "Edit 2021 Mazda CX-5"
+- assertVisible: "Edit Vehicle"
+- tapOn: "Clear name"
+- tapOn: "Display Name *"
+- inputText: "2021 Mazda CX-5 Turbo"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      text: "Update Vehicle"
+    direction: DOWN
+- tapOn: "Update Vehicle"
+- assertVisible: "2021 Mazda CX-5 Turbo"
+- takeScreenshot: 06_garage_vehicle_edited
+
+- tapOn: "Delete 2021 Mazda CX-5 Turbo"
+- assertVisible: "Delete 2021 Mazda CX-5 Turbo?"
+- tapOn: "Delete Vehicle"
+- assertVisible: "1 VEHICLE"
+- takeScreenshot: 07_garage_vehicle_deleted

@@ -322,8 +322,14 @@ private fun OcrResultPreviewCard(result: OcrParseResult, currencyCode: String, o
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                val engineLabel =
+                    when {
+                        result.engineName.contains("Local Contrast") -> stringResource(R.string.ocr_engine_foss)
+                        result.engineName.isNotEmpty() -> result.engineName
+                        else -> stringResource(R.string.ocr_engine_fallback)
+                    }
                 Text(
-                    text = result.engineName.ifEmpty { stringResource(R.string.ocr_engine_fallback) },
+                    text = engineLabel,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )

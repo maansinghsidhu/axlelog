@@ -58,6 +58,7 @@ import io.appfactory.axlelog.ui.components.FuelEconomyTelemetryChart
 import io.appfactory.axlelog.ui.components.OdometerDrumDisplay
 import io.appfactory.axlelog.ui.components.SectionHeaderTag
 import io.appfactory.axlelog.ui.components.ServiceWearGaugeArc
+import io.appfactory.axlelog.ui.localizedTitle
 import io.appfactory.axlelog.ui.theme.LocalClusterColors
 import io.appfactory.axlelog.ui.theme.TelemetryMetricStyle
 import io.appfactory.axlelog.ui.theme.TelemetrySmallStyle
@@ -236,7 +237,7 @@ private fun HeroClusterCard(
     val unitShort = stringResource(v.odometerUnit.shortLabelRes)
     val costPerDist =
         fuel.costPerDistanceCents?.let { cents ->
-            "$currencyCode ${String.format(Locale.US, "%.2f", cents / 100.0)}/$unitShort"
+            "\u2066$currencyCode ${String.format(Locale.US, "%.2f", cents / 100.0)}/$unitShort\u2069"
         } ?: "—"
 
     Surface(
@@ -437,7 +438,7 @@ private fun PredictiveProContent(snapshot: VehicleTelemetrySnapshot) {
     topForecast?.let { fc ->
         val dateStr = ImportExportCodec.formatIsoDate(fc.projectedDueDateMs!!)
         Text(
-            text = stringResource(R.string.cluster_next_forecast, fc.dueSummary.rule.title, dateStr),
+            text = stringResource(R.string.cluster_next_forecast, fc.dueSummary.rule.localizedTitle(), dateStr),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

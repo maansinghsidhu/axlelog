@@ -138,7 +138,7 @@
     <string name="cluster_predictive_feature_title">محرك التنبؤ بالصيانة وشذوذ الاستهلاك</string>
     <string name="cluster_predictive_title">القياس التنبؤي ورادار الشذوذ</string>
     <string name="cluster_badge_pro_active">PRO مُفعّل</string>
-    <string name="cluster_predictive_locked_desc" formatted="false">فعّل معاينة Pro في الإعدادات لعرض رسوم خط الأساس، واكتشاف انخفاض الكفاءة &gt;=15%، والتنبؤ بمواعيد الصيانة من معدل قيادتك اليومي.</string>
+    <string name="cluster_predictive_locked_desc" formatted="false">فعّل معاينة Pro في الإعدادات لعرض رسوم خط الأساس، واكتشاف انخفاض الكفاءة ⁦≥15%⁩، والتنبؤ بمواعيد الصيانة من معدل قيادتك اليومي.</string>
     <string name="cluster_btn_preview_predictive">معاينة التحليلات التنبؤية</string>
     <string name="cluster_driving_pace">معدل القيادة: %1$s %2$s/يوم (ثقة %3$s)</string>
     <string name="cluster_next_forecast">التوقع التالي: %1$s متوقع حول %2$s</string>
@@ -238,7 +238,7 @@
     <string name="wl_oil_pressure_cause_3">عطل حساس الضغط</string>
 
     <string name="wl_coolant_temp_name">ارتفاع حرارة سائل التبريد</string>
-    <string name="wl_coolant_temp_meaning">سخونة زائدة لسائل التبريد (&gt;115°C / 240°F)؛ خطر التواء رأس المحرك.</string>
+    <string name="wl_coolant_temp_meaning">سخونة زائدة لسائل التبريد (⁦&gt;115°C / 240°F⁩)؛ خطر التواء رأس المحرك.</string>
     <string name="wl_coolant_temp_action">أطفئ التكييف، شغّل التدفئة على الأقصى، توقف بأمان؛ لا تفتح غطاء الرديتر ساخنًا أبدًا.</string>
     <string name="wl_coolant_temp_cause_1">انفجار خرطوم التبريد</string>
     <string name="wl_coolant_temp_cause_2">ثرموستات عالق مغلقًا</string>
@@ -301,7 +301,7 @@
     <string name="wl_abs_fault_cause_3">انخفاض جهد البطارية</string>
 
     <string name="wl_tpms_tire_name">انخفاض ضغط الإطارات (TPMS)</string>
-    <string name="wl_tpms_tire_meaning" formatted="false">ضغط الإطار أقل بنسبة &gt;=25% من المواصفة الباردة أو نفدت بطارية الحساس.</string>
+    <string name="wl_tpms_tire_meaning" formatted="false">ضغط الإطار أقل بنسبة ⁦≥25%⁩ من المواصفة الباردة أو نفدت بطارية الحساس.</string>
     <string name="wl_tpms_tire_action">افحص الإطارات الـ 4 + الاحتياطي بمقياس؛ الوميض ثم الثبات يعني تلف الحساس.</string>
     <string name="wl_tpms_tire_cause_1">ثقب بطيء بمسمار</string>
     <string name="wl_tpms_tire_cause_2">انخفاض الضغط في الطقس البارد</string>
@@ -316,7 +316,7 @@
 
     <string name="wl_dpf_regen_name">مرشح سخام الديزل DPF</string>
     <string name="wl_dpf_regen_meaning">مرشح جسيمات الديزل يحتاج لتجديد بالحرق على الطريق السريع.</string>
-    <string name="wl_dpf_regen_action">قد بسرعة ثابتة &gt;45 ميل/س أو 70 كم/س لمدة 20–30 دقيقة؛ تجنب التوقف مع تشغيل المحرك.</string>
+    <string name="wl_dpf_regen_action">قد بسرعة ثابتة أكثر من 45 ميل/س أو 70 كم/س لمدة 20–30 دقيقة؛ تجنب التوقف مع تشغيل المحرك.</string>
     <string name="wl_dpf_regen_cause_1">كثرة الرحلات القصيرة بالمدينة</string>
     <string name="wl_dpf_regen_cause_2">خرطوم ضغط العادم</string>
     <string name="wl_dpf_regen_cause_3">انخفاض حرارة غاز العادم</string>
@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">إضافة مركبة</string>
     <string name="vehicle_sheet_edit">تعديل المركبة</string>
     <string name="vehicle_sheet_sub">محفوظ محليًا دون إنترنت · مرآب غير محدود</string>
+    <string name="vehicle_cd_clear_name">مسح الاسم</string>
     <string name="vehicle_label_name">اسم العرض *</string>
     <string name="vehicle_placeholder_name">مثال: 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">حفظ المركبة</string>
@@ -585,7 +586,7 @@
     <string name="pro_bullet_ocr_title">قراءة العداد والمضخة OCR على الجهاز</string>
     <string name="pro_bullet_ocr_sub">استخرج المسافة والكمية والتكلفة الإجمالية دون إنترنت عبر CameraX والتعرف المحلي.</string>
     <string name="pro_bullet_pred_title">محرك التنبؤ بالصيانة وشذوذ الكفاءة</string>
-    <string name="pro_bullet_pred_sub" formatted="false">تنبّأ بمواعيد الصيانة من سرعة القيادة واكتشف انخفاض الكفاءة &gt;=15%.</string>
+    <string name="pro_bullet_pred_sub" formatted="false">تنبّأ بمواعيد الصيانة من سرعة القيادة واكتشف انخفاض الكفاءة ⁦≥15%⁩.</string>
     <string name="pro_bullet_pdf_title">ملف إعادة بيع PDF متعدد الصفحات بهوية مخصصة</string>
     <string name="pro_bullet_pdf_sub">صدّر سجل عداد موثق وتاريخ صيانة كامل لمشتري السيارات.</string>
     <string name="pro_sheet_btn_active">معاينة Pro مفعلة</string>
@@ -609,7 +610,7 @@
     <string name="sub_btn_try_free">جرّب أكسل لوج Pro مجانًا</string>
     <string name="sub_btn_restore">استعادة المشتريات</string>
     <string name="sub_btn_manage">إدارة الخطة</string>
-    <string name="sub_manage_fallback_status">افتح متجر Google Play &gt; الدفعات والاشتراكات لإدارة الخطط.</string>
+    <string name="sub_manage_fallback_status">افتح متجر ⁦Google Play⁩ ← الدفعات والاشتراكات لإدارة الخطط.</string>
     <string name="sub_badge_pro_active">AXLELOG PRO مفعل</string>
     <string name="sub_badge_free_core">الخطة المجانية الأساسية</string>
     <string name="sub_status_pro_title">حزمة التشخيص وOCR الكاملة مفتوحة</string>
@@ -684,6 +685,7 @@
     <string name="settings_btn_manage_plan">إدارة الخطة والمزايا</string>
     <string name="settings_btn_view_plans">عرض الخطط ومقارنة المجاني وPro</string>
     <string name="settings_fleet_title">أسطول المرآب</string>
+    <string name="settings_fleet_badge_one">1 مركبة</string>
     <string name="settings_fleet_badge">%1$d مركبات</string>
     <string name="settings_fleet_empty">لا توجد مركبات بعد.</string>
     <string name="settings_cd_edit_vehicle">تعديل %1$s</string>
@@ -784,4 +786,93 @@
     <string name="legal_licenses_h3">الكاميرا والمسح الضوئي</string>
     <string name="legal_licenses_b3_foss">AndroidX CameraX (Apache-2.0) + محلل أرقام 7-segment محلي بالتباين.</string>
     <string name="legal_licenses_b3_play">AndroidX CameraX (Apache-2.0) وGoogle ML Kit للتعرف على النص (على الجهاز) وCredential Manager وFirebase Auth/Firestore.</string>
+
+    <!-- Deep QA i18n Additions -->
+    <string name="rule_title_oil">زيت المحرك والفلتر</string>
+    <string name="rule_title_tires">تدوير الإطارات والمداس</string>
+    <string name="rule_title_filters">فلاتر الهواء والمقصورة</string>
+    <string name="rule_title_cabin_hepa">فلتر HEPA للمقصورة</string>
+    <string name="rule_title_brakes">تيل الفرامل والسائل</string>
+    <string name="rule_title_battery">بطارية مساعدة 12 فولت</string>
+    <string name="rule_title_inspection">فحص السلامة السنوي</string>
+    <string name="vin_enter_3_chars">أدخل 3 أحرف أو أكثر لتحديد WMI</string>
+    <string name="vin_wmi_unlisted">WMI %1$s (شركة مصنعة غير مدرجة)</string>
+    <string name="vin_origin_unknown">غير معروف</string>
+    <string name="vin_origin_global">WMI عالمي (%1$s)</string>
+    <string name="vin_err_length">يجب أن يتكون رقم الهيكل VIN من 17 حرفاً (المُدخل %1$d).</string>
+    <string name="vin_err_forbidden_letters">توجد أحرف ISO-3779 محظورة: %1$s.</string>
+    <string name="vin_err_invalid_symbols">رموز غير صالحة: %1$s.</string>
+    <string name="vin_err_check_digit">عدم تطابق رقم التحقق في الموضع 9: المتوقع \'%1$s\'، المُدخل \'%2$s\'.</string>
+    <string name="vin_country_us">الولايات المتحدة</string>
+    <string name="vin_country_ca">كندا</string>
+    <string name="vin_country_mx">المكسيك</string>
+    <string name="vin_country_jp">اليابان</string>
+    <string name="vin_country_kr">كوريا الجنوبية</string>
+    <string name="vin_country_cn">الصين</string>
+    <string name="vin_country_de">ألمانيا</string>
+    <string name="vin_country_uk">المملكة المتحدة</string>
+    <string name="vin_country_fr">فرنسا</string>
+    <string name="vin_country_it">إيطاليا</string>
+    <string name="vin_country_es">إسبانيا</string>
+    <string name="vin_country_se">السويد</string>
+    <string name="vin_country_cz">التشيك</string>
+    <string name="vin_country_in">الهند</string>
+    <string name="vin_country_au_nz">أستراليا / نيوزيلندا</string>
+    <string name="vin_country_br_sa">البرازيل / أمريكا الجنوبية</string>
+    <string name="vin_region_sa">أمريكا الجنوبية</string>
+    <string name="vin_region_na">أمريكا الشمالية</string>
+    <string name="vin_region_asia">آسيا</string>
+    <string name="vin_region_se_asia">جنوب شرق آسيا</string>
+    <string name="vin_region_europe">أوروبا</string>
+    <string name="vin_region_central_eu">أوروبا الوسطى</string>
+    <string name="vin_region_north_eu">شمال أوروبا</string>
+    <string name="vin_region_south_eu">جنوب أوروبا</string>
+    <string name="msg_saved_vehicle">تم حفظ %1$s</string>
+    <string name="msg_fuel_logged">تم تسجيل التعبئة عند %1$d</string>
+    <string name="msg_fuel_deleted">تم حذف سجل التعبئة</string>
+    <string name="msg_service_logged">تم التسجيل: %1$s</string>
+    <string name="msg_service_deleted">تم حذف سجل الصيانة</string>
+    <string name="msg_interval_updated">تم تحديث الفترة: %1$s</string>
+    <string name="msg_sample_loaded">تم تحميل المرآب التجريبي (%1$s)</string>
+    <string name="msg_pro_preview_enabled">تم تفعيل معاينة Pro</string>
+    <string name="msg_pro_preview_plan_enabled">تم تفعيل معاينة Pro (%1$s)</string>
+    <string name="msg_free_core_restored">تمت العودة إلى النسخة المجانية</string>
+    <string name="msg_pro_active">باقة Pro نشطة</string>
+    <string name="msg_no_active_sub">لا يوجد اشتراك نشط في متجر Play. أنت حالياً على الباقة المجانية.</string>
+    <string name="msg_reminders_enabled">تم تفعيل التذكيرات · %1$s</string>
+    <string name="msg_reminders_paused">تم إيقاف تذكيرات الصيانة مؤقتاً</string>
+    <string name="msg_vehicle_deleted">تم حذف المركبة</string>
+    <string name="msg_cache_cleared">تم مسح ذاكرة التخزين المؤقت</string>
+    <string name="msg_restored_backup">تمت استعادة %1$d مركبة و%2$d تعبئة</string>
+    <string name="msg_imported_csv">تم استيراد %1$d تعبئة و%2$d صيانة (%3$s)</string>
+    <string name="msg_vin_saved">تم حفظ VIN لـ %1$s (محلياً على هذا الجهاز فقط)</string>
+    <string name="msg_signed_out">تم تسجيل الخروج. تبقى بياناتك المحلية محفوظة على هذا الجهاز.</string>
+    <string name="msg_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="msg_password_reset_sent">تم إرسال رابط إعادة تعيين كلمة المرور إلى %1$s</string>
+    <string name="msg_account_deleted">تم حذف حسابك السحابي ونسخك الاحتياطية المتزامنة.</string>
+    <string name="msg_err_unexpected">خطأ غير متوقع</string>
+    <string name="msg_err_switch_vehicle">تعذر تبديل المركبة</string>
+    <string name="msg_err_ocr_scan">فشل مسح OCR</string>
+    <string name="msg_err_save_vehicle">تعذر حفظ المركبة</string>
+    <string name="msg_err_save_fuel">تعذر حفظ التعبئة</string>
+    <string name="msg_err_delete_fuel">تعذر حذف التعبئة</string>
+    <string name="msg_err_save_service">تعذر حفظ الصيانة</string>
+    <string name="msg_err_delete_service">تعذر حذف الصيانة</string>
+    <string name="msg_err_save_interval">تعذر حفظ قاعدة الفترة</string>
+    <string name="msg_err_load_sample">تعذر تحميل المرآب التجريبي</string>
+    <string name="msg_err_pdf_export">فشل تصدير ملف PDF</string>
+    <string name="msg_err_enable_pro">تعذر تفعيل معاينة Pro</string>
+    <string name="msg_err_save_vin">تعذر حفظ VIN: %1$s</string>
+    <string name="msg_err_update_tier">تعذر تحديث الباقة</string>
+    <string name="msg_err_update_plan">تعذر تحديث الخطة</string>
+    <string name="msg_err_restore">فشلت الاستعادة: %1$s</string>
+    <string name="msg_err_csv_import">خطأ في استيراد CSV: %1$s</string>
+    <string name="msg_err_reminders">تعذر تحديث التذكيرات</string>
+    <string name="msg_err_reminder_check">فشل فحص التذكيرات</string>
+    <string name="msg_err_delete_vehicle">تعذر حذف المركبة</string>
+    <string name="msg_err_clear_cache">تعذر مسح ذاكرة التخزين المؤقت</string>
+    <string name="msg_err_sign_out">فشل تسجيل الخروج</string>
+    <string name="msg_err_cloud_sync">المزامنة السحابية غير متاحة.</string>
+    <string name="msg_err_delete_account">تعذر حذف الحساب.</string>
+    <string name="ocr_engine_foss">قارئ الأرقام المحلي بالتباين (FOSS دون اتصال)</string>
 </resources>

@@ -1,0 +1,138 @@
+appId: io.appfactory.axlelog
+---
+- launchApp:
+    clearState: true
+- assertVisible: "AxleLog"
+- tapOn: "Load Demo Garage (Outback + EV)"
+- assertVisible: "2019 Outback 2.5i"
+
+# 1. Garage & Settings top + SAF JSON Export
+- tapOn: "Garage"
+- assertVisible: "Garage & Settings"
+- takeScreenshot: 32_garage_settings_top
+- tapOn: "Export Local JSON Backup"
+- waitForAnimationToEnd
+- takeScreenshot: 33_saf_json_export
+- back
+- launchApp:
+    clearState: false
+- tapOn: "Garage"
+
+# 2. Subscription & Plans Comparison + Plan Selection + Legal Dialogs
+- scrollUntilVisible:
+    element:
+      text: "View Plans & Compare Free vs Pro"
+    direction: DOWN
+- tapOn: "View Plans & Compare Free vs Pro"
+- assertVisible: "AxleLog Plans"
+- assertVisible: "Free Core vs AxleLog Pro"
+- takeScreenshot: 34_plans_comparison
+- scrollUntilVisible:
+    element:
+      text: "Lifetime Driver"
+    direction: DOWN
+- tapOn: "Monthly Pass"
+- tapOn: "Lifetime Driver"
+- scrollUntilVisible:
+    element:
+      text: "Try AxleLog Pro Free"
+    direction: DOWN
+- tapOn: "Try AxleLog Pro Free"
+- assertVisible: "Pro Toolkit Active"
+- takeScreenshot: 35_plans_pro_activated
+
+- scrollUntilVisible:
+    element:
+      text: "Terms of Service"
+    direction: DOWN
+- tapOn: "Terms of Service"
+- assertVisible: "Open-Source License"
+- tapOn: "Close"
+- tapOn: "Privacy Policy"
+- assertVisible: "Offline-First Storage"
+- tapOn: "Close"
+- tapOn: "Back to Settings"
+- assertVisible: "Garage & Settings"
+
+# 3. Language Picker Dialog
+- scrollUntilVisible:
+    element:
+      text: "Language"
+    direction: DOWN
+- tapOn: "Language"
+- assertVisible: "Choose Language"
+- takeScreenshot: 36_language_picker_dialog
+- tapOn: "Cancel"
+
+# 4. Theme, Dynamic Color, Haptics, Currency & Economy Unit Preferences
+- scrollUntilVisible:
+    element:
+      text: "Manual Paper"
+    direction: DOWN
+- tapOn: "Manual Paper"
+- takeScreenshot: 37_settings_light_theme
+- tapOn: "Carbon Dark"
+- tapOn: "System"
+- tapOn: "Material You Dynamic Color"
+- tapOn: "Mechanical Tick Haptics"
+- scrollUntilVisible:
+    element:
+      text: "EUR"
+    direction: DOWN
+- tapOn: "EUR"
+- scrollUntilVisible:
+    element:
+      text: "L/100km"
+    direction: DOWN
+- tapOn: "L/100km"
+- takeScreenshot: 38_settings_units_prefs
+- scrollUntilVisible:
+    element:
+      text: "USD"
+    direction: UP
+- tapOn: "USD"
+- tapOn: "Auto"
+
+# 5. Service Reminders & Cache Clear & Licenses
+- scrollUntilVisible:
+    element:
+      text: "Check Due Intervals Now"
+    direction: DOWN
+- tapOn: "Check Due Intervals Now"
+- takeScreenshot: 39_settings_reminders_checked
+
+- scrollUntilVisible:
+    element:
+      text: "Clear Temporary Cache"
+    direction: DOWN
+- tapOn: "Clear Temporary Cache"
+- assertVisible: "Clear Temporary Cache?"
+- takeScreenshot: 40_clear_cache_dialog
+- tapOn: "Clear Cache"
+
+- scrollUntilVisible:
+    element:
+      text: "Open-Source Licenses"
+    direction: DOWN
+- tapOn: "Open-Source Licenses"
+- assertVisible: "AxleLog Core"
+- takeScreenshot: 41_open_source_licenses
+- tapOn: "Close"
+
+# 6. Developer & Tier Preview -> Switch back to Free Core
+- scrollUntilVisible:
+    element:
+      text: "Developer & Tier Preview"
+    direction: DOWN
+- tapOn: "Developer & Tier Preview"
+- scrollUntilVisible:
+    element:
+      text: "Free Core"
+    direction: DOWN
+- tapOn: "Free Core"
+- scrollUntilVisible:
+    element:
+      text: "FREE"
+    direction: UP
+- assertVisible: "FREE"
+- takeScreenshot: 42_settings_back_to_free

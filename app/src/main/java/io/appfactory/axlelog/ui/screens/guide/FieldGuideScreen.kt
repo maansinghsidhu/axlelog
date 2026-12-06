@@ -54,6 +54,11 @@ import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.ui.components.SectionHeaderTag
 import io.appfactory.axlelog.ui.components.SegmentedClusterSelector
 import io.appfactory.axlelog.ui.components.WarningLightBadgeCanvas
+import io.appfactory.axlelog.ui.filterLightsLocalized
+import io.appfactory.axlelog.ui.filterObdCodesLocalized
+import io.appfactory.axlelog.ui.localizedCountry
+import io.appfactory.axlelog.ui.localizedErrors
+import io.appfactory.axlelog.ui.localizedManufacturer
 import io.appfactory.axlelog.ui.theme.LocalClusterColors
 import io.appfactory.axlelog.ui.theme.TelemetryMetricStyle
 import io.appfactory.axlelog.ui.theme.TelemetrySmallStyle
@@ -173,14 +178,14 @@ private fun VinResultCard(result: VinDecodeResult, activeVehicle: Vehicle?, onAp
             Text(statusText, style = MaterialTheme.typography.labelMedium, color = statusTint)
             VinRow(
                 stringResource(R.string.guide_vin_row_manufacturer),
-                "${result.manufacturer} [${result.wmi.ifEmpty { "—" }}]",
+                "${result.localizedManufacturer()} [${result.wmi.ifEmpty { "—" }}]",
             )
-            VinRow(stringResource(R.string.guide_vin_row_origin), result.countryOrRegion)
+            VinRow(stringResource(R.string.guide_vin_row_origin), result.localizedCountry())
             VinRow(stringResource(R.string.guide_vin_row_year), result.modelYear?.toString() ?: "—")
             VinRow(stringResource(R.string.guide_vin_row_vds), result.vds.ifEmpty { "—" })
             VinRow(stringResource(R.string.guide_vin_row_plant_serial), serialDesc)
 
-            result.validationErrors.forEach { err ->
+            result.localizedErrors().forEach { err ->
                 Text(err, style = MaterialTheme.typography.bodySmall, color = cautionColor)
             }
 
@@ -244,6 +249,13 @@ private fun WarningLightsPane(
     onSearchChange: (String, GuideSeverity?) -> Unit,
     onSelectLight: (WarningLightEntry) -> Unit,
 ) {
+    val context = LocalContext.current
+    val lights =
+        if (uiState.lightsQuery.isBlank()) {
+            uiState.filteredLights
+        } else {
+            filterLightsLocalized(context, uiState.lightsQuery, uiState.lightsSeverity)
+        }
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedTextField(
             value = uiState.lightsQuery,
@@ -262,7 +274,7 @@ private fun WarningLightsPane(
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (uiState.filteredLights.isEmpty()) {
+            if (lights.isEmpty()) {
                 item {
                     Text(
                         text = stringResource(R.string.guide_lights_empty),
@@ -272,7 +284,7 @@ private fun WarningLightsPane(
                     )
                 }
             }
-            items(uiState.filteredLights, key = { it.id }) { light ->
+            items(lights, key = { it.id }) { light ->
                 Surface(
                     onClick = { onSelectLight(light) },
                     modifier = Modifier.fillMaxWidth(),
@@ -308,6 +320,13 @@ private fun WarningLightsPane(
 
 @Composable
 private fun ObdCodesPane(uiState: FieldGuideUiState, onSearchChange: (String, GuideSeverity?) -> Unit) {
+    val context = LocalContext.current
+    val obdCodes =
+        if (uiState.obdQuery.isBlank()) {
+            uiState.filteredObdCodes
+        } else {
+            filterObdCodesLocalized(context, uiState.obdQuery, uiState.obdSeverity)
+        }
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedTextField(
             value = uiState.obdQuery,
@@ -326,7 +345,7 @@ private fun ObdCodesPane(uiState: FieldGuideUiState, onSearchChange: (String, Gu
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (uiState.filteredObdCodes.isEmpty()) {
+            if (obdCodes.isEmpty()) {
                 item {
                     Text(
                         text = stringResource(R.string.guide_obd_empty),
@@ -336,7 +355,7 @@ private fun ObdCodesPane(uiState: FieldGuideUiState, onSearchChange: (String, Gu
                     )
                 }
             }
-            items(uiState.filteredObdCodes, key = { it.code }) { entry -> ObdCodeCard(entry = entry) }
+            items(obdCodes, key = { it.code }) { entry -> ObdCodeCard(entry = entry) }
         }
     }
 }

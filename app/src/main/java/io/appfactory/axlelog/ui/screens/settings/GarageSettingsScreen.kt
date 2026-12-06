@@ -3,7 +3,6 @@ package io.appfactory.axlelog.ui.screens.settings
 import android.Manifest
 import android.app.Activity
 import android.content.Context
-import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -50,6 +49,7 @@ import io.appfactory.axlelog.domain.model.ThemePreference
 import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.platform.AppLocaleManager
 import io.appfactory.axlelog.platform.AppTier
+import io.appfactory.axlelog.ui.findActivity
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -359,12 +359,6 @@ private fun LanguagePickerDialog(onDismiss: () -> Unit) {
             }
         },
     )
-}
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
 }
 
 @Suppress("LongParameterList")

@@ -1,0 +1,90 @@
+appId: io.appfactory.axlelog
+---
+- launchApp:
+    clearState: true
+- assertVisible: "AxleLog"
+- tapOn: "Load Demo Garage (Outback + EV)"
+- assertVisible: "2019 Outback 2.5i"
+
+# 1. Logbook -> Fill-Ups tab, Pro PDF gate unlock, delete confirm
+- tapOn: "Logbook"
+- assertVisible: "6 fill-ups · 3 services"
+- takeScreenshot: 19_logbook_fillups
+- tapOn: "PDF (Pro)"
+- assertVisible: "AxleLog Pro Toolkit"
+- tapOn: "Try Pro Features Free"
+- assertVisible: "Resale PDF"
+- takeScreenshot: 20_logbook_pro_pdf_ready
+
+- tapOn: "Log Fuel Fill-Up"
+- assertVisible: "Log Fill-Up"
+- tapOn: "Dismiss dialog"
+
+- tapOn: "Delete fill-up"
+- assertVisible: "Delete Fill-Up Record?"
+- takeScreenshot: 21_logbook_delete_fuel_dialog
+- tapOn: "Delete"
+- assertVisible: "5 fill-ups · 3 services"
+
+# 2. Logbook -> Services tab & delete confirm
+- tapOn: "Services"
+- assertVisible: "Log Maintenance Service"
+- takeScreenshot: 22_logbook_services
+- tapOn: "Delete service log"
+- assertVisible: "Delete Service Record?"
+- tapOn: "Delete"
+- assertVisible: "5 fill-ups · 2 services"
+
+# 3. Logbook -> Intervals tab & Add Custom Interval
+- tapOn: "Intervals"
+- assertVisible: "Add Custom Service Interval"
+- takeScreenshot: 23_logbook_intervals
+- tapOn: "Add Custom Service Interval"
+- assertVisible: "Add Interval Rule"
+- tapOn: "BRAKE"
+- scrollUntilVisible:
+    element:
+      text: "Save Interval Rule"
+    direction: DOWN
+- tapOn: "Save Interval Rule"
+- takeScreenshot: 24_logbook_interval_saved
+
+# 4. Trigger Resale PDF export (Android Sharesheet) & return cleanly
+- tapOn: "Resale PDF"
+- waitForAnimationToEnd
+- takeScreenshot: 25_resale_pdf_share_sheet
+- back
+- launchApp:
+    clearState: false
+
+# 5. Field Guide -> VIN Decoder, Save VIN to Vehicle, Dash Lights, OBD-II Codes
+- tapOn: "Guide"
+- assertVisible: "Offline Field Guide"
+- takeScreenshot: 26_guide_vin_empty
+- tapOn: "2019 Subaru Outback"
+- assertVisible: "VALID ISO-3779 CHECK DIGIT"
+- takeScreenshot: 27_guide_vin_decoded
+- scrollUntilVisible:
+    element:
+      text: "Save VIN Locally to 2019 Outback 2.5i"
+    direction: DOWN
+- tapOn: "Save VIN Locally to 2019 Outback 2.5i"
+- takeScreenshot: 28_guide_vin_saved
+
+- tapOn: "Dash Lights"
+- assertVisible: "Engine Oil Pressure Low"
+- takeScreenshot: 29_guide_dash_lights
+- tapOn: "PULL OVER NOW"
+- tapOn: "Engine Oil Pressure Low"
+- assertVisible: "Roadside Action"
+- takeScreenshot: 30_guide_warning_light_sheet
+- tapOn: "Got It"
+- tapOn: "All"
+
+- tapOn: "OBD-II Codes"
+- tapOn: "Search P-code or symptom (P0420, misfire, lean)…"
+- inputText: "P0420"
+- hideKeyboard
+- assertVisible: "P0420 · Emissions"
+- assertVisible: "Catalyst Efficiency Below Threshold (B1)"
+- takeScreenshot: 31_guide_obd_search
