@@ -92,9 +92,9 @@ class AuthSyncAndSubscriptionTest {
 
         // Two-step delete flow triggers RequiresRecentLogin BEFORE deleting cloud data
         vm.beginDeleteAccount()
-        assertEquals(DeleteAccountStep.StepOneWarning, vm.uiState.value.deleteAccountStep)
+        withTimeout(5_000L) { vm.uiState.first { it.deleteAccountStep == DeleteAccountStep.StepOneWarning } }
         vm.advanceDeleteAccountToStepTwo()
-        assertEquals(DeleteAccountStep.StepTwoFinalConfirm, vm.uiState.value.deleteAccountStep)
+        withTimeout(5_000L) { vm.uiState.first { it.deleteAccountStep == DeleteAccountStep.StepTwoFinalConfirm } }
         vm.confirmDeleteAccount()
 
         withTimeout(5_000L) { vm.uiState.first { it.deleteAccountStep is DeleteAccountStep.ReauthRequired } }
