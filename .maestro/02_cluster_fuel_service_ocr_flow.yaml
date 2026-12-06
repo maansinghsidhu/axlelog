@@ -6,12 +6,12 @@ appId: io.appfactory.axlelog
 - tapOn: "Load Demo Garage (Outback + EV)"
 - assertVisible: "2019 Outback 2.5i"
 - assertVisible: "+ Fill-Up"
-- takeScreenshot: maestro-artifacts/buttons/08_cluster_demo_outback
+- takeScreenshot: 08_cluster_demo_outback
 
 # 1. Switch vehicle to EV and back to Outback
 - tapOn: "2023 Ioniq 5 SEL"
 - assertVisible: "Electric (EV) · Battery EV"
-- takeScreenshot: maestro-artifacts/buttons/09_cluster_switched_ev
+- takeScreenshot: 09_cluster_switched_ev
 - tapOn: "2019 Outback 2.5i"
 - assertVisible: "Gasoline · SUV / Crossover"
 
@@ -22,7 +22,7 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Preview Predictive Analytics"
 - assertVisible: "AxleLog Pro Toolkit"
-- takeScreenshot: maestro-artifacts/buttons/10_pro_preview_sheet
+- takeScreenshot: 10_pro_preview_sheet
 - tapOn: "Keep Using Free Core"
 
 # 3. OCR camera button (Free gate -> Unlock Pro Preview)
@@ -34,15 +34,15 @@ appId: io.appfactory.axlelog
 - assertVisible: "AxleLog Pro Toolkit"
 - tapOn: "Try Pro Features Free"
 - assertVisible: "PRO"
-- takeScreenshot: maestro-artifacts/buttons/11_cluster_pro_unlocked
+- takeScreenshot: 11_cluster_pro_unlocked
 
 # 4. Verify Predictive Telemetry & Anomaly chart rendered in Pro
 - scrollUntilVisible:
     element:
-      text: "PRO ACTIVE"
+      text: "Economy Drop:.*"
     direction: DOWN
 - assertVisible: "Economy Drop:.*"
-- takeScreenshot: maestro-artifacts/buttons/12_cluster_predictive_radar
+- takeScreenshot: 12_cluster_predictive_radar
 
 # 5. Open real On-Device OCR Scanner & run Demo LCD Bench -> pre-fill Fill-Up
 - scrollUntilVisible:
@@ -51,7 +51,7 @@ appId: io.appfactory.axlelog
     direction: UP
 - tapOn: "Scan odometer or pump"
 - assertVisible: "Odometer & Pump OCR"
-- takeScreenshot: maestro-artifacts/buttons/13_ocr_scanner_sheet
+- takeScreenshot: 13_ocr_scanner_sheet
 - scrollUntilVisible:
     element:
       text: "Amber Instrument Odometer"
@@ -61,11 +61,11 @@ appId: io.appfactory.axlelog
     visible: "Apply Extracted Fields"
     timeout: 10000
 - assertVisible: "Detected Odometer: 66745"
-- takeScreenshot: maestro-artifacts/buttons/14_ocr_parsed_odometer
+- takeScreenshot: 14_ocr_parsed_odometer
 - tapOn: "Apply Extracted Fields"
 - assertVisible: "Log Fill-Up"
 - assertVisible: "66745"
-- takeScreenshot: maestro-artifacts/buttons/15_fuel_sheet_prefilled
+- takeScreenshot: 15_fuel_sheet_prefilled
 
 # 6. Exercise odometer steppers, volume/cost input, and Save Fill-Up
 - tapOn: "+10"
@@ -84,7 +84,7 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Save Fill-Up"
 - assertVisible: "66,754"
-- takeScreenshot: maestro-artifacts/buttons/16_cluster_after_fuel_save
+- takeScreenshot: 16_cluster_after_fuel_save
 
 # 7. Log Service via "+ Service" button
 - tapOn: "+ Service"
@@ -97,7 +97,7 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Save Service Record"
 - assertVisible: "66,854"
-- takeScreenshot: maestro-artifacts/buttons/17_cluster_after_service_save
+- takeScreenshot: 17_cluster_after_service_save
 
 # 8. Open an existing recent entry in Edit mode
 - scrollUntilVisible:
@@ -106,5 +106,5 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "13.45 gal @ 66754 mi"
 - assertVisible: "Edit Fill-Up"
-- takeScreenshot: maestro-artifacts/buttons/18_fuel_sheet_edit_mode
+- takeScreenshot: 18_fuel_sheet_edit_mode
 - tapOn: "Dismiss dialog"

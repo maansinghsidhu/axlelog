@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">Ajouter un véhicule</string>
     <string name="vehicle_sheet_edit">Modifier le véhicule</string>
     <string name="vehicle_sheet_sub">Stocké localement hors ligne · garage illimité</string>
+    <string name="vehicle_cd_clear_name">Effacer le nom</string>
     <string name="vehicle_label_name">Nom affiché *</string>
     <string name="vehicle_placeholder_name">ex. 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">Enregistrer le véhicule</string>

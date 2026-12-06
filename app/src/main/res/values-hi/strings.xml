@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">वाहन जोड़ें</string>
     <string name="vehicle_sheet_edit">वाहन संपादित करें</string>
     <string name="vehicle_sheet_sub">स्थानीय रूप से ऑफ़लाइन सहेजा गया · असीमित गैराज</string>
+    <string name="vehicle_cd_clear_name">नाम साफ़ करें</string>
     <string name="vehicle_label_name">प्रदर्शन नाम *</string>
     <string name="vehicle_placeholder_name">उदा. 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">वाहन सहेजें</string>

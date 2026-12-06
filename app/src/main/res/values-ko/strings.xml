@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">차량 추가</string>
     <string name="vehicle_sheet_edit">차량 편집</string>
     <string name="vehicle_sheet_sub">기기 내 오프라인 저장 · 무제한 차고</string>
+    <string name="vehicle_cd_clear_name">이름 지우기</string>
     <string name="vehicle_label_name">표시 이름 *</string>
     <string name="vehicle_placeholder_name">예: 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">차량 저장</string>

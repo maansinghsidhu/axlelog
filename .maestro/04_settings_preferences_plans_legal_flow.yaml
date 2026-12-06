@@ -9,10 +9,10 @@ appId: io.appfactory.axlelog
 # 1. Garage & Settings top + SAF JSON Export
 - tapOn: "Garage"
 - assertVisible: "Garage & Settings"
-- takeScreenshot: maestro-artifacts/buttons/32_garage_settings_top
+- takeScreenshot: 32_garage_settings_top
 - tapOn: "Export Local JSON Backup"
 - waitForAnimationToEnd
-- takeScreenshot: maestro-artifacts/buttons/33_saf_json_export
+- takeScreenshot: 33_saf_json_export
 - back
 - launchApp:
     clearState: false
@@ -26,7 +26,7 @@ appId: io.appfactory.axlelog
 - tapOn: "View Plans & Compare Free vs Pro"
 - assertVisible: "AxleLog Plans"
 - assertVisible: "Free Core vs AxleLog Pro"
-- takeScreenshot: maestro-artifacts/buttons/34_plans_comparison
+- takeScreenshot: 34_plans_comparison
 - scrollUntilVisible:
     element:
       text: "Lifetime Driver"
@@ -39,7 +39,7 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Try AxleLog Pro Free"
 - assertVisible: "Pro Toolkit Active"
-- takeScreenshot: maestro-artifacts/buttons/35_plans_pro_activated
+- takeScreenshot: 35_plans_pro_activated
 
 - scrollUntilVisible:
     element:
@@ -61,7 +61,7 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Language"
 - assertVisible: "Choose Language"
-- takeScreenshot: maestro-artifacts/buttons/36_language_picker_dialog
+- takeScreenshot: 36_language_picker_dialog
 - tapOn: "Cancel"
 
 # 4. Theme, Dynamic Color, Haptics, Currency & Economy Unit Preferences
@@ -70,7 +70,7 @@ appId: io.appfactory.axlelog
       text: "Manual Paper"
     direction: DOWN
 - tapOn: "Manual Paper"
-- takeScreenshot: maestro-artifacts/buttons/37_settings_light_theme
+- takeScreenshot: 37_settings_light_theme
 - tapOn: "Carbon Dark"
 - tapOn: "System"
 - tapOn: "Material You Dynamic Color"
@@ -85,7 +85,7 @@ appId: io.appfactory.axlelog
       text: "L/100km"
     direction: DOWN
 - tapOn: "L/100km"
-- takeScreenshot: maestro-artifacts/buttons/38_settings_units_prefs
+- takeScreenshot: 38_settings_units_prefs
 - scrollUntilVisible:
     element:
       text: "USD"
@@ -99,7 +99,7 @@ appId: io.appfactory.axlelog
       text: "Check Due Intervals Now"
     direction: DOWN
 - tapOn: "Check Due Intervals Now"
-- takeScreenshot: maestro-artifacts/buttons/39_settings_reminders_checked
+- takeScreenshot: 39_settings_reminders_checked
 
 - scrollUntilVisible:
     element:
@@ -107,7 +107,7 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Clear Temporary Cache"
 - assertVisible: "Clear Temporary Cache?"
-- takeScreenshot: maestro-artifacts/buttons/40_clear_cache_dialog
+- takeScreenshot: 40_clear_cache_dialog
 - tapOn: "Clear Cache"
 
 - scrollUntilVisible:
@@ -116,7 +116,7 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Open-Source Licenses"
 - assertVisible: "AxleLog Core"
-- takeScreenshot: maestro-artifacts/buttons/41_open_source_licenses
+- takeScreenshot: 41_open_source_licenses
 - tapOn: "Close"
 
 # 6. Developer & Tier Preview -> Switch back to Free Core
@@ -135,4 +135,4 @@ appId: io.appfactory.axlelog
       text: "FREE"
     direction: UP
 - assertVisible: "FREE"
-- takeScreenshot: maestro-artifacts/buttons/42_settings_back_to_free
+- takeScreenshot: 42_settings_back_to_free

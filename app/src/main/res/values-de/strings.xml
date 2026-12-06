@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">Fahrzeug hinzufügen</string>
     <string name="vehicle_sheet_edit">Fahrzeug bearbeiten</string>
     <string name="vehicle_sheet_sub">Lokal offline gespeichert · unbegrenzte Garage</string>
+    <string name="vehicle_cd_clear_name">Namen löschen</string>
     <string name="vehicle_label_name">Anzeigename *</string>
     <string name="vehicle_placeholder_name">z. B. 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">Fahrzeug speichern</string>

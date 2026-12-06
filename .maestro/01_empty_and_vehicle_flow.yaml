@@ -5,12 +5,12 @@ appId: io.appfactory.axlelog
 - assertVisible: "AxleLog"
 - assertVisible: "Add Your First Vehicle"
 - assertVisible: "Load Demo Garage (Outback + EV)"
-- takeScreenshot: maestro-artifacts/buttons/01_cluster_empty_landing
+- takeScreenshot: 01_cluster_empty_landing
 
 # 1. Create custom vehicle from empty landing
 - tapOn: "Add Your First Vehicle"
 - assertVisible: "Add Vehicle"
-- takeScreenshot: maestro-artifacts/buttons/02_vehicle_editor_sheet
+- takeScreenshot: 02_vehicle_editor_sheet
 - tapOn: "Display Name *"
 - inputText: "2021 Mazda CX-5"
 - hideKeyboard
@@ -21,7 +21,7 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Save Vehicle"
 - assertVisible: "2021 Mazda CX-5"
-- takeScreenshot: maestro-artifacts/buttons/03_cluster_custom_vehicle_saved
+- takeScreenshot: 03_cluster_custom_vehicle_saved
 
 # 2. Add a second vehicle via "+ Vehicle" button on Cluster
 - tapOn: "Vehicle"
@@ -40,20 +40,20 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Save Vehicle"
 - assertVisible: "2024 Model 3"
-- takeScreenshot: maestro-artifacts/buttons/04_cluster_second_vehicle_added
+- takeScreenshot: 04_cluster_second_vehicle_added
 
 # 3. Edit & delete custom vehicles in Garage Fleet
 - tapOn: "Garage"
 - assertVisible: "2 VEHICLES"
-- takeScreenshot: maestro-artifacts/buttons/05_garage_fleet_two_vehicles
+- takeScreenshot: 05_garage_fleet_two_vehicles
 - scrollUntilVisible:
     element:
       text: "2021 Mazda CX-5"
     direction: DOWN
 - tapOn: "Edit 2021 Mazda CX-5"
 - assertVisible: "Edit Vehicle"
+- tapOn: "Clear name"
 - tapOn: "Display Name *"
-- eraseText: 20
 - inputText: "2021 Mazda CX-5 Turbo"
 - hideKeyboard
 - scrollUntilVisible:
@@ -62,10 +62,10 @@ appId: io.appfactory.axlelog
     direction: DOWN
 - tapOn: "Update Vehicle"
 - assertVisible: "2021 Mazda CX-5 Turbo"
-- takeScreenshot: maestro-artifacts/buttons/06_garage_vehicle_edited
+- takeScreenshot: 06_garage_vehicle_edited
 
 - tapOn: "Delete 2021 Mazda CX-5 Turbo"
 - assertVisible: "Delete 2021 Mazda CX-5 Turbo?"
 - tapOn: "Delete Vehicle"
 - assertVisible: "1 VEHICLES"
-- takeScreenshot: maestro-artifacts/buttons/07_garage_vehicle_deleted
+- takeScreenshot: 07_garage_vehicle_deleted

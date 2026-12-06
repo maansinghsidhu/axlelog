@@ -19,9 +19,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -162,6 +166,10 @@ private fun VehicleEditorFormBody(existingVehicle: Vehicle?, onSave: (Vehicle) -
             },
             label = { Text(stringResource(R.string.vehicle_label_name)) },
             placeholder = { Text(stringResource(R.string.vehicle_placeholder_name)) },
+            trailingIcon = clearNameTrailingIcon(state.name.isNotEmpty()) {
+                state.name = ""
+                state.errorMsg = null
+            },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -196,6 +204,18 @@ private fun VehicleEditorFormBody(existingVehicle: Vehicle?, onSave: (Vehicle) -
             )
         }
         Spacer(modifier = Modifier.height(10.dp))
+    }
+}
+
+private fun clearNameTrailingIcon(visible: Boolean, onClear: () -> Unit): (@Composable () -> Unit)? {
+    if (!visible) return null
+    return {
+        IconButton(onClick = onClear) {
+            Icon(
+                imageVector = Icons.Outlined.Close,
+                contentDescription = stringResource(R.string.vehicle_cd_clear_name),
+            )
+        }
     }
 }
 

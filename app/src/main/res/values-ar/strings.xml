@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">إضافة مركبة</string>
     <string name="vehicle_sheet_edit">تعديل المركبة</string>
     <string name="vehicle_sheet_sub">محفوظ محليًا دون إنترنت · مرآب غير محدود</string>
+    <string name="vehicle_cd_clear_name">مسح الاسم</string>
     <string name="vehicle_label_name">اسم العرض *</string>
     <string name="vehicle_placeholder_name">مثال: 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">حفظ المركبة</string>

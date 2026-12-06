@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">Araç Ekle</string>
     <string name="vehicle_sheet_edit">Aracı Düzenle</string>
     <string name="vehicle_sheet_sub">Cihazda çevrimdışı saklanır · sınırsız garaj</string>
+    <string name="vehicle_cd_clear_name">Adı temizle</string>
     <string name="vehicle_label_name">Görünen Ad *</string>
     <string name="vehicle_placeholder_name">örn. 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">Aracı Kaydet</string>

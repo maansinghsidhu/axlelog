@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">添加车辆</string>
     <string name="vehicle_sheet_edit">编辑车辆</string>
     <string name="vehicle_sheet_sub">本地离线存储 · 车库容量无上限</string>
+    <string name="vehicle_cd_clear_name">清除名称</string>
     <string name="vehicle_label_name">显示名称 *</string>
     <string name="vehicle_placeholder_name">例如 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">保存车辆</string>

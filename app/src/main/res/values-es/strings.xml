@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">Agregar Vehículo</string>
     <string name="vehicle_sheet_edit">Editar Vehículo</string>
     <string name="vehicle_sheet_sub">Almacenado localmente sin conexión · garaje ilimitado</string>
+    <string name="vehicle_cd_clear_name">Borrar nombre</string>
     <string name="vehicle_label_name">Nombre visible *</string>
     <string name="vehicle_placeholder_name">ej. Subaru Outback 2019</string>
     <string name="vehicle_btn_save">Guardar Vehículo</string>

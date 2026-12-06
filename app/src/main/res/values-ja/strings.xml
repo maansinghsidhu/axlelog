@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">車両を追加</string>
     <string name="vehicle_sheet_edit">車両を編集</string>
     <string name="vehicle_sheet_sub">端末内にオフライン保存 · 登録台数無制限</string>
+    <string name="vehicle_cd_clear_name">名前を消去</string>
     <string name="vehicle_label_name">表示名 *</string>
     <string name="vehicle_placeholder_name">例: 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">車両を保存</string>

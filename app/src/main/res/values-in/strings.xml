@@ -520,6 +520,7 @@
     <string name="vehicle_sheet_add">Tambah Kendaraan</string>
     <string name="vehicle_sheet_edit">Edit Kendaraan</string>
     <string name="vehicle_sheet_sub">Tersimpan lokal offline · garasi tanpa batas</string>
+    <string name="vehicle_cd_clear_name">Hapus nama</string>
     <string name="vehicle_label_name">Nama Tampilan *</string>
     <string name="vehicle_placeholder_name">mis. 2019 Outback 2.5i</string>
     <string name="vehicle_btn_save">Simpan Kendaraan</string>
