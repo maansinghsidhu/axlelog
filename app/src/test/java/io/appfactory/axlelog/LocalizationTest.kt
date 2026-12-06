@@ -4,6 +4,8 @@ import android.content.Context
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.axlelog.platform.AppLocaleManager
+import io.appfactory.axlelog.ui.filterLightsLocalized
+import io.appfactory.axlelog.ui.filterObdCodesLocalized
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -67,6 +69,29 @@ class LocalizationTest {
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
             assertNotEquals("Untranslated settings_title for ${locale.languageTag}", enSettingsTitle, settingsTitle)
             assertNotEquals("Untranslated settings_language_title for ${locale.languageTag}", enLangTitle, langTitle)
+            assertFalse(
+                "Blank rule_title_oil for ${locale.languageTag}",
+                localized.getString(R.string.rule_title_oil).isBlank(),
+            )
+            assertFalse(
+                "Blank msg_fuel_logged for ${locale.languageTag}",
+                localized.getString(R.string.msg_fuel_logged, 66500).isBlank(),
+            )
+            assertFalse(
+                "Blank vin_err_length for ${locale.languageTag}",
+                localized.getString(R.string.vin_err_length, 0).isBlank(),
+            )
         }
+    }
+
+    @Test
+    fun guideLocalizedSearch_matchesNonEnglishQueries() {
+        val deContext = AppLocaleManager.createLocalizedContext(appContext, "de")
+        val deLights = filterLightsLocalized(deContext, "Öl", null)
+        assertTrue(deLights.any { it.id == "oil_pressure" })
+
+        val esContext = AppLocaleManager.createLocalizedContext(appContext, "es")
+        val esObd = filterObdCodesLocalized(esContext, "catalizador", null)
+        assertTrue(esObd.any { it.code == "P0420" })
     }
 }

@@ -47,6 +47,7 @@ import io.appfactory.axlelog.R
 import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.platform.AuthMethod
 import io.appfactory.axlelog.platform.DistributionInfo
+import io.appfactory.axlelog.ui.findActivity
 
 enum class LegalSheetKind(val title: String, @StringRes val titleRes: Int) {
     PRIVACY("Privacy Policy", R.string.legal_privacy),
@@ -163,7 +164,7 @@ fun DeleteAccountDialogs(
                 authMethod = step.authMethod,
                 errorMessage = step.errorMessage,
                 isBusy = isBusy,
-                onReauthGoogle = { onReauthGoogle(context as? Activity) },
+                onReauthGoogle = { onReauthGoogle(context.findActivity()) },
                 onReauthPassword = onReauthPassword,
                 onDismiss = onDismiss,
             )

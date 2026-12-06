@@ -2,8 +2,10 @@ package io.appfactory.axlelog.ui.screens.settings
 
 import android.app.Activity
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.axlelog.R
 import io.appfactory.axlelog.data.preferences.UserPreferencesRepository
 import io.appfactory.axlelog.data.preferences.UserPreferencesSnapshot
 import io.appfactory.axlelog.data.repository.AxleLogRepository
@@ -23,6 +25,7 @@ import io.appfactory.axlelog.platform.DistributionInfo
 import io.appfactory.axlelog.platform.EntitlementRepository
 import io.appfactory.axlelog.platform.EntitlementSource
 import io.appfactory.axlelog.platform.ServiceReminderScheduler
+import io.appfactory.axlelog.ui.UiText
 import io.appfactory.axlelog.ui.screens.subscription.AxlePlanOption
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -55,7 +58,7 @@ data class GarageSettingsUiState(
     val isAuthBusy: Boolean = false,
     val authError: String? = null,
     val deleteAccountStep: DeleteAccountStep = DeleteAccountStep.None,
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
 )
 
 private data class LocalSettingsFlags(
@@ -63,7 +66,7 @@ private data class LocalSettingsFlags(
     val isAuthBusy: Boolean = false,
     val authError: String? = null,
     val deleteAccountStep: DeleteAccountStep = DeleteAccountStep.None,
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
 )
 
 @Suppress("TooManyFunctions")
@@ -118,107 +121,122 @@ class GarageSettingsViewModel(
         )
 
     fun setPreviewTier(tier: AppTier) {
-        launchSafe("Could not update tier") {
+        launchSafe(R.string.msg_err_update_tier) {
             entitlementRepository.setPreviewTier(tier)
             postMessage(
-                if (tier == AppTier.PRO) {
-                    "Pro Preview activated"
-                } else {
-                    "Switched back to Free Core"
-                },
+                UiText.Res(
+                    if (tier == AppTier.PRO) {
+                        R.string.msg_pro_preview_enabled
+                    } else {
+                        R.string.msg_free_core_restored
+                    },
+                ),
             )
         }
     }
 
     fun activatePlanPreview(plan: AxlePlanOption) {
-        launchSafe("Could not update plan") {
+        launchSafe(R.string.msg_err_update_plan) {
             entitlementRepository.setPreviewTier(AppTier.PRO)
-            postMessage("Pro Preview enabled (${plan.title})")
+            postMessage(UiText.Res(R.string.msg_pro_preview_plan_enabled, UiText.Res(plan.titleRes)))
         }
     }
 
     fun restorePurchases() {
-        launchSafe("Restore failed") {
+        launchSafe(R.string.msg_err_restore) {
             entitlementRepository.refreshEntitlements()
             val tier = entitlementRepository.tier.value
             val msg =
-                if (tier == AppTier.PRO) {
-                    "Pro entitlement active"
-                } else {
-                    "No active Play Store subscription found. Currently on Free Core."
-                }
+                UiText.Res(
+                    if (tier == AppTier.PRO) {
+                        R.string.msg_pro_active
+                    } else {
+                        R.string.msg_no_active_sub
+                    },
+                )
             postMessage(msg)
         }
     }
 
     fun setThemePreference(preference: ThemePreference) {
-        launchSafe("Could not update theme") { prefsRepository.setThemePreference(preference) }
+        launchSafe(R.string.msg_err_unexpected) { prefsRepository.setThemePreference(preference) }
     }
 
     fun setDynamicColor(enabled: Boolean) {
-        launchSafe("Could not update dynamic color") { prefsRepository.setDynamicColor(enabled) }
+        launchSafe(R.string.msg_err_unexpected) { prefsRepository.setDynamicColor(enabled) }
     }
 
     fun setHapticsEnabled(enabled: Boolean) {
-        launchSafe("Could not update haptics") { prefsRepository.setHapticsEnabled(enabled) }
+        launchSafe(R.string.msg_err_unexpected) { prefsRepository.setHapticsEnabled(enabled) }
     }
 
     fun setCurrencyCode(code: String) {
-        launchSafe("Could not update currency") { prefsRepository.setCurrencyCode(code) }
+        launchSafe(R.string.msg_err_unexpected) { prefsRepository.setCurrencyCode(code) }
     }
 
     fun setEconomyUnit(unit: EconomyDisplayUnit?) {
-        launchSafe("Could not update economy unit") { prefsRepository.setPreferredEconomyUnit(unit) }
+        launchSafe(R.string.msg_err_unexpected) { prefsRepository.setPreferredEconomyUnit(unit) }
     }
 
     fun toggleServiceReminders(context: Context, enabled: Boolean) {
-        launchSafe("Could not update reminders") {
+        launchSafe(R.string.msg_err_reminders) {
             prefsRepository.setServiceRemindersEnabled(enabled)
             ServiceReminderScheduler.updateSchedule(context, enabled)
             if (enabled) {
                 val summary = ServiceReminderScheduler.evaluateAndNotifyNow(context)
-                postMessage("Reminders enabled · $summary")
+                postMessage(UiText.Res(R.string.msg_reminders_enabled, summary))
             } else {
-                postMessage("Service reminders paused")
+                postMessage(UiText.Res(R.string.msg_reminders_paused))
             }
         }
     }
 
     fun checkRemindersNow(context: Context) {
-        launchSafe("Reminder check failed") {
+        launchSafe(R.string.msg_err_reminder_check) {
             val summary = ServiceReminderScheduler.evaluateAndNotifyNow(context)
             postMessage(summary)
         }
     }
 
     fun deleteVehicle(vehicleId: String) {
-        launchSafe("Could not delete vehicle") {
+        launchSafe(R.string.msg_err_delete_vehicle) {
             repository.deleteVehicle(vehicleId)
-            postMessage("Vehicle deleted")
+            postMessage(UiText.Res(R.string.msg_vehicle_deleted))
         }
     }
 
     fun clearAppCache(context: Context) {
-        launchSafe("Could not clear cache") {
+        launchSafe(R.string.msg_err_clear_cache) {
             withContext(Dispatchers.IO) {
                 listOf("exports", "camera_captures").forEach { folder ->
                     File(context.cacheDir, folder).deleteRecursively()
                 }
             }
-            postMessage("Temporary cache cleared")
+            postMessage(UiText.Res(R.string.msg_cache_cleared))
         }
     }
 
     suspend fun buildJsonBackup(): String = withContext(Dispatchers.Default) { repository.exportFullBackupJson() }
 
     fun restoreJsonBackup(rawJson: String) {
-        launchSafe("Restore failed") {
+        launchSafe(R.string.msg_err_restore) {
             repository.restoreFullBackupJson(rawJson)
                 .onSuccess { backup ->
-                    postMessage("Restored ${backup.vehicles.size} vehicle(s) & ${backup.fuelLogs.size} fill-up(s)")
+                    postMessage(
+                        UiText.Res(
+                            R.string.msg_restored_backup,
+                            backup.vehicles.size,
+                            backup.fuelLogs.size,
+                        ),
+                    )
                 }
                 .onFailure { err ->
-                    postMessage("Restore failed: ${err.message ?: "Invalid JSON"}")
+                    postMessage(
+                        UiText.Res(
+                            R.string.msg_err_restore,
+                            err.message ?: "JSON",
+                        ),
+                    )
                 }
         }
     }
@@ -236,16 +254,20 @@ class GarageSettingsViewModel(
     }
 
     fun importCsv(rawCsv: String, vehicleId: String?) {
-        launchSafe("CSV import error") {
+        launchSafe(R.string.msg_err_csv_import) {
             repository.importCsvIntoVehicleId(rawCsv, vehicleId)
                 .onSuccess { res ->
                     postMessage(
-                        "Imported ${res.fuelLogs.size} fill-ups & ${res.serviceLogs.size} " +
-                            "services (${res.sourceFormat})",
+                        UiText.Res(
+                            R.string.msg_imported_csv,
+                            res.fuelLogs.size,
+                            res.serviceLogs.size,
+                            res.sourceFormat,
+                        ),
                     )
                 }
                 .onFailure { err ->
-                    postMessage("CSV import error: ${err.message ?: "Unrecognized format"}")
+                    postMessage(UiText.Res(R.string.msg_err_csv_import, err.message ?: "CSV"))
                 }
         }
     }
@@ -275,7 +297,7 @@ class GarageSettingsViewModel(
                         localFlags.update {
                             it.copy(
                                 isAuthBusy = false,
-                                statusMessage = "Password reset email sent to $email",
+                                statusMessage = UiText.Res(R.string.msg_password_reset_sent, email),
                             )
                         }
                     }.onFailure { err ->
@@ -301,9 +323,9 @@ class GarageSettingsViewModel(
     }
 
     fun signOut() {
-        launchSafe("Sign-out failed") {
+        launchSafe(R.string.msg_err_sign_out) {
             authRepository.signOut()
-            postMessage("Signed out. Local garage data remains on this device.")
+            postMessage(UiText.Res(R.string.msg_signed_out))
         }
     }
 
@@ -341,7 +363,7 @@ class GarageSettingsViewModel(
                         it.copy(
                             isAuthBusy = false,
                             deleteAccountStep = DeleteAccountStep.None,
-                            statusMessage = "Your cloud account and synced backups were deleted.",
+                            statusMessage = UiText.Res(R.string.msg_account_deleted),
                         )
                     }
                     prefsRepository.recordCloudSync(0L, "")
@@ -361,7 +383,7 @@ class GarageSettingsViewModel(
                         it.copy(
                             isAuthBusy = false,
                             deleteAccountStep = DeleteAccountStep.None,
-                            statusMessage = result.message,
+                            statusMessage = UiText.Plain(result.message),
                         )
                     }
                 }
@@ -399,16 +421,24 @@ class GarageSettingsViewModel(
             }.onSuccess { syncResult ->
                 syncResult.onSuccess { outcome ->
                     prefsRepository.recordCloudSync(outcome.syncedAtMs, outcome.summary)
-                    localFlags.update { it.copy(isSyncing = false, statusMessage = outcome.summary) }
+                    localFlags.update { it.copy(isSyncing = false, statusMessage = UiText.Plain(outcome.summary)) }
                 }.onFailure { err ->
                     localFlags.update {
-                        it.copy(isSyncing = false, statusMessage = err.message ?: "Cloud sync unavailable.")
+                        it.copy(
+                            isSyncing = false,
+                            statusMessage =
+                            err.message?.let(UiText::Plain) ?: UiText.Res(R.string.msg_err_cloud_sync),
+                        )
                     }
                 }
             }.onFailure { err ->
                 if (err is CancellationException) throw err
                 localFlags.update {
-                    it.copy(isSyncing = false, statusMessage = err.message ?: "Cloud sync unavailable.")
+                    it.copy(
+                        isSyncing = false,
+                        statusMessage =
+                        err.message?.let(UiText::Plain) ?: UiText.Res(R.string.msg_err_cloud_sync),
+                    )
                 }
             }
         }
@@ -428,7 +458,7 @@ class GarageSettingsViewModel(
                             it.copy(
                                 isAuthBusy = false,
                                 authError = null,
-                                statusMessage = "Signed in as ${signedIn.displayName}",
+                                statusMessage = UiText.Res(R.string.msg_signed_in_as, signedIn.displayName),
                             )
                         }
                         onSuccess()
@@ -479,16 +509,20 @@ class GarageSettingsViewModel(
         }
     }
 
-    private fun launchSafe(errorPrefix: String, block: suspend () -> Unit) {
+    private fun launchSafe(@StringRes errorPrefixRes: Int, block: suspend () -> Unit) {
         viewModelScope.launch {
             runCatching { block() }.onFailure { err ->
                 if (err is CancellationException) throw err
-                postMessage("$errorPrefix: ${err.message ?: "Unexpected error"}")
+                postMessage(UiText.ErrorDetail(errorPrefixRes, err.message))
             }
         }
     }
 
     private fun postMessage(msg: String) {
+        localFlags.update { it.copy(statusMessage = UiText.Plain(msg)) }
+    }
+
+    private fun postMessage(msg: UiText) {
         localFlags.update { it.copy(statusMessage = msg) }
     }
 

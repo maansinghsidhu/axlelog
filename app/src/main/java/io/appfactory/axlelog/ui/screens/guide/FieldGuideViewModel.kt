@@ -13,6 +13,7 @@ import io.appfactory.axlelog.domain.guide.GuideSeverity
 import io.appfactory.axlelog.domain.guide.ObdCodeEntry
 import io.appfactory.axlelog.domain.guide.WarningLightEntry
 import io.appfactory.axlelog.domain.model.Vehicle
+import io.appfactory.axlelog.ui.UiText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -37,7 +38,7 @@ data class FieldGuideUiState(
     val obdQuery: String = "",
     val obdSeverity: GuideSeverity? = null,
     val filteredObdCodes: List<ObdCodeEntry> = DiagnosticGuideCatalog.obdCodes,
-    val feedbackMessage: String? = null,
+    val feedbackMessage: UiText? = null,
 )
 
 class FieldGuideViewModel(
@@ -107,11 +108,16 @@ class FieldGuideViewModel(
             runCatching {
                 repository.saveVehicle(updated)
             }.onSuccess {
-                _uiState.update { it.copy(feedbackMessage = "Saved VIN to ${vehicle.name} (local device only)") }
+                _uiState.update {
+                    it.copy(feedbackMessage = UiText.Res(R.string.msg_vin_saved, vehicle.name))
+                }
             }.onFailure { err ->
                 if (err is CancellationException) throw err
                 _uiState.update {
-                    it.copy(feedbackMessage = "Could not save VIN: ${err.message ?: "Storage error"}")
+                    it.copy(
+                        feedbackMessage =
+                        UiText.Res(R.string.msg_err_save_vin, err.message ?: ""),
+                    )
                 }
             }
         }

@@ -53,6 +53,7 @@ import io.appfactory.axlelog.domain.model.ServiceLog
 import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.platform.AppTier
 import io.appfactory.axlelog.ui.components.SegmentedClusterSelector
+import io.appfactory.axlelog.ui.localizedTitle
 import io.appfactory.axlelog.ui.screens.cluster.ClusterUiState
 import io.appfactory.axlelog.ui.screens.cluster.LogbookTab
 import io.appfactory.axlelog.ui.theme.LocalClusterColors
@@ -517,7 +518,7 @@ private fun IntervalRuleList(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = summary.rule.title,
+                            text = summary.rule.localizedTitle(),
                             style = MaterialTheme.typography.titleSmall,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,

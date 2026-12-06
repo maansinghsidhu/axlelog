@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -48,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.axlelog.BuildConfig
@@ -318,7 +320,7 @@ private fun FeatureComparisonCard() {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SectionHeaderTag(title = stringResource(R.string.sub_compare_heading))
-            Row(modifier = Modifier.fillMaxWidth()) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = stringResource(R.string.sub_col_capability),
                     style = MaterialTheme.typography.labelSmall,
@@ -329,13 +331,19 @@ private fun FeatureComparisonCard() {
                     text = stringResource(R.string.sub_col_free),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.width(48.dp),
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.width(72.dp),
                 )
                 Text(
                     text = stringResource(R.string.sub_col_pro),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.width(44.dp),
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.width(52.dp),
                 )
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -349,11 +357,11 @@ private fun FeatureComparisonCard() {
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f).padding(end = 8.dp),
                     )
-                    PlanCheckIcon(included = row.freeIncluded, modifier = Modifier.width(48.dp))
+                    PlanCheckIcon(included = row.freeIncluded, modifier = Modifier.width(72.dp))
                     PlanCheckIcon(
                         included = row.proIncluded,
                         accent = true,
-                        modifier = Modifier.width(44.dp),
+                        modifier = Modifier.width(52.dp),
                     )
                 }
             }
@@ -369,12 +377,15 @@ private fun PlanCheckIcon(included: Boolean, accent: Boolean = false, modifier: 
             accent -> MaterialTheme.colorScheme.primary
             else -> MaterialTheme.colorScheme.tertiary
         }
-    Icon(
-        imageVector = if (included) Icons.Outlined.CheckCircle else Icons.Outlined.Remove,
-        contentDescription = stringResource(if (included) R.string.sub_cd_included else R.string.sub_cd_not_included),
-        tint = tint,
-        modifier = modifier.size(18.dp),
-    )
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        val descRes = if (included) R.string.sub_cd_included else R.string.sub_cd_not_included
+        Icon(
+            imageVector = if (included) Icons.Outlined.CheckCircle else Icons.Outlined.Remove,
+            contentDescription = stringResource(descRes),
+            tint = tint,
+            modifier = Modifier.size(18.dp),
+        )
+    }
 }
 
 @Composable

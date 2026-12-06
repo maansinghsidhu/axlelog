@@ -9,6 +9,7 @@ import io.appfactory.axlelog.domain.model.ServiceLog
 import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.domain.model.VehicleTelemetrySnapshot
 import io.appfactory.axlelog.platform.AppTier
+import io.appfactory.axlelog.ui.UiText
 import java.io.File
 
 enum class LogbookTab(val label: String, @StringRes val labelRes: Int) {
@@ -49,5 +50,5 @@ data class ClusterUiState(
     val lastOcrResult: OcrParseResult? = null,
     val pendingOcrPrefill: OcrParseResult? = null,
     val exportedPdfFile: File? = null,
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
 )

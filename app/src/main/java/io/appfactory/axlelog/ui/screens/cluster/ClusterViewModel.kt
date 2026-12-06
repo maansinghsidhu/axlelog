@@ -2,6 +2,7 @@ package io.appfactory.axlelog.ui.screens.cluster
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -21,6 +22,7 @@ import io.appfactory.axlelog.platform.AppTier
 import io.appfactory.axlelog.platform.EntitlementRepository
 import io.appfactory.axlelog.platform.ResaleDossierPdfExporter
 import io.appfactory.axlelog.platform.ocr.OcrEngine
+import io.appfactory.axlelog.ui.UiText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -59,7 +61,7 @@ private data class LocalModalState(
     val lastOcr: OcrParseResult? = null,
     val pendingOcrPrefill: OcrParseResult? = null,
     val exportedPdf: java.io.File? = null,
-    val statusMsg: String? = null,
+    val statusMsg: UiText? = null,
 )
 
 @Suppress("TooManyFunctions")
@@ -179,7 +181,7 @@ class ClusterViewModel(
     }
 
     fun selectVehicle(vehicleId: String) {
-        launchSafely("Could not switch vehicle") {
+        launchSafely(R.string.msg_err_switch_vehicle) {
             prefsRepository.setActiveVehicleId(vehicleId)
         }
     }
@@ -239,7 +241,7 @@ class ClusterViewModel(
         val currentOdo = uiState.value.activeVehicle?.currentOdometer
         modalState.update { it.copy(ocrScanning = true) }
         launchSafely(
-            errorPrefix = "OCR scan failed",
+            errorPrefixRes = R.string.msg_err_ocr_scan,
             onFinally = { modalState.update { it.copy(ocrScanning = false) } },
         ) {
             val result = ocrEngine.recognizeOdometerAndPump(bitmap, currentOdo)
@@ -273,7 +275,7 @@ class ClusterViewModel(
     }
 
     fun saveVehicle(vehicle: Vehicle) {
-        launchSafely("Could not save vehicle") {
+        launchSafely(R.string.msg_err_save_vehicle) {
             repository.saveVehicle(vehicle)
             prefsRepository.setActiveVehicleId(vehicle.id)
             val none = SheetSpec()
@@ -281,14 +283,14 @@ class ClusterViewModel(
             modalState.update {
                 it.copy(
                     sheetSpec = none,
-                    statusMsg = "Saved ${vehicle.name}",
+                    statusMsg = UiText.Res(R.string.msg_saved_vehicle, vehicle.name),
                 )
             }
         }
     }
 
     fun saveFuelLog(log: FuelLog) {
-        launchSafely("Could not save fill-up") {
+        launchSafely(R.string.msg_err_save_fuel) {
             repository.saveFuelLog(log)
             val none = SheetSpec()
             persistSheetSpec(none)
@@ -297,58 +299,58 @@ class ClusterViewModel(
                 it.copy(
                     sheetSpec = none,
                     pendingOcrPrefill = null,
-                    statusMsg = "Fill-up logged at ${log.odometer.toLong()}",
+                    statusMsg = UiText.Res(R.string.msg_fuel_logged, log.odometer.toLong()),
                 )
             }
         }
     }
 
     fun deleteFuelLog(id: String) {
-        launchSafely("Could not delete fill-up") {
+        launchSafely(R.string.msg_err_delete_fuel) {
             repository.deleteFuelLog(id)
-            modalState.update { it.copy(statusMsg = "Fill-up removed") }
+            modalState.update { it.copy(statusMsg = UiText.Res(R.string.msg_fuel_deleted)) }
         }
     }
 
     fun saveServiceLog(log: ServiceLog) {
-        launchSafely("Could not save service") {
+        launchSafely(R.string.msg_err_save_service) {
             repository.saveServiceLog(log)
             val none = SheetSpec()
             persistSheetSpec(none)
             modalState.update {
                 it.copy(
                     sheetSpec = none,
-                    statusMsg = "Logged ${log.title}",
+                    statusMsg = UiText.Res(R.string.msg_service_logged, log.title),
                 )
             }
         }
     }
 
     fun deleteServiceLog(id: String) {
-        launchSafely("Could not delete service") {
+        launchSafely(R.string.msg_err_delete_service) {
             repository.deleteServiceLog(id)
-            modalState.update { it.copy(statusMsg = "Service record removed") }
+            modalState.update { it.copy(statusMsg = UiText.Res(R.string.msg_service_deleted)) }
         }
     }
 
     fun saveIntervalRule(rule: ServiceIntervalRule) {
-        launchSafely("Could not save interval rule") {
+        launchSafely(R.string.msg_err_save_interval) {
             repository.saveIntervalRule(rule)
             val none = SheetSpec()
             persistSheetSpec(none)
             modalState.update {
                 it.copy(
                     sheetSpec = none,
-                    statusMsg = "Updated interval: ${rule.title}",
+                    statusMsg = UiText.Res(R.string.msg_interval_updated, rule.title),
                 )
             }
         }
     }
 
     fun loadSampleGarage() {
-        launchSafely("Could not load sample garage") {
+        launchSafely(R.string.msg_err_load_sample) {
             val first = repository.loadSampleGarage()
-            modalState.update { it.copy(statusMsg = "Loaded sample garage (${first.name})") }
+            modalState.update { it.copy(statusMsg = UiText.Res(R.string.msg_sample_loaded, first.name)) }
         }
     }
 
@@ -359,7 +361,7 @@ class ClusterViewModel(
             return
         }
         val snapshot = state.telemetry ?: return
-        launchSafely("PDF export failed") {
+        launchSafely(R.string.msg_err_pdf_export) {
             val file =
                 ResaleDossierPdfExporter.exportResaleDossier(
                     context = context,
@@ -377,9 +379,9 @@ class ClusterViewModel(
     }
 
     fun enableProPreview() {
-        launchSafely("Could not enable Pro Preview") {
+        launchSafely(R.string.msg_err_enable_pro) {
             entitlementRepository.setPreviewTier(AppTier.PRO)
-            modalState.update { it.copy(statusMsg = "Pro Preview enabled") }
+            modalState.update { it.copy(statusMsg = UiText.Res(R.string.msg_pro_preview_enabled)) }
         }
     }
 
@@ -387,12 +389,18 @@ class ClusterViewModel(
         modalState.update { it.copy(statusMsg = null) }
     }
 
-    private fun launchSafely(errorPrefix: String, onFinally: (() -> Unit)? = null, block: suspend () -> Unit) {
+    private fun launchSafely(
+        @StringRes errorPrefixRes: Int,
+        onFinally: (() -> Unit)? = null,
+        block: suspend () -> Unit,
+    ) {
         viewModelScope.launch {
             try {
                 runCatching { block() }.onFailure { err ->
                     if (err is CancellationException) throw err
-                    modalState.update { it.copy(statusMsg = "$errorPrefix: ${err.message ?: "Unexpected error"}") }
+                    modalState.update {
+                        it.copy(statusMsg = UiText.ErrorDetail(errorPrefixRes, err.message))
+                    }
                 }
             } finally {
                 onFinally?.invoke()

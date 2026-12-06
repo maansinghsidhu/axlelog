@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import io.appfactory.axlelog.R
 import io.appfactory.axlelog.ui.components.AxleLogBrandEmblem
 import io.appfactory.axlelog.ui.components.SegmentedClusterSelector
+import io.appfactory.axlelog.ui.findActivity
 
 private enum class AuthFormMode(@StringRes val labelRes: Int) {
     SIGN_IN(R.string.auth_mode_sign_in),
@@ -211,7 +212,7 @@ private fun AuthScreenBody(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         AuthHeroCard()
-        GoogleSignInCta(isBusy = isBusy, onClick = { onGoogleSignIn(context as? Activity) })
+        GoogleSignInCta(isBusy = isBusy, onClick = { onGoogleSignIn(context.findActivity()) })
         OrDividerRow()
         EmailAuthCard(
             mode = mode,

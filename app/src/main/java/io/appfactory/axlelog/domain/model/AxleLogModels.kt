@@ -325,9 +325,9 @@ data class ServiceDueSummary(
             days != null && days <= 0L ->
                 context.getString(R.string.countdown_overdue_days, shortName, kotlin.math.abs(days).toInt())
             dist != null && (days == null || wearRatio >= 0.5f) ->
-                context.getString(R.string.countdown_due_dist, rule.title.substringBefore(" "), dist.toInt(), unitLabel)
+                context.getString(R.string.countdown_due_dist, shortName, dist.toInt(), unitLabel)
             days != null ->
-                context.getString(R.string.countdown_due_days, rule.title.substringBefore(" "), days.toInt())
+                context.getString(R.string.countdown_due_days, shortName, days.toInt())
             else -> context.getString(R.string.countdown_ok, rule.title)
         }
     }

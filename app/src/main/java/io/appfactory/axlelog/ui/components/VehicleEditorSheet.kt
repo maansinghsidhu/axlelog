@@ -52,6 +52,7 @@ import io.appfactory.axlelog.domain.model.ServiceIntervalRule
 import io.appfactory.axlelog.domain.model.ServiceType
 import io.appfactory.axlelog.domain.model.Vehicle
 import io.appfactory.axlelog.domain.model.VehicleType
+import io.appfactory.axlelog.ui.localizedTitle
 import java.util.UUID
 
 /**
@@ -418,10 +419,12 @@ private fun IntervalRuleFormBody(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val defaultOilTitle = stringResource(ServiceType.OIL_CHANGE.labelRes)
+    val initialRuleTitle = existingRule?.localizedTitle(context) ?: stringResource(ServiceType.OIL_CHANGE.labelRes)
     val state =
         rememberSaveable(existingRule?.id, vehicle.id, saver = IntervalFormSaver) {
-            IntervalFormState(existingRule, defaultOilTitle)
+            IntervalFormState(existingRule, initialRuleTitle).apply {
+                title = initialRuleTitle
+            }
         }
     val haptics = LocalHapticFeedback.current
 

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CleaningServices
@@ -56,6 +58,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.axlelog.BuildConfig
@@ -388,6 +391,11 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
                     )
                 }
             }
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -505,26 +513,31 @@ internal fun DataAndPrivacyCard(
             )
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(
+            CompactActionButton(
+                label = stringResource(R.string.settings_btn_fuel_csv),
+                enabled = activeVehicle != null,
                 onClick = { activeVehicle?.let(onExportFuelCsv) },
+                modifier = Modifier.weight(1f),
+            )
+            CompactActionButton(
+                label = stringResource(R.string.settings_btn_service_csv),
                 enabled = activeVehicle != null,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) { Text(stringResource(R.string.settings_btn_fuel_csv), maxLines = 1) }
-            OutlinedButton(
                 onClick = { activeVehicle?.let(onExportServiceCsv) },
-                enabled = activeVehicle != null,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-            ) { Text(stringResource(R.string.settings_btn_service_csv), maxLines = 1) }
+                modifier = Modifier.weight(1f),
+            )
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onBackupJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(stringResource(R.string.settings_btn_json_backup), maxLines = 1)
-            }
-            OutlinedButton(onClick = onRestoreJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.settings_btn_restore_json), maxLines = 1)
-            }
+            CompactActionButton(
+                label = stringResource(R.string.settings_btn_json_backup),
+                icon = Icons.Outlined.Download,
+                onClick = onBackupJson,
+                modifier = Modifier.weight(1f),
+            )
+            CompactActionButton(
+                label = stringResource(R.string.settings_btn_restore_json),
+                onClick = onRestoreJson,
+                modifier = Modifier.weight(1f),
+            )
         }
         Button(
             onClick = onExportResalePdf,
@@ -567,16 +580,18 @@ internal fun AboutAndGrowthCard(
 ) {
     SettingsCard(title = stringResource(R.string.settings_about_title), badge = distributionChannel) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = onRateApp, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Icon(Icons.Outlined.StarOutline, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(stringResource(R.string.settings_btn_rate_app), maxLines = 1)
-            }
-            OutlinedButton(onClick = onShareApp, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(stringResource(R.string.action_share), maxLines = 1)
-            }
+            CompactActionButton(
+                label = stringResource(R.string.settings_btn_rate_app),
+                icon = Icons.Outlined.StarOutline,
+                onClick = onRateApp,
+                modifier = Modifier.weight(1f),
+            )
+            CompactActionButton(
+                label = stringResource(R.string.action_share),
+                icon = Icons.Outlined.Share,
+                onClick = onShareApp,
+                modifier = Modifier.weight(1f),
+            )
         }
         OutlinedButton(
             onClick = onSendFeedback,
@@ -692,6 +707,33 @@ private fun SettingsSwitchRow(title: String, subtitle: String, checked: Boolean,
             )
         }
         Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+@Composable
+private fun CompactActionButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+) {
+    OutlinedButton(
+        onClick = onClick,
+        enabled = enabled,
+        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+        modifier = modifier.heightIn(min = 48.dp),
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+        }
+        Text(
+            text = label,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

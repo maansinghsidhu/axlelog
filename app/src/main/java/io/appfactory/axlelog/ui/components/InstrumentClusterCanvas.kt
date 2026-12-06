@@ -57,6 +57,7 @@ import io.appfactory.axlelog.domain.model.FuelEconomySegment
 import io.appfactory.axlelog.domain.model.IntervalStatus
 import io.appfactory.axlelog.domain.model.OdometerUnit
 import io.appfactory.axlelog.domain.model.ServiceDueSummary
+import io.appfactory.axlelog.ui.localizedTitle
 import io.appfactory.axlelog.ui.theme.ClusterGaugeColors
 import io.appfactory.axlelog.ui.theme.LocalClusterColors
 import io.appfactory.axlelog.ui.theme.OdometerHeroStyle
@@ -100,7 +101,8 @@ fun ServiceWearGaugeArc(
     val largeFont = LocalDensity.current.fontScale > 1.25f
     val ringSize = if (largeFont && size == 124.dp) 140.dp else size
     val countdownText = summary.formatCountdown(context, odometerUnit)
-    val a11yDesc = stringResource(R.string.gauge_cd, summary.rule.title, countdownText)
+    val ruleTitle = summary.rule.localizedTitle()
+    val a11yDesc = stringResource(R.string.gauge_cd, ruleTitle, countdownText)
 
     Surface(
         modifier =
@@ -148,7 +150,7 @@ fun ServiceWearGaugeArc(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = summary.rule.title,
+                text = ruleTitle,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
