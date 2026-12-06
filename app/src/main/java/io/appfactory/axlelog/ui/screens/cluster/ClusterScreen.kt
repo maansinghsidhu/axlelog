@@ -237,7 +237,7 @@ private fun HeroClusterCard(
     val unitShort = stringResource(v.odometerUnit.shortLabelRes)
     val costPerDist =
         fuel.costPerDistanceCents?.let { cents ->
-            "$currencyCode ${String.format(Locale.US, "%.2f", cents / 100.0)}/$unitShort"
+            "\u2066$currencyCode ${String.format(Locale.US, "%.2f", cents / 100.0)}/$unitShort\u2069"
         } ?: "—"
 
     Surface(

@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">प्लान और लाभ प्रबंधित करें</string>
     <string name="settings_btn_view_plans">प्लान देखें व मुफ़्त बनाम Pro तुलना करें</string>
     <string name="settings_fleet_title">गैराज बेड़ा</string>
+    <string name="settings_fleet_badge_one">1 वाहन</string>
     <string name="settings_fleet_badge">%1$d वाहन</string>
     <string name="settings_fleet_empty">अभी कोई वाहन नहीं है।</string>
     <string name="settings_cd_edit_vehicle">%1$s संपादित करें</string>

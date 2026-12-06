@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">管理方案与权益</string>
     <string name="settings_btn_view_plans">查看方案并对比免费版与专业版</string>
     <string name="settings_fleet_title">车库车队</string>
+    <string name="settings_fleet_badge_one">1 辆车</string>
     <string name="settings_fleet_badge">%1$d 辆车</string>
     <string name="settings_fleet_empty">暂无车辆。</string>
     <string name="settings_cd_edit_vehicle">编辑 %1$s</string>

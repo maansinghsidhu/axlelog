@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">Planı ve Avantajları Yönet</string>
     <string name="settings_btn_view_plans">Planları Gör ve Ücretsiz vs Pro Karşılaştır</string>
     <string name="settings_fleet_title">Garaj Filosu</string>
+    <string name="settings_fleet_badge_one">1 ARAÇ</string>
     <string name="settings_fleet_badge">%1$d ARAÇ</string>
     <string name="settings_fleet_empty">Henüz araç yok.</string>
     <string name="settings_cd_edit_vehicle">%1$s düzenle</string>

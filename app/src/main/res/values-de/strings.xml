@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">Tarif &amp; Vorteile verwalten</string>
     <string name="settings_btn_view_plans">Tarife ansehen &amp; Gratis vs. Pro vergleichen</string>
     <string name="settings_fleet_title">Fahrzeugflotte</string>
+    <string name="settings_fleet_badge_one">1 FAHRZEUG</string>
     <string name="settings_fleet_badge">%1$d FAHRZEUGE</string>
     <string name="settings_fleet_empty">Noch keine Fahrzeuge.</string>
     <string name="settings_cd_edit_vehicle">%1$s bearbeiten</string>

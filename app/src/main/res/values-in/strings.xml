@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">Kelola Paket &amp; Manfaat</string>
     <string name="settings_btn_view_plans">Lihat Paket &amp; Bandingkan Gratis vs Pro</string>
     <string name="settings_fleet_title">Armada Garasi</string>
+    <string name="settings_fleet_badge_one">1 KENDARAAN</string>
     <string name="settings_fleet_badge">%1$d KENDARAAN</string>
     <string name="settings_fleet_empty">Belum ada kendaraan.</string>
     <string name="settings_cd_edit_vehicle">Edit %1$s</string>

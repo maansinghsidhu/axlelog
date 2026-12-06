@@ -153,7 +153,8 @@ fun ServiceWearGaugeArc(
                 text = ruleTitle,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
+                maxLines = 2,
+                minLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
             )
@@ -172,7 +173,7 @@ private fun resolveCenterLabel(summary: ServiceDueSummary): String = when {
     summary.remainingDistance != null && summary.remainingDistance <= 0.0 -> stringResource(R.string.gauge_due)
     summary.remainingDays != null && summary.remainingDays <= 0L -> stringResource(R.string.gauge_due)
     summary.remainingDistance != null -> "${summary.remainingDistance.toInt()}"
-    summary.remainingDays != null -> "${summary.remainingDays}d"
+    summary.remainingDays != null -> "${summary.remainingDays}"
     else -> stringResource(R.string.gauge_ok)
 }
 

@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">Gérer l\'offre &amp; avantages</string>
     <string name="settings_btn_view_plans">Voir les offres &amp; comparer Gratuit vs Pro</string>
     <string name="settings_fleet_title">Flotte du Garage</string>
+    <string name="settings_fleet_badge_one">1 VÉHICULE</string>
     <string name="settings_fleet_badge">%1$d VÉHICULES</string>
     <string name="settings_fleet_empty">Aucun véhicule pour l\'instant.</string>
     <string name="settings_cd_edit_vehicle">Modifier %1$s</string>

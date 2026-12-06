@@ -67,5 +67,5 @@ appId: io.appfactory.axlelog
 - tapOn: "Delete 2021 Mazda CX-5 Turbo"
 - assertVisible: "Delete 2021 Mazda CX-5 Turbo?"
 - tapOn: "Delete Vehicle"
-- assertVisible: "1 VEHICLES"
+- assertVisible: "1 VEHICLE"
 - takeScreenshot: 07_garage_vehicle_deleted

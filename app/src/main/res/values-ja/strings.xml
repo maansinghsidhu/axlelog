@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">プラン＆特典を管理</string>
     <string name="settings_btn_view_plans">プラン一覧・無料版とProを比較</string>
     <string name="settings_fleet_title">保有車両</string>
+    <string name="settings_fleet_badge_one">1 台</string>
     <string name="settings_fleet_badge">%1$d 台</string>
     <string name="settings_fleet_empty">車両がまだありません。</string>
     <string name="settings_cd_edit_vehicle">%1$s を編集</string>

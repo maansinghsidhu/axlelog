@@ -303,7 +303,12 @@ internal fun FleetManagementCard(
 ) {
     SettingsCard(
         title = stringResource(R.string.settings_fleet_title),
-        badge = stringResource(R.string.settings_fleet_badge, vehicles.size),
+        badge =
+        if (vehicles.size == 1) {
+            stringResource(R.string.settings_fleet_badge_one)
+        } else {
+            stringResource(R.string.settings_fleet_badge, vehicles.size)
+        },
     ) {
         if (vehicles.isEmpty()) {
             Text(stringResource(R.string.settings_fleet_empty), style = MaterialTheme.typography.bodySmall)

@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">Manage Plan &amp; Benefits</string>
     <string name="settings_btn_view_plans">View Plans &amp; Compare Free vs Pro</string>
     <string name="settings_fleet_title">Garage Fleet</string>
+    <string name="settings_fleet_badge_one">1 VEHICLE</string>
     <string name="settings_fleet_badge">%1$d VEHICLES</string>
     <string name="settings_fleet_empty">No vehicles yet.</string>
     <string name="settings_cd_edit_vehicle">Edit %1$s</string>

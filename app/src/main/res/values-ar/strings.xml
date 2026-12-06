@@ -138,7 +138,7 @@
     <string name="cluster_predictive_feature_title">محرك التنبؤ بالصيانة وشذوذ الاستهلاك</string>
     <string name="cluster_predictive_title">القياس التنبؤي ورادار الشذوذ</string>
     <string name="cluster_badge_pro_active">PRO مُفعّل</string>
-    <string name="cluster_predictive_locked_desc" formatted="false">فعّل معاينة Pro في الإعدادات لعرض رسوم خط الأساس، واكتشاف انخفاض الكفاءة &gt;=15%، والتنبؤ بمواعيد الصيانة من معدل قيادتك اليومي.</string>
+    <string name="cluster_predictive_locked_desc" formatted="false">فعّل معاينة Pro في الإعدادات لعرض رسوم خط الأساس، واكتشاف انخفاض الكفاءة ⁦≥15%⁩، والتنبؤ بمواعيد الصيانة من معدل قيادتك اليومي.</string>
     <string name="cluster_btn_preview_predictive">معاينة التحليلات التنبؤية</string>
     <string name="cluster_driving_pace">معدل القيادة: %1$s %2$s/يوم (ثقة %3$s)</string>
     <string name="cluster_next_forecast">التوقع التالي: %1$s متوقع حول %2$s</string>
@@ -238,7 +238,7 @@
     <string name="wl_oil_pressure_cause_3">عطل حساس الضغط</string>
 
     <string name="wl_coolant_temp_name">ارتفاع حرارة سائل التبريد</string>
-    <string name="wl_coolant_temp_meaning">سخونة زائدة لسائل التبريد (&gt;115°C / 240°F)؛ خطر التواء رأس المحرك.</string>
+    <string name="wl_coolant_temp_meaning">سخونة زائدة لسائل التبريد (⁦&gt;115°C / 240°F⁩)؛ خطر التواء رأس المحرك.</string>
     <string name="wl_coolant_temp_action">أطفئ التكييف، شغّل التدفئة على الأقصى، توقف بأمان؛ لا تفتح غطاء الرديتر ساخنًا أبدًا.</string>
     <string name="wl_coolant_temp_cause_1">انفجار خرطوم التبريد</string>
     <string name="wl_coolant_temp_cause_2">ثرموستات عالق مغلقًا</string>
@@ -301,7 +301,7 @@
     <string name="wl_abs_fault_cause_3">انخفاض جهد البطارية</string>
 
     <string name="wl_tpms_tire_name">انخفاض ضغط الإطارات (TPMS)</string>
-    <string name="wl_tpms_tire_meaning" formatted="false">ضغط الإطار أقل بنسبة &gt;=25% من المواصفة الباردة أو نفدت بطارية الحساس.</string>
+    <string name="wl_tpms_tire_meaning" formatted="false">ضغط الإطار أقل بنسبة ⁦≥25%⁩ من المواصفة الباردة أو نفدت بطارية الحساس.</string>
     <string name="wl_tpms_tire_action">افحص الإطارات الـ 4 + الاحتياطي بمقياس؛ الوميض ثم الثبات يعني تلف الحساس.</string>
     <string name="wl_tpms_tire_cause_1">ثقب بطيء بمسمار</string>
     <string name="wl_tpms_tire_cause_2">انخفاض الضغط في الطقس البارد</string>
@@ -316,7 +316,7 @@
 
     <string name="wl_dpf_regen_name">مرشح سخام الديزل DPF</string>
     <string name="wl_dpf_regen_meaning">مرشح جسيمات الديزل يحتاج لتجديد بالحرق على الطريق السريع.</string>
-    <string name="wl_dpf_regen_action">قد بسرعة ثابتة &gt;45 ميل/س أو 70 كم/س لمدة 20–30 دقيقة؛ تجنب التوقف مع تشغيل المحرك.</string>
+    <string name="wl_dpf_regen_action">قد بسرعة ثابتة أكثر من 45 ميل/س أو 70 كم/س لمدة 20–30 دقيقة؛ تجنب التوقف مع تشغيل المحرك.</string>
     <string name="wl_dpf_regen_cause_1">كثرة الرحلات القصيرة بالمدينة</string>
     <string name="wl_dpf_regen_cause_2">خرطوم ضغط العادم</string>
     <string name="wl_dpf_regen_cause_3">انخفاض حرارة غاز العادم</string>
@@ -586,7 +586,7 @@
     <string name="pro_bullet_ocr_title">قراءة العداد والمضخة OCR على الجهاز</string>
     <string name="pro_bullet_ocr_sub">استخرج المسافة والكمية والتكلفة الإجمالية دون إنترنت عبر CameraX والتعرف المحلي.</string>
     <string name="pro_bullet_pred_title">محرك التنبؤ بالصيانة وشذوذ الكفاءة</string>
-    <string name="pro_bullet_pred_sub" formatted="false">تنبّأ بمواعيد الصيانة من سرعة القيادة واكتشف انخفاض الكفاءة &gt;=15%.</string>
+    <string name="pro_bullet_pred_sub" formatted="false">تنبّأ بمواعيد الصيانة من سرعة القيادة واكتشف انخفاض الكفاءة ⁦≥15%⁩.</string>
     <string name="pro_bullet_pdf_title">ملف إعادة بيع PDF متعدد الصفحات بهوية مخصصة</string>
     <string name="pro_bullet_pdf_sub">صدّر سجل عداد موثق وتاريخ صيانة كامل لمشتري السيارات.</string>
     <string name="pro_sheet_btn_active">معاينة Pro مفعلة</string>
@@ -610,7 +610,7 @@
     <string name="sub_btn_try_free">جرّب أكسل لوج Pro مجانًا</string>
     <string name="sub_btn_restore">استعادة المشتريات</string>
     <string name="sub_btn_manage">إدارة الخطة</string>
-    <string name="sub_manage_fallback_status">افتح متجر Google Play &gt; الدفعات والاشتراكات لإدارة الخطط.</string>
+    <string name="sub_manage_fallback_status">افتح متجر ⁦Google Play⁩ ← الدفعات والاشتراكات لإدارة الخطط.</string>
     <string name="sub_badge_pro_active">AXLELOG PRO مفعل</string>
     <string name="sub_badge_free_core">الخطة المجانية الأساسية</string>
     <string name="sub_status_pro_title">حزمة التشخيص وOCR الكاملة مفتوحة</string>
@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">إدارة الخطة والمزايا</string>
     <string name="settings_btn_view_plans">عرض الخطط ومقارنة المجاني وPro</string>
     <string name="settings_fleet_title">أسطول المرآب</string>
+    <string name="settings_fleet_badge_one">1 مركبة</string>
     <string name="settings_fleet_badge">%1$d مركبات</string>
     <string name="settings_fleet_empty">لا توجد مركبات بعد.</string>
     <string name="settings_cd_edit_vehicle">تعديل %1$s</string>

@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">플랜 &amp; 혜택 관리</string>
     <string name="settings_btn_view_plans">플랜 보기 &amp; 무료 vs Pro 비교</string>
     <string name="settings_fleet_title">보유 차량 목록</string>
+    <string name="settings_fleet_badge_one">1대</string>
     <string name="settings_fleet_badge">%1$d대</string>
     <string name="settings_fleet_empty">아직 차량이 없습니다.</string>
     <string name="settings_cd_edit_vehicle">%1$s 편집</string>

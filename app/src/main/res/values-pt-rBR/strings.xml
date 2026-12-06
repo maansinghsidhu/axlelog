@@ -685,6 +685,7 @@
     <string name="settings_btn_manage_plan">Gerenciar Plano e Benefícios</string>
     <string name="settings_btn_view_plans">Ver Planos e Comparar Grátis vs Pro</string>
     <string name="settings_fleet_title">Frota da Garagem</string>
+    <string name="settings_fleet_badge_one">1 VEÍCULO</string>
     <string name="settings_fleet_badge">%1$d VEÍCULOS</string>
     <string name="settings_fleet_empty">Nenhum veículo ainda.</string>
     <string name="settings_cd_edit_vehicle">Editar %1$s</string>
