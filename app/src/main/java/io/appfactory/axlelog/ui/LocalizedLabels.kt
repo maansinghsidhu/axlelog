@@ -3,7 +3,6 @@ package io.appfactory.axlelog.ui
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import io.appfactory.axlelog.R
@@ -13,39 +12,6 @@ import io.appfactory.axlelog.domain.guide.GuideSeverity
 import io.appfactory.axlelog.domain.guide.ObdCodeEntry
 import io.appfactory.axlelog.domain.guide.WarningLightEntry
 import io.appfactory.axlelog.domain.model.ServiceIntervalRule
-
-sealed interface UiText {
-    data class Plain(val text: String) : UiText
-
-    data class Res(@StringRes val resId: Int, val args: List<Any> = emptyList()) : UiText {
-        constructor(@StringRes resId: Int, vararg args: Any) : this(resId, args.toList())
-    }
-
-    data class ErrorDetail(
-        @StringRes val prefixRes: Int,
-        val detail: String?,
-        @StringRes val fallbackRes: Int = R.string.msg_err_unexpected,
-    ) : UiText
-
-    fun resolve(context: Context): String = when (this) {
-        is Plain -> text
-        is Res -> resolveRes(context, resId, args)
-        is ErrorDetail -> {
-            val prefix = context.getString(prefixRes)
-            val suffix = detail?.takeIf { it.isNotBlank() } ?: context.getString(fallbackRes)
-            "$prefix: $suffix"
-        }
-    }
-
-    private fun resolveRes(context: Context, @StringRes resId: Int, rawArgs: List<Any>): String {
-        if (rawArgs.isEmpty()) return context.getString(resId)
-        val resolvedArgs =
-            rawArgs.map { arg ->
-                if (arg is UiText) arg.resolve(context) else arg
-            }.toTypedArray()
-        return context.getString(resId, *resolvedArgs)
-    }
-}
 
 tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
