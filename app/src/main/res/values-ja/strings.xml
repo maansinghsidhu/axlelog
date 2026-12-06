@@ -788,7 +788,7 @@
     <string name="legal_licenses_b3_play">AndroidX CameraX (Apache-2.0), Google ML Kit Text Recognition (端末内), Credential Manager, Firebase Auth/Firestore.</string>
 
     <!-- Deep QA i18n Additions -->
-    <string name="rule_title_oil">エンジンオイル・フィルター</string>
+    <string name="rule_title_oil">オイル＆フィルター</string>
     <string name="rule_title_tires">タイヤローテーション・溝点検</string>
     <string name="rule_title_filters">エア・エアコンフィルター</string>
     <string name="rule_title_cabin_hepa">車内 HEPA フィルター</string>

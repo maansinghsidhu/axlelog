@@ -47,7 +47,7 @@ appId: io.appfactory.axlelog
 # 5. Open real On-Device OCR Scanner & run Demo LCD Bench -> pre-fill Fill-Up
 - scrollUntilVisible:
     element:
-      text: "+ Fill-Up"
+      text: "2019 Outback 2.5i"
     direction: UP
 - tapOn: "Scan odometer or pump"
 - assertVisible: "Odometer & Pump OCR"
