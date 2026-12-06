@@ -16,6 +16,42 @@ if [ -z "$APK" ]; then
   exit 1
 fi
 
+# Suppress system ANR/crash dialogs (e.g. Pixel Launcher cold-boot ANR on CI) and dismiss any already shown
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell settings put secure anr_show_background 0 || true
+python3 - << 'PYEOF'
+import re, subprocess, time, xml.etree.ElementTree as ET
+
+for attempt in range(3):
+    subprocess.run(["adb", "shell", "uiautomator", "dump", "/sdcard/ui_boot_check.xml"], capture_output=True)
+    res = subprocess.run(["adb", "shell", "cat", "/sdcard/ui_boot_check.xml"], capture_output=True, text=True)
+    xml_text = res.stdout or ""
+    if "isn't responding" not in xml_text and "keeps stopping" not in xml_text:
+        break
+    print(f"Dismissing system ANR/crash dialog (attempt {attempt + 1})...")
+    tapped = False
+    try:
+        root = ET.fromstring(xml_text[xml_text.find("<"):])
+        for label in ("Close app", "Wait", "OK"):
+            for node in root.iter("node"):
+                if node.attrib.get("text") == label and node.attrib.get("bounds"):
+                    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.attrib["bounds"])
+                    if m:
+                        x = (int(m.group(1)) + int(m.group(3))) // 2
+                        y = (int(m.group(2)) + int(m.group(4))) // 2
+                        subprocess.run(["adb", "shell", "input", "tap", str(x), str(y)], check=False)
+                        tapped = True
+                        break
+            if tapped:
+                break
+    except Exception as exc:
+        print(f"Dialog XML parse warning: {exc}")
+    if not tapped:
+        subprocess.run(["adb", "shell", "input", "keyevent", "KEYCODE_BACK"], check=False)
+    time.sleep(2)
+subprocess.run(["adb", "shell", "rm", "-f", "/sdcard/ui_boot_check.xml"], check=False)
+PYEOF
+
 BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
 APP_ID=$("$BUILD_TOOLS_DIR/aapt2" dump packagename "$APK" 2>/dev/null || echo "io.appfactory.axlelog")
 echo "Installing $APK (package: $APP_ID)..."
